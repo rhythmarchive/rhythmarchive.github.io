@@ -44,6 +44,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   const count = options.root.querySelector<HTMLElement>("[data-batch-count]");
   const status = options.root.querySelector<HTMLElement>("[data-batch-status]");
   const downloadActions = tray?.querySelector<HTMLElement>(".batch-tray-download-actions");
+  const upscaledActions = tray?.querySelector<HTMLElement>("[data-batch-upscaled]");
   const selected = new Set<string>();
   const selectionKey = options.selectionScope ? "rhythm-archive-selection:" + options.selectionScope : undefined;
   try {
@@ -55,7 +56,6 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   let panelOpen = false;
   let lastTrigger: HTMLButtonElement | null = null;
   let busy = false;
-  let preferUpscaledForSelection = false;
 
   if (!tray || !panel || !list || !thumbs || !count) {
     return {
@@ -123,9 +123,10 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     const download = target.closest<HTMLButtonElement>("[data-batch-download]");
     if (download && !busy) {
       event.preventDefault();
-      const kind = download.dataset.batchDownload;
-      if (kind !== "backup") preferUpscaledForSelection = kind === "upscaled";
-      void startDownload({ preferUpscaled: preferUpscaledForSelection, line: kind === "backup" ? "ros" : undefined });
+      void startDownload({
+        preferUpscaled: download.dataset.batchDownload === "upscaled",
+        line: download.dataset.downloadLine === "ros" ? "ros" : undefined,
+      });
     }
   });
   list.addEventListener("click", (event) => {
@@ -167,7 +168,6 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       controller.setStatus("最多选择 " + MAX_BATCH_FILES + " 项。");
       return;
     }
-    preferUpscaledForSelection = false;
     selected.clear();
     for (const id of result.selected) selected.add(id);
     controller.setStatus("");
@@ -179,7 +179,6 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     const buttons = [...list!.querySelectorAll<HTMLButtonElement>("[data-batch-remove]")];
     const focusedIndex = buttons.findIndex((button) => button === document.activeElement && button.dataset.batchRemove === resourceId);
     if (busy || !selected.delete(resourceId)) return;
-    preferUpscaledForSelection = false;
     controller.setStatus("");
     renderTray();
     if (focusedIndex >= 0) {
@@ -192,7 +191,6 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   function clearSelection(): void {
     if (busy) return;
     const restoreFocus = tray!.contains(document.activeElement);
-    preferUpscaledForSelection = false;
     selected.clear();
     controller.setStatus("");
     closePanel(false);
@@ -229,8 +227,10 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       }
     } catch { /* Selection remains usable in this page. */ }
     void setSurfaceVisible(tray!, selected.size > 0);
-    const upscaledButton = tray!.querySelector<HTMLButtonElement>('[data-batch-download="upscaled"]');
-    if (upscaledButton) upscaledButton.hidden = ![...selected].some((resourceId) => Boolean(options.getResource(resourceId)?.upscaled || options.getResource(resourceId)?.hasUpscaled));
+    if (upscaledActions) upscaledActions.hidden = ![...selected].some((resourceId) => {
+      const resource = options.getResource(resourceId);
+      return Boolean(resource?.upscaled || resource?.hasUpscaled);
+    });
     options.root.classList.toggle("has-selection", selected.size > 0);
     count!.textContent = "已选择 " + selected.size.toLocaleString("zh-CN") + " / " + MAX_BATCH_FILES + " 项";
     renderThumbnails();

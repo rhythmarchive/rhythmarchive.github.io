@@ -27,10 +27,10 @@ if (variant.upscaled) options.push({ download: variant.upscaled, kind: "upscaled
       const dimensions = formatImageDimensions(download.width, download.height);
       return <div class="download-action-pair">
         <button class="download-button" type="button" data-download-kind={kind} data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-filename={download.downloadFilename}>
-          <span>{label}{dimensions ? <em class="download-dimensions">{dimensions}</em> : null}</span><small>{formatBytes(download.sizeBytes)}</small>
+          <span>下载{label}{dimensions ? <em class="download-dimensions">{dimensions}</em> : null}</span><small>{formatBytes(download.sizeBytes)}</small>
         </button>
-        {download.fallbackUrl && <button class="download-button" type="button" aria-label={`备用按钮（${label}）`} data-download-kind="backup" data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-line="ros" data-download-filename={download.downloadFilename}>
-          <span>备用按钮</span>
+        {download.fallbackUrl && <button class="download-button" type="button" data-download-kind="backup" data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-line="ros" data-download-filename={download.downloadFilename}>
+          <span>备用下载{label}</span>
         </button>}
       </div>;
     })}
