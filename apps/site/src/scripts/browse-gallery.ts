@@ -108,11 +108,11 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
       onDetailLink: navigation.captureLink,
       selectionScope: location.pathname,
       getResource: (resourceId) => batchResources.get(resourceId),
-      onDownload: (preferUpscaled, selectedIds, setStatus, taskSignal) => downloadSelectedBatchFromManifest({
+      onDownload: (preference, selectedIds, setStatus, taskSignal) => downloadSelectedBatchFromManifest({
         manifestUrl: root.dataset.batchUrl ?? "",
         selectedIds,
         getResource: (resourceId) => batchResources.get(resourceId),
-        preferUpscaled,
+        ...preference,
         filename: "rhythm-archive-" + game + ".zip",
         setStatus,
         ...(taskSignal ? { signal: taskSignal } : {}),

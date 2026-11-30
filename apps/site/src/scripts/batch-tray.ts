@@ -2,13 +2,15 @@ import { observeImage } from "./viewport-images";
 import { reconcileList, setSurfaceVisible } from "./motion";
 import { zipSync } from "fflate";
 import { reportDownloadFailure } from "../lib/resource-reports-client";
-import { getDownloadLine } from "../lib/download-preference";
+import { getDownloadLine, type DownloadLine } from "../lib/download-preference";
 import { orderDownloadSources, readDownload } from "../lib/download-source";
 import { DownloadStreamError, DOWNLOAD_CONCURRENCY, MAX_BATCH_BYTES, MAX_BATCH_FILES, readResponseBytesWithinLimit, toggleBatchSelection, uniqueZipFilename, type BatchResource } from "../lib/batch";
 import { getBrowserStatsClient } from "../lib/stats-client";
 import { sitePath } from "../lib/url";
 import type { PublicDownload, PublicSearchImage } from "../lib/types";
 import { pageSignal } from "./page-lifecycle";
+
+type BatchDownloadPreference = { preferUpscaled: boolean; line?: DownloadLine | undefined };
 
 type BatchTrayOptions = {
   root: HTMLElement;
@@ -17,7 +19,7 @@ type BatchTrayOptions = {
   onSelectionChange?: (selectedIds: readonly string[]) => void;
   onDetailLink?: (link: HTMLAnchorElement) => void;
   selectionScope?: string;
-  onDownload: (preferUpscaled: boolean, selectedIds: readonly string[], setStatus: (value: string) => void, signal?: AbortSignal) => Promise<void>;
+  onDownload: (preference: BatchDownloadPreference, selectedIds: readonly string[], setStatus: (value: string) => void, signal?: AbortSignal) => Promise<void>;
 };
 
 export type BatchTrayController = {
@@ -41,6 +43,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   const thumbs = options.root.querySelector<HTMLElement>("[data-batch-thumbs]");
   const count = options.root.querySelector<HTMLElement>("[data-batch-count]");
   const status = options.root.querySelector<HTMLElement>("[data-batch-status]");
+  const downloadActions = tray?.querySelector<HTMLElement>(".batch-tray-download-actions");
   const selected = new Set<string>();
   const selectionKey = options.selectionScope ? "rhythm-archive-selection:" + options.selectionScope : undefined;
   try {
@@ -52,6 +55,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   let panelOpen = false;
   let lastTrigger: HTMLButtonElement | null = null;
   let busy = false;
+  let preferUpscaledForSelection = false;
 
   if (!tray || !panel || !list || !thumbs || !count) {
     return {
@@ -74,7 +78,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     setBusy,
     setStatus: (value) => { if (status) status.textContent = value; },
     isBusy: () => busy,
-    downloadIds: (ids, preferUpscaled, setStatus, taskSignal) => startDownload(preferUpscaled, ids, setStatus, taskSignal),
+    downloadIds: (ids, preferUpscaled, setStatus, taskSignal) => startDownload({ preferUpscaled }, ids, setStatus, taskSignal),
   };
 
   options.grid.addEventListener("click", (event) => {
@@ -117,9 +121,11 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       return;
     }
     const download = target.closest<HTMLButtonElement>("[data-batch-download]");
-    if (download) {
+    if (download && !busy) {
       event.preventDefault();
-      void startDownload(download.dataset.batchDownload === "upscaled");
+      const kind = download.dataset.batchDownload;
+      if (kind !== "backup") preferUpscaledForSelection = kind === "upscaled";
+      void startDownload({ preferUpscaled: preferUpscaledForSelection, line: kind === "backup" ? "ros" : undefined });
     }
   });
   list.addEventListener("click", (event) => {
@@ -161,6 +167,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       controller.setStatus("最多选择 " + MAX_BATCH_FILES + " 项。");
       return;
     }
+    preferUpscaledForSelection = false;
     selected.clear();
     for (const id of result.selected) selected.add(id);
     controller.setStatus("");
@@ -172,6 +179,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     const buttons = [...list!.querySelectorAll<HTMLButtonElement>("[data-batch-remove]")];
     const focusedIndex = buttons.findIndex((button) => button === document.activeElement && button.dataset.batchRemove === resourceId);
     if (busy || !selected.delete(resourceId)) return;
+    preferUpscaledForSelection = false;
     controller.setStatus("");
     renderTray();
     if (focusedIndex >= 0) {
@@ -184,6 +192,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   function clearSelection(): void {
     if (busy) return;
     const restoreFocus = tray!.contains(document.activeElement);
+    preferUpscaledForSelection = false;
     selected.clear();
     controller.setStatus("");
     closePanel(false);
@@ -295,12 +304,13 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
 
   function setBusy(value: boolean): void {
     busy = value;
+    if (downloadActions) downloadActions.ariaBusy = value ? "true" : null;
     for (const button of tray!.querySelectorAll<HTMLButtonElement>("[data-batch-download], [data-batch-clear], [data-batch-view], [data-batch-remove]")) button.disabled = value;
     syncCards();
     options.root.dispatchEvent(new Event("batch:busy-change"));
   }
 
-  async function startDownload(preferUpscaled: boolean, ids: readonly string[] = [...selected], setStatus = controller.setStatus, taskSignal?: AbortSignal): Promise<void> {
+  async function startDownload(preference: BatchDownloadPreference, ids: readonly string[] = [...selected], setStatus = controller.setStatus, taskSignal?: AbortSignal): Promise<void> {
     if (busy) return;
     const snapshot = Object.freeze([...new Set(ids)]);
     if (snapshot.length === 0 || snapshot.length > MAX_BATCH_FILES) {
@@ -310,18 +320,17 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     setBusy(true);
     setStatus("正在读取下载信息…");
     try {
-      await options.onDownload(preferUpscaled, snapshot, setStatus, taskSignal);
+      await options.onDownload(preference, snapshot, setStatus, taskSignal);
     } finally {
       if (!signal.aborted && options.root.isConnected) setBusy(false);
     }
   }
 }
 
-export async function downloadSelectedBatchFromManifest(options: {
+export async function downloadSelectedBatchFromManifest(options: BatchDownloadPreference & {
   selectedIds: readonly string[];
   getResource: (resourceId: string) => BatchResource | undefined;
   manifestUrl: string | string[];
-  preferUpscaled: boolean;
   filename: string;
   setStatus: (value: string) => void;
   signal?: AbortSignal;
@@ -356,10 +365,9 @@ export async function downloadSelectedBatchFromManifest(options: {
   }
 }
 
-export async function downloadSelectedBatch(options: {
+export async function downloadSelectedBatch(options: BatchDownloadPreference & {
   selectedIds: readonly string[];
   getResource: (resourceId: string) => BatchResource | undefined;
-  preferUpscaled: boolean;
   filename: string;
   setStatus: (value: string) => void;
   signal?: AbortSignal;
@@ -391,7 +399,7 @@ export async function downloadSelectedBatch(options: {
   const controller = new AbortController();
   const page = pageSignal();
   const signal = AbortSignal.any([controller.signal, page, ...(options.signal ? [options.signal] : [])]);
-  const line = getDownloadLine();
+  const line = options.line ?? getDownloadLine();
   const objects = new Map<string, ReturnType<typeof readDownload<Uint8Array>>>();
   options.setStatus("正在准备 0 / " + items.length);
   try {
@@ -431,7 +439,8 @@ export async function downloadSelectedBatch(options: {
     const statsClient = getBrowserStatsClient();
     for (const { resource, download } of items) {
       const { data, source, automatic } = await objects.get(download.url)!;
-      void statsClient.trackResourceDownload(resource.resourceId, { source, automatic, bytes: data.byteLength });
+      const manual = options.line === "ros" && Boolean(download.fallbackUrl) && !automatic;
+      void statsClient.trackResourceDownload(resource.resourceId, { source, automatic, bytes: data.byteLength, ...(manual ? { manual } : {}) });
     }
     window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     options.setStatus("已开始下载");

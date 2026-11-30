@@ -153,6 +153,24 @@ test("batch retries an interrupted R2 body and tracks only completed ROS bytes",
   assert.deepEqual(tracked, [["a", { automatic: true, source: "ros", bytes: 3 }]]);
 });
 
+test("manual batch backup prefers the mirror for the requested rendition and includes single-source files", async (t) => {
+  const realFetch = globalThis.fetch;
+  const ui = browser(t), requests: string[] = [];
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    requests.push(url);
+    return new Response(new Uint8Array([1]));
+  });
+  const original = { url: "https://assets.test/original", downloadFilename: "original.png", sizeBytes: 1, mime: "image/png" };
+  const upscaled = { ...original, url: "https://dl.rhythmarchive.top/upscaled", fallbackUrl: "https://assets.test/upscaled", downloadFilename: "upscaled.png" };
+  await downloadSelectedBatch({ selectedIds: ["a", "b"], getResource: id => ({
+    resourceId: id, route: "/", displayTitle: id, preview: { small: null, medium: null, large: null },
+    original, ...(id === "a" ? { upscaled } : {}),
+  }), preferUpscaled: true, line: "ros", filename: "batch.zip", setStatus: () => undefined });
+  assert.deepEqual(requests, [upscaled.fallbackUrl, original.url]);
+  const zip = unzipSync(new Uint8Array(await (await realFetch(ui.archiveUrl())).arrayBuffer()));
+  assert.deepEqual(Object.keys(zip).sort(), ["original.png", "upscaled.png"]);
+});
+
 test("download HTTP failures are not retried as direct links; network fallback preserves Referer", async (t) => {
   const ui = browser(t), status = { textContent: "" };
   const button = { dataset: { downloadUrl: "https://assets.test/file", downloadFilename: "file.png", resourceId: "a" }, innerHTML: "下载", disabled: false,

@@ -11,9 +11,10 @@ interface Props {
 
 const { variant, resourceId, active = true, artworkLabel } = Astro.props;
 const originals = variant.originals ?? (variant.original ? [variant.original] : []);
-const originalOptions = originals.map((original, index) => ({ original, index, dimensions: formatImageDimensions(original.width, original.height) }));
-const upscaled = variant.upscaled;
-const upscaledDimensions = upscaled ? formatImageDimensions(upscaled.width, upscaled.height) : undefined;
+const options = originals.map((download, index) => ({
+  download, kind: "original", label: originals.length > 1 ? `原图 ${index + 1}` : "原图",
+}));
+if (variant.upscaled) options.push({ download: variant.upscaled, kind: "upscaled", label: "超分版" });
 ---
 
 <div class="download-panel" data-download-panel data-download-variant={variant.variantId} hidden={!active}>
@@ -22,17 +23,16 @@ const upscaledDimensions = upscaled ? formatImageDimensions(upscaled.width, upsc
     <span data-download-status aria-live="polite"></span>
   </div>
   <div class="download-actions">
-    {originalOptions.map(({ original, index, dimensions }) => (<>
-      <button class="download-button" type="button" data-download-kind="original" data-resource-id={resourceId} data-download-url={original.url} data-backup-url={original.fallbackUrl} data-download-filename={original.downloadFilename}>
-        <span>{originals.length > 1 ? "原图 " + (index + 1) : "原图"}{dimensions ? <em class="download-dimensions">{dimensions}</em> : null}</span><small>{formatBytes(original.sizeBytes)}</small>
-      </button>
-      {original.fallbackUrl && <button type="button" class="download-button" data-download-kind="backup" data-resource-id={resourceId} data-download-url={original.url} data-backup-url={original.fallbackUrl} data-download-line="ros" data-download-filename={original.downloadFilename}>ROS 下载{originals.length > 1 ? ` ${index + 1}` : ""}</button>}
-    </>))}
-    {upscaled ? (<>
-      <button class="download-button" type="button" data-download-kind="upscaled" data-resource-id={resourceId} data-download-url={upscaled.url} data-backup-url={upscaled.fallbackUrl} data-download-filename={upscaled.downloadFilename}>
-        <span>超分版{upscaledDimensions ? <em class="download-dimensions">{upscaledDimensions}</em> : null}</span><small>{formatBytes(upscaled.sizeBytes)}</small>
-      </button>
-      {upscaled.fallbackUrl && <button type="button" class="download-button" data-download-kind="backup" data-resource-id={resourceId} data-download-url={upscaled.url} data-backup-url={upscaled.fallbackUrl} data-download-line="ros" data-download-filename={upscaled.downloadFilename}>超分版 ROS 下载</button>}
-    </>) : null}
+    {options.map(({ download, kind, label }) => {
+      const dimensions = formatImageDimensions(download.width, download.height);
+      return <div class="download-action-pair">
+        <button class="download-button" type="button" data-download-kind={kind} data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-filename={download.downloadFilename}>
+          <span>{label}{dimensions ? <em class="download-dimensions">{dimensions}</em> : null}</span><small>{formatBytes(download.sizeBytes)}</small>
+        </button>
+        {download.fallbackUrl && <button class="download-button" type="button" aria-label={`备用按钮（${label}）`} data-download-kind="backup" data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-line="ros" data-download-filename={download.downloadFilename}>
+          <span>备用按钮</span>
+        </button>}
+      </div>;
+    })}
   </div>
 </div>

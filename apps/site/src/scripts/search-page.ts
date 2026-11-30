@@ -79,8 +79,8 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
       root: root.parentElement!, grid: results!, getResource,
       selectionScope: "search",
       onDetailLink: navigation.captureLink,
-      onDownload: (preferUpscaled, selectedIds, setStatus, taskSignal) => downloadSelectedBatchFromManifest({
-        selectedIds, getResource, preferUpscaled, setStatus, filename: "rhythm-archive-search.zip",
+      onDownload: (preference, selectedIds, setStatus, taskSignal) => downloadSelectedBatchFromManifest({
+        selectedIds, getResource, ...preference, setStatus, filename: "rhythm-archive-search.zip",
         manifestUrl: [...new Set(selectedIds.flatMap(id => {
           const entry = byId.get(id);
           return entry ? [sitePath(`/data/batch/${entry.game}/${entry.category}.json`, base)] : [];

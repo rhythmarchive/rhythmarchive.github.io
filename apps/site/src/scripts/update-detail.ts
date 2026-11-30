@@ -15,11 +15,11 @@ onPageLoad(() => {
       grid,
       onDetailLink: navigation.captureLink,
       getResource: (id) => resources.get(id),
-      onDownload: (preferUpscaled, selectedIds, setStatus) => downloadSelectedBatchFromManifest({
+      onDownload: (preference, selectedIds, setStatus) => downloadSelectedBatchFromManifest({
         manifestUrl: [...new Set(selectedIds.map((id) => resources.get(id)!.manifestUrl))],
         selectedIds,
         getResource: (id) => resources.get(id),
-        preferUpscaled,
+        ...preference,
         filename: "rhythm-archive-update-" + root.dataset.updateId + ".zip",
         setStatus,
       }),

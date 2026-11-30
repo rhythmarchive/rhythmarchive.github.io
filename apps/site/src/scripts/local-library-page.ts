@@ -54,7 +54,7 @@ function initialize(root: HTMLElement): void {
     root, grid,
     onDetailLink: navigation.captureLink,
     getResource: (id) => cards.get(id),
-    onDownload: async (preferUpscaled, selectedIds, setStatus) => {
+    onDownload: async (preference, selectedIds, setStatus) => {
       busy = true;
       setControls();
       try {
@@ -62,7 +62,7 @@ function initialize(root: HTMLElement): void {
           const entry = [...data.favorites, ...data.history].find((item) => item.id === id)!;
           return sitePath(`/data/batch/${categoryKey(entry)}.json`, base);
         }))];
-        await downloadSelectedBatchFromManifest({ selectedIds, manifestUrl, getResource: (id) => cards.get(id), preferUpscaled, filename: "rhythm-archive-collection.zip", setStatus });
+        await downloadSelectedBatchFromManifest({ selectedIds, manifestUrl, getResource: (id) => cards.get(id), ...preference, filename: "rhythm-archive-collection.zip", setStatus });
       } finally {
         busy = false;
         if (reloadPending) reload(); else void refresh();
