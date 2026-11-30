@@ -26,10 +26,10 @@ if (variant.upscaled) options.push({ download: variant.upscaled, kind: "upscaled
     {options.map(({ download, kind, label }) => {
       const dimensions = formatImageDimensions(download.width, download.height);
       return <div class="download-action-pair">
-        <button class="download-button" type="button" data-download-kind={kind} data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-filename={download.downloadFilename}>
+        <button class="button button-primary download-button" type="button" data-download-kind={kind} data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-filename={download.downloadFilename}>
           <span>下载{label}{dimensions ? <em class="download-dimensions">{dimensions}</em> : null}</span><small>{formatBytes(download.sizeBytes)}</small>
         </button>
-        {download.fallbackUrl && <button class="download-button" type="button" data-download-kind="backup" data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-line="ros" data-download-filename={download.downloadFilename}>
+        {download.fallbackUrl && <button class="button button-secondary download-button" type="button" data-download-kind="backup" data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-line="ros" data-download-filename={download.downloadFilename}>
           <span>备用下载{label}</span>
         </button>}
       </div>;

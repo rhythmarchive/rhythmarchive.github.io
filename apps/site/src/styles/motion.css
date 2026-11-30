@@ -155,7 +155,6 @@ html[data-theme-transition]::view-transition-old(site-header) { display: block; 
 .batch-selected-item { transition: border-color var(--transition-ui), background-color var(--transition-ui); }
 .batch-selected-item:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .batch-tray-copy strong { overflow: hidden; text-overflow: ellipsis; transition: color var(--transition-ui); }
-.batch-tray { width: min(640px, calc(100vw - 28px)); }
 
 /* Keyed lists keep exit ghosts positioned inside their own box. */
 :is(.active-filter-chips, .batch-tray-thumbs, .batch-selected-list) { position: relative; }

@@ -44,7 +44,8 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   const count = options.root.querySelector<HTMLElement>("[data-batch-count]");
   const status = options.root.querySelector<HTMLElement>("[data-batch-status]");
   const downloadActions = tray?.querySelector<HTMLElement>(".batch-tray-download-actions");
-  const upscaledActions = tray?.querySelector<HTMLElement>("[data-batch-upscaled]");
+  const versionControl = tray?.querySelector<HTMLLabelElement>("[data-batch-version-control]");
+  const version = versionControl?.querySelector("select");
   const selected = new Set<string>();
   const selectionKey = options.selectionScope ? "rhythm-archive-selection:" + options.selectionScope : undefined;
   try {
@@ -124,7 +125,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     if (download && !busy) {
       event.preventDefault();
       void startDownload({
-        preferUpscaled: download.dataset.batchDownload === "upscaled",
+        preferUpscaled: version?.value === "upscaled",
         line: download.dataset.downloadLine === "ros" ? "ros" : undefined,
       });
     }
@@ -227,10 +228,13 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       }
     } catch { /* Selection remains usable in this page. */ }
     void setSurfaceVisible(tray!, selected.size > 0);
-    if (upscaledActions) upscaledActions.hidden = ![...selected].some((resourceId) => {
-      const resource = options.getResource(resourceId);
-      return Boolean(resource?.upscaled || resource?.hasUpscaled);
-    });
+    if (versionControl && version) {
+      versionControl.hidden = ![...selected].some((resourceId) => {
+        const resource = options.getResource(resourceId);
+        return Boolean(resource?.upscaled || resource?.hasUpscaled);
+      });
+      if (versionControl.hidden) version.value = "original";
+    }
     options.root.classList.toggle("has-selection", selected.size > 0);
     count!.textContent = "已选择 " + selected.size.toLocaleString("zh-CN") + " / " + MAX_BATCH_FILES + " 项";
     renderThumbnails();
@@ -243,7 +247,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     const resources = [...selected]
       .map((resourceId) => options.getResource(resourceId))
       .filter((resource): resource is BatchResource => Boolean(resource));
-    const visible = resources.slice(0, 4);
+    const visible = resources.slice(0, 2);
     const existing = new Map([...thumbs!.querySelectorAll<HTMLImageElement>("img[data-resource-id]:not([data-motion-ghost])")].map((image) => [image.dataset.resourceId, image]));
     const next: HTMLElement[] = visible.map((resource) => existing.get(resource.resourceId) ?? createThumbnail(resource));
     const remaining = selected.size - visible.length;
@@ -304,6 +308,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
 
   function setBusy(value: boolean): void {
     busy = value;
+    if (version) version.disabled = value;
     if (downloadActions) downloadActions.ariaBusy = value ? "true" : null;
     for (const button of tray!.querySelectorAll<HTMLButtonElement>("[data-batch-download], [data-batch-clear], [data-batch-view], [data-batch-remove]")) button.disabled = value;
     syncCards();

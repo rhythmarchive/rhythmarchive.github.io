@@ -16,14 +16,15 @@ const { originalLabel = "原图" } = Astro.props;
       <button class="button button-secondary batch-view-selected" type="button" data-batch-view aria-expanded="false" aria-controls="batch-selected-panel">查看已选</button>
     </div>
     <div class="batch-tray-download-actions">
-      <div class="download-action-pair">
-        <button class="button button-primary" type="button" data-batch-download="original">下载{originalLabel}</button>
-        <button class="button button-primary" type="button" data-batch-download="original" data-download-line="ros">备用下载{originalLabel}</button>
-      </div>
-      <div class="download-action-pair" data-batch-upscaled hidden>
-        <button class="button button-primary" type="button" data-batch-download="upscaled">优先下载超分版</button>
-        <button class="button button-primary" type="button" data-batch-download="upscaled" data-download-line="ros">备用下载（优先超分版）</button>
-      </div>
+      <label class="filter-control batch-tray-version" data-batch-version-control hidden>
+        <span class="sr-only">下载版本</span>
+        <select>
+          <option value="original">{originalLabel}</option>
+          <option value="upscaled">优先超分版</option>
+        </select>
+      </label>
+      <button class="button button-primary" type="button" data-batch-download><span>下载<span class="batch-original-label">{originalLabel}</span></span></button>
+      <button class="button button-secondary" type="button" data-batch-download data-download-line="ros"><span>备用下载<span class="batch-original-label">{originalLabel}</span></span></button>
     </div>
   </div>
   <div class="batch-selected-panel" data-batch-selected-panel role="dialog" aria-modal="false" aria-labelledby="batch-selected-heading" hidden>
