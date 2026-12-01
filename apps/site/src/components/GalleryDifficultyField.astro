@@ -4,8 +4,19 @@ interface Props {
   scope: string;
   options: readonly { value: string; label: string }[];
   browse?: boolean;
+  game?: string;
 }
-const { label, scope, options, browse = false } = Astro.props;
+const { label, scope, options, browse = false, game } = Astro.props;
+const common: Record<string, readonly string[]> = {
+  rotaeno: ["I", "II", "III", "IV", "IV_Alpha"],
+  berrymelody: ["REALITY", "ILLUSION", "TWIST", "RUIN"],
+  milthm: ["Drizzle", "Sprinkle", "Cloudburst", "Clear"],
+};
+const order = common[game ?? ""];
+const regular = order ? options.filter(({ value }) => order.includes(value)) : options;
+const extra = order ? options.filter(({ value }) => !order.includes(value)) : [];
+const choiceLabel = (choice: { value: string; label: string }) => game === "milthm" && choice.value.endsWith("_Story")
+  ? choice.label.replace(/_Story$/u, "（剧情谱面）") : choice.label;
 const choices = [{ value: "", label: "全部" }, ...options];
 const columns = choices.length <= 5 ? choices.length : choices.length === 6 ? 3 : 4;
 ---
@@ -13,10 +24,18 @@ const columns = choices.length <= 5 ? choices.length : choices.length === 6 ? 3 
 <label class="filter-control">
   <span>{label}</span>
   <select data-browse-filter-select={browse ? "chart" : undefined} data-gallery-facet={browse ? undefined : "chart"} aria-label={label}>
-    {choices.map(({ value, label: choice }) => <option value={value}>{choice}</option>)}
+    <option value="">全部</option>
+    {extra.length ? <>
+      {regular.length > 0 && <optgroup label={game === "rotaeno" ? "编号难度" : "常规难度"}>
+        {regular.map((choice) => <option value={choice.value}>{choice.label}</option>)}
+      </optgroup>}
+      <optgroup label="其他谱面">
+        {extra.map((choice) => <option value={choice.value}>{choiceLabel(choice)}</option>)}
+      </optgroup>
+    </> : regular.map((choice) => <option value={choice.value}>{choice.label}</option>)}
   </select>
 </label>
-{options.length > 0 && choices.length <= 7 && (
+{options.length > 0 && !extra.length && choices.length <= 7 && (
   <fieldset class="toolbar-difficulty" data-browse-difficulty hidden>
     <legend>{label}</legend>
     <div class="toolbar-lanes" style={`--difficulty-columns:${columns}`}>

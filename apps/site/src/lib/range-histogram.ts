@@ -1,66 +1,51 @@
-// Build-time distribution for numeric range filters (difficulty, constant, BPM).
-// Each item contributes at most once per bucket, so a bucket's count is the
-// number of results the player gets by choosing that bucket alone.
-export type RangeHistogram = {
-  start: number;
-  size: number;
-  counts: number[];
-  min?: number;
-  max?: number;
-};
+import { MAX_RANGE_DECIMALS, rangePosition, rangeValueAt, type NumericInterval, type NumericRange } from "./numeric-range";
 
+export type RangeHistogram = NumericRange & { counts: number[]; binSteps: number };
 const NICE_SIZES = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 25, 50, 100];
-const MAX_BUCKETS = 20;
+const MAX_BINS = 20;
 
-export function buildRangeHistogram(items: Array<Array<[number, number]>>, min: number, max: number, allowSparse = false, minimumSize = .1, maximumSize = 100): RangeHistogram | undefined {
-  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return undefined;
-  const size = NICE_SIZES.find((candidate) => candidate >= minimumSize && candidate <= maximumSize && Math.ceil(max / candidate - 1e-8) - Math.floor(min / candidate + 1e-8) <= MAX_BUCKETS) ?? maximumSize;
-  const start = Number((Math.floor(min / size + 1e-8) * size).toFixed(4));
-  const length = Math.max(1, Math.ceil((max - start) / size - 1e-8));
-  const counts = Array.from({ length }, () => 0);
+export function histogramBins(histogram: RangeHistogram) {
+  const { step, min, max, binSteps, counts } = histogram;
+  return counts.map((count, index) => {
+    const low = rangeValueAt(histogram, index * binSteps);
+    const high = Math.min(max, rangeValueAt(histogram, (index + 1) * binSteps - 1));
+    // Adjacent bins meet halfway between their nearest thumb positions.
+    const left = low === min ? 0 : rangePosition(low - step / 2, histogram);
+    const right = high === max ? 100 : rangePosition(high + step / 2, histogram);
+    return { count, low, high, left, right };
+  });
+}
+
+export function buildRangeHistogram(items: NumericInterval[][], range: NumericRange, chart = false): RangeHistogram {
+  const { min, max, step } = range;
+  const steps = Math.round((max - min) / step) + 1;
+  const minSize = chart && step < 1 ? .2 : step;
+  const maxSize = chart ? 1 : Infinity;
+  const size = NICE_SIZES.find((candidate) => candidate >= minSize && candidate <= maxSize && steps / Math.round(candidate / step) <= MAX_BINS)
+    ?? (chart ? maxSize : Math.max(minSize, (max - min) / (MAX_BINS - 1)));
+  const binSteps = Math.max(1, Math.round(size / step));
+  const histogram = { ...range, binSteps, counts: Array<number>(Math.ceil(steps / binSteps)).fill(0) };
+  const bins = histogramBins(histogram);
   for (const intervals of items) {
-    const hit = new Set<number>();
-    for (const [low, high] of intervals) {
-      if (Math.min(low, high) > max) continue;
-      const first = Math.min(length - 1, Math.max(0, Math.floor((Math.min(low, high) - start) / size + 1e-8)));
-      const last = Math.min(length - 1, Math.floor((Math.max(low, high) - start) / size + 1e-8));
-      for (let index = first; index <= last; index++) hit.add(index);
-    }
-    for (const index of hit) counts[index]! += 1;
+    bins.forEach(({ low, high }, index) => {
+      if (intervals.some(([from, to]) => from <= high && to >= low)) histogram.counts[index]!++;
+    });
   }
-  if (!allowSparse && counts.filter((count) => count > 0).length < 2) return undefined;
-  return { start, size, counts };
+  return histogram;
 }
 
-// Chart bins are inclusive decimal ranges, at most x.0–x.9. Extend the axis
-// to the last bin's .1-step endpoint instead of merging a maximum on its edge.
-// Two decimal steps keep even a single-value bin visible on the slider axis.
-export function chartRangeHistogram(items: Array<Array<[number, number]>>, fallback: { min: number; max: number }, adaptive = false, integerOnly = false): RangeHistogram {
-  const values = adaptive ? items.flat(2).filter(Number.isFinite) : [];
-  const min = values.length ? Math.min(...values) : fallback.min;
-  const max = values.length ? Math.max(...values) : fallback.max;
-  const size = buildRangeHistogram([], min, max + .1, true, integerOnly ? 1 : .2, 1)!.size;
-  const start = Number((Math.floor(min / size + 1e-8) * size).toFixed(4));
-  const end = Number(((Math.floor(max / size + 1e-8) + 1) * size).toFixed(4));
-  const histogram = buildRangeHistogram(items.map((intervals) => intervals.filter(([low, high]) => low <= max && high >= min)), start, end, true, size, size)!;
-  return { ...histogram, min: start, max: Number((end - .1).toFixed(4)) };
-}
+const number = String.raw`\d+(?:\.\d+)?`;
+const intervalPattern = new RegExp(`^\\s*(${number})(?:\\s*[-–—~～〜]\\s*(${number}))?\\s*$`, "u");
 
-// Ignore the range's own selection: changing it must not move the drag axis.
-// Empty distributions retain the known axis; one value gets one selectable bin.
-export function adaptiveRangeHistogram(items: Array<Array<[number, number]>>, fallback: { min: number; max: number }, step = .1): RangeHistogram | undefined {
-  const values = items.flat(2).filter(Number.isFinite);
-  const min = values.length ? Math.min(...values) : fallback.min;
-  const max = values.length ? Math.max(...values) : fallback.max;
-  const upper = max > min ? max : Number((min + step).toFixed(4));
-  const histogram = buildRangeHistogram(items, min, upper, true, step);
-  return histogram ? { ...histogram, min, max: upper } : undefined;
-}
-
-// Facet strings such as "180" or "45~158": one number is a point, several form an interval.
-export function numericIntervals(values: readonly string[]): Array<[number, number]> {
+export function numericIntervals(values: readonly string[]): NumericInterval[] {
   return values.flatMap((value) => {
-    const numbers = [...value.matchAll(/\d+(?:\.\d+)?/gu)].map((match) => Number(match[0])).filter(Number.isFinite);
-    return numbers.length === 0 ? [] : [[Math.min(...numbers), Math.max(...numbers)] as [number, number]];
+    const match = intervalPattern.exec(value);
+    if (!match) return [];
+    const low = Number(match[1]), high = Number(match[2] ?? match[1]);
+    if (low <= 0 || high <= 0 || !Number.isFinite(low) || !Number.isFinite(high)) return [];
+    // Normalize long native floating-point tails identically for the axis and matching.
+    const first = Number(Math.min(low, high).toFixed(MAX_RANGE_DECIMALS));
+    const last = Number(Math.max(low, high).toFixed(MAX_RANGE_DECIMALS));
+    return first > 0 ? [[first, last]] : [];
   });
 }

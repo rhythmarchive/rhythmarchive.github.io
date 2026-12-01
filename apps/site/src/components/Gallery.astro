@@ -1,6 +1,7 @@
 ---
 import ResourceCard from "./ResourceCard.astro";
 import RangeHistogram from "./RangeHistogram.astro";
+import { formatRangeValue, rangePosition, rangeTicks } from "../lib/numeric-range";
 import GalleryFilters from "./GalleryFilters.astro";
 import BatchTray from "./BatchTray.astro";
 import GalleryLoadError from "./GalleryLoadError.astro";
@@ -30,18 +31,7 @@ interface Props {
 const { resources, total, game, category, categoryLabel, galleryUrl, config, defer = false, cardFrame = cardFrameForPreviews(resources.map((resource) => resource.preview)) } = Astro.props;
 const hasFacets = config.facets.some((facet) => facet.options.length > 0 || facet.range);
 
-function rangeTicks(min: number, max: number, step: number): number[] {
-  const tickStep = Math.max(step, Math.ceil(((max - min) / 7) / step) * step);
-  const values = [min];
-  for (let value = min + tickStep; value < max - step / 2; value += tickStep) values.push(Number(value.toFixed(4)));
-  if (values[values.length - 1] !== max) values.push(max);
-  return values;
-}
 
-function formatRangeValue(value: number, key: string): string {
-  if (key === "constant" || key === "level") return value.toFixed(1);
-  return Number.isInteger(value) ? String(value) : String(Number(value.toFixed(2)));
-}
 ---
 
 <section class:list={["gallery-shell browse-console", { "has-filters": hasFacets }]} data-gallery-root data-gallery-defer={defer ? "true" : undefined} data-gallery-url={galleryUrl} data-batch-url={galleryUrl.replace("/galleries/", "/batch/")} data-base-path={BASE_PATH} data-game={game} data-category={category} data-total={total}>
@@ -84,34 +74,33 @@ function formatRangeValue(value: number, key: string): string {
     <div class="gallery-filter-row" data-gallery-filter-row>
       {config.facets.filter((facet) => facet.range || facet.options.length > 0).map((facet) => (
         facet.range ? (
-          <div class="filter-range-control" data-gallery-range={facet.key} data-range-label={facet.label} data-range-min={facet.range.min} data-range-max={facet.range.max} data-range-step={facet.range.step}>
+          <div class="filter-range-control" data-gallery-range={facet.key} data-range-label={facet.label} data-range-decimals={facet.key === "constant" ? 1 : 0} data-range-min={facet.range.min} data-range-max={facet.range.max} data-range-step={facet.range.step}>
             <div class="filter-range-header">
               <span class="filter-range-label">{facet.label}</span>
               <div class="filter-range-values" role="group" aria-label={`${facet.label}范围`}>
                 <label class="filter-range-input">
                   <span class="sr-only">{facet.label}最小值</span>
-                  <input type="number" data-gallery-range-min-input min={facet.range.min} max={facet.range.max} step={facet.range.step} value={formatRangeValue(facet.range.min, facet.key)} inputmode="decimal" />
+                  <input type="number" data-gallery-range-min-input min={facet.range.min} max={facet.range.max} step={facet.range.step} value={formatRangeValue(facet.range.min, facet.key === "constant" ? 1 : 0)} inputmode="decimal" />
                 </label>
                 <span aria-hidden="true">～</span>
                 <label class="filter-range-input">
                   <span class="sr-only">{facet.label}最大值</span>
-                  <input type="number" data-gallery-range-max-input min={facet.range.min} max={facet.range.max} step={facet.range.step} value={formatRangeValue(facet.range.max, facet.key)} inputmode="decimal" />
+                  <input type="number" data-gallery-range-max-input min={facet.range.min} max={facet.range.max} step={facet.range.step} value={formatRangeValue(facet.range.max, facet.key === "constant" ? 1 : 0)} inputmode="decimal" />
                 </label>
               </div>
             </div>
-            <RangeHistogram histogram={facet.histogram} min={facet.range.min} max={facet.range.max} label={facet.label} />
+            <RangeHistogram histogram={facet.histogram} label={facet.label} />
             <div class="filter-range-slider" data-gallery-range-slider>
-              <div class="filter-range-track" aria-hidden="true"></div>
-              <div class="filter-range-fill" aria-hidden="true"></div>
+              <div class="filter-range-track" aria-hidden="true"><div class="filter-range-fill"></div></div>
               <input type="range" data-gallery-range-min-slider min={facet.range.min} max={facet.range.max} step={facet.range.step} value={facet.range.min} aria-label={`${facet.label}最小值`} />
               <input type="range" data-gallery-range-max-slider min={facet.range.min} max={facet.range.max} step={facet.range.step} value={facet.range.max} aria-label={`${facet.label}最大值`} />
             </div>
             <div class="filter-range-ticks" aria-hidden="true">
-              {rangeTicks(facet.range.min, facet.range.max, facet.range.step).map((value) => <span>{formatRangeValue(value, facet.key)}</span>)}
+              {rangeTicks(facet.range).map((value) => <span style={`--tick:${rangePosition(value, facet.range!)}%`}>{formatRangeValue(value, facet.key === "constant" ? 1 : 0)}</span>)}
             </div>
           </div>
         ) : facet.key === "chart" ? (
-          <GalleryDifficultyField scope={`gallery-${game}-${category}`} label={facet.label} options={facet.options} />
+          <GalleryDifficultyField game={game} scope={`gallery-${game}-${category}`} label={facet.label} options={facet.options} />
         ) : (
           <label class="filter-control">
             <span>{facet.label}</span>

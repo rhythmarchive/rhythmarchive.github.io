@@ -8,7 +8,8 @@ import type {
 import type { GameId, ResourceTypeId } from "./game-config";
 import type { CategoryBrowseProjectionType } from "../../../../packages/domain/src/browse.js";
 import { compareNaturalText, normalizeSearchText } from "./search";
-import { chartRangeHistogram, type RangeHistogram } from "./range-histogram";
+import { buildRangeHistogram, type RangeHistogram } from "./range-histogram";
+import { formatRangeValue, numericRange, parseRangeValue, snapRangeValue, type NumericRange } from "./numeric-range";
 import { galleryBaseSortOptions, highestChartConstant, compareGalleryHighestConstant, compareGalleryHighestLevel, compareNullableText } from "./gallery-sort";
 import type { PublicChart, PublicDownload, PublicPreview, PublicResource, PublicSiteData } from "./types";
 
@@ -670,12 +671,12 @@ function matchesBrowseDifficulty(chart: BrowseChart, range?: { min: number; max:
   return value !== undefined && value >= range.min && value <= range.max;
 }
 
-export function browseDifficultyHistogram(data: Pick<BrowseGalleryData, "items">, range: { min: number; max: number }, difficulties: readonly string[] = [], adaptive = false): RangeHistogram | undefined {
+export function browseDifficultyHistogram(data: Pick<BrowseGalleryData, "items">, range: NumericRange, difficulties: readonly string[] = []): RangeHistogram {
   const tracks = data.items.map((item) => item.charts.filter(filterableBrowseChart).filter((chart) => difficulties.length === 0 || difficulties.includes("difficultyClass" in chart ? chart.difficultyClass : chart.difficulty)).flatMap((chart) => {
     const value = browseNumericDifficulty(chart);
     return value === undefined ? [] : [[value, value] as [number, number]];
   }));
-  return chartRangeHistogram(tracks, range, adaptive);
+  return buildRangeHistogram(tracks, range, true);
 }
 
 export function getBrowseFacetOptions(data: BrowseGalleryData): BrowseFacetOptions {
@@ -683,9 +684,7 @@ export function getBrowseFacetOptions(data: BrowseGalleryData): BrowseFacetOptio
     const value = browseNumericDifficulty(chart);
     return value === undefined ? [] : [value];
   }));
-  const histogram = values.length > 0 && Math.min(...values) < Math.max(...values)
-    ? chartRangeHistogram([], { min: Math.min(...values), max: Math.max(...values) }) : undefined;
-  const difficultyRange = histogram ? { min: histogram.min!, max: histogram.max!, step: .1 } : undefined;
+  const difficultyRange = numericRange(values.map((value) => [value, value]), .1);
   if (data.game === "arcaea") {
     const packs = unique(data.items.flatMap((item) => item.recordKind === "song" && item.pack ? [item.pack] : []), compareText);
     const charts = ARCAEA_DIFFICULTIES.filter((difficulty) => data.items.some((item) => item.recordKind === "song" && item.charts.some((chart) => isArcaeaChart(chart) && chart.difficultyClass === difficulty)));
@@ -1046,19 +1045,14 @@ function readFacetValues(params: URLSearchParams, name: string, allowed: string[
 
 function readChartDifficultyRange(params: URLSearchParams, range: BrowseFacetOptions["difficultyRange"]): { min: number; max: number } | undefined {
   if (!range) return undefined;
-  const rawMin = params.get("difficulty-min");
-  const rawMax = params.get("difficulty-max");
-  const minValue = rawMin === null ? Number.NaN : Number(rawMin);
-  const maxValue = rawMax === null ? Number.NaN : Number(rawMax);
-  if (!Number.isFinite(minValue) && !Number.isFinite(maxValue)) return undefined;
-  const min = Math.max(range.min, Math.min(Number.isFinite(minValue) ? minValue : range.min, range.max));
-  const max = Math.min(range.max, Math.max(Number.isFinite(maxValue) ? maxValue : range.max, range.min));
-  if (min >= range.min && max <= range.max && min <= range.min && max >= range.max) return undefined;
+  const min = snapRangeValue(parseRangeValue(params.get("difficulty-min"), range.min), range);
+  const max = snapRangeValue(parseRangeValue(params.get("difficulty-max"), range.max), range);
+  if (min === range.min && max === range.max) return undefined;
   return min <= max ? { min, max } : { min: max, max: min };
 }
 
 function formatChartDifficulty(value: number): string {
-  return value.toFixed(1);
+  return formatRangeValue(value, 1);
 }
 
 function isArcaeaSort(value: string | null): value is ArcaeaBrowseSort {

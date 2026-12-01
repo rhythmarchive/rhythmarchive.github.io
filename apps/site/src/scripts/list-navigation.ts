@@ -84,6 +84,10 @@ export function setupListNavigation(grid: HTMLElement, key: string) {
   let restored = false;
   return {
     captureLink,
+    currentPosition: () => {
+      const current = history.state?.resourceListPosition as ListPosition | undefined;
+      return current?.key === key && current.url === currentUrl() ? current : undefined;
+    },
     visibleCount: (fallback: number) => Math.max(fallback, position?.count ?? 0),
     remember: (count: number) => {
       history.replaceState({ ...history.state, resourceListPosition: { url: currentUrl(), key, count, scrollY: window.scrollY } }, "");
@@ -91,7 +95,7 @@ export function setupListNavigation(grid: HTMLElement, key: string) {
     restore: () => {
       if (!position || restored) return;
       restored = true;
-      const scrollY = returnToken ? position.scrollY : history.state?.scrollY ?? position.scrollY;
+      const scrollY = position.scrollY;
       requestAnimationFrame(() => {
         if (!grid.isConnected) return;
         window.scrollTo({ top: scrollY, behavior: "instant" });

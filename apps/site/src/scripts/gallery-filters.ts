@@ -10,8 +10,6 @@ export function setupGalleryFilterControls(root: HTMLElement, facets: HTMLSelect
 
   function mount(): void {
     if (!segments || !chart?.parentElement) return;
-    chart.parentElement.hidden = true;
-    segments.hidden = false;
     segments.addEventListener("change", (event) => {
       const radio = event.target;
       if (!(radio instanceof HTMLInputElement) || !radio.checked) return;
@@ -20,32 +18,40 @@ export function setupGalleryFilterControls(root: HTMLElement, facets: HTMLSelect
     });
   }
 
-  function sync(canClear: boolean): void {
+  function sync(canClear: boolean, canClearDraft = canClear): void {
+    if (segments && chart?.parentElement) {
+      const combined = chart.selectedOptions[0]?.hasAttribute("data-combined") ?? false;
+      chart.parentElement.hidden = !combined;
+      segments.hidden = combined;
+    }
     radios?.forEach((radio) => { radio.checked = radio.value === chart?.value; });
     for (const facet of facets) facet.toggleAttribute("data-picked", Boolean(facet.value));
     sort?.toggleAttribute("data-picked", Boolean(sort.value && sort.value !== sort.options[0]?.value));
     if (clear) clear.disabled = !canClear;
-    if (draftClear) draftClear.disabled = !canClear;
+    if (draftClear) draftClear.disabled = !canClearDraft;
   }
   return { mount, sync };
 }
 
 // One set of controls moves between sidebar and native modal. Only applied
 // conditions affect the list/URL; closing a compact panel discards its draft.
-export function setupGalleryFilters(root: HTMLElement, options: { apply(): void; reset(): void; count(): number; restore(): void; beforeOpen?(): void }) {
+export function setupGalleryFilters(root: HTMLElement, options: { apply(): void; reset(): void; count(): number; restore(): void; beforeOpen?(): void; cancelPending(): void }) {
   const content = root.querySelector<HTMLElement>("[data-filter-content]");
   const inline = root.querySelector<HTMLElement>("[data-filters-inline]");
   const dialog = root.querySelector<HTMLDialogElement>("[data-filters-dialog]");
   const mount = root.querySelector<HTMLElement>("[data-filter-mount]");
   const trigger = root.querySelector<HTMLButtonElement>("[data-filter-open]");
   const apply = root.querySelector<HTMLButtonElement>("[data-filter-apply]");
-  if (!content || !inline || !dialog || !mount || !trigger || !apply) return { draft: () => false, preview: () => undefined };
+  if (!content || !inline || !dialog || !mount || !trigger || !apply) return { draft: () => false, preview: () => undefined, discard: () => undefined };
   const wide = matchMedia("(min-width: 1200px)");
   const signal = pageSignal();
   let closing = false;
   let applying = false;
   let snapshot: Array<{ node: HTMLInputElement | HTMLSelectElement; value: string; checked: boolean }> = [];
   let overflow = "";
+  const focusInline = () => [...content.querySelectorAll<HTMLElement>('input:not([disabled]), select:not([disabled]), button:not([disabled])')]
+    .find((control) => control.getClientRects().length > 0);
+  const restoreFocus = () => (wide.matches ? focusInline() : trigger)?.focus({ preventScroll: true });
   const preview = () => { apply.textContent = `查看 ${options.count().toLocaleString("zh-CN")} 项结果`; };
   const restore = () => {
     for (const { node, value, checked } of snapshot) { node.value = value; if (node instanceof HTMLInputElement) node.checked = checked; }
@@ -53,21 +59,22 @@ export function setupGalleryFilters(root: HTMLElement, options: { apply(): void;
   };
   const close = async (committed = false) => {
     if (!dialog.open || closing) return;
+    options.cancelPending();
     closing = true;
     if (!committed) restore();
     const settled = await setSurfaceVisible(dialog, false, "fade");
     if (!settled || signal.aborted) return;
     dialog.close(); dialog.hidden = false; closing = false;
     document.documentElement.style.overflow = overflow;
-    if (wide.matches) content.querySelector<HTMLElement>("select, input, button")?.focus({ preventScroll: true });
-    else trigger.focus({ preventScroll: true });
+    restoreFocus();
   };
   const place = () => {
+    const active = document.activeElement;
+    const moveFocus = dialog.open || active === trigger || content.contains(active);
+    if (dialog.open) options.cancelPending();
     if (dialog.open) { if (!closing) restore(); void setSurfaceVisible(dialog, false, "instant"); dialog.close(); dialog.hidden = false; closing = false; document.documentElement.style.overflow = overflow; }
     (wide.matches ? inline : mount).append(content);
-    if (root.contains(document.activeElement) && (document.activeElement === trigger || content.contains(document.activeElement))) {
-      (wide.matches ? content.querySelector<HTMLElement>("select, input, button") : trigger)?.focus({ preventScroll: true });
-    }
+    if (moveFocus) restoreFocus();
   };
   place();
   wide.addEventListener("change", place, { signal });
@@ -86,9 +93,9 @@ export function setupGalleryFilters(root: HTMLElement, options: { apply(): void;
   const outside = (event: MouseEvent) => { const r = dialog.getBoundingClientRect(); return event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom); };
   dialog.addEventListener("pointerdown", (event) => { outsidePress = outside(event); });
   dialog.addEventListener("click", (event) => { if (outsidePress && outside(event)) void close(); outsidePress = false; });
-  apply.addEventListener("click", () => { applying = true; options.apply(); applying = false; void close(true); });
+  apply.addEventListener("click", () => { options.cancelPending(); applying = true; options.apply(); applying = false; void close(true); });
   root.querySelector("[data-filter-clear]")?.addEventListener("click", () => options.reset());
   root.querySelector("[data-filter-draft-clear]")?.addEventListener("click", () => options.reset());
   onPageCleanup(() => { if (dialog.open) document.documentElement.style.overflow = overflow; void setSurfaceVisible(dialog, false, "instant"); dialog.close(); });
-  return { draft: () => dialog.open && !closing && !applying, preview };
+  return { draft: () => dialog.open && !closing && !applying, preview, discard: () => { if (dialog.open) void close(true); } };
 }

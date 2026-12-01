@@ -36,7 +36,8 @@ import { displayFilterDifficultyLabel } from "../lib/game-config";
 import { formatArcaeaAddedVersion } from "../lib/public-display";
 import { updateResourceStatsInDom } from "../lib/stats-client";
 import { chipKey, reconcileList, setSurfaceVisible } from "./motion";
-import { adaptHistogramRange, enhanceRangeHistograms, resetHistogramRange } from "./range-histogram";
+import { enhanceRangeHistograms, updateRangeHistogram } from "./range-histogram";
+import { formatRangeValue, parseRangeValue, snapRangeValue } from "../lib/numeric-range";
 
 type BrowseDifficultyRange = {
   root: HTMLElement;
@@ -91,6 +92,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     count: () => { syncDifficultyHistogram(); return filterBrowseItems(items, currentStateFromControls()).length; },
     restore: () => applyStateToControls(state),
     beforeOpen: () => updates.flush(),
+    cancelPending: () => updates.cancel(),
   });
   const updates = galleryInputUpdates(() => commitState("replace"));
 
@@ -141,9 +143,9 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   updates.text(search);
   sort.addEventListener("change", () => commitState("push"));
   if (difficultyRange) {
-    difficultyRange.minInput.addEventListener("change", () => { syncBrowseDifficultyRange(difficultyRange); commitState("replace"); });
+    difficultyRange.minInput.addEventListener("change", () => { syncBrowseRangeSide(difficultyRange, "min", difficultyRange.minInput.value); commitState("replace"); });
     difficultyRange.maxInput.addEventListener("change", () => { syncBrowseDifficultyRange(difficultyRange); commitState("replace"); });
-    difficultyRange.minSlider.addEventListener("input", () => { syncBrowseDifficultyRange(difficultyRange, Number(difficultyRange.minSlider.value), Number(difficultyRange.maxSlider.value)); updates.range(); });
+    difficultyRange.minSlider.addEventListener("input", () => { syncBrowseRangeSide(difficultyRange, "min", difficultyRange.minSlider.value); updates.range(); });
     difficultyRange.maxSlider.addEventListener("input", () => { syncBrowseDifficultyRange(difficultyRange, Number(difficultyRange.minSlider.value), Number(difficultyRange.maxSlider.value)); updates.range(); });
     enhanceRangeHistograms(root);
   }
@@ -186,11 +188,12 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   const pathname = location.pathname;
   window.addEventListener("popstate", async () => {
     if (location.pathname !== pathname) return;
-    const entry = history.state;
+    updates.cancel();
+    filters.discard();
+    const entry = navigation.currentPosition();
     state = readState(game, items);
     applyStateToControls(state);
-    visibleCount = entry?.resourceListPosition?.url === location.pathname + location.search
-      ? entry.resourceListPosition.count : BROWSE_PAGE_SIZE;
+    visibleCount = entry?.count ?? BROWSE_PAGE_SIZE;
     await render();
     requestAnimationFrame(() => { if (!signal.aborted) window.scrollTo({ top: entry?.scrollY ?? 0, behavior: "instant" }); });
   }, { signal });
@@ -249,9 +252,11 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   function commitState(historyMode: "push" | "replace"): void {
     if (filters.draft()) { filters.preview(); syncConsoleControls(); return; }
     syncDifficultyHistogram();
-    state = currentStateFromControls();
+    const nextState = currentStateFromControls();
     const url = new URL(window.location.href);
-    const serialized = serializeBrowseUrlState(state).toString();
+    const serialized = serializeBrowseUrlState(nextState).toString();
+    if (serialized === serializeBrowseUrlState(state).toString()) return;
+    state = nextState;
     url.search = serialized ? "?" + serialized : "";
     if (url.href !== location.href) {
       if (historyMode === "push") window.history.pushState({ ...history.state }, "", url); else window.history.replaceState({ ...history.state }, "", url);
@@ -261,7 +266,11 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   }
 
   function resetState(): void {
-    if (filters.draft()) { applyStateToControls(defaultBrowseUrlState(game)); filters.preview(); return; }
+    if (filters.draft()) {
+      applyStateToControls({ ...defaultBrowseUrlState(game), q: state.q, sort: state.sort } as BrowseUrlState);
+      filters.preview();
+      return;
+    }
     state = defaultBrowseUrlState(game);
     applyStateToControls(state);
     const url = new URL(window.location.href);
@@ -276,7 +285,6 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     sort!.value = nextState.sort;
     setSelectedValues(root, "chart", nextState.chart);
     if (difficultyRange) {
-      resetHistogramRange(difficultyRange);
       histogramChart = undefined;
       syncBrowseDifficultyRange(difficultyRange, nextState.difficulty?.min ?? difficultyRange.min, nextState.difficulty?.max ?? difficultyRange.max);
     }
@@ -296,8 +304,8 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   }
 
   function syncConsoleControls(): void {
-    filterControls.sync(Boolean(search?.value || (sort && sort.value !== "default")
-      || facetSelects.some((select) => select.value) || (difficultyRange && readBrowseDifficultyRange(difficultyRange))));
+    const selected = facetSelects.some((select) => select.value) || Boolean(difficultyRange && readBrowseDifficultyRange(difficultyRange));
+    filterControls.sync(selected || Boolean(search?.value || (sort && sort.value !== "default")), selected);
   }
 
   function syncDifficultyHistogram(nextState = currentStateFromControls()): void {
@@ -308,11 +316,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     if (histogramChart === key) return;
     histogramChart = key;
     const candidates = filterBrowseItems(items, context);
-    const fallback = { min: Number(difficultyRange.root.dataset.rangeFullMin ?? difficultyRange.min), max: Number(difficultyRange.root.dataset.rangeFullMax ?? difficultyRange.max) };
-    adaptHistogramRange(difficultyRange, browseDifficultyHistogram({ items: candidates }, fallback, nextState.chart, true));
-    syncBrowseDifficultyRange(difficultyRange);
-    const selection = readBrowseDifficultyRange(difficultyRange);
-    if (selection) nextState.difficulty = selection; else delete nextState.difficulty;
+    updateRangeHistogram(difficultyRange.root, browseDifficultyHistogram({ items: candidates }, difficultyRange, nextState.chart));
   }
 
   async function render(): Promise<void> {
@@ -362,11 +366,9 @@ function createBrowseDifficultyRange(root: HTMLElement): BrowseDifficultyRange |
   return { root: rangeRoot, min, max, step, minInput, maxInput, minSlider, maxSlider };
 }
 
-function syncBrowseDifficultyRange(range: BrowseDifficultyRange, requestedMin = Number(range.minInput.value), requestedMax = Number(range.maxInput.value)): void {
-  const minValue = Number.isFinite(requestedMin) ? requestedMin : range.min;
-  const maxValue = Number.isFinite(requestedMax) ? requestedMax : range.max;
-  const min = Math.max(range.min, Math.min(Math.min(minValue, maxValue), range.max));
-  const max = Math.min(range.max, Math.max(Math.max(minValue, maxValue), range.min));
+function syncBrowseDifficultyRange(range: BrowseDifficultyRange, requestedMin = Number(range.minSlider.value), requestedMax = Number(range.maxSlider.value)): void {
+  const min = snapRangeValue(Math.min(requestedMin, requestedMax), range);
+  const max = snapRangeValue(Math.max(requestedMin, requestedMax), range);
   range.minInput.value = formatBrowseDifficulty(min);
   range.maxInput.value = formatBrowseDifficulty(max);
   range.minSlider.value = String(min);
@@ -374,6 +376,12 @@ function syncBrowseDifficultyRange(range: BrowseDifficultyRange, requestedMin = 
   const span = range.max - range.min || 1;
   range.root.style.setProperty("--range-start", `${((min - range.min) / span) * 100}%`);
   range.root.style.setProperty("--range-end", `${((max - range.min) / span) * 100}%`);
+}
+
+function syncBrowseRangeSide(range: BrowseDifficultyRange, side: "min" | "max", raw: string): void {
+  const min = Number(range.minSlider.value), max = Number(range.maxSlider.value);
+  const value = parseRangeValue(raw, side === "min" ? min : max);
+  syncBrowseDifficultyRange(range, side === "min" ? Math.min(value, max) : min, side === "max" ? Math.max(value, min) : max);
 }
 
 function readBrowseDifficultyRange(range: BrowseDifficultyRange): { min: number; max: number } | undefined {
@@ -385,7 +393,7 @@ function readBrowseDifficultyRange(range: BrowseDifficultyRange): { min: number;
 }
 
 function formatBrowseDifficulty(value: number): string {
-  return value.toFixed(1);
+  return formatRangeValue(value, 1);
 }
 
 function populateFacetOptions(data: BrowseGalleryData, root: HTMLElement): void {
@@ -444,7 +452,7 @@ function populateFacetOptions(data: BrowseGalleryData, root: HTMLElement): void 
 
 function selectedValues(root: HTMLElement, name: string): string[] {
   const select = root.querySelector<HTMLSelectElement>(`[data-browse-filter-select="${name}"]`);
-  if (select?.value) return [select.value];
+  if (select?.value) return select.selectedOptions[0]?.hasAttribute("data-combined") ? select.value.split(",") : [select.value];
   const checked = [...root.querySelectorAll<HTMLInputElement>(`[data-browse-filter-check="${name}"]:checked`)].flatMap((input) => checkboxValues(input));
   const toggled = [...root.querySelectorAll<HTMLButtonElement>(`[data-browse-filter-toggle="${name}"][aria-pressed="true"]`)].map((button) => button.dataset.value ?? "");
   return [...checked, ...toggled].filter(Boolean);
@@ -453,7 +461,18 @@ function selectedValues(root: HTMLElement, name: string): string[] {
 function setSelectedValues(root: HTMLElement, name: string, values: string[]): void {
   const selected = new Set(values);
   const select = root.querySelector<HTMLSelectElement>(`[data-browse-filter-select="${name}"]`);
-  if (select) select.value = values[0] ?? "";
+  if (select) {
+    select.querySelector("[data-combined]")?.remove();
+    if (values.length > 1) {
+      const labels = values.map((value) => [...select.options].find((option) => option.value === value)?.label ?? value);
+      const combined = new Option(labels.join("、"), values.join(","));
+      combined.setAttribute("data-combined", "");
+      select.append(combined);
+      select.value = combined.value;
+    } else {
+      select.value = values[0] ?? "";
+    }
+  }
   root.querySelectorAll<HTMLInputElement>(`[data-browse-filter-check="${name}"]`).forEach((input) => {
     const optionValues = checkboxValues(input);
     const selectedCount = optionValues.filter((value) => selected.has(value)).length;

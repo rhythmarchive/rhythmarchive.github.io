@@ -1,6 +1,7 @@
 ---
 import BrowseCard from "./BrowseCard.astro";
 import RangeHistogram from "./RangeHistogram.astro";
+import { formatRangeValue, rangePosition, rangeTicks } from "../lib/numeric-range";
 import GalleryFilters from "./GalleryFilters.astro";
 import BatchTray from "./BatchTray.astro";
 import GalleryLoadError from "./GalleryLoadError.astro";
@@ -41,17 +42,7 @@ const hasFilters = Boolean(difficultyRange || songCharts.length || songPacks.len
 const difficultyLabel = "谱面定数";
 const difficultyHistogram = difficultyRange ? browseDifficultyHistogram(data, difficultyRange) : undefined;
 
-function rangeTicks(min: number, max: number, step: number): number[] {
-  const tickStep = Math.max(step, Math.ceil(((max - min) / 7) / step) * step);
-  const values = [min];
-  for (let value = min + tickStep; value < max - step / 2; value += tickStep) values.push(Number(value.toFixed(1)));
-  if (values[values.length - 1] !== max) values.push(max);
-  return values;
-}
 
-function formatRangeValue(value: number): string {
-  return value.toFixed(1);
-}
 ---
 
 <section class:list={["gallery-shell browse-gallery-shell browse-console", { "has-filters": hasFilters }]} data-browse-gallery-root data-gallery-url={galleryUrl} data-batch-url={galleryUrl.replace("/browse/", "/batch/")} data-base-path={BASE_PATH} data-game={data.game} data-category="jacket" data-total={data.items.length}>
@@ -87,23 +78,22 @@ function formatRangeValue(value: number): string {
     <GalleryFilters id={`browse-filters-${data.game}`}>
   {difficultyRange ? (
     <div class="gallery-filter-row" data-gallery-filter-row>
-      <div class="filter-range-control" data-browse-range="difficulty" data-range-label={difficultyLabel} data-range-min={difficultyRange.min} data-range-max={difficultyRange.max} data-range-step={difficultyRange.step}>
+      <div class="filter-range-control" data-browse-range="difficulty" data-range-label={difficultyLabel} data-range-decimals="1" data-range-min={difficultyRange.min} data-range-max={difficultyRange.max} data-range-step={difficultyRange.step}>
         <div class="filter-range-header">
           <span class="filter-range-label">{difficultyLabel}</span>
           <div class="filter-range-values" role="group" aria-label={`${difficultyLabel}范围`}>
-            <label class="filter-range-input"><span class="sr-only">{difficultyLabel}最小值</span><input type="number" data-browse-range-min-input min={difficultyRange.min} max={difficultyRange.max} step={difficultyRange.step} value={difficultyRange.min} inputmode="decimal" /></label>
+            <label class="filter-range-input"><span class="sr-only">{difficultyLabel}最小值</span><input type="number" data-browse-range-min-input min={difficultyRange.min} max={difficultyRange.max} step={difficultyRange.step} value={formatRangeValue(difficultyRange.min, 1)} inputmode="decimal" /></label>
             <span aria-hidden="true">～</span>
-            <label class="filter-range-input"><span class="sr-only">{difficultyLabel}最大值</span><input type="number" data-browse-range-max-input min={difficultyRange.min} max={difficultyRange.max} step={difficultyRange.step} value={difficultyRange.max} inputmode="decimal" /></label>
+            <label class="filter-range-input"><span class="sr-only">{difficultyLabel}最大值</span><input type="number" data-browse-range-max-input min={difficultyRange.min} max={difficultyRange.max} step={difficultyRange.step} value={formatRangeValue(difficultyRange.max, 1)} inputmode="decimal" /></label>
           </div>
         </div>
-        <RangeHistogram histogram={difficultyHistogram} min={difficultyRange.min} max={difficultyRange.max} label={difficultyLabel} />
+        <RangeHistogram histogram={difficultyHistogram} label={difficultyLabel} />
         <div class="filter-range-slider" data-browse-range-slider>
-          <div class="filter-range-track" aria-hidden="true"></div>
-          <div class="filter-range-fill" aria-hidden="true"></div>
+          <div class="filter-range-track" aria-hidden="true"><div class="filter-range-fill"></div></div>
           <input type="range" data-browse-range-min-slider min={difficultyRange.min} max={difficultyRange.max} step={difficultyRange.step} value={difficultyRange.min} aria-label={`${difficultyLabel}最小值`} />
           <input type="range" data-browse-range-max-slider min={difficultyRange.min} max={difficultyRange.max} step={difficultyRange.step} value={difficultyRange.max} aria-label={`${difficultyLabel}最大值`} />
         </div>
-        <div class="filter-range-ticks" aria-hidden="true">{rangeTicks(difficultyRange.min, difficultyRange.max, difficultyRange.step).map((value) => <span>{formatRangeValue(value)}</span>)}</div>
+        <div class="filter-range-ticks" aria-hidden="true">{rangeTicks(difficultyRange).map((value) => <span style={`--tick:${rangePosition(value, difficultyRange)}%`}>{formatRangeValue(value, 1)}</span>)}</div>
       </div>
     </div>
   ) : null}

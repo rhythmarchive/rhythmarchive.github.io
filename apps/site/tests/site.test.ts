@@ -17,7 +17,8 @@ import { rankRelatedResources } from "../src/lib/related.js";
 import { buildSearchQuickLinks } from "../src/lib/search-quick-links.js";
 import { getCategoryBrowseConfig } from "../src/lib/category-browse.js";
 import { chartDifficultyHistogram, matchesChartFilters } from "../src/lib/chart-filters.js";
-import { adaptiveRangeHistogram, buildRangeHistogram, chartRangeHistogram } from "../src/lib/range-histogram.js";
+import { buildRangeHistogram, histogramBins, numericIntervals } from "../src/lib/range-histogram.js";
+import { numericRange, parseRangeValue, snapRangeValue, rangeTicks } from "../src/lib/numeric-range.js";
 import { R2_DOWNLOADS_ENABLED, GISCUS_CONFIG, GITHUB_DISCUSSIONS_URL, GITHUB_RELEASES_URL, GITHUB_REPOSITORY_URL } from "../src/lib/site-config.js";
 import { compareNaturalText, rankSearchEntries } from "../src/lib/search.js";
 import { createUrlHelpers, sitePath } from "../src/lib/url.js";
@@ -94,7 +95,7 @@ test("game updates invalidate old chart metadata even with unchanged display gra
 
 test("jacket galleries keep constant histograms and only verified integer-only games use level ranges", () => {
   const data = getSiteData();
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic", "dynamix"] as const) {
+  for (const game of ["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic", "dynamix", "milthm", "berrymelody"] as const) {
     const config = getCategoryBrowseConfig(game, "jacket", data.galleries[`${game}/jacket`] ?? []);
     assert.ok(!config.facets.some((f) => f.key === "level" && !f.range), `${game}: level dropdown remains`);
     const constant = config.facets.find((f) => f.key === "constant");
@@ -102,9 +103,9 @@ test("jacket galleries keep constant histograms and only verified integer-only g
       assert.equal(constant, undefined, "integer fallback must not fabricate Catalog constants");
       const integer = config.facets.find((f) => f.key === "level");
       assert.ok(integer?.range && integer.histogram);
-      assert.equal(integer.label, "谱面定数");
-      assert.equal(integer.range.step, .1, "range endpoints can select x.0–x.9 while source values stay integral");
-      assert.equal(integer.histogram.size, 1, "each integer level gets its own bar");
+      assert.equal(integer.label, "难度等级");
+      assert.deepEqual(integer.range, { min: 1, max: 15, step: 1 });
+      assert.equal(integer.histogram.binSteps, 1, "each integer level gets its own bar");
     }
     else assert.ok(constant?.range && constant.histogram, `${game}: missing constant histogram`);
   }
@@ -114,26 +115,29 @@ test("jacket galleries keep constant histograms and only verified integer-only g
   assert.equal(matchesChartFilters({ charts: [{ difficulty: "HARD", constant: "12.5", available: false }] }, { constantRange: { min: 0, max: 15 } }), false);
 });
 
-test("continuous numeric histograms include their maximum and count each result once", () => {
-  const integer = buildRangeHistogram([[[14, 14], [15, 15]], [[15, 15]], [[13, 13]], [[16, 16]]], 1, 15)!;
-  assert.equal(integer.counts.at(-1), 2, "14–15 matches two resources, including the exact maximum");
-  assert.equal(integer.start + integer.size * integer.counts.length, 15, "no zero-width bucket beyond the axis");
-  const decimal = buildRangeHistogram([[[12, 12]], [[11.8, 11.8]], [[8.5, 8.5]]], 8, 12)!;
-  assert.equal(decimal.counts.at(-1), 2, "11.5–12.0 includes the exact maximum constant");
+test("the exact last value keeps a visible bin and each result counts once", () => {
+  const axis = { min: 1, max: 12, step: .1 };
+  const histogram = buildRangeHistogram([[[11.9, 11.9], [12, 12]], [[12, 12]], [[12.9, 12.9]]], axis, true);
+  const bins = histogramBins(histogram);
+  assert.equal(bins[0]?.left, 0);
+  assert.deepEqual(bins.at(-1), { count: 2, low: 12, high: 12, left: bins.at(-1)!.left, right: 100 });
+  assert.ok(bins.at(-1)!.left < 100);
+  for (let i = 1; i < bins.length; i++) assert.ok(Math.abs(bins[i]!.left - bins[i - 1]!.right) < 1e-9);
 });
 
-test("chart bins separate integer boundaries and never span more than one level", () => {
-  for (const integerOnly of [false, true]) {
-    const histogram = chartRangeHistogram([[[14, 14], [15, 15]], [[15, 15]], [[13, 13]], [[16, 16]]], { min: 1, max: 15 }, false, integerOnly);
-    assert.equal(histogram.size, 1);
-    assert.equal(histogram.max, 15.9);
-    assert.equal(histogram.counts[13], 1, "14.0–14.9 excludes 15.0");
-    assert.equal(histogram.counts[14], 2, "15.0–15.9 gets its own visible bar and excludes 16.0");
-  }
-  const decimal = chartRangeHistogram([[[11.9, 11.9]], [[12, 12]]], { min: 1, max: 12 }, true);
-  assert.deepEqual(decimal.counts, [1, 1], "a narrow range also separates the integer edge");
-  const wide = chartRangeHistogram([[[1, 1]], [[30, 30]]], { min: 1, max: 30 }, true);
-  assert.equal(wide.size, 1, "a wide range never widens chart bins beyond x.0–x.9");
+test("numeric axes retain fractional BPM extremes, handle invalid input and skip singleton domains", () => {
+  const intervals = numericIntervals(["7.03125", "60~343", "-1", "oops 99", "0", ""]);
+  assert.deepEqual(intervals, [[7.03125, 7.03125], [60, 343]]);
+  const range = numericRange(intervals)!;
+  assert.equal(range.min, 7.03125);
+  assert.equal(range.max, 343);
+  assert.equal(snapRangeValue(7, range), range.min);
+  assert.equal(snapRangeValue(999, range), range.max);
+  assert.equal(snapRangeValue(range.min + range.step, range), 7.03126);
+  assert.equal(parseRangeValue("", 7.03125), 7.03125);
+  assert.equal(parseRangeValue("Infinity", 7.03125), 7.03125);
+  assert.equal(rangeTicks(range).at(-1), 343);
+  assert.equal(numericRange([[12, 12]]), undefined);
 });
 
 test("generic difficulty histograms match selected chart rows for decimal and integer games", () => {
@@ -144,33 +148,21 @@ test("generic difficulty histograms match selected chart rows for decimal and in
     const key = game === "dynamix" ? "level" : "constant";
     const range = config.facets.find((facet) => facet.key === key)!.range!;
     const names = config.facets.find((facet) => facet.key === "chart")!.options;
-    for (const name of [names[0]!.value, names.at(-1)!.value]) {
-      const histogram = chartDifficultyHistogram(resources, range, key, [name], true)!;
-      for (const [index, count] of histogram.counts.entries()) {
-        const min = Number(Math.max(histogram.min!, histogram.start + index * histogram.size).toFixed(1));
-        const max = index === histogram.counts.length - 1 ? histogram.max! : Number((histogram.start + (index + 1) * histogram.size - range.step).toFixed(1));
+    for (const { value: name } of names) {
+      const histogram = chartDifficultyHistogram(resources, range, key, [name]);
+      for (const [index, { low: min, high: max, count }] of histogramBins(histogram).entries()) {
         const criteria = { difficulties: [name], ...(key === "level" ? { levelRange: { min, max } } : { constantRange: { min, max } }) };
         assert.equal(count, resources.filter((resource) => matchesChartFilters(resource, criteria)).length, `${game} ${name}: bucket ${index}`);
       }
     }
   }
-  const missing = chartDifficultyHistogram([{ charts: [{ difficulty: "HARD", level: "13" }] }], { min: 1, max: 15 }, "constant", ["HARD"])!;
+  const missing = chartDifficultyHistogram([{ charts: [{ difficulty: "HARD", level: "13" }] }], { min: 1, max: 15, step: .1 }, "constant", ["HARD"])!;
   assert.ok(missing.counts.every((count) => count === 0), "unknown constants never become displayed levels");
-});
-
-test("adaptive bins narrow with the data, retain decimal boundaries and respect integer steps", () => {
-  const wide = adaptiveRangeHistogram([[[1, 1]], [[15, 15]]], { min: 1, max: 15 })!;
-  const narrow = adaptiveRangeHistogram([[[8.1, 8.1], [8.3, 8.3]], [[8.2, 8.2]], [[8.3, 8.3]]], { min: 1, max: 15 })!;
-  assert.ok(narrow.size < wide.size);
-  assert.deepEqual([narrow.min, narrow.max, narrow.size, narrow.counts], [8.1, 8.3, .1, [1, 3]]);
-  const integer = adaptiveRangeHistogram([[[3, 3]], [[5, 5]]], { min: 1, max: 15 }, 1)!;
-  assert.equal(integer.size, 1);
-  assert.deepEqual(integer.counts, [1, 1]);
 });
 
 test("missing constants in other games never inherit the Dynamix level fallback", () => {
   for (const game of ["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic"] as const) {
-    const resources = getSiteData().galleries[`${game}/jacket`]!.map((r) => ({ ...r, facets: { ...r.facets, constant: [] } }));
+    const resources = getSiteData().galleries[`${game}/jacket`]!.map((r) => ({ ...r, facets: { ...r.facets, constant: [] }, charts: [], specialCharts: [] }));
     const config = getCategoryBrowseConfig(game, "jacket", resources);
     assert.ok(!config.facets.some((f) => f.key === "level" || f.key === "constant"), game);
   }
@@ -237,7 +229,7 @@ test("jacket details expose the unified chart field and user-facing identity met
   assert.deepEqual(orzmicJacket?.charts?.map((chart) => chart.level), ["1", "4", "7"]);
   const orzmicFacets = getCategoryBrowseConfig("orzmic", "jacket", siteData.galleries["orzmic/jacket"] ?? []);
   const constants = siteData.galleries["orzmic/jacket"]!.flatMap(resource => resource.charts?.map(chart => Number(chart.constant)) ?? []).filter(Number.isFinite);
-  assert.deepEqual(orzmicFacets.facets.find((facet) => facet.key === "constant")?.range, { min: Math.floor(Math.min(...constants)), max: Math.floor(Math.max(...constants)) + .9, step: 0.1 });
+  assert.deepEqual(orzmicFacets.facets.find((facet) => facet.key === "constant")?.range, { min: Math.min(...constants), max: Math.max(...constants), step: 0.1 });
   assert.ok(orzmicFacets.sortOptions.some((option) => option.value === "level-desc"));
   assert.deepEqual(orzmicFacets.facets.find((facet) => facet.key === "chart")?.options.map((option) => option.value), ["EASY", "NORMAL", "HARD", "SPECIAL"]);
   assert.ok(orzmicFacets.facets.some((facet) => facet.key === "bpm" && facet.range));
@@ -257,7 +249,7 @@ test("jacket details expose the unified chart field and user-facing identity met
   assert.equal(rotaenoFacets.find((facet) => facet.key === "chart")?.options.find((option) => option.value === "IV_Alpha")?.label, "Ⅳ-α");
   const rotaenoConstantFacet = rotaenoFacets.find((facet) => facet.key === "constant");
   assert.ok(rotaenoConstantFacet?.options.some((option) => option.value === "12.3"));
-  assert.deepEqual(rotaenoConstantFacet?.range, { min: 1, max: 14.9, step: 0.1 });
+  assert.deepEqual(rotaenoConstantFacet?.range, { min: 1, max: 14.5, step: 0.1 });
   const rotaenoWithoutCharts = siteData.resources.find((resource) => resource.game === "rotaeno" && resource.resourceType === "jacket" && resource.chartDataStatus === "unavailable");
   assert.ok(rotaenoWithoutCharts);
   const rizlineJacket = siteData.resources.find((resource) => resource.game === "rizline" && resource.resourceType === "jacket");

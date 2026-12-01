@@ -14,12 +14,13 @@ import { galleryCardView } from "../lib/card-view-model";
 import type { GalleryCard } from "../lib/gallery-projection";
 import { GALLERY_IMAGE_SIZES, SIDEBAR_IMAGE_SIZES } from "../lib/card-preview";
 import { chartDifficultyHistogram, matchesChartFilters } from "../lib/chart-filters";
-import { compareGalleryBpm, compareGalleryHighestConstant, compareGalleryHighestLevel, compareNullableNumber, compareNullableText, numericFacetValues } from "../lib/gallery-sort";
+import { compareGalleryBpm, compareGalleryHighestConstant, compareGalleryHighestLevel, compareNullableNumber, compareNullableText } from "../lib/gallery-sort";
 import { compareNaturalText, normalizeSearchText } from "../lib/search";
 import { updateResourceStatsInDom } from "../lib/stats-client";
 import { chipKey, reconcileList, setSurfaceVisible } from "./motion";
-import { adaptHistogramRange, enhanceRangeHistograms, resetHistogramRange } from "./range-histogram";
-import { adaptiveRangeHistogram, numericIntervals } from "../lib/range-histogram";
+import { enhanceRangeHistograms, updateRangeHistogram } from "./range-histogram";
+import { buildRangeHistogram, numericIntervals } from "../lib/range-histogram";
+import { parseRangeValue, snapRangeValue, formatRangeValue as formatNumericValue } from "../lib/numeric-range";
 
 const PAGE_SIZE = 48;
 
@@ -101,6 +102,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     count: () => { syncDifficultyHistograms(); return currentResources().length; },
     restore: restoreControlsFromUrl,
     beforeOpen: () => updates.flush(),
+    cancelPending: () => updates.cancel(),
   });
   const updates = galleryInputUpdates(() => applyFilter());
 
@@ -188,8 +190,10 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
   const pathname = location.pathname;
   window.addEventListener("popstate", () => {
     if (location.pathname !== pathname) return;
+    updates.cancel();
+    filters.discard();
     restoreControlsFromUrl();
-    visibleCount = history.state?.resourceListPosition?.url === location.pathname + location.search ? history.state.resourceListPosition.count : PAGE_SIZE;
+    visibleCount = navigation.currentPosition()?.count ?? PAGE_SIZE;
     render();
   }, { signal });
 
@@ -197,10 +201,12 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     histogramKeys.clear();
     const params = new URLSearchParams(location.search);
     if (search) search.value = params.get("q") ?? "";
-    if (sort) sort.value = params.get("sort") ?? sort.options[0]?.value ?? "default";
+    if (sort) {
+      sort.value = params.get("sort") ?? "";
+      if (!sort.value) sort.selectedIndex = 0;
+    }
     for (const facet of facets) facet.value = params.get(`facet-${facet.dataset.galleryFacet}`) ?? "";
     for (const range of ranges) {
-      resetHistogramRange(range);
       const legacy = params.get(`facet-${range.key}`);
       setRange(range, parseRangeValue(params.get(`facet-${range.key}-min`) ?? legacy, range.min), parseRangeValue(params.get(`facet-${range.key}-max`) ?? legacy, range.max));
     }
@@ -224,17 +230,10 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
       if (histogramKeys.get(range.key) === key) continue;
       histogramKeys.set(range.key, key);
       const candidates = currentResources(range.key);
-      const fallback = { min: Number(range.root.dataset.rangeFullMin ?? range.min), max: Number(range.root.dataset.rangeFullMax ?? range.max) };
       const data = range.key === "constant" || range.key === "level"
-        ? chartDifficultyHistogram(candidates, fallback, range.key, chart ? [chart] : [], true)
-        : adaptiveRangeHistogram(candidates.map((resource) => numericIntervals(resource.facets?.[range.key] ?? [])), fallback, range.step);
-      // The native slider snaps from its minimum. Round BPM bounds outward to its step grid.
-      const sliderBounds = data && range.key === "bpm" && data.min !== undefined && data.max !== undefined
-        ? { ...data, min: Number((Math.floor(data.min / range.step) * range.step).toFixed(4)),
-            max: Number((Math.ceil(data.max / range.step) * range.step).toFixed(4)) }
-        : data;
-      adaptHistogramRange(range, sliderBounds);
-      setRange(range, readRangeValue(range, "min"), readRangeValue(range, "max"));
+        ? chartDifficultyHistogram(candidates, range, range.key, chart ? [chart] : [])
+        : buildRangeHistogram(candidates.map((resource) => numericIntervals(resource.facets?.[range.key] ?? [])), range);
+      updateRangeHistogram(range.root, data);
     }
   }
 
@@ -292,7 +291,6 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
   function applyFilter(historyMode: "push" | "replace" = "replace"): void {
     if (filters.draft()) { filters.preview(); syncFilterControls(); return; }
     syncDifficultyHistograms();
-    visibleCount = PAGE_SIZE;
     const url = new URL(window.location.href);
     if (!ranges.some((range) => range.key === "level")) {
       for (const key of ["facet-level", "facet-level-min", "facet-level-max"]) url.searchParams.delete(key);
@@ -310,10 +308,10 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
       if (min > range.min) url.searchParams.set(`facet-${range.key}-min`, formatRangeValue(min, range.key)); else url.searchParams.delete(`facet-${range.key}-min`);
       if (max < range.max) url.searchParams.set(`facet-${range.key}-max`, formatRangeValue(max, range.key)); else url.searchParams.delete(`facet-${range.key}-max`);
     }
-    if (url.href !== location.href) {
-      if (historyMode === "push") window.history.pushState({ ...history.state }, "", url);
-      else window.history.replaceState({ ...history.state }, "", url);
-    }
+    if (url.href === location.href) return;
+    visibleCount = PAGE_SIZE;
+    if (historyMode === "push") window.history.pushState({ ...history.state }, "", url);
+    else window.history.replaceState({ ...history.state }, "", url);
     render();
   }
 
@@ -392,23 +390,12 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
 
 }
 
-function parseRangeValue(value: string | null, fallback: number): number {
-  const parsed = value === null || value.trim() === "" ? Number.NaN : Number(value);
-  return Number.isFinite(parsed) ? parsed : fallback;
-}
-
 function formatRangeValue(value: number, key: string): string {
-  if (key === "constant" || key === "level") return value.toFixed(1);
-  return Number.isInteger(value) ? String(value) : String(Number(value.toFixed(2)));
+  return formatNumericValue(value, key === "constant" ? 1 : 0);
 }
 
 function readRangeValue(range: GalleryRange, side: "min" | "max"): number {
   return Number(side === "min" ? range.minSlider.value : range.maxSlider.value);
-}
-
-function snapRangeValue(value: number, range: GalleryRange): number {
-  const snapped = range.min + Math.round((value - range.min) / range.step) * range.step;
-  return Math.min(range.max, Math.max(range.min, Number(snapped.toFixed(4))));
 }
 
 function setRange(range: GalleryRange, minValue: number, maxValue: number): void {
@@ -428,17 +415,7 @@ function matchesRange(resource: GalleryCard, range: GalleryRange): boolean {
   const min = readRangeValue(range, "min");
   const max = readRangeValue(range, "max");
   if (min <= range.min && max >= range.max) return true;
-  if (range.key === "bpm") {
-    return (resource.facets?.bpm ?? []).some((value) => {
-      const values = numericFacetValues(value);
-      if (values.some((number) => number >= min && number <= max)) return true;
-      return values.length > 1 && Math.min(...values) <= max && Math.max(...values) >= min;
-    });
-  }
-  return (resource.charts ?? []).some((chart) => {
-    const constant = Number(chart.constant);
-    return Number.isFinite(constant) && constant >= min && constant <= max;
-  });
+  return numericIntervals(resource.facets?.[range.key] ?? []).some(([low, high]) => low <= max && high >= min);
 }
 
 function resourceDateValue(resource: GalleryCard): number | undefined {

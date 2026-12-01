@@ -9,8 +9,9 @@ import { galleryKey } from "./catalog-projection";
 import { compareNaturalText, normalizeSearchText } from "./search";
 import { resourceSearchTerms } from "./search-terms";
 import type { PublicResource, PublicSearchEntry, PublicSiteData } from "./types";
-import { buildRangeHistogram, chartRangeHistogram, numericIntervals, type RangeHistogram } from "./range-histogram";
-import { chartDifficultyHistogram } from "./chart-filters";
+import { buildRangeHistogram, numericIntervals, type RangeHistogram } from "./range-histogram";
+import { numericRange } from "./numeric-range";
+import { chartDifficultyHistogram, chartRange } from "./chart-filters";
 import { galleryBaseSortOptions, highestChartConstant } from "./gallery-sort";
 import type { FormalBrowseProjections } from "./site-data";
 import { arcaeaPackLabel, localizeArcaeaPackNames } from "./arcaea-pack-names";
@@ -126,13 +127,13 @@ export function getCategoryBrowseConfig(game: GameId, category: string, resource
     const rangeFacets: CategoryBrowseFacet[] = [];
     {
       const constantOptions = facetOptions(resources, "constant", game);
-      const constantRange = facetRange(resources, "constant", 0.1);
+      const constantRange = chartRange(resources, "constant");
       if (constantOptions.length > 0) {
         const constantFacet = { key: "constant", label: "谱面定数", options: constantOptions, ...(constantRange ? { range: constantRange, ...facetHistogram(resources, "constant", constantRange) } : {}) };
         (constantRange ? rangeFacets : listFacets).push(constantFacet);
       } else if (game === "dynamix") {
-        const levelRange = facetRange(resources, "level", 1);
-        if (levelRange) rangeFacets.push({ key: "level", label: "谱面定数", options: facetOptions(resources, "level", game), range: levelRange, ...facetHistogram(resources, "level", levelRange) });
+        const levelRange = chartRange(resources, "level");
+        if (levelRange) rangeFacets.push({ key: "level", label: "难度等级", options: facetOptions(resources, "level", game), range: levelRange, ...facetHistogram(resources, "level", levelRange) });
       }
     }
     if (game === "dynamix") {
@@ -291,26 +292,14 @@ function compareNumericFacetValues(left: string, right: string): number {
   return compareNaturalText(left, right);
 }
 
-function facetRange(resources: PublicResource[], key: string, preferredStep?: number): CategoryBrowseFacetRange | undefined {
-  const values = resources.flatMap((resource) => resource.facets?.[key] ?? []).flatMap((value) => numericFacetValues(value));
-  if (values.length < 2) return undefined;
-  const step = preferredStep ?? (values.every((value) => Number.isInteger(value)) ? 1 : 0.1);
-  const rawMin = Math.min(...values);
-  const rawMax = Math.max(...values);
-  if (key === "constant" || key === "level") {
-    const histogram = chartRangeHistogram([], { min: rawMin, max: rawMax }, false, key === "level");
-    return { min: histogram.min!, max: histogram.max!, step: .1 };
-  }
-  const min = Number((Math.floor(rawMin / step) * step).toFixed(4));
-  const max = Number((Math.ceil(rawMax / step) * step).toFixed(4));
-  if (min >= max) return undefined;
-  return { min, max, step };
+function facetRange(resources: PublicResource[], key: string): CategoryBrowseFacetRange | undefined {
+  return numericRange(resources.flatMap((resource) => numericIntervals(resource.facets?.[key] ?? [])));
 }
 
 function facetHistogram(resources: PublicResource[], key: string, range: CategoryBrowseFacetRange): { histogram?: RangeHistogram } {
   const histogram = key === "constant" || key === "level"
     ? chartDifficultyHistogram(resources, range, key)
-    : buildRangeHistogram(resources.map((resource) => numericIntervals(resource.facets?.[key] ?? [])), range.min, range.max);
+    : buildRangeHistogram(resources.map((resource) => numericIntervals(resource.facets?.[key] ?? [])), range);
   return histogram ? { histogram } : {};
 }
 

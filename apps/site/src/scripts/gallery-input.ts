@@ -8,6 +8,7 @@ export function galleryInputUpdates(commit: () => void) {
   const cancel = () => { window.clearTimeout(timer); timer = undefined; if (frame !== undefined) cancelAnimationFrame(frame); frame = undefined; };
   onPageCleanup(cancel);
   return {
+    cancel,
     text(input: HTMLInputElement) {
       let composing = false;
       const schedule = () => { cancel(); if (!composing) timer = window.setTimeout(() => { timer = undefined; commit(); }, 150); };
