@@ -3,7 +3,7 @@ import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { createBatchTray, downloadSelectedBatchFromManifest } from "./batch-tray";
 import { setupListNavigation } from "./list-navigation";
-import { setupGalleryFilters } from "./gallery-filters";
+import { setupGalleryFilterControls, setupGalleryFilters } from "./gallery-filters";
 import { galleryInputUpdates } from "./gallery-input";
 import { observeImages } from "./viewport-images";
 import { setupGalleryDownload } from "./gallery-download";
@@ -88,13 +88,15 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
   let matchingResults: GalleryCard[] = [];
   let resultDownload: ReturnType<typeof setupGalleryDownload> | undefined;
   const reconcile = createCardReconciler(grid);
-  const searchable = setupSearchableFilters(root);
+  const filterControls = setupGalleryFilterControls(root, facets, sort);
+  const searchable = setupSearchableFilters(root, { compact: true });
   const filters = setupGalleryFilters(root, {
     apply: () => applyFilter("push"),
     reset: () => {
       for (const facet of facets) facet.value = "";
       for (const range of ranges) setRange(range, range.min, range.max);
-      if (filters.draft()) filters.preview(); else applyFilter("push");
+      if (filters.draft()) searchable.sync();
+      applyFilter("push");
     },
     count: () => { syncDifficultyHistograms(); return currentResources().length; },
     restore: restoreControlsFromUrl,
@@ -105,6 +107,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
   try {
     resources = await loadStaticData<GalleryCard[]>(root.dataset.galleryUrl ?? "");
     if (signal.aborted) return;
+    filterControls.mount();
     restoreControlsFromUrl();
     batchTray = createBatchTray({
       root,
@@ -203,6 +206,12 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     }
     searchable.sync();
     syncDifficultyHistograms();
+    syncFilterControls();
+  }
+
+  function syncFilterControls(): void {
+    filterControls.sync(facets.some((facet) => Boolean(facet.value)) || ranges.some((range) =>
+      readRangeValue(range, "min") > range.min || readRangeValue(range, "max") < range.max));
   }
 
   function syncDifficultyHistograms(): void {
@@ -219,7 +228,12 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
       const data = range.key === "constant" || range.key === "level"
         ? chartDifficultyHistogram(candidates, fallback, range.key, chart ? [chart] : [], true)
         : adaptiveRangeHistogram(candidates.map((resource) => numericIntervals(resource.facets?.[range.key] ?? [])), fallback, range.step);
-      adaptHistogramRange(range, data);
+      // The native slider snaps from its minimum. Round BPM bounds outward to its step grid.
+      const sliderBounds = data && range.key === "bpm" && data.min !== undefined && data.max !== undefined
+        ? { ...data, min: Number((Math.floor(data.min / range.step) * range.step).toFixed(4)),
+            max: Number((Math.ceil(data.max / range.step) * range.step).toFixed(4)) }
+        : data;
+      adaptHistogramRange(range, sliderBounds);
       setRange(range, readRangeValue(range, "min"), readRangeValue(range, "max"));
     }
   }
@@ -276,7 +290,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
   }
 
   function applyFilter(historyMode: "push" | "replace" = "replace"): void {
-    if (filters.draft()) { filters.preview(); return; }
+    if (filters.draft()) { filters.preview(); syncFilterControls(); return; }
     syncDifficultyHistograms();
     visibleCount = PAGE_SIZE;
     const url = new URL(window.location.href);
@@ -326,6 +340,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     loadMore!.hidden = visible.length >= filtered.length;
     updateActiveFilters();
     searchable.sync();
+    syncFilterControls();
     batchTray?.syncCards();
     void updateResourceStatsInDom(grid!);
   }
@@ -349,6 +364,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
       chip.className = "active-filter-chip";
       chip.dataset.removeFilter = key;
       chip.textContent = `${label} ×`;
+      chip.setAttribute("aria-label", `移除筛选：${label}`);
       return chip;
     }), chipKey);
     void setSurfaceVisible(active, entries.length > 0, "fade");

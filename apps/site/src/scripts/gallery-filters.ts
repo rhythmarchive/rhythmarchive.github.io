@@ -1,6 +1,35 @@
 import { onPageCleanup, pageSignal } from "./page-lifecycle";
 import { setSurfaceVisible } from "./motion";
 
+export function setupGalleryFilterControls(root: HTMLElement, facets: HTMLSelectElement[], sort: HTMLSelectElement | null) {
+  const clear = root.querySelector<HTMLButtonElement>("[data-filter-clear]");
+  const draftClear = root.querySelector<HTMLButtonElement>("[data-filter-draft-clear]");
+  const chart = facets.find((facet) => (facet.dataset.browseFilterSelect ?? facet.dataset.galleryFacet) === "chart");
+  const segments = root.querySelector<HTMLFieldSetElement>("[data-browse-difficulty]");
+  const radios = segments?.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+
+  function mount(): void {
+    if (!segments || !chart?.parentElement) return;
+    chart.parentElement.hidden = true;
+    segments.hidden = false;
+    segments.addEventListener("change", (event) => {
+      const radio = event.target;
+      if (!(radio instanceof HTMLInputElement) || !radio.checked) return;
+      chart.value = radio.value;
+      chart.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
+  function sync(canClear: boolean): void {
+    radios?.forEach((radio) => { radio.checked = radio.value === chart?.value; });
+    for (const facet of facets) facet.toggleAttribute("data-picked", Boolean(facet.value));
+    sort?.toggleAttribute("data-picked", Boolean(sort.value && sort.value !== sort.options[0]?.value));
+    if (clear) clear.disabled = !canClear;
+    if (draftClear) draftClear.disabled = !canClear;
+  }
+  return { mount, sync };
+}
+
 // One set of controls moves between sidebar and native modal. Only applied
 // conditions affect the list/URL; closing a compact panel discards its draft.
 export function setupGalleryFilters(root: HTMLElement, options: { apply(): void; reset(): void; count(): number; restore(): void; beforeOpen?(): void }) {

@@ -8,7 +8,7 @@ export function setupSearchableFilters(root: HTMLElement, { compact = false }: {
   const wide = matchMedia("(min-width: 1200px) and (hover: hover) and (pointer: fine)");
   for (const select of root.querySelectorAll<HTMLSelectElement>("[data-filter-content] select")) {
     const key = select.dataset.browseFilterSelect ?? select.dataset.galleryFacet;
-    if (!key || !["pack", "version"].includes(key)) continue;
+    if (!key || !(compact ? ["pack", "version", "genre", "series", "path", "chapter"] : ["pack", "version"]).includes(key)) continue;
     if (select.options.length <= 12 && !(compact && key === "pack" && select.options.length > 1)) continue;
     const label = select.getAttribute("aria-label") ?? "筛选";
     const parent = select.parentElement!;
@@ -100,6 +100,7 @@ export function setupSearchableFilters(root: HTMLElement, { compact = false }: {
       if (focused) (enhanced ? entry.trigger : entry.select).focus({ preventScroll: true });
     }
   };
+  if (entries.length === 0) return { sync: () => undefined };
   place(); wide.addEventListener("change", place, { signal: pageSignal() });
   onPageCleanup(() => { for (const entry of entries) if (entry.panel.matches(":popover-open")) entry.panel.hidePopover(); });
   return { sync: () => { for (const entry of entries) entry.sync(); } };

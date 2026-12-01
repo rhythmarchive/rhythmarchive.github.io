@@ -1,0 +1,9 @@
+---
+interface Props { browse?: boolean }
+const { browse = false } = Astro.props;
+---
+<div class="active-filter-row gallery-applied-filters" data-browse-active={browse ? true : undefined} data-gallery-active={browse ? undefined : true} hidden>
+  <span class="active-filter-label">当前筛选</span>
+  <div class="active-filter-chips" data-browse-active-chips={browse ? true : undefined} data-gallery-active-chips={browse ? undefined : true}></div>
+  <button class="text-link" type="button" data-gallery-reset>清除全部</button>
+</div>

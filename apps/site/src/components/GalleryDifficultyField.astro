@@ -1,0 +1,26 @@
+---
+interface Props {
+  label: string;
+  scope: string;
+  options: readonly { value: string; label: string }[];
+  browse?: boolean;
+}
+const { label, scope, options, browse = false } = Astro.props;
+const choices = [{ value: "", label: "全部" }, ...options];
+const columns = choices.length <= 5 ? choices.length : choices.length === 6 ? 3 : 4;
+---
+
+<label class="filter-control">
+  <span>{label}</span>
+  <select data-browse-filter-select={browse ? "chart" : undefined} data-gallery-facet={browse ? undefined : "chart"} aria-label={label}>
+    {choices.map(({ value, label: choice }) => <option value={value}>{choice}</option>)}
+  </select>
+</label>
+{options.length > 0 && choices.length <= 7 && (
+  <fieldset class="toolbar-difficulty" data-browse-difficulty hidden>
+    <legend>{label}</legend>
+    <div class="toolbar-lanes" style={`--difficulty-columns:${columns}`}>
+      {choices.map(({ value, label: choice }) => <label><input type="radio" name={`difficulty-${scope}`} value={value} checked={value === ""} /><span>{choice}</span></label>)}
+    </div>
+  </fieldset>
+)}

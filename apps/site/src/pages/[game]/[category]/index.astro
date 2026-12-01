@@ -37,7 +37,7 @@ export function getStaticPaths() {
 const { game, category, resources, browseData, storyStructure, storyAtlas, storyUi, storyAvatars } = Astro.props;
 const gameId = game.slug as GameId;
 const categoryId = category.slug as ResourceTypeId;
-const useBrowseConsole = browseData?.game === "arcaea" || browseData?.game === "phigros";
+const useBrowseConsole = categoryId !== "video";
 const browseConfig = getCategoryBrowseConfig(gameId, categoryId, resources);
 const firstImage = browseData?.items.find((item) => item.preview.large)?.preview.large?.url ?? resources.find((resource) => resource.preview.large)?.preview.large?.url;
 const categoryCount = browseData?.items.length ?? category.count;
@@ -52,7 +52,7 @@ const description = categoryId === "video"
   {storyStructure || categoryId === "video" ? <GalleryHeading game={game} category={category} count={categoryCount} standalone /> : null}
   <div class="page-container">
     {categoryId === "video" ? <VideoGallery resources={resources} /> : browseData ? (
-      <BrowseGallery data={browseData} categoryLabel={category.label} galleryUrl={urls.sitePath(`/data/browse/${game.slug}/jacket.json`)} useConsole={useBrowseConsole}>
+      <BrowseGallery data={browseData} categoryLabel={category.label} galleryUrl={urls.sitePath(`/data/browse/${game.slug}/jacket.json`)}>
         <GalleryHeading slot="heading" game={game} category={category} count={categoryCount} />
       </BrowseGallery>
     ) : (

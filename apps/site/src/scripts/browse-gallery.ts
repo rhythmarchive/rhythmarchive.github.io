@@ -3,7 +3,7 @@ import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { createBatchTray, downloadSelectedBatchFromManifest } from "./batch-tray";
 import { setupListNavigation } from "./list-navigation";
-import { setupGalleryFilters } from "./gallery-filters";
+import { setupGalleryFilterControls, setupGalleryFilters } from "./gallery-filters";
 import { galleryInputUpdates } from "./gallery-input";
 import { observeImages } from "./viewport-images";
 import { setupGalleryDownload } from "./gallery-download";
@@ -70,17 +70,8 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   const difficultyRange = createBrowseDifficultyRange(root);
   if (!grid || !loadMore || !count || !search || !sort) return;
 
-  const consoleLayout = root.classList.contains("browse-console");
-  const clear = consoleLayout ? root.querySelector<HTMLButtonElement>("[data-filter-clear]") : null;
-  const draftClear = consoleLayout ? root.querySelector<HTMLButtonElement>("[data-filter-draft-clear]") : null;
-  const chartSelect = root.querySelector<HTMLSelectElement>('[data-browse-filter-select="chart"]');
-  const chartSegments = root.querySelector<HTMLFieldSetElement>("[data-browse-difficulty]");
-  const chartRadios = chartSegments?.querySelectorAll<HTMLInputElement>('input[type="radio"]');
-  const facetSelects = consoleLayout ? [...root.querySelectorAll<HTMLSelectElement>("[data-browse-filter-select]")] : [];
-  if (consoleLayout) {
-    const active = root.querySelector("[data-browse-active]");
-    if (active) root.querySelector(".gallery-results-bar")?.after(active);
-  }
+  const facetSelects = [...root.querySelectorAll<HTMLSelectElement>("[data-browse-filter-select]")];
+  const filterControls = setupGalleryFilterControls(root, facetSelects, sort);
 
   const game: BrowseGame = root.dataset.game === "infalsus" ? "infalsus" : root.dataset.game === "rizline" ? "rizline" : root.dataset.game === "phigros" ? "phigros" : "arcaea";
   let items: BrowseGalleryItem[] = [];
@@ -94,7 +85,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   let matchingResults: BrowseGalleryItem[] = [];
   let resultDownload: ReturnType<typeof setupGalleryDownload> | undefined;
   const reconcile = createCardReconciler(grid);
-  const searchable = setupSearchableFilters(root, { compact: consoleLayout });
+  const searchable = setupSearchableFilters(root, { compact: true });
   const filters = setupGalleryFilters(root, {
     apply: () => commitState("push"), reset: resetState,
     count: () => { syncDifficultyHistogram(); return filterBrowseItems(items, currentStateFromControls()).length; },
@@ -132,16 +123,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     });
     resultDownload = setupGalleryDownload(root, () => matchingResults.length > MAX_BATCH_FILES ? matchingResults : matchingResults.map((item) => displayBrowseItem(item, state.chart, state.difficulty, state.game === "arcaea" ? state.level : [])), batchTray, () => updates.flush());
     populateFacetOptions(data, root);
-    if (chartSegments && chartSelect?.parentElement) {
-      chartSelect.parentElement.hidden = true;
-      chartSegments.hidden = false;
-      chartSegments.addEventListener("change", (event) => {
-        const radio = event.target;
-        if (!(radio instanceof HTMLInputElement) || !radio.checked) return;
-        chartSelect.value = radio.value;
-        commitState("push");
-      });
-    }
+    filterControls.mount();
     state = readState(game, items);
     applyStateToControls(state);
     await render();
@@ -166,7 +148,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     enhanceRangeHistograms(root);
   }
   root.querySelectorAll<HTMLInputElement>("[data-browse-filter-check]").forEach((input) => input.addEventListener("change", () => commitState("push")));
-  root.querySelectorAll<HTMLSelectElement>("[data-browse-filter-select]").forEach((select) => select.addEventListener("change", () => commitState("push")));
+  facetSelects.forEach((select) => select.addEventListener("change", () => commitState("push")));
   root.querySelectorAll<HTMLButtonElement>("[data-browse-filter-toggle]").forEach((button) => button.addEventListener("click", () => {
     button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
     commitState("push");
@@ -314,15 +296,8 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   }
 
   function syncConsoleControls(): void {
-    if (!consoleLayout || !search || !sort) return;
-    chartRadios?.forEach((radio) => { radio.checked = radio.value === chartSelect?.value; });
-    for (const select of facetSelects) select.toggleAttribute("data-picked", Boolean(select.value));
-    const sorted = sort.value !== "default";
-    sort.toggleAttribute("data-picked", sorted);
-    const hasFilters = Boolean(search.value || sorted || facetSelects.some((select) => select.value)
-      || (difficultyRange && readBrowseDifficultyRange(difficultyRange)));
-    if (clear) clear.disabled = !hasFilters;
-    if (draftClear) draftClear.disabled = !hasFilters;
+    filterControls.sync(Boolean(search?.value || (sort && sort.value !== "default")
+      || facetSelects.some((select) => select.value) || (difficultyRange && readBrowseDifficultyRange(difficultyRange))));
   }
 
   function syncDifficultyHistogram(nextState = currentStateFromControls()): void {
@@ -545,9 +520,8 @@ function updateActiveFilters(root: HTMLElement, state: BrowseUrlState): void {
     chip.className = "active-filter-chip";
     chip.dataset.removeFilter = entry.name;
     chip.dataset.removeValue = entry.value;
-    const consoleLayout = root.classList.contains("browse-console");
-    chip.textContent = entry.name === "q" && !consoleLayout ? entry.label : `${entry.label} ×`;
-    if (consoleLayout) chip.setAttribute("aria-label", `移除筛选：${entry.label}`);
+    chip.textContent = `${entry.label} ×`;
+    chip.setAttribute("aria-label", `移除筛选：${entry.label}`);
     return chip;
   }), chipKey);
   void setSurfaceVisible(row, entries.length > 0, "fade");

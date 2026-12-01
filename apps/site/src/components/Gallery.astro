@@ -5,6 +5,8 @@ import GalleryFilters from "./GalleryFilters.astro";
 import BatchTray from "./BatchTray.astro";
 import GalleryLoadError from "./GalleryLoadError.astro";
 import GalleryDownload from "./GalleryDownload.astro";
+import GalleryDifficultyField from "./GalleryDifficultyField.astro";
+import GalleryActiveFilters from "./GalleryActiveFilters.astro";
 import { GAME_CONFIG, type GameId } from "../lib/game-config";
 import type { CategoryBrowseConfig } from "../lib/category-browse";
 import type { PublicResource } from "../lib/types";
@@ -42,7 +44,7 @@ function formatRangeValue(value: number, key: string): string {
 }
 ---
 
-<section class:list={["gallery-shell", { "has-filters": hasFacets }]} data-gallery-root data-gallery-defer={defer ? "true" : undefined} data-gallery-url={galleryUrl} data-batch-url={galleryUrl.replace("/galleries/", "/batch/")} data-base-path={BASE_PATH} data-game={game} data-category={category} data-total={total}>
+<section class:list={["gallery-shell browse-console", { "has-filters": hasFacets }]} data-gallery-root data-gallery-defer={defer ? "true" : undefined} data-gallery-url={galleryUrl} data-batch-url={galleryUrl.replace("/galleries/", "/batch/")} data-base-path={BASE_PATH} data-game={game} data-category={category} data-total={total}>
   <script is:inline data-astro-rerun>
     (() => {
       const galleryRoot = document.currentScript?.closest("[data-gallery-root]");
@@ -54,10 +56,6 @@ function formatRangeValue(value: number, key: string): string {
     <div class="gallery-toolbar-copy">
       <span class="section-kicker">{category === "all" ? GAME_CONFIG[game].displayName : categoryLabel}</span>
       <p data-gallery-count aria-hidden="true">{formatCount(total)} 项资源</p>
-      {!hasFacets ? <div class="active-filter-row" data-gallery-active hidden>
-        <div class="active-filter-chips" data-gallery-active-chips></div>
-        <button class="text-link" type="button" data-gallery-reset>清除</button>
-      </div> : null}
     </div>
     <div class="gallery-toolbar-controls">
       {hasFacets ? <button class="button button-secondary gallery-filter-open" type="button" data-filter-open aria-haspopup="dialog" aria-controls={`gallery-filters-${game}-${category}`}>筛选 <span data-filter-summary></span></button> : null}
@@ -78,14 +76,10 @@ function formatRangeValue(value: number, key: string): string {
   </div>
 
   <div class="gallery-results-bar"><span data-gallery-result-count role="status" aria-live="polite" aria-atomic="true">{formatCount(total)} 项资源</span><GalleryDownload id={`gallery-download-${game}-${category}`} /></div>
+  <GalleryActiveFilters />
 
   {hasFacets ? (
     <GalleryFilters id={`gallery-filters-${game}-${category}`}>
-  <div class="active-filter-row" data-gallery-active hidden>
-    <span class="active-filter-label">当前筛选</span>
-    <div class="active-filter-chips" data-gallery-active-chips></div>
-    <button class="text-link" type="button" data-gallery-reset>清除全部</button>
-  </div>
 
     <div class="gallery-filter-row" data-gallery-filter-row>
       {config.facets.filter((facet) => facet.range || facet.options.length > 0).map((facet) => (
@@ -116,6 +110,8 @@ function formatRangeValue(value: number, key: string): string {
               {rangeTicks(facet.range.min, facet.range.max, facet.range.step).map((value) => <span>{formatRangeValue(value, facet.key)}</span>)}
             </div>
           </div>
+        ) : facet.key === "chart" ? (
+          <GalleryDifficultyField scope={`gallery-${game}-${category}`} label={facet.label} options={facet.options} />
         ) : (
           <label class="filter-control">
             <span>{facet.label}</span>

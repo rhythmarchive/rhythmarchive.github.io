@@ -5,6 +5,8 @@ import GalleryFilters from "./GalleryFilters.astro";
 import BatchTray from "./BatchTray.astro";
 import GalleryLoadError from "./GalleryLoadError.astro";
 import GalleryDownload from "./GalleryDownload.astro";
+import GalleryDifficultyField from "./GalleryDifficultyField.astro";
+import GalleryActiveFilters from "./GalleryActiveFilters.astro";
 import { getBrowseFacetOptions, getBrowseSortOptions, browseDifficultyHistogram, formatBrowsePackLabel, type ArcaeaFacetOptions, type BrowseGalleryData, type InfalsusFacetOptions, type PhigrosFacetOptions, type RizlineFacetOptions } from "../lib/browse-gallery";
 import { formatCount } from "../lib/format";
 import { displayFilterDifficultyLabel } from "../lib/game-config";
@@ -15,10 +17,9 @@ interface Props {
   data: BrowseGalleryData;
   categoryLabel: string;
   galleryUrl: string;
-  useConsole?: boolean;
 }
 
-const { data, categoryLabel, galleryUrl, useConsole = false } = Astro.props;
+const { data, categoryLabel, galleryUrl } = Astro.props;
 const initialItems = data.items.slice(0, 48);
 const cardFrame = cardFrameForPreviews(data.items.map((item) => item.preview));
 const searchPlaceholder = data.game === "arcaea" ? "搜索曲名、曲师或曲包" : data.game === "rizline" ? "搜索曲名、曲师或画师" : "搜索曲名或曲师";
@@ -27,13 +28,16 @@ const arcaeaOptions = data.game === "arcaea" ? browseOptions as ArcaeaFacetOptio
 const phigrosOptions = data.game === "phigros" ? browseOptions as PhigrosFacetOptions : undefined;
 const rizlineOptions = data.game === "rizline" ? browseOptions as RizlineFacetOptions : undefined;
 const infalsusOptions = data.game === "infalsus" ? browseOptions as InfalsusFacetOptions : undefined;
-const songCharts = arcaeaOptions?.charts ?? phigrosOptions?.charts ?? [];
+const songCharts = arcaeaOptions?.charts ?? phigrosOptions?.charts ?? rizlineOptions?.charts ?? infalsusOptions?.charts ?? [];
 const chartLabel = arcaeaOptions ? "难度" : "谱面难度";
 const songPacks = arcaeaOptions
   ? arcaeaOptions.packs.map((value) => ({ value, label: formatBrowsePackLabel(value, arcaeaOptions.packLabels) }))
   : (phigrosOptions?.packs ?? []).map((value) => ({ value, label: value }));
-const songDifficulties = [{ value: "", label: "全部" }, ...songCharts.map((value) => ({ value, label: displayFilterDifficultyLabel(value, data.game) }))];
+const songDifficulties = songCharts.map((value) => ({ value, label: arcaeaOptions || phigrosOptions ? displayFilterDifficultyLabel(value, data.game) : value }));
+const difficultyScope = `browse-${data.game}`;
 const difficultyRange = browseOptions.difficultyRange;
+const hasFilters = Boolean(difficultyRange || songCharts.length || songPacks.length || arcaeaOptions?.versions.length
+  || rizlineOptions?.discs.length || rizlineOptions?.trackSeries.length);
 const difficultyLabel = "谱面定数";
 const difficultyHistogram = difficultyRange ? browseDifficultyHistogram(data, difficultyRange) : undefined;
 
@@ -50,7 +54,7 @@ function formatRangeValue(value: number): string {
 }
 ---
 
-<section class:list={["gallery-shell browse-gallery-shell has-filters", { "browse-console": useConsole }]} data-browse-gallery-root data-gallery-url={galleryUrl} data-batch-url={galleryUrl.replace("/browse/", "/batch/")} data-base-path={BASE_PATH} data-game={data.game} data-category="jacket" data-total={data.items.length}>
+<section class:list={["gallery-shell browse-gallery-shell browse-console", { "has-filters": hasFilters }]} data-browse-gallery-root data-gallery-url={galleryUrl} data-batch-url={galleryUrl.replace("/browse/", "/batch/")} data-base-path={BASE_PATH} data-game={data.game} data-category="jacket" data-total={data.items.length}>
   <script is:inline data-astro-rerun>
     document.currentScript?.closest("[data-browse-gallery-root]")?.setAttribute("aria-busy", "true");
   </script>
@@ -61,7 +65,7 @@ function formatRangeValue(value: number): string {
       <p data-gallery-count aria-hidden="true">{formatCount(data.items.length)} 项资源</p>
     </div>
     <div class="gallery-toolbar-controls">
-      {(data.game === "arcaea" && arcaeaOptions) || data.game === "phigros" || (data.game === "rizline" && rizlineOptions) || (data.game === "infalsus" && infalsusOptions) ? <button class="button button-secondary gallery-filter-open" type="button" data-filter-open aria-haspopup="dialog" aria-controls={`browse-filters-${data.game}`}>筛选 <span data-filter-summary></span></button> : null}
+      {hasFilters && <button class="button button-secondary gallery-filter-open" type="button" data-filter-open aria-haspopup="dialog" aria-controls={`browse-filters-${data.game}`}>筛选 <span data-filter-summary></span></button>}
       <label class="gallery-search">
         <span class="sr-only">{searchPlaceholder}</span>
         <svg class="gallery-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
@@ -77,14 +81,10 @@ function formatRangeValue(value: number): string {
   </div>
 
   <div class="gallery-results-bar"><span data-gallery-result-count role="status" aria-live="polite" aria-atomic="true">{formatCount(data.items.length)} 项资源</span><GalleryDownload id={`browse-download-${data.game}`} /></div>
+  <GalleryActiveFilters browse />
 
-  {(data.game === "arcaea" && arcaeaOptions) || data.game === "phigros" || (data.game === "rizline" && rizlineOptions) || (data.game === "infalsus" && infalsusOptions) ? (
+  {hasFilters ? (
     <GalleryFilters id={`browse-filters-${data.game}`}>
-  <div class="active-filter-row" data-browse-active hidden>
-    <span class="active-filter-label">当前筛选</span>
-    <div class="active-filter-chips" data-browse-active-chips></div>
-    <button class="text-link" type="button" data-gallery-reset>清除全部</button>
-  </div>
   {difficultyRange ? (
     <div class="gallery-filter-row" data-gallery-filter-row>
       <div class="filter-range-control" data-browse-range="difficulty" data-range-label={difficultyLabel} data-range-min={difficultyRange.min} data-range-max={difficultyRange.max} data-range-step={difficultyRange.step}>
@@ -109,27 +109,19 @@ function formatRangeValue(value: number): string {
   ) : null}
   {arcaeaOptions || data.game === "phigros" ? (
     <div class="gallery-filter-row" data-gallery-filter-row>
-      {(arcaeaOptions || songCharts.length > 0) && <label class="filter-control"><span>{chartLabel}</span><select data-browse-filter-select="chart" aria-label={chartLabel}>{songDifficulties.map(({ value, label }) => <option value={value}>{label}</option>)}</select></label>}
-      {useConsole && songCharts.length > 0 && songDifficulties.length <= 7 && (
-        <fieldset class="toolbar-difficulty" data-browse-difficulty hidden>
-          <legend>{chartLabel}</legend>
-          <div class="toolbar-lanes">
-            {songDifficulties.map(({ value, label }) => <label><input type="radio" name={`browse-difficulty-${data.game}`} value={value} checked={value === ""} /><span>{label}</span></label>)}
-          </div>
-        </fieldset>
-      )}
+      {(arcaeaOptions || songCharts.length > 0) && <GalleryDifficultyField browse scope={difficultyScope} label={chartLabel} options={songDifficulties} />}
       {(arcaeaOptions || songPacks.length > 0) && <label class="filter-control"><span>曲包</span><select data-browse-filter-select="pack" aria-label="曲包"><option value="">全部</option>{songPacks.map(({ value, label }) => <option value={value} data-pack-label={arcaeaOptions ? label : undefined}>{label}</option>)}</select></label>}
       {arcaeaOptions && <label class="filter-control"><span>加入版本</span><select data-browse-filter-select="version" aria-label="加入版本"><option value="">全部</option>{arcaeaOptions.versions.map((value) => <option value={value}>{value}</option>)}</select></label>}
     </div>
   ) : data.game === "rizline" && rizlineOptions ? (
     <div class="gallery-filter-row" data-gallery-filter-row>
-      {rizlineOptions.charts.length > 0 ? <label class="filter-control"><span>谱面难度</span><select data-browse-filter-select="chart" aria-label="谱面难度"><option value="">全部</option>{rizlineOptions.charts.map((value) => <option value={value}>{value}</option>)}</select></label> : null}
+      {rizlineOptions.charts.length > 0 && <GalleryDifficultyField browse scope={difficultyScope} label={chartLabel} options={songDifficulties} />}
       <label class="filter-control"><span>Disc</span><select data-browse-filter-select="disc" aria-label="Disc"><option value="">全部</option>{rizlineOptions.discs.map((value) => <option value={value}>{value}</option>)}</select></label>
       <label class="filter-control"><span>精选集</span><select data-browse-filter-select="series" aria-label="精选集"><option value="">全部</option>{rizlineOptions.trackSeries.map((value) => <option value={value}>{value}</option>)}</select></label>
     </div>
   ) : data.game === "infalsus" && infalsusOptions ? (
     <div class="gallery-filter-row" data-gallery-filter-row>
-      <label class="filter-control"><span>谱面难度</span><select data-browse-filter-select="chart" aria-label="谱面难度"><option value="">全部</option>{infalsusOptions.charts.map((value) => <option value={value}>{value}</option>)}</select></label>
+      <GalleryDifficultyField browse scope={difficultyScope} label={chartLabel} options={songDifficulties} />
     </div>
   ) : null}
 
