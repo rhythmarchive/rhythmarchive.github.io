@@ -1182,6 +1182,9 @@ test('Milthm reuses game routes, previews, search and native chart metadata', ()
     ['Drizzle', '2.0', '2.0'], ['Sprinkle', '4.2', '4.2'], ['Cloudburst', '11.3', '11.3'], ['Clear', '4.25*', undefined],
   ]);
   const facets = getCategoryBrowseConfig('milthm', 'jacket', jackets);
+  assert.deepEqual(facets.facets.find(facet => facet.key === 'chart')?.options.map(option => option.value), [
+    'Drizzle', 'Sprinkle', 'Cloudburst', 'Clear', 'Special',
+  ]);
   assert.ok(facets.facets.find(facet => facet.key === 'constant')?.histogram);
   assert.ok(facets.facets.find(facet => facet.key === 'pack')?.options.length);
   assert.ok(buildSearchQuickLinks(data).some(link => link.href === '/milthm/jacket/' && link.count === 123));
@@ -1189,6 +1192,27 @@ test('Milthm reuses game routes, previews, search and native chart metadata', ()
   assert.ok(fs.existsSync('apps/site/public/game-icons/milthm.webp'));
 });
 
+
+test('Milthm retains source story charts and their artwork while projecting only visible charts', () => {
+  const isStory = (chart: unknown) => chart !== null && typeof chart === 'object' && 'difficulty' in chart
+    && ['Drizzle_Story', 'Sprinkle_Story', 'Cloudburst_Story'].includes(String(chart.difficulty));
+  const milthm = catalog.resources.filter(resource => resource.game === 'milthm');
+  const storySong = milthm.find(resource => Array.isArray(resource.metadata.charts) && resource.metadata.charts.some(isStory))!;
+  const charts = storySong.metadata.charts as unknown[];
+  const projected = getSiteData().galleries['milthm/jacket']!.find(resource => resource.resourceId === storySong.id)!;
+  assert.equal(charts.filter(isStory).length, 3);
+  assert.ok(projected.charts?.length);
+  assert.ok(![...(projected.charts ?? []), ...(projected.specialCharts ?? [])].some(isStory));
+  assert.ok(!projected.searchTerms?.some(term => term.endsWith('_Story')));
+  const storyOnly = { ...storySong, metadata: { ...storySong.metadata, charts: charts.filter(isStory) } };
+  const fixture = { ...catalog, resources: [storyOnly] } as typeof catalog;
+  const storyProjection = projectCatalog(fixture, rosBaseUrl).resources.find(resource => resource.resourceId === storySong.id)!;
+  assert.deepEqual(storyProjection.variants, projected.variants);
+  assert.equal(storyProjection.chartDataStatus, 'unavailable');
+  assert.equal(storyProjection.facets?.chart, undefined);
+  const facets = getCategoryBrowseConfig('milthm', 'jacket', [storyProjection]).facets;
+  assert.ok(!facets.some(facet => facet.key === 'chart' || facet.key === 'constant'));
+});
 
 test('Berry Melody preserves native Header art, chart grades and precise constants', () => {
   const data = getSiteData();

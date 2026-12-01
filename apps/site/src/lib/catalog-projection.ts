@@ -1,5 +1,5 @@
 import type { AssetObject, Catalog, Rendition, Resource, Variant } from "../../../../packages/domain/src/schema.js";
-import { categoryOrderIndex, displayVariantLabel, gameCategoryLabel, GAME_CONFIG, type GameId, type ResourceTypeId } from "./game-config";
+import { categoryOrderIndex, displayVariantLabel, gameCategoryLabel, GAME_CONFIG, isMilthmStoryDifficulty, type GameId, type ResourceTypeId } from "./game-config";
 import { formatArcaeaAddedVersion, normalizePublicDisplay } from "./public-display";
 import { normalizeSearchText } from "./search";
 import { resourceSearchTerms } from "./search-terms";
@@ -500,6 +500,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
       if (!candidate || typeof candidate !== "object") return [];
       const chart = candidate as Record<string, unknown>;
       if (typeof chart.difficulty !== "string" || typeof chart.level !== "string") return [];
+      if (resource.game === "milthm" && isMilthmStoryDifficulty(chart.difficulty)) return [];
       return [{ difficulty: chart.difficulty, level: chart.level, ...supplementalChartFields(chart, resource.game), available: true, status: "available" as const }];
     });
   }

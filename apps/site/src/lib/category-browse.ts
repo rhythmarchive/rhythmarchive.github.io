@@ -250,7 +250,7 @@ function facetOptions(resources: PublicResource[], key: string, game?: GameId): 
 function compareFacetValues(left: string, right: string, key: string, game?: GameId): number {
   if (game === "dynamix" && key === "chart") return compareOrderedValues(left, right, ["BASIC", "NORMAL", "HARD", "MEGA", "GIGA", "TERA"]);
   if (game === "orzmic" && key === "chart") return compareOrderedValues(left, right, ["EASY", "NORMAL", "HARD", "SPECIAL"]);
-  if (game === "milthm" && key === "chart") return compareOrderedValues(left, right, ["Drizzle", "Sprinkle", "Cloudburst", "Clear", "Special", "Drizzle_Story", "Sprinkle_Story", "Cloudburst_Story"]);
+  if (game === "milthm" && key === "chart") return compareOrderedValues(left, right, ["Drizzle", "Sprinkle", "Cloudburst", "Clear", "Special"]);
   if (game === "berrymelody" && key === "chart") return compareOrderedValues(left, right, ["REALITY", "ILLUSION", "TWIST", "RUIN", "VOID", "DREAMY", "FOOL"]);
   if (game === "dynamix" && key === "level") return compareNumericFacetValues(left, right);
   if (game === "rotaeno" && key === "chart") return compareOrderedValues(left, right, ROTAENO_CHART_ORDER);

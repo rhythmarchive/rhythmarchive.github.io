@@ -242,6 +242,10 @@ export function primaryCategorySlug(game: GameId): ResourceTypeId {
   return GAME_CONFIG[game].categoryOrder[0] ?? "jacket";
 }
 
+export function isMilthmStoryDifficulty(value: string): boolean {
+  return value === "Drizzle_Story" || value === "Sprinkle_Story" || value === "Cloudburst_Story";
+}
+
 export function displayDifficultyLabel(value: string, game?: GameId): string {
   if (value === "INSCRIBED" && (game === undefined || game === "arcaea")) return "Inscribed";
   if (value === "IV_Alpha" && (game === undefined || game === "rotaeno")) return "Ⅳ-α";

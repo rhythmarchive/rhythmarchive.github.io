@@ -8,7 +8,7 @@ const bars = histogram ? histogramBins(histogram) : [];
 {histogram && (
   <div class="range-histogram" data-range-histogram title={`点按或拖动柱条，快速选择${label}区间`} aria-hidden="true">
     <div data-histogram-bars>
-      {bars.map(({ count, low, high, left, right }, index) => <span style={`--i:${index};--l:${left}%;--w:${right - left}%;--h:${Math.max(count / peak, count > 0 ? .08 : 0)}`} data-index={index} data-count={count} data-low={low} data-high={high} data-right={right}></span>)}
+      {bars.map(({ count, low, high, left, right }, index) => <span style={`--l:${left}%;--w:${right - left}%;--h:${Math.max(count / peak, count > 0 ? .08 : 0)}`} data-index={index} data-count={count} data-low={low} data-high={high} data-right={right}></span>)}
     </div>
   </div>
 )}

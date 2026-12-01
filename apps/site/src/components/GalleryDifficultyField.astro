@@ -10,36 +10,46 @@ const { label, scope, options, browse = false, game } = Astro.props;
 const common: Record<string, readonly string[]> = {
   rotaeno: ["I", "II", "III", "IV", "IV_Alpha"],
   berrymelody: ["REALITY", "ILLUSION", "TWIST", "RUIN"],
-  milthm: ["Drizzle", "Sprinkle", "Cloudburst", "Clear"],
 };
 const order = common[game ?? ""];
 const regular = order ? options.filter(({ value }) => order.includes(value)) : options;
 const extra = order ? options.filter(({ value }) => !order.includes(value)) : [];
-const choiceLabel = (choice: { value: string; label: string }) => game === "milthm" && choice.value.endsWith("_Story")
-  ? choice.label.replace(/_Story$/u, "（剧情谱面）") : choice.label;
-const choices = [{ value: "", label: "全部" }, ...options];
-const columns = choices.length <= 5 ? choices.length : choices.length === 6 ? 3 : 4;
+const all = { value: "", label: "全部" };
+const groups = [
+  { title: extra.length ? (game === "rotaeno" ? "编号难度" : "常规难度") : undefined, choices: [all, ...regular] },
+  ...(extra.length ? [{ title: "其他谱面", choices: extra }] : []),
+];
+const name = `difficulty-${scope}`;
+function columns(choices: typeof groups[number]["choices"]): number {
+  if (choices.some((choice) => choice.label.length > 5)) {
+    return Math.min(choices.length, choices.length === 3 && choices.every((choice) => choice.label.length <= 7) ? 3 : 2);
+  }
+  return choices.length <= 5 ? choices.length : choices.length === 6 ? 3 : 4;
+}
 ---
 
 <label class="filter-control">
   <span>{label}</span>
   <select data-browse-filter-select={browse ? "chart" : undefined} data-gallery-facet={browse ? undefined : "chart"} aria-label={label}>
-    <option value="">全部</option>
-    {extra.length ? <>
-      {regular.length > 0 && <optgroup label={game === "rotaeno" ? "编号难度" : "常规难度"}>
-        {regular.map((choice) => <option value={choice.value}>{choice.label}</option>)}
-      </optgroup>}
-      <optgroup label="其他谱面">
-        {extra.map((choice) => <option value={choice.value}>{choiceLabel(choice)}</option>)}
-      </optgroup>
-    </> : regular.map((choice) => <option value={choice.value}>{choice.label}</option>)}
+    {[all, ...options].map(({ value, label: choice }) => <option value={value}>{choice}</option>)}
   </select>
 </label>
-{options.length > 0 && !extra.length && choices.length <= 7 && (
+{options.length > 0 && (
   <fieldset class="toolbar-difficulty" data-browse-difficulty hidden>
     <legend>{label}</legend>
-    <div class="toolbar-lanes" style={`--difficulty-columns:${columns}`}>
-      {choices.map(({ value, label: choice }) => <label><input type="radio" name={`difficulty-${scope}`} value={value} checked={value === ""} /><span>{choice}</span></label>)}
-    </div>
+    {groups.map(({ title, choices }) => (
+      <div class="toolbar-lane-group" role={title ? "group" : undefined} aria-label={title}>
+        {title && <div class="toolbar-lane-title">{title}</div>}
+        <div class="toolbar-lanes" style={`--difficulty-columns:${columns(choices)}`}>
+          {choices.map(({ value, label: choice }, index) => (
+            <label class:list={{ "difficulty-wide": index === 0 && value === "" && choices.length === 7 && columns(choices) === 4,
+              "difficulty-full": index === 0 && value === "" && game === "berrymelody" }}>
+              <input type="radio" name={name} value={value} checked={value === ""} /><span>{choice}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    ))}
+    {browse && <div class="toolbar-lanes toolbar-lanes-combined" data-difficulty-combined hidden><label><input type="radio" name={name} disabled /><span></span></label></div>}
   </fieldset>
 )}

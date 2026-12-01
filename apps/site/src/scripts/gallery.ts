@@ -1,3 +1,4 @@
+import { isMilthmStoryDifficulty } from "../lib/game-config";
 import { sortResourcesByViews } from "../lib/resource-views-sort";
 import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
@@ -192,20 +193,29 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     if (location.pathname !== pathname) return;
     updates.cancel();
     filters.discard();
-    restoreControlsFromUrl();
     visibleCount = navigation.currentPosition()?.count ?? PAGE_SIZE;
+    restoreControlsFromUrl();
     render();
   }, { signal });
 
   function restoreControlsFromUrl(): void {
     histogramKeys.clear();
-    const params = new URLSearchParams(location.search);
+    const url = new URL(location.href);
+    const params = url.searchParams;
+    const chart = params.get("facet-chart");
+    if (root.dataset.game === "milthm" && chart && isMilthmStoryDifficulty(chart)) {
+      params.delete("facet-chart");
+      history.replaceState(history.state, "", url);
+    }
     if (search) search.value = params.get("q") ?? "";
     if (sort) {
       sort.value = params.get("sort") ?? "";
       if (!sort.value) sort.selectedIndex = 0;
     }
-    for (const facet of facets) facet.value = params.get(`facet-${facet.dataset.galleryFacet}`) ?? "";
+    for (const facet of facets) {
+      facet.value = params.get(`facet-${facet.dataset.galleryFacet}`) ?? "";
+      if (facet.selectedIndex === -1) facet.selectedIndex = 0;
+    }
     for (const range of ranges) {
       const legacy = params.get(`facet-${range.key}`);
       setRange(range, parseRangeValue(params.get(`facet-${range.key}-min`) ?? legacy, range.min), parseRangeValue(params.get(`facet-${range.key}-max`) ?? legacy, range.max));

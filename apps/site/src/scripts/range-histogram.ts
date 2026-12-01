@@ -1,21 +1,23 @@
 import { pageSignal } from "./page-lifecycle";
-import { histogramBins, type RangeHistogram } from "../lib/range-histogram";
+import type { RangeHistogram } from "../lib/range-histogram";
 import { formatRangeValue } from "../lib/numeric-range";
-import { reconcileList } from "./motion";
 
 export function updateRangeHistogram(control: HTMLElement, data: RangeHistogram): void {
   const histogram = control.querySelector<HTMLElement>("[data-range-histogram]");
   const layer = histogram?.querySelector<HTMLElement>("[data-histogram-bars]");
   if (!histogram || !layer) return;
   const peak = Math.max(...data.counts, 1);
-  histogram.dataset.updated = "true";
-  const bars = histogramBins(data).map(({ count, low, high, left, right }, index) => {
-    const bar = document.createElement("span");
-    Object.assign(bar.dataset, { index: String(index), count: String(count), low: String(low), high: String(high), right: String(right) });
-    bar.style.cssText = `--l:${left}%;--w:${right - left}%;--h:${Math.max(count / peak, count > 0 ? .08 : 0)}`;
-    return bar;
-  });
-  reconcileList(layer, bars, (bar) => bar.dataset.index, true);
+  let changed = false;
+  // The page renders the fixed axis. Filtering changes only the counts and their scale.
+  for (const bar of layer.querySelectorAll<HTMLElement>("[data-index]")) {
+    const count = data.counts[Number(bar.dataset.index)] ?? 0;
+    const height = String(Math.max(count / peak, count > 0 ? .08 : 0));
+    if (bar.dataset.count === String(count) && bar.style.getPropertyValue("--h") === height) continue;
+    bar.dataset.count = String(count);
+    bar.style.setProperty("--h", height);
+    changed = true;
+  }
+  if (!changed) return;
   const tip = histogram.querySelector<HTMLElement>(".range-histogram-tip");
   if (tip) delete tip.dataset.visible;
   histogram.dispatchEvent(new Event("histogramchange"));

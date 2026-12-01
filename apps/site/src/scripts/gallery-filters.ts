@@ -7,6 +7,9 @@ export function setupGalleryFilterControls(root: HTMLElement, facets: HTMLSelect
   const chart = facets.find((facet) => (facet.dataset.browseFilterSelect ?? facet.dataset.galleryFacet) === "chart");
   const segments = root.querySelector<HTMLFieldSetElement>("[data-browse-difficulty]");
   const radios = segments?.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+  const combinedLane = segments?.querySelector<HTMLElement>("[data-difficulty-combined]");
+  const combinedRadio = combinedLane?.querySelector<HTMLInputElement>("input");
+  const combinedLabel = combinedLane?.querySelector("span");
 
   function mount(): void {
     if (!segments || !chart?.parentElement) return;
@@ -20,11 +23,19 @@ export function setupGalleryFilterControls(root: HTMLElement, facets: HTMLSelect
 
   function sync(canClear: boolean, canClearDraft = canClear): void {
     if (segments && chart?.parentElement) {
-      const combined = chart.selectedOptions[0]?.hasAttribute("data-combined") ?? false;
-      chart.parentElement.hidden = !combined;
-      segments.hidden = combined;
+      chart.parentElement.hidden = true;
+      segments.hidden = false;
+      // Keep old multi-value links editable alongside the ordinary single-choice buttons.
+      if (combinedLane && combinedRadio && combinedLabel) {
+        const selected = chart.selectedOptions[0];
+        const combined = selected?.hasAttribute("data-combined") ? selected : undefined;
+        combinedLane.hidden = !combined;
+        combinedRadio.disabled = !combined;
+        combinedRadio.value = combined?.value ?? "";
+        combinedLabel.textContent = combined?.label ?? "";
+      }
     }
-    radios?.forEach((radio) => { radio.checked = radio.value === chart?.value; });
+    radios?.forEach((radio) => { radio.checked = !radio.disabled && radio.value === chart?.value; });
     for (const facet of facets) facet.toggleAttribute("data-picked", Boolean(facet.value));
     sort?.toggleAttribute("data-picked", Boolean(sort.value && sort.value !== sort.options[0]?.value));
     if (clear) clear.disabled = !canClear;
