@@ -1,14 +1,15 @@
 import { pageSignal, onPageCleanup } from "./page-lifecycle";
 
-// Enhance only genuinely long desktop fields. The same native select remains
-// the value source, and is restored on compact/touch layouts without new data.
-export function setupSearchableFilters(root: HTMLElement) {
+// Keep the native select as the value source. The browse console also uses
+// the search popover in its compact filter sheet.
+export function setupSearchableFilters(root: HTMLElement, { compact = false }: { compact?: boolean } = {}) {
   const entries: Array<{ select: HTMLSelectElement; trigger: HTMLButtonElement; panel: HTMLElement; sync(): void }> = [];
   if (typeof HTMLElement.prototype.showPopover !== "function") return { sync: () => undefined };
   const wide = matchMedia("(min-width: 1200px) and (hover: hover) and (pointer: fine)");
   for (const select of root.querySelectorAll<HTMLSelectElement>("[data-filter-content] select")) {
     const key = select.dataset.browseFilterSelect ?? select.dataset.galleryFacet;
-    if (!key || !["pack", "version"].includes(key) || select.options.length <= 12) continue;
+    if (!key || !["pack", "version"].includes(key)) continue;
+    if (select.options.length <= 12 && !(compact && key === "pack" && select.options.length > 1)) continue;
     const label = select.getAttribute("aria-label") ?? "筛选";
     const parent = select.parentElement!;
     const group = document.createElement("div"); group.className = parent.className;
@@ -39,6 +40,7 @@ export function setupSearchableFilters(root: HTMLElement) {
     const sync = () => {
       const text = select.selectedOptions[0]?.textContent ?? "全部";
       trigger.textContent = text; trigger.setAttribute("aria-label", `${label}：${text}`);
+      if (compact) trigger.toggleAttribute("data-picked", Boolean(select.value));
       for (const button of buttons) button.setAttribute("aria-selected", String(button.dataset.value === select.value));
     };
     const filter = () => {
@@ -48,22 +50,35 @@ export function setupSearchableFilters(root: HTMLElement) {
     };
     panel.addEventListener("beforetoggle", (event) => {
       if (event.newState !== "open") return;
-      if (!wide.matches) { event.preventDefault(); return; }
+      if (!compact && !wide.matches) { event.preventDefault(); return; }
+      search.autofocus = !compact || wide.matches;
       search.value = ""; filter(); sync();
       const rect = trigger.getBoundingClientRect();
       const below = innerHeight - rect.bottom - 12, above = rect.top - 12;
       const useAbove = below < 250 && above > below;
-      panel.style.width = `${Math.min(Math.max(rect.width, 260), innerWidth - 24)}px`;
-      panel.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - 284))}px`;
+      const width = Math.min(Math.max(rect.width, 260), innerWidth - 24);
+      if (compact) panel.dataset.placement = useAbove ? "above" : "below";
+      panel.style.width = `${width}px`;
+      panel.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - (compact ? width + 12 : 284)))}px`;
       panel.style.maxHeight = `${Math.max(80, Math.min(360, useAbove ? above : below))}px`;
       panel.style.top = useAbove ? "auto" : `${rect.bottom + 6}px`;
       panel.style.bottom = useAbove ? `${innerHeight - rect.top + 6}px` : "auto";
     });
     trigger.addEventListener("keydown", (event) => { if (event.key === "ArrowDown") { event.preventDefault(); if (!panel.matches(":popover-open")) trigger.click(); buttons.find((button) => button.dataset.value === select.value)?.focus(); } });
+    if (compact) {
+      trigger.addEventListener("click", (event) => panel.toggleAttribute("data-pointer-open", event.detail > 0));
+      group.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" || event.key === "Tab") panel.removeAttribute("data-pointer-open");
+      }, { capture: true });
+    }
     panel.addEventListener("toggle", () => trigger.setAttribute("aria-expanded", String(panel.matches(":popover-open"))));
     search.addEventListener("input", filter);
     panel.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") { event.preventDefault(); close(); trigger.focus({ preventScroll: true }); return; }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        if (compact) event.stopPropagation();
+        close(); trigger.focus({ preventScroll: true }); return;
+      }
       const visible = buttons.filter((button) => !button.hidden);
       let index = visible.findIndex((button) => button === document.activeElement);
       if (event.key === "ArrowDown") index = Math.min(visible.length - 1, index + 1);
@@ -80,8 +95,9 @@ export function setupSearchableFilters(root: HTMLElement) {
     for (const entry of entries) {
       const focused = entry.panel.contains(document.activeElement) || document.activeElement === entry.trigger || document.activeElement === entry.select;
       if (entry.panel.matches(":popover-open")) entry.panel.hidePopover();
-      entry.select.hidden = wide.matches; entry.trigger.hidden = !wide.matches; entry.sync();
-      if (focused) (wide.matches ? entry.trigger : entry.select).focus({ preventScroll: true });
+      const enhanced = compact || wide.matches;
+      entry.select.hidden = enhanced; entry.trigger.hidden = !enhanced; entry.sync();
+      if (focused) (enhanced ? entry.trigger : entry.select).focus({ preventScroll: true });
     }
   };
   place(); wide.addEventListener("change", place, { signal: pageSignal() });

@@ -70,6 +70,18 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   const difficultyRange = createBrowseDifficultyRange(root);
   if (!grid || !loadMore || !count || !search || !sort) return;
 
+  const consoleLayout = root.classList.contains("browse-console");
+  const clear = consoleLayout ? root.querySelector<HTMLButtonElement>("[data-filter-clear]") : null;
+  const draftClear = consoleLayout ? root.querySelector<HTMLButtonElement>("[data-filter-draft-clear]") : null;
+  const chartSelect = root.querySelector<HTMLSelectElement>('[data-browse-filter-select="chart"]');
+  const chartSegments = root.querySelector<HTMLFieldSetElement>("[data-browse-difficulty]");
+  const chartRadios = chartSegments?.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+  const facetSelects = consoleLayout ? [...root.querySelectorAll<HTMLSelectElement>("[data-browse-filter-select]")] : [];
+  if (consoleLayout) {
+    const active = root.querySelector("[data-browse-active]");
+    if (active) root.querySelector(".gallery-results-bar")?.after(active);
+  }
+
   const game: BrowseGame = root.dataset.game === "infalsus" ? "infalsus" : root.dataset.game === "rizline" ? "rizline" : root.dataset.game === "phigros" ? "phigros" : "arcaea";
   let items: BrowseGalleryItem[] = [];
   let state: BrowseUrlState = defaultBrowseUrlState(game);
@@ -82,7 +94,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   let matchingResults: BrowseGalleryItem[] = [];
   let resultDownload: ReturnType<typeof setupGalleryDownload> | undefined;
   const reconcile = createCardReconciler(grid);
-  const searchable = setupSearchableFilters(root);
+  const searchable = setupSearchableFilters(root, { compact: consoleLayout });
   const filters = setupGalleryFilters(root, {
     apply: () => commitState("push"), reset: resetState,
     count: () => { syncDifficultyHistogram(); return filterBrowseItems(items, currentStateFromControls()).length; },
@@ -120,6 +132,16 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     });
     resultDownload = setupGalleryDownload(root, () => matchingResults.length > MAX_BATCH_FILES ? matchingResults : matchingResults.map((item) => displayBrowseItem(item, state.chart, state.difficulty, state.game === "arcaea" ? state.level : [])), batchTray, () => updates.flush());
     populateFacetOptions(data, root);
+    if (chartSegments && chartSelect?.parentElement) {
+      chartSelect.parentElement.hidden = true;
+      chartSegments.hidden = false;
+      chartSegments.addEventListener("change", (event) => {
+        const radio = event.target;
+        if (!(radio instanceof HTMLInputElement) || !radio.checked) return;
+        chartSelect.value = radio.value;
+        commitState("push");
+      });
+    }
     state = readState(game, items);
     applyStateToControls(state);
     await render();
@@ -243,7 +265,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   }
 
   function commitState(historyMode: "push" | "replace"): void {
-    if (filters.draft()) { filters.preview(); return; }
+    if (filters.draft()) { filters.preview(); syncConsoleControls(); return; }
     syncDifficultyHistogram();
     state = currentStateFromControls();
     const url = new URL(window.location.href);
@@ -288,6 +310,19 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     updatePopoverSummaries(root);
     searchable.sync();
     syncDifficultyHistogram(nextState);
+    syncConsoleControls();
+  }
+
+  function syncConsoleControls(): void {
+    if (!consoleLayout || !search || !sort) return;
+    chartRadios?.forEach((radio) => { radio.checked = radio.value === chartSelect?.value; });
+    for (const select of facetSelects) select.toggleAttribute("data-picked", Boolean(select.value));
+    const sorted = sort.value !== "default";
+    sort.toggleAttribute("data-picked", sorted);
+    const hasFilters = Boolean(search.value || sorted || facetSelects.some((select) => select.value)
+      || (difficultyRange && readBrowseDifficultyRange(difficultyRange)));
+    if (clear) clear.disabled = !hasFilters;
+    if (draftClear) draftClear.disabled = !hasFilters;
   }
 
   function syncDifficultyHistogram(nextState = currentStateFromControls()): void {
@@ -330,6 +365,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     if (empty) empty.hidden = filtered.length !== 0;
     updateActiveFilters(root, state);
     searchable.sync();
+    syncConsoleControls();
     batchTray?.syncCards();
     void updateResourceStatsInDom(grid!);
   }
@@ -509,7 +545,9 @@ function updateActiveFilters(root: HTMLElement, state: BrowseUrlState): void {
     chip.className = "active-filter-chip";
     chip.dataset.removeFilter = entry.name;
     chip.dataset.removeValue = entry.value;
-    chip.textContent = entry.name === "q" ? entry.label : `${entry.label} ×`;
+    const consoleLayout = root.classList.contains("browse-console");
+    chip.textContent = entry.name === "q" && !consoleLayout ? entry.label : `${entry.label} ×`;
+    if (consoleLayout) chip.setAttribute("aria-label", `移除筛选：${entry.label}`);
     return chip;
   }), chipKey);
   void setSurfaceVisible(row, entries.length > 0, "fade");

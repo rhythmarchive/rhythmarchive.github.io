@@ -59,6 +59,7 @@ const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(cano
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
+    <slot name="head" />
     <ClientRouter fallback="swap" />
     <script is:inline data-astro-rerun>
       (() => {

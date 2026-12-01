@@ -11,6 +11,7 @@ import { getBrowseGalleryBuild, getPublicNavigationGames, getSiteData, loadCateg
 import { urls } from "../../../lib/site-urls";
 import VideoGallery from "../../../components/VideoGallery.astro";
 import { cardFrameForPreviews } from "../../../lib/card-frame";
+import browseConsoleStyles from "../../../styles/browse-console.css?url";
 
 export function getStaticPaths() {
   const siteData = getSiteData();
@@ -36,6 +37,7 @@ export function getStaticPaths() {
 const { game, category, resources, browseData, storyStructure, storyAtlas, storyUi, storyAvatars } = Astro.props;
 const gameId = game.slug as GameId;
 const categoryId = category.slug as ResourceTypeId;
+const useBrowseConsole = browseData?.game === "arcaea" || browseData?.game === "phigros";
 const browseConfig = getCategoryBrowseConfig(gameId, categoryId, resources);
 const firstImage = browseData?.items.find((item) => item.preview.large)?.preview.large?.url ?? resources.find((resource) => resource.preview.large)?.preview.large?.url;
 const categoryCount = browseData?.items.length ?? category.count;
@@ -45,11 +47,12 @@ const description = categoryId === "video"
   : `在 Rhythm Archive 浏览与下载 ${game.displayName} ${category.label}，收录 ${categoryCount} 项资源。查看作品名称与图片信息，按分类查找${categoryId === "jacket" ? "音游曲绘" : "音游图片"}，进入详情预览并下载原图；提供超分版的资源可选择下载版本。`;
 ---
 
-<BaseLayout title={`${game.displayName} ${category.label}${categoryId === "video" ? "" : "下载"} | Rhythm Archive`} description={description} canonicalPath={`/${game.slug}/${category.slug}/`} ogImage={firstImage} bodyClass="gallery-page">
+<BaseLayout title={`${game.displayName} ${category.label}${categoryId === "video" ? "" : "下载"} | Rhythm Archive`} description={description} canonicalPath={`/${game.slug}/${category.slug}/`} ogImage={firstImage} bodyClass={useBrowseConsole ? "gallery-page browse-console-page" : "gallery-page"}>
+  <Fragment slot="head">{useBrowseConsole && <link rel="stylesheet" href={browseConsoleStyles} />}</Fragment>
   {storyStructure || categoryId === "video" ? <GalleryHeading game={game} category={category} count={categoryCount} standalone /> : null}
   <div class="page-container">
     {categoryId === "video" ? <VideoGallery resources={resources} /> : browseData ? (
-      <BrowseGallery data={browseData} categoryLabel={category.label} galleryUrl={urls.sitePath(`/data/browse/${game.slug}/jacket.json`)}>
+      <BrowseGallery data={browseData} categoryLabel={category.label} galleryUrl={urls.sitePath(`/data/browse/${game.slug}/jacket.json`)} useConsole={useBrowseConsole}>
         <GalleryHeading slot="heading" game={game} category={category} count={categoryCount} />
       </BrowseGallery>
     ) : (
