@@ -87,13 +87,35 @@ export function renderResourceCard(view: CardViewModel, options: CardRenderOptio
     subtitle.textContent = view.subtitle;
     body.append(subtitle);
   }
-  for (const label of view.labels) {
-    const badge = document.createElement("span");
-    badge.className = "resource-card-variant";
-    badge.textContent = label;
-    body.append(badge);
+  const showViews = options.showViews !== false && Boolean(document.documentElement.dataset.statsApiUrl);
+  if (view.context || view.labels.length || showViews) {
+    const footer = document.createElement("div");
+    footer.className = "resource-card-footer";
+    if (view.context || view.labels.length) {
+      const metadata = document.createElement("div");
+      metadata.className = "resource-card-metadata";
+      if (view.context) {
+        const context = document.createElement("span");
+        context.className = "resource-card-context";
+        context.textContent = view.context;
+        metadata.append(context);
+      }
+      if (view.labels.length) {
+        const labels = document.createElement("div");
+        labels.className = "resource-card-labels";
+        for (const label of view.labels) {
+          const badge = document.createElement("span");
+          badge.className = "resource-card-variant";
+          badge.textContent = label;
+          labels.append(badge);
+        }
+        metadata.append(labels);
+      }
+      footer.append(metadata);
+    }
+    if (showViews) appendResourceViews(footer);
+    body.append(footer);
   }
-  if (options.showViews !== false) appendResourceViews(body);
   anchor.append(media, body);
   article.append(anchor);
   return article;
@@ -132,5 +154,6 @@ function matchesServerCard(card: HTMLElement, view: CardViewModel, base: string)
     && card.querySelector("h3")?.textContent === view.displayTitle
     && (image?.dataset.viewportSrc ?? image?.getAttribute("src") ?? null) === (view.preview.primary?.url ?? null)
     && (card.querySelector(".resource-card-subtitle")?.textContent ?? "") === (view.subtitle ?? "")
+    && (card.querySelector(".resource-card-context")?.textContent ?? "") === (view.context ?? "")
     && JSON.stringify([...card.querySelectorAll(".resource-card-variant")].map((node) => node.textContent)) === JSON.stringify(view.labels);
 }

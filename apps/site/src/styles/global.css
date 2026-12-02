@@ -559,13 +559,17 @@ img[data-image-state="loading"], img[data-image-state="error"],
 .resource-card-placeholder { display: grid; place-items: center; width: 100%; min-height: 120px; color: var(--text-soft); font-size: 0.76rem; }
 .resource-badge { position: absolute; top: 9px; left: 9px; padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--line-strong) 70%, transparent); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text-muted); font-size: 0.61rem; font-weight: var(--weight-heading); letter-spacing: 0.02em; }
 .resource-badge.is-upscaled { background: color-mix(in srgb, var(--surface) 80%, var(--cyan-soft)); color: var(--accent-strong); }
-.resource-card-body { min-width: 0; padding: 11px 12px 13px; }
-.resource-card-body h3 { display: -webkit-box; margin: 0; overflow: hidden; color: var(--text); font-size: var(--type-control); font-weight: var(--weight-title); line-height: 1.5; text-overflow: ellipsis; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.resource-card-body { display: flex; flex-direction: column; min-width: 0; padding: 9px 12px 10px; }
+.resource-card-body h3 { display: -webkit-box; margin: 0; overflow: hidden; overflow-wrap: anywhere; color: var(--text); font-size: var(--type-control); font-weight: var(--weight-title); line-height: 1.5; text-overflow: ellipsis; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .resource-card-body p { margin: 4px 0 0; overflow: hidden; color: var(--text-muted); font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }
-.resource-card-body .resource-card-context { color: var(--text-soft); font-size: 0.66rem; }
 .resource-card-body .resource-card-subtitle { display: -webkit-box; white-space: normal; text-overflow: clip; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.resource-card-variant { display: inline-block; margin-top: 7px; padding: 2px 5px; border-radius: var(--radius-sm); background: var(--surface-muted); color: var(--text-soft); font-size: 0.62rem; }
-.resource-card-views { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; color: var(--text-soft); font-size: var(--type-caption); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.resource-card-footer { display: flex; flex-wrap: wrap; align-items: end; gap: 3px 6px; margin-block-start: auto; padding-block-start: 4px; color: var(--text-muted); font-size: var(--type-caption); line-height: 1.4; }
+.resource-card-metadata { display: grid; flex: 1 1 4.5rem; min-inline-size: 0; gap: 3px; overflow-wrap: anywhere; }
+.resource-card-labels { display: flex; flex-wrap: wrap; gap: 3px 4px; }
+.resource-card-variant { padding: 1px 5px; border-radius: var(--radius-sm); background: var(--surface-muted); }
+/* Reserve the same inline space and line height before the count arrives. */
+.resource-card-views { display: inline-flex; flex: 0 0 6em; min-block-size: 1lh; align-items: center; justify-content: end; gap: 4px; margin-inline-start: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.resource-card-views svg { flex: none; }
 .resource-card-views svg, .detail-resource-stats svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .resource-select { position: absolute; top: 6px; right: 6px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid color-mix(in srgb, var(--line-strong) 80%, transparent); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text-muted); opacity: .72; pointer-events: auto; transition: opacity var(--transition-ui), background-color var(--transition-ui), border-color var(--transition-ui); }
 .resource-card:hover .resource-select, .resource-card:focus-within .resource-select, .resource-card.is-selected .resource-select, .gallery-shell.has-selection .resource-select { opacity: 1; pointer-events: auto; }
@@ -690,7 +694,6 @@ img[data-image-state="loading"], img[data-image-state="error"],
 .detail-resource-stats { display: inline-flex; align-items: center; gap: 6px; margin-top: .7rem; padding: .35rem .6rem; border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); border-radius: 999px; background: color-mix(in srgb, var(--cyan-soft) 72%, transparent); box-shadow: 0 5px 15px rgba(42, 93, 137, 0.045); color: var(--text-muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
 .detail-resource-stats span { color: var(--accent-strong); font-weight: var(--weight-heading); }
 .detail-resource-stats[data-stats-pending], .resource-card-views[data-stats-pending] { opacity: 0; }
-:root[data-stats-api-url=""] .resource-card-views { display: none; }
 .detail-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.85rem; }
 .detail-badge { padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-muted); color: var(--text-muted); font-size: 0.68rem; }
 .detail-meta { display: grid; gap: 0; margin: 1.55rem 0 0; border-top: 1px solid var(--line); }
@@ -893,7 +896,7 @@ body.detail-lightbox-open .site-main { z-index: 100; }
   .sort-control { margin-left: auto; }
   .gallery-toolbar-actions { flex-direction: column; align-items: end; gap: 4px; }
   :is(.resource-grid, .gallery-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .resource-card-body { padding: 9px 9px 11px; }
+  .resource-card-body { padding: 8px 9px; }
   .resource-card-body h3 { font-size: 0.76rem; }
   .resource-card-body p { font-size: 0.67rem; }
   .gallery-shell.has-selection, .search-page .site-main.has-selection { padding-bottom: 138px; }
@@ -1092,8 +1095,7 @@ body.detail-lightbox-open .site-main { z-index: 100; }
 .searchable-filter-panel { transform-origin: top center; }
 .detail-info h1 { font-weight: var(--weight-heading); line-height: 1.25; letter-spacing: normal; }
 .resource-card-body p { font-size: var(--type-meta); line-height: 1.5; }
-.resource-card-body .resource-card-context, .resource-badge, .nav-game-list small { font-size: var(--type-caption); }
-.resource-card-variant { font-size: var(--type-caption); }
+.resource-badge, .nav-game-list small { font-size: var(--type-caption); }
 .searchable-filter-trigger { font-size: var(--type-control); }
 .home-hero h1 { line-height: 1.2; letter-spacing: normal; }
 .home-hero p { line-height: 1.75; }

@@ -101,7 +101,8 @@ test("Browse card model keeps selected artwork identity and Phigros pack labels"
   const view = browseCardView(phigros);
   assert.equal(view.resourceId, phigros.resourceId);
   assert.equal(view.route, phigros.route);
-  assert.ok(view.labels.includes(phigros.pack!));
+  assert.equal(view.context, phigros.pack);
+  assert.ok(!view.labels.includes(phigros.pack!));
   assert.equal("original" in view || "upscaled" in view, false);
   const rizline = formalBrowse.rizline.items.find((item) => item.subtitle);
   assert.ok(rizline);

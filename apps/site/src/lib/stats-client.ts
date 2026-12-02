@@ -301,23 +301,38 @@ export function getBrowserStatsClient(): StatsClient {
 
 export async function updateResourceStatsInDom(scope: ParentNode, resourceIds?: readonly string[]): Promise<void> {
   const client = getBrowserStatsClient();
-  const cards = [...scope.querySelectorAll<HTMLElement>("[data-resource-card][data-resource-id]")];
-  const ids = resourceIds ? [...new Set(resourceIds.filter(isValidResourceId))] : cards.map((card) => card.dataset.resourceId).filter(isValidResourceId);
+  if (!client.enabled) return;
+  const cards = [...scope.querySelectorAll<HTMLElement>("[data-resource-card][data-resource-id]")].flatMap((card) => {
+    const id = card.dataset.resourceId;
+    const views = card.querySelector<HTMLElement>("[data-resource-views]");
+    return views && isValidResourceId(id) ? [{ id, views }] : [];
+  });
+  const ids = resourceIds ? [...new Set(resourceIds.filter(isValidResourceId))] : cards.map(({ id }) => id);
   if (ids.length === 0) return;
   const stats = await client.getResourceStats(ids);
-  for (const card of cards) {
-    const resourceId = card.dataset.resourceId;
-    if (!resourceId) continue;
-    const resourceStats = stats.get(resourceId);
-    if (!resourceStats) continue;
-    const node = card.querySelector<HTMLElement>("[data-resource-views]");
-    const value = node?.querySelector<HTMLElement>("[data-resource-views-value]");
-    if (!node || !value) continue;
-    value.textContent = formatStatsCount(resourceStats.views);
-    node.hidden = false;
-    node.removeAttribute("data-stats-pending");
-    node.removeAttribute("aria-hidden");
+  for (const { id, views } of cards) {
+    const value = views.querySelector<HTMLElement>("[data-resource-views-value]");
+    const description = views.querySelector<HTMLElement>("[data-resource-views-description]");
+    if (!value || !description) continue;
+    const count = stats.get(id)?.views;
+    if (count === undefined && (!views.hasAttribute("data-stats-pending") || resourceIds && !ids.includes(id))) continue;
+    const exact = count === undefined ? "" : formatStatsCount(count);
+    value.textContent = count === undefined ? "—" : formatCardViews(count, exact);
+    const label = exact ? `浏览量 ${exact}` : "浏览量暂不可用";
+    description.textContent = label;
+    views.title = label;
+    views.removeAttribute("data-stats-pending");
+    views.removeAttribute("aria-hidden");
   }
+}
+
+let compactCardViews: Intl.NumberFormat | undefined;
+function formatCardViews(views: number, exact: string): string {
+  if (views < 10_000) return exact;
+  // Keep the largest supported counts within the same visual slot.
+  if (views >= 1e12) return `${Math.round(views / 1e12)}万亿`;
+  compactCardViews ??= new Intl.NumberFormat("zh-CN", { notation: "compact", maximumFractionDigits: 1 });
+  return compactCardViews.format(views);
 }
 
 // Parsed once and cloned per card, so client-rendered batches skip an HTML parse each.
@@ -335,8 +350,7 @@ function createResourceViewsTemplate(): HTMLElement {
   node.dataset.resourceViews = "";
   node.dataset.statsPending = "";
   node.setAttribute("aria-hidden", "true");
-  node.setAttribute("aria-label", "浏览量");
-  node.innerHTML ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg><span data-resource-views-value></span>';
+  node.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg><span data-resource-views-value aria-hidden="true"></span><span class="sr-only" data-resource-views-description></span>';
   return node;
 }
 

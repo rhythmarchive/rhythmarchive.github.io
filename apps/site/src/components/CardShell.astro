@@ -3,6 +3,7 @@ import type { CardViewModel } from "../lib/card-view-model";
 import { cardRatioStyle } from "../lib/card-frame";
 import { urls } from "../lib/site-urls";
 import { resourceImageAlt } from "../lib/format";
+import { PUBLIC_STATS_API_URL } from "../lib/site-config";
 
 interface Props {
   view: CardViewModel;
@@ -15,6 +16,7 @@ interface Props {
 const { view, selectable = false, eager = false, browse = false, sizes = "(max-width: 640px) 50vw, (max-width: 1280px) 20vw, 210px" } = Astro.props;
 const { primary, fallback, srcset } = view.preview;
 const ratioStyle = cardRatioStyle(primary?.width ? primary : fallback);
+const hasMetadata = view.context || view.labels.length > 0;
 ---
 
 <article class="resource-card" data-browse-card={browse ? "" : undefined} data-resource-card data-resource-id={view.resourceId} data-game={view.game} data-resource-type={view.resourceType}>
@@ -48,8 +50,15 @@ const ratioStyle = cardRatioStyle(primary?.width ? primary : fallback);
       <h3>{view.displayTitle}</h3>
       {view.artist ? <p>{view.artist}</p> : null}
       {view.subtitle ? <p class="resource-card-subtitle">{view.subtitle}</p> : null}
-      {view.labels.map((label) => <span class="resource-card-variant">{label}</span>)}
-      <span class="resource-card-views" data-resource-views data-stats-pending aria-hidden="true" aria-label="浏览量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg><span data-resource-views-value>0</span></span>
+      {(hasMetadata || PUBLIC_STATS_API_URL) && <div class="resource-card-footer">
+        {hasMetadata && <div class="resource-card-metadata">
+          {view.context && <span class="resource-card-context">{view.context}</span>}
+          {view.labels.length > 0 && <div class="resource-card-labels">
+            {view.labels.map((label) => <span class="resource-card-variant">{label}</span>)}
+          </div>}
+        </div>}
+        {PUBLIC_STATS_API_URL && <span class="resource-card-views" data-resource-views data-stats-pending aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg><span data-resource-views-value aria-hidden="true"></span><span class="sr-only" data-resource-views-description></span></span>}
+      </div>}
     </div>
   </a>
 </article>

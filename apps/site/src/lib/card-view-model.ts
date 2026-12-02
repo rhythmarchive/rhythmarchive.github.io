@@ -11,6 +11,7 @@ export type CardViewModel = {
   displayTitle: string;
   artist?: string;
   subtitle?: string;
+  context?: string;
   preview: { primary: PublicSearchImage | null; fallback: PublicSearchImage | null; srcset: string };
   hasUpscaled: boolean;
   labels: string[];
@@ -45,6 +46,7 @@ export function galleryCardView(resource: GalleryCard): CardViewModel {
 }
 
 export function browseCardView(item: BrowseGalleryItem): CardViewModel {
-  const labels = [...(item.badges ?? []), item.badge, item.selectedArtworkDifficulty, item.selectedChartDifficulty, item.game === "arcaea" ? item.packLabel ?? item.pack : item.game === "phigros" ? item.pack : undefined];
-  return cardView(item, item.hasUpscaled, labels, false);
+  const labels = [...(item.badges ?? []), item.badge, item.selectedArtworkDifficulty, item.selectedChartDifficulty];
+  const context = item.game === "arcaea" ? item.packLabel ?? item.pack : item.game === "phigros" ? item.pack : undefined;
+  return { ...cardView(item, item.hasUpscaled, labels, false), ...(context ? { context } : {}) };
 }

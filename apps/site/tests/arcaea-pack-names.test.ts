@@ -35,8 +35,7 @@ test("Chinese pack search and labels keep the existing English filter URL and re
   const options = getBrowseFacetOptions(browse) as ArcaeaFacetOptions;
   assert.ok(options.packs.includes("Eternal Core"));
   assert.equal(formatBrowsePackLabel("Eternal Core", options.packLabels), "Eternal Core（永恒核心）");
-  assert.ok(browseCardView(expected[0]!).labels.includes("Eternal Core（永恒核心）"));
-  assert.ok(!browseCardView(expected[0]!).labels.includes("Eternal Core"));
+  assert.equal(browseCardView(expected[0]!).context, "Eternal Core（永恒核心）");
   const client = browserBrowseData(browse).items.find(item => item.key === expected[0]!.key);
   assert.ok(client && "packLabel" in client && "pack" in client);
   assert.equal(client?.packLabel, "Eternal Core（永恒核心）");

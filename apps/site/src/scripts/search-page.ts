@@ -269,7 +269,7 @@ function resultCardView(card: PublicSearchCard): CardViewModel {
   return {
     resourceId: card.resourceId, route: card.route ?? `/r/${encodeURIComponent(card.resourceId)}/`, game: card.game, resourceType: card.resourceType,
     displayTitle: card.displayTitle ?? "", ...(card.artist ? { artist: card.artist } : {}),
-    subtitle: `${GAME_CONFIG[card.game].displayName} · ${card.categoryLabel}`,
+    context: `${GAME_CONFIG[card.game].displayName} · ${card.categoryLabel}`,
     preview: { primary: card.image, fallback: card.fallback, srcset: "" },
     hasUpscaled: Boolean(card.upscaled), labels: card.variantLabels ?? [],
   };

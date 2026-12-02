@@ -19,6 +19,28 @@ npm run site:dev
 
 开发命令会从 Catalog 生成站点数据，再启动 Astro。默认图片来自公开对象存储，浏览器需要网络才能读取图片。统计服务不是运行静态站点的前提；Worker 有独立 npm 依赖，需要单独安装，详见 [Stats Worker README](workers/stats/README.md)。
 
+### 本地模拟浏览量
+
+在仓库根目录开两个终端。第一个运行模拟服务。
+
+```sh
+node apps/site/scripts/mock-stats.mjs
+```
+
+在第二个终端为本次 Astro 开发进程指定模拟地址。从 `http://127.0.0.1:4321` 打开网站。PowerShell 用法如下。
+
+```powershell
+$env:PUBLIC_STATS_API_URL = 'http://127.0.0.1:4322'
+npm run site:dev -- --ignore-lock --host 127.0.0.1 --port 4321
+```
+
+Bash 可使用 `PUBLIC_STATS_API_URL=http://127.0.0.1:4322 npm run site:dev -- --ignore-lock --host 127.0.0.1 --port 4321`。检查结束后停止两个进程并关闭专用终端，发布构建继续使用自己的环境配置。
+
+- 默认 `--scenario mixed` 根据页面请求的资源 ID 返回普通值、零值、极大值或缺失记录，重复请求结果稳定。
+- `--scenario normal` 返回普通值，`--scenario failure` 让批量请求持续返回 503，`--scenario fail-once` 仅让第一次有效批量请求返回 503。可更改筛选或重新进入列表，触发现有加载流程再次请求。用 `--delay-ms 2000` 观察统计到达前后的布局。
+- 若需换端口，同时指定模拟服务的 `--port` 和 `--site-port`，并调整 Astro 端口和 `PUBLIC_STATS_API_URL`。模拟服务只监听 `127.0.0.1`，只接受指定本地站点的浏览器来源。
+- 模拟服务覆盖卡片批量统计、访问／资源事件和站点统计读取。事件只返回固定样本，不落盘、不转发，未支持的接口返回 404。关闭模拟服务后现有客户端按请求失败处理，仍使用同一地址。
+
 构建和预览：
 
 ```bash

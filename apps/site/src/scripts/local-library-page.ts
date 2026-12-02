@@ -162,7 +162,8 @@ function initialize(root: HTMLElement): void {
     const resource = cards.get(entry.id);
     if (resource) {
       const view = galleryCardView(resource);
-      view.subtitle = `${GAME_CONFIG[entry.game as GameId]?.displayName ?? entry.game} · ${CATEGORY_LABELS[entry.category as ResourceTypeId] ?? entry.category}`;
+      delete view.subtitle;
+      view.context = `${GAME_CONFIG[entry.game as GameId]?.displayName ?? entry.game} · ${CATEGORY_LABELS[entry.category as ResourceTypeId] ?? entry.category}`;
       wrapper.append(renderResourceCard(view, { basePath: base, index, isSelected: tray.isSelected(entry.id), showViews: false }));
     } else {
       const placeholder = document.createElement("div");
