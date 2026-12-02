@@ -39,10 +39,11 @@ type GalleryRange = {
 
 onPageLoad(() => {
   for (const root of document.querySelectorAll<HTMLElement>("[data-gallery-root]")) {
+    if (root.dataset.galleryInitialized === "true") continue;
     if (root.dataset.galleryDefer === "true") {
       root.addEventListener("gallery:activate", () => {
         root.dataset.galleryDefer = "false";
-        if (root.dataset.galleryInitialized !== "true") void initializeGallery(root);
+        void initializeGallery(root);
       }, { once: true });
     } else {
       void initializeGallery(root);
@@ -51,11 +52,11 @@ onPageLoad(() => {
 });
 
 async function initializeGallery(root: HTMLElement): Promise<void> {
+  if (root.dataset.galleryInitialized === "true") return;
+  root.dataset.galleryInitialized = "true";
   const signal = pageSignal();
   root.inert = true;
   root.setAttribute("aria-busy", "true");
-  if (root.dataset.galleryInitialized === "true") return;
-  root.dataset.galleryInitialized = "true";
   const grid = root.querySelector<HTMLElement>("[data-gallery-grid]");
   const loadMore = root.querySelector<HTMLButtonElement>("[data-load-more]");
   const count = root.querySelector<HTMLElement>("[data-gallery-count]");
@@ -331,11 +332,12 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     let filtered = currentResources();
     let viewsFailed = false;
     if (sort?.value === "views-desc") {
+      const href = location.href;
       count!.textContent = "正在读取浏览量…";
       root.querySelector<HTMLElement>("[data-gallery-result-count]")!.textContent = count!.textContent;
       try { filtered = await sortResourcesByViews(filtered, (card) => card.resourceId); }
       catch { viewsFailed = true; }
-      if (signal.aborted || token !== renderToken) return;
+      if (signal.aborted || token !== renderToken || location.href !== href) return;
     }
     matchingResults = filtered;
     const visible = filtered.slice(0, visibleCount);

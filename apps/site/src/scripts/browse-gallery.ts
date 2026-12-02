@@ -56,6 +56,9 @@ onPageLoad(() => {
 });
 
 async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
+  // An interrupted Astro transition can announce the same body more than once.
+  if (root.dataset.galleryInitialized === "true") return;
+  root.dataset.galleryInitialized = "true";
   const signal = pageSignal();
   root.inert = true;
   root.setAttribute("aria-busy", "true");
@@ -194,8 +197,14 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     state = readState(game, items);
     applyStateToControls(state);
     visibleCount = entry?.count ?? BROWSE_PAGE_SIZE;
-    await render();
-    requestAnimationFrame(() => { if (!signal.aborted) window.scrollTo({ top: entry?.scrollY ?? 0, behavior: "instant" }); });
+    const href = location.href;
+    const pending = render();
+    const token = renderToken;
+    await pending;
+    requestAnimationFrame(() => {
+      if (signal.aborted || token !== renderToken || location.href !== href) return;
+      window.scrollTo({ top: entry?.scrollY ?? 0, behavior: "instant" });
+    });
   }, { signal });
 
 
@@ -325,12 +334,13 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     let filtered = filterBrowseItems(items, state);
     let viewsFailed = false;
     if (state.sort === "views-desc") {
+      const href = location.href;
       count!.textContent = "正在读取浏览量…";
       root.querySelector<HTMLElement>("[data-gallery-result-count]")!.textContent = count!.textContent;
       try {
         filtered = await sortResourcesByViews(filtered, (item) => displayBrowseItem(item, state.chart, state.difficulty, state.game === "arcaea" ? state.level : []).resourceId);
       } catch { viewsFailed = true; }
-      if (signal.aborted || token !== renderToken) return;
+      if (signal.aborted || token !== renderToken || location.href !== href) return;
     }
     matchingResults = filtered;
     const visible = filtered.slice(0, visibleCount).map((item) => displayBrowseItem(item, state.chart, state.difficulty, state.game === "arcaea" ? state.level : []));

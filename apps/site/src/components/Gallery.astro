@@ -38,7 +38,7 @@ const hasFacets = config.facets.some((facet) => facet.options.length > 0 || face
   <script is:inline data-astro-rerun>
     (() => {
       const galleryRoot = document.currentScript?.closest("[data-gallery-root]");
-      if (galleryRoot && galleryRoot.getAttribute("data-gallery-defer") !== "true") galleryRoot.setAttribute("aria-busy", "true");
+      if (galleryRoot && !galleryRoot.hasAttribute("data-gallery-initialized") && galleryRoot.getAttribute("data-gallery-defer") !== "true") galleryRoot.setAttribute("aria-busy", "true");
     })();
   </script>
   {Astro.slots.has("heading") ? <div class="gallery-content-heading"><slot name="heading" /></div> : null}

@@ -37,6 +37,7 @@ export function renderedListItems(grid: HTMLElement): ListContext["items"] {
 }
 
 export function setupListNavigation(grid: HTMLElement, key: string) {
+  const signal = pageSignal();
   const url = new URL(location.href);
   const returnToken = url.searchParams.get(RETURN_PARAM);
   const saved = returnToken ? readContexts()[returnToken]?.position : history.state?.resourceListPosition as ListPosition | undefined;
@@ -80,24 +81,31 @@ export function setupListNavigation(grid: HTMLElement, key: string) {
     if (current?.key === key && current.url === currentUrl()) {
       history.replaceState({ ...history.state, resourceListPosition: { ...current, scrollY: window.scrollY } }, "");
     }
-  }, { signal: pageSignal() });
+  }, { signal });
+  function currentPosition(): ListPosition | undefined {
+    const current = history.state?.resourceListPosition as ListPosition | undefined;
+    return current?.key === key && current.url === currentUrl() ? current : undefined;
+  }
   let restored = false;
   return {
     captureLink,
-    currentPosition: () => {
-      const current = history.state?.resourceListPosition as ListPosition | undefined;
-      return current?.key === key && current.url === currentUrl() ? current : undefined;
-    },
+    currentPosition,
     visibleCount: (fallback: number) => Math.max(fallback, position?.count ?? 0),
     remember: (count: number) => {
-      history.replaceState({ ...history.state, resourceListPosition: { url: currentUrl(), key, count, scrollY: window.scrollY } }, "");
+      const saved = currentPosition();
+      // Rendering a returning list precedes scroll/focus restoration. Keep the
+      // detail snapshot on this entry so a later Forward/Back can use it again.
+      const position = saved?.focusId
+        ? { ...saved, count, scrollY: count > saved.count ? window.scrollY : saved.scrollY }
+        : { url: currentUrl(), key, count, scrollY: window.scrollY };
+      history.replaceState({ ...history.state, resourceListPosition: position }, "");
     },
     restore: () => {
       if (!position || restored) return;
       restored = true;
       const scrollY = position.scrollY;
       requestAnimationFrame(() => {
-        if (!grid.isConnected) return;
+        if (signal.aborted || !grid.isConnected || currentUrl() !== position.url) return;
         window.scrollTo({ top: scrollY, behavior: "instant" });
         if (position.focusId) {
           const card = [...grid.querySelectorAll<HTMLElement>("[data-resource-card]")].find((node) => node.dataset.resourceId === position.focusId);

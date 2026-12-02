@@ -47,7 +47,7 @@ const difficultyHistogram = difficultyRange ? browseDifficultyHistogram(data, di
 
 <section class:list={["gallery-shell browse-gallery-shell browse-console", { "has-filters": hasFilters }]} data-browse-gallery-root data-gallery-url={galleryUrl} data-batch-url={galleryUrl.replace("/browse/", "/batch/")} data-base-path={BASE_PATH} data-game={data.game} data-category="jacket" data-total={data.items.length}>
   <script is:inline data-astro-rerun>
-    document.currentScript?.closest("[data-browse-gallery-root]")?.setAttribute("aria-busy", "true");
+    document.currentScript?.closest("[data-browse-gallery-root]:not([data-gallery-initialized])")?.setAttribute("aria-busy", "true");
   </script>
   {Astro.slots.has("heading") ? <div class="gallery-content-heading"><slot name="heading" /></div> : null}
   <div class="gallery-toolbar browse-gallery-toolbar">
