@@ -125,8 +125,10 @@ The homepage shows at most ten recent games in compact icon-and-text cards (five
 
 ## What may evolve
 
-Section compositions, the hero stage, card ornament, copy wording, breakpoints, color balance and motion amplitudes may change with a browser check. Routes, URL/filter state, search core, card semantics, download/original/upscale paths, lazy image loading, traffic boundaries and the mechanisms above are shared contracts.
+The current site is the baseline. Preserve the visual, interaction and motion choices that serve the user well. A proposal can rethink hierarchy, layout or how a task is performed to make discovery, reading, preview or download easier. Section compositions, the hero stage, card ornament, copy wording, breakpoints, color balance and motion amplitudes may evolve within that scope. Changes to the brand, logo, global theme or unrelated modules require explicit authorization.
+
+Routes, URL/filter state, search core, card semantics, download/original/upscale paths, lazy image loading, traffic boundaries and the shared mechanisms above are product contracts. Preserve the meaning of all motion settings. Keep the current design when a candidate cannot demonstrate a worthwhile improvement in the affected user flow.
 
 ## Change review
 
-For a UI change, check in a real browser: home, game library, search, two games (one with range filters), detail, updates and a phone width; light and dark; reduced and rich; rapid open/close of one surface; filter/sort; viewer/back restore; no horizontal overflow; no console errors. Content-only updates (catalog, artwork, Browse, Updates) do not need this visual pass.
+The [Public UI review workflow](../AGENTS.md#frontend-ui-changes) sets the browser coverage, use of professional Skills and acceptance evidence for each scope of change.

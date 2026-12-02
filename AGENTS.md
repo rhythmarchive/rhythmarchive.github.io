@@ -19,16 +19,46 @@ Generate formal outputs; never hand-edit registry or public/data. Public cards s
 
 Catalog is public source of truth. ReleaseManifest is optional private production input, not an Admin synchronization or ordinary publication blocker. Prepare publishedAt before first commit; never replace it with Pages success time afterward.
 On every game update, review existing chart constants as well as new charts against the adopted version, even when displayed levels are unchanged. Follow docs/chart-metadata.md; chartDataVersion must match the current Browse/Updates version. Never advance that marker without reviewing constants or removing unverified values. Keep original display levels, field sources, and unavailable values distinct.
-Routine Git: confirm child root/status -> standard fetch/pull --rebase -> one commit on main -> git push origin main. No gh/plugin/browser/PR for routine publish. If protection rejects push, report it; never bypass or silently create PR.
+For authorized content publication, follow the workspace Git sequence. No gh/plugin/browser/PR for routine publish. If protection rejects push, report it; never bypass or silently create PR.
 
 Repository skills are in .agents/skills. update-timeline is tracked; other development skills are local. Read only the skill needed by the task.
 Arcaea APK updater is independent: tools/arcaea-apk-updater package and tools/arcaea-apk-update.ts remain public; its check-only mode is read-only. Credentials come from Workspace config/.dev.vars or CI Secrets, never public files.
 
 ## Frontend UI changes
 
-Read docs/site-design.md (contract: must-keep, shared mechanisms, what may evolve) and docs/ui-foundation.md before changing pages, styles or motion.
-Reuse motion.ts (setSurfaceVisible, reconcileList, animateCards, revealContent), page-lifecycle.ts and pointer-effects.ts; do not add a parallel animation path or framework.
-Anything that animates in keeps an exit; rapid reversal continues from the current frame; reduced motion stays functional. No backdrop blur on scrolling/fixed chrome, no animated shadow/filter/layout, no effect that requests extra images.
-UI changes need a real browser check (desktop + phone width, light/dark, one reduced and one rich pass, no horizontal overflow, no console errors). Content-only updates skip this visual pass.
+Read [site-design.md](docs/site-design.md) for the product contract and [ui-foundation.md](docs/ui-foundation.md) for shared implementation and behavior. This section governs the agent workflow. Start from the current local implementation, including unpushed work. Observe the affected routes and user flows before proposing design changes. Prototype and verify in the real Astro routes with the existing components and rendering paths. Standalone HTML cannot substitute for this evidence.
+
+### Review by scope
+
+Choose the smallest scope that covers the impact. Keep the executable FAST/FULL gates above. Browser and design review requirements do not promote FAST to FULL.
+
+| Scope | Evidence before local acceptance |
+| --- | --- |
+| Ordinary UI fix | Run the affected checks and exercise the fix in a real browser. Compare the before/after rendering where appearance changes and check affected widths, themes or motion settings. |
+| Focused redesign | Run a relevant professional Skill evaluation, compare the existing and proposed experiences on the same route, and exercise the affected flow and adjacent states in a browser. Use an independent review when a primary flow changes or the design tradeoff materially affects users. |
+| Major UX or visual redesign | Research the user problem and design directions with relevant professional Skills before editing. Build a real Astro candidate when the research supports a change, obtain independent browser review, and let the user choose among viable options before final integration. Include the original as an option when it holds up. Build multiple candidates only for a meaningful design tradeoff. |
+
+Cover function, visual quality and user-facing cost at every level. For redesigned flows, check desktop and phone, light and dark, keyboard and touch where relevant, and reduced and rich motion. Check intermediate widths when breakpoints change. Check standard behavior and system reduced-motion preference when motion changes. Exercise critical transitions such as rapid reversal or viewer/back restore when affected. Check unintended overflow and browser errors. Shared layout or interaction changes also sample affected routes such as home, games, search, galleries including range filters, detail and updates. Content-only and documentation-only changes skip the visual pass.
+
+### Professional Skills and independent review
+
+Resolve Skills from the current session and read the installed instructions. Choose by problem rather than running the entire catalog. For major work, ground research in the site's users, tasks, current screens and product contract before adapting external guidance.
+
+- Use Impeccable for direction, critique or technical audit. Follow the installed playbook, including `context`, `detect` and rendered evidence where required. Its web critique calls for isolated design and detector/browser assessments when available and authorized. Follow its ordering and disclose any supported degraded run.
+- Use UI UX Pro Max for focused UX research and applicable stack guidance. Run its bundled searches when the selected workflow calls for them and adapt results to the existing product. Use Microsoft Frontend Design Review for component, accessibility and design-system review. Check real states against the project docs and shared components, and report unavailable Figma or Storybook comparisons as such.
+- For Emil Kowalski-inspired motion guidance, use `review-animations` for a concrete implementation and `improve-animations` for a read-only motion audit and plan. Respect the selected mode's delegation and evidence requirements. Use `ui-animation` for targeted design, implementation or measurement when applicable.
+- Use an available real browser tool such as Playwright or Codex Chrome for interaction, visual and runtime evidence. Record the route, browser, viewport, state and what was exercised. Where touch behavior matters, distinguish viewport emulation from an actual touch or gesture test. For browser tooling required by a Skill, follow its supported workflow and fallbacks.
+
+The lead agent owns the brief, design and integration. A Skill executor applies an installed workflow and returns its actual results. An independent reviewer works in a separate context, with project constraints and neutral reproduction steps but without the implementer's verdict or other reviewers' findings before forming a judgment. A general subagent prompted to play a role contributes feedback with that provenance. Claim a third-party Agent or a formal Skill execution only when that agent or workflow actually ran. Choose reviewers by the needed perspectives and the installed workflow, subject to the session's delegation permissions.
+
+For independent review, provide the local baseline and candidate revision or route. Ask the reviewer to walk the original first, identify what should be retained, then perform the same tasks on the candidate with comparable data and browser settings. Keep observed evidence, differing verdicts and tradeoffs. The reviewer may reject every candidate. Fix actionable issues and have the affected interactions re-reviewed. Record Skill requirements, executed checks and agent judgments separately. If a required agent, detector, browser or data state is unavailable, report the concrete blocker and any explicitly supported fallback. Mark the missing acceptance evidence pending. Technical checks alone do not establish design quality.
+
+### Async data and release boundary
+
+For affected async views such as resource detail, home stats and ranking, exercise normal, zero, missing and large values or long text, delay, failure and arrival or refresh. Verify placeholders, layout stability and recovery through the real client and render code. If Workers data is unavailable or requests could affect production, point the local `PUBLIC_STATS_API_URL` at a localhost stub or intercept requests in an isolated browser test context. Use fixtures matching actual response shapes and existing public resource IDs where needed. Keep simulations dev/test-only, with production API calls blocked for the simulated flow, including retries. A view hidden by missing configuration or stuck on placeholders cannot support a final design verdict about the populated state.
+
+Local experiments, local integration/commits, pushes and Pages builds/deployment are separate steps. Keep experiments local and integrate or commit within the authorized scope. Require explicit release authorization before pushing or dispatching a build or deployment. Check the whole outgoing commit range so an authorized content release cannot accidentally carry unreleased local UI changes. A local commit does not itself trigger Pages.
+
+## Announcements
 
 Announcements are explicit editorial decisions, never generated from commits, deployments, routine features/fixes or game-resource updates. Notify only for significant releases, migrations/access changes, service disruptions/maintenance or other urgent user-facing information. Only a new announcement ID with explicit `notify: true` may auto-open; keep IDs when correcting wording. Root CHANGELOG.md is the single website version history, grouped by formal releases, not commits; do not backfill historical releases as announcements. See docs/site-design.md for maintenance.
