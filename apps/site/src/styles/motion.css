@@ -205,7 +205,9 @@ html[data-theme-transition]::view-transition-old(site-header) { display: block; 
 /* Reduced motion keeps state colors and short fades, but no travel or pops. */
 :root[data-motion-level="reduced"] :is(.gallery-empty, .search-empty, [data-update-no-results], .gallery-load-error, .gallery-pack-progress, .update-reminder-status, .detail-library-status, .ranking-retry, [data-favorite-toggle], .detail-navigation, .giscus-fallback, .gallery-more .button, .updates-more .button, .ranking-item),
 :root[data-motion-level="reduced"] .detail-resource-heading [data-favorite-toggle][aria-pressed="true"]::before { animation-delay: 0s; animation-duration: var(--motion-surface); }
-:root[data-motion-level="reduced"] :is(.searchable-filter-panel, .resource-select span, .detail-resource-stats) { transform: none; }
+:root[data-motion-level="reduced"] :is(.searchable-filter-panel, .resource-select span, .detail-resource-stats),
+:root[data-motion-level="reduced"] .resource-select:active,
+:root[data-motion-level="reduced"] .gallery-shell .resource-select:hover::before { transform: none; }
 :root[data-motion-level="reduced"] :is(.settings-toggle circle, .segmented svg, .brand-mark img, .nav-game-list a, .detail-lightbox-close, .batch-selected-close, .header-icon-button, .download-button) { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion-level]) * { animation-delay: 0s !important; }

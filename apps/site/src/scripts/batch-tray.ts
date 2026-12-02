@@ -177,14 +177,17 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   }
 
   function removeSelection(resourceId: string): void {
-    const buttons = [...list!.querySelectorAll<HTMLButtonElement>("[data-batch-remove]")];
+    const removeControls = ":scope > :not([data-motion-ghost]) [data-batch-remove]";
+    const buttons = [...list!.querySelectorAll<HTMLButtonElement>(removeControls)];
     const focusedIndex = buttons.findIndex((button) => button === document.activeElement && button.dataset.batchRemove === resourceId);
     if (busy || !selected.delete(resourceId)) return;
     controller.setStatus("");
     renderTray();
     if (focusedIndex >= 0) {
-      const remaining = [...list!.querySelectorAll<HTMLButtonElement>(":scope > :not([data-motion-ghost]) [data-batch-remove]")];
-      (remaining[Math.min(focusedIndex, remaining.length - 1)] ?? options.grid.querySelector<HTMLButtonElement>("[data-select-resource]") ?? options.root.querySelector<HTMLInputElement>('input[type="search"]'))?.focus({ preventScroll: true });
+      const remaining = [...list!.querySelectorAll<HTMLButtonElement>(removeControls)];
+      const next = remaining[Math.min(focusedIndex, remaining.length - 1)];
+      if (next) next.focus();
+      else restoreGridFocus(resourceId);
     }
     options.onSelectionChange?.([...selected]);
   }
@@ -192,12 +195,37 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   function clearSelection(): void {
     if (busy) return;
     const restoreFocus = tray!.contains(document.activeElement);
+    const lastSelected = [...selected].at(-1);
     selected.clear();
     controller.setStatus("");
-    closePanel(false);
     renderTray();
-    if (restoreFocus) (options.grid.querySelector<HTMLButtonElement>("[data-select-resource]") ?? options.root.querySelector<HTMLInputElement>('input[type="search"]'))?.focus({ preventScroll: true });
+    if (restoreFocus) restoreGridFocus(lastSelected);
     options.onSelectionChange?.([]);
+  }
+
+  function restoreGridFocus(resourceId?: string): void {
+    // Stop an in-flight smooth scroll before measuring where focus will land.
+    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    const top = Math.max(0, document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0);
+    const isRendered = (control: HTMLElement) => control.offsetWidth > 0 && !control.closest("[inert]")
+      && getComputedStyle(control).visibility === "visible";
+    const inViewport = (control: HTMLElement) => {
+      const rect = control.getBoundingClientRect();
+      return rect.top >= top && rect.bottom <= window.innerHeight;
+    };
+    const controls = [...options.grid.querySelectorAll<HTMLButtonElement>("[data-select-resource]:enabled")];
+    const preferred = controls.find((button) => button.dataset.selectResource === resourceId);
+    const local = [preferred, ...controls].find((button) => button && inViewport(button) && isRendered(button));
+    if (local) {
+      local.focus({ preventScroll: true });
+      return;
+    }
+    // Empty results should return to the controls that can change the current list.
+    const target = [...options.root.querySelectorAll<HTMLElement>('input[type="search"]:enabled, [role="tab"][aria-selected="true"]')]
+      .find(isRendered) ?? controls.find(isRendered) ?? options.root;
+    if (target === options.root && !target.hasAttribute("tabindex")) target.tabIndex = -1;
+    if (!inViewport(target)) target.scrollIntoView({ block: target === options.root ? "start" : "center", behavior: "instant" });
+    target.focus({ preventScroll: true });
   }
 
   function openPanel(trigger: HTMLButtonElement): void {
@@ -240,7 +268,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     renderThumbnails();
     if (panelOpen || selected.size === 0) renderSelectedList();
     syncCards();
-    if (selected.size === 0 && panelOpen) closePanel(true);
+    if (selected.size === 0 && panelOpen) closePanel(false);
   }
 
   function renderThumbnails(): void {

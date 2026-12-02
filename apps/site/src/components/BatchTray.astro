@@ -27,7 +27,7 @@ const { originalLabel = "原图" } = Astro.props;
       <button class="button button-secondary" type="button" data-batch-download data-download-line="ros"><span>备用下载<span class="batch-original-label">{originalLabel}</span></span></button>
     </div>
   </div>
-  <div class="batch-selected-panel" data-batch-selected-panel role="dialog" aria-modal="false" aria-labelledby="batch-selected-heading" hidden>
+  <div id="batch-selected-panel" class="batch-selected-panel" data-batch-selected-panel role="dialog" aria-modal="false" aria-labelledby="batch-selected-heading" hidden>
     <div class="batch-selected-heading">
       <strong id="batch-selected-heading">已选资源</strong>
       <button class="batch-selected-close" type="button" data-batch-close aria-label="关闭已选资源">×</button>
