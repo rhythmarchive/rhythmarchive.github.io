@@ -21,6 +21,11 @@ type CardSource = Pick<PublicResource, "resourceId" | "route" | "game" | "resour
   preview: PublicPreview;
 };
 
+export function cardContextParts(context: string): string[] {
+  const localizedPack = /^(.+?)(（[^（）]+）)$/u.exec(context);
+  return localizedPack ? localizedPack.slice(1) : [context];
+}
+
 function cardView(source: CardSource, hasUpscaled: boolean, labels: Array<string | null | undefined>, includeSubtitle = true): CardViewModel {
   return {
     resourceId: source.resourceId,

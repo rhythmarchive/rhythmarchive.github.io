@@ -1,5 +1,5 @@
 ---
-import type { CardViewModel } from "../lib/card-view-model";
+import { cardContextParts, type CardViewModel } from "../lib/card-view-model";
 import { cardRatioStyle } from "../lib/card-frame";
 import { urls } from "../lib/site-urls";
 import { resourceImageAlt } from "../lib/format";
@@ -17,6 +17,7 @@ const { view, selectable = false, eager = false, browse = false, sizes = "(max-w
 const { primary, fallback, srcset } = view.preview;
 const ratioStyle = cardRatioStyle(primary?.width ? primary : fallback);
 const hasMetadata = view.context || view.labels.length > 0;
+const contextParts = view.context ? cardContextParts(view.context) : [];
 ---
 
 <article class="resource-card" data-browse-card={browse ? "" : undefined} data-resource-card data-resource-id={view.resourceId} data-game={view.game} data-resource-type={view.resourceType}>
@@ -48,11 +49,11 @@ const hasMetadata = view.context || view.labels.length > 0;
     </div>
     <div class="resource-card-body">
       <h3>{view.displayTitle}</h3>
-      {view.artist ? <p>{view.artist}</p> : null}
+      {view.artist ? <p class="resource-card-artist">{view.artist}</p> : null}
       {view.subtitle ? <p class="resource-card-subtitle">{view.subtitle}</p> : null}
       {(hasMetadata || PUBLIC_STATS_API_URL) && <div class="resource-card-footer">
         {hasMetadata && <div class="resource-card-metadata">
-          {view.context && <span class="resource-card-context">{view.context}</span>}
+          {view.context && <span class="resource-card-context">{contextParts.length === 1 ? view.context : contextParts.map((part) => <span>{part}</span>)}</span>}
           {view.labels.length > 0 && <div class="resource-card-labels">
             {view.labels.map((label) => <span class="resource-card-variant">{label}</span>)}
           </div>}

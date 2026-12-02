@@ -562,9 +562,12 @@ img[data-image-state="loading"], img[data-image-state="error"],
 .resource-card-body { display: flex; flex-direction: column; min-width: 0; padding: 9px 12px 10px; }
 .resource-card-body h3 { display: -webkit-box; margin: 0; overflow: hidden; overflow-wrap: anywhere; color: var(--text); font-size: var(--type-control); font-weight: var(--weight-title); line-height: 1.5; text-overflow: ellipsis; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .resource-card-body p { margin: 4px 0 0; overflow: hidden; color: var(--text-muted); font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }
+.resource-card-artist { font-weight: var(--weight-control); }
 .resource-card-body .resource-card-subtitle { display: -webkit-box; white-space: normal; text-overflow: clip; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.resource-card-footer { display: flex; flex-wrap: wrap; align-items: end; gap: 3px 6px; margin-block-start: auto; padding-block-start: 4px; color: var(--text-muted); font-size: var(--type-caption); line-height: 1.4; }
+.resource-card-footer { display: flex; flex-wrap: wrap; align-items: end; gap: 3px 6px; margin-block-start: auto; padding-block-start: 4px; color: var(--text-soft); font-size: var(--type-caption); line-height: 1.4; }
 .resource-card-metadata { display: grid; flex: 1 1 4.5rem; min-inline-size: 0; gap: 3px; overflow-wrap: anywhere; }
+.resource-card-context, .resource-card-variant { text-wrap: pretty; }
+.resource-card-context > span { display: inline-block; max-inline-size: 100%; vertical-align: top; }
 .resource-card-labels { display: flex; flex-wrap: wrap; gap: 3px 4px; }
 .resource-card-variant { padding: 1px 5px; border-radius: var(--radius-sm); background: var(--surface-muted); }
 /* Reserve the same inline space and line height before the count arrives. */

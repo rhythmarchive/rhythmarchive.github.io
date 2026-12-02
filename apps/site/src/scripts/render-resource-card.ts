@@ -1,6 +1,6 @@
 import { observeImage } from "./viewport-images";
 import { animateCards, captureCards } from "./motion";
-import type { CardViewModel } from "../lib/card-view-model";
+import { cardContextParts, type CardViewModel } from "../lib/card-view-model";
 import { imageRatio } from "../lib/card-frame";
 import { appendResourceViews } from "../lib/stats-client";
 import { sitePath } from "../lib/url";
@@ -78,6 +78,7 @@ export function renderResourceCard(view: CardViewModel, options: CardRenderOptio
   body.append(title);
   if (view.artist) {
     const artist = document.createElement("p");
+    artist.className = "resource-card-artist";
     artist.textContent = view.artist;
     body.append(artist);
   }
@@ -97,7 +98,13 @@ export function renderResourceCard(view: CardViewModel, options: CardRenderOptio
       if (view.context) {
         const context = document.createElement("span");
         context.className = "resource-card-context";
-        context.textContent = view.context;
+        const parts = cardContextParts(view.context);
+        if (parts.length === 1) context.textContent = view.context;
+        else for (const part of parts) {
+          const segment = document.createElement("span");
+          segment.textContent = part;
+          context.append(segment);
+        }
         metadata.append(context);
       }
       if (view.labels.length) {
