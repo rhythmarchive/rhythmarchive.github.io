@@ -676,7 +676,19 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (flow.childElementCount > 0) section.append(flow);
     if (hasInlineVisual) {
       const related = renderResources(flowResourceIds, true);
-      if (related) section.append(related);
+      if (related) {
+        const jump = document.createElement("button");
+        jump.className = "button button-secondary story-dialog-resource-jump";
+        jump.type = "button";
+        jump.textContent = "跳到相关资源";
+        related.setAttribute("aria-label", "相关资源");
+        jump.addEventListener("click", () => {
+          related.scrollIntoView({ behavior: "instant", block: "start" });
+          related.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
+        });
+        section.prepend(jump);
+        section.append(related);
+      }
     }
     return section;
   }

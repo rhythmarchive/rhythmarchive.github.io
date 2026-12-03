@@ -10,6 +10,8 @@
 
 .video-workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
 .media-main{min-width:0}
+.media-directory-link { display: none; }
+.media-screen, .media-playlist { scroll-margin-top: 76px; }
 .media-screen{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-md);background:#080e17}
 .media-screen video{width:100%;height:100%;object-fit:contain}
 .media-cover,.media-cover>img,.media-cover-shade{position:absolute;inset:0;width:100%;height:100%}
@@ -65,6 +67,23 @@
 .cg-download-row input{accent-color:var(--accent)}
 .cg-download-row a{margin-left:auto;font-size:.76rem}
 
+.detail-lightbox-content .cg-workspace {
+  width: min(94vw, max(520px, calc(62dvh * 16 / 9)), 980px);
+  max-height: 82dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  pointer-events: auto;
+}
+.detail-lightbox-content .cg-workspace .cg-stage { width: min(100%, calc(62dvh * 16 / 9)); }
+.detail-lightbox-content .cg-workspace .cg-controls { margin-top: 10px; }
+.detail-lightbox-content .cg-workspace [data-lightbox-open] { display: none; }
+.detail-lightbox-content .cg-workspace .cg-frame-buttons { padding-bottom: 8px; }
+.detail-lightbox-content .cg-workspace .cg-download-row label { min-height: var(--control-compact); }
+.detail-lightbox-content .cg-workspace .cg-download-row:not(:has(label:not([hidden]))) { display: none; }
+
 @media(max-width:1050px){.video-workspace{grid-template-columns:minmax(0,1fr) 260px;gap:20px}
 .media-playlist{padding-left:15px}
 .media-playlist-item{grid-template-columns:65px minmax(0,1fr);gap:9px}
@@ -74,6 +93,7 @@
 .media-heading{padding:21px 0}
 .media-heading h1 span{display:block;margin:8px 0 0;font-size:.62em}
 .video-workspace{grid-template-columns:minmax(0,1fr)}
+.media-directory-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-block: -8px 8px; }
 .media-playlist{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
 .media-playlist-items{grid-template-columns:repeat(2,minmax(0,1fr))}
 .media-playlist-item{grid-template-columns:70px minmax(0,1fr)}

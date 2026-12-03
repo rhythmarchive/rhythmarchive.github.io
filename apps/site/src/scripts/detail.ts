@@ -33,7 +33,8 @@ onPageLoad(() => {
     const lightboxImage = root.querySelector<HTMLImageElement>("[data-lightbox-image]");
     const lightboxCloseButton = root.querySelector<HTMLButtonElement>(".detail-lightbox-close");
     const compositionStage = root.querySelector<HTMLElement>("[data-cg-stage]");
-    const compositionParent = compositionStage?.parentElement;
+    const compositionWorkspace = root.querySelector<HTMLElement>("[data-cg-workspace]");
+    const compositionParent = compositionWorkspace?.parentElement;
     let lastLightboxTrigger: HTMLButtonElement | null = null;
 
     const closeLightbox = (): void => {
@@ -43,7 +44,7 @@ onPageLoad(() => {
       void setSurfaceVisible(lightbox, false, "fade").then((closed) => {
         if (!closed || !lightbox.hidden || signal.aborted) return;
         lightboxImage?.removeAttribute("src");
-        if (compositionStage && compositionParent) compositionParent.prepend(compositionStage);
+        if (compositionWorkspace && compositionParent) compositionParent.prepend(compositionWorkspace);
         document.body.classList.remove("detail-lightbox-open");
         trigger?.focus({ preventScroll: true });
         lastLightboxTrigger = null;
@@ -64,9 +65,9 @@ onPageLoad(() => {
           (failed.pathname.startsWith("/objects/") && failed.pathname === fullSize.pathname)) return;
       }
       lastLightboxTrigger = trigger;
-      if (compositionStage && trigger.hasAttribute("data-lightbox-composition")) {
+      if (compositionWorkspace && trigger.hasAttribute("data-lightbox-composition")) {
         lightboxImage.hidden = true;
-        lightboxImage.parentElement?.prepend(compositionStage);
+        lightboxCloseButton?.after(compositionWorkspace);
       } else {
         lightboxImage.hidden = false;
         lightboxImage.src = url;
@@ -259,7 +260,7 @@ onPageLoad(() => {
       // Native modals and an exiting viewer retain ownership of keyboard input.
       if (document.querySelector('dialog[open], .site-nav[data-mobile-open="true"], .nav-game-library[open]') || lightbox && !lightbox.hidden && lightbox.inert) return;
       const viewer = Boolean(lightbox && !lightbox.hidden && !lightbox.inert);
-      const editing = event.target instanceof Element && event.target.closest('input, textarea, select, [role="tab"], [contenteditable]:not([contenteditable="false"])');
+      const editing = event.target instanceof Element && event.target.closest('input, textarea, select, [role="tab"], [data-cg-frames], [contenteditable]:not([contenteditable="false"])');
       if (!editing && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
         event.preventDefault();
         stepDetail(event.key === "ArrowLeft" ? "previous" : "next", viewer);
@@ -271,7 +272,7 @@ onPageLoad(() => {
         return;
       }
       if (event.key !== "Tab") return;
-      const focusable = Array.from(lightbox.querySelectorAll<HTMLButtonElement>("button:not([disabled])")).filter((button) => !button.closest("[hidden]"));
+      const focusable = Array.from(lightbox.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled])")).filter((control) => !control.closest("[hidden]") && control.getClientRects().length > 0);
       if (focusable.length === 0) {
         event.preventDefault();
         return;

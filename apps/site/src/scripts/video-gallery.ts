@@ -22,6 +22,7 @@ function initialize(root: HTMLElement) {
   const source = el<HTMLSelectElement>("[data-source]");
   const autoOption = source.options[0]!;
   const download = el<HTMLButtonElement>("[data-download]");
+  const screen = el("[data-media-screen]");
   const cover = el("[data-cover]");
   const spoiler = el("[data-spoiler]");
   const playButton = el<HTMLButtonElement>("[data-play]");
@@ -197,7 +198,28 @@ function initialize(root: HTMLElement) {
     renderSelection();
     if (hadFocus) playButton.focus({ preventScroll: true });
   });
-  root.querySelectorAll<HTMLButtonElement>("[data-item]").forEach(button => button.addEventListener("click", () => { const next = Number(button.dataset.item); if (next === itemIndex) return; itemIndex = next; clipIndex = 0; renderSelection(); }));
+  const playlist = root.querySelector<HTMLElement>("#media-playlist");
+  root.querySelector<HTMLAnchorElement>(".media-directory-link")?.addEventListener("click", (event) => {
+    if (!playlist || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    playlist.focus({ preventScroll: true });
+    playlist.scrollIntoView({ block: "start", behavior: "instant" });
+  });
+  const stacked = matchMedia("(max-width: 780px)");
+  root.querySelectorAll<HTMLButtonElement>("[data-item]").forEach(button => button.addEventListener("click", () => {
+    const next = Number(button.dataset.item);
+    if (next !== itemIndex) {
+      itemIndex = next;
+      clipIndex = 0;
+      renderSelection();
+    }
+    const action = !error.hidden ? retry : !player.hidden ? player : !spoiler.hidden ? reveal : playButton;
+    const headerBottom = Math.max(0, document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0);
+    if (stacked.matches || screen.getBoundingClientRect().top < headerBottom || action.getBoundingClientRect().bottom > window.innerHeight) {
+      action.focus({ preventScroll: true });
+      screen.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }));
   clips.addEventListener("change", () => { const next = Number(clips.value); if (next === clipIndex) return; clipIndex = next; renderSelection(); });
   player.addEventListener("playing", () => { status.textContent = `正在播放。`; });
   player.addEventListener("ended", () => { status.textContent = "播放结束。"; });

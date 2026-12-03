@@ -111,9 +111,9 @@
 .story-detail-backdrop { position: absolute; inset: 0; background: rgba(3,5,14,.68); }
 .story-detail-dialog .story-detail-sheet { position: relative; z-index: 1; width: min(92vw,1120px); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0; border: 1px solid rgba(218,227,255,.24); border-radius: 24px; background: linear-gradient(155deg,rgba(15,20,44,.99),rgba(5,8,20,.99)); box-shadow: 0 24px 80px rgba(0,0,0,.58); scrollbar-gutter: stable; }
 .story-detail-dialog .story-detail-content { max-width: none; margin: 0; padding: clamp(1.25rem,4vw,3rem); }
-.story-detail-close { position: absolute; top: .85rem; right: .9rem; z-index: 3; width: 2.15rem; height: 2.15rem; border: 1px solid rgba(218,227,255,.24); border-radius: 50%; background: rgba(255,255,255,.07); color: var(--atlas-white); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.story-detail-close { position: sticky; top: .5rem; z-index: 3; display: block; width: 44px; height: 44px; margin: .5rem .5rem -2rem auto; border: 1px solid rgba(218,227,255,.24); border-radius: 50%; background: #172441; color: var(--atlas-white); font-size: 1.3rem; line-height: 1; cursor: pointer; }
 .story-detail-close:hover,.story-detail-close:focus-visible { border-color: var(--atlas-cyan); color: var(--atlas-cyan); outline: none; }
-.story-detail-content h3 { margin: .35rem 0 0; font-family: var(--display-font); font-size: clamp(1.65rem,4vw,2.6rem); font-weight: 500; }
+.story-detail-content h3 { margin: .35rem 0 0; padding-inline-end: 2.5rem; font-family: var(--display-font); font-size: clamp(1.65rem,4vw,2.6rem); font-weight: 500; }
 .story-detail-eyebrow { color: var(--atlas-cyan); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
 .story-detail-path { margin: .45rem 0 1.15rem; color: var(--atlas-soft); font-size: .76rem; }
 .story-detail-meta { display: grid; gap: .45rem; margin: 0 0 1.35rem; }
@@ -129,13 +129,14 @@
 .story-locale-switch button { padding: .3rem .55rem; border: 1px solid rgba(218,227,255,.18); border-radius: 4px 9px 4px 9px; background: transparent; color: var(--atlas-soft); font-size: .68rem; cursor: pointer; }
 .story-locale-switch button.is-active,.story-locale-switch button:hover,.story-locale-switch button:focus-visible { border-color: var(--atlas-cyan); color: var(--atlas-cyan); outline: none; }
 .story-dialog-story-flow { margin-top: .4rem; }
-.story-dialog-text-segment { margin: 0 0 1.25rem; }
+.story-dialog-text-segment { max-width: 72ch; margin: 0 0 1.25rem; }
 .story-dialog-text-segment p { margin: 0 0 .95rem; color: rgba(242,245,255,.92); font-size: clamp(.92rem,1.25vw,1.08rem); line-height: 2; white-space: pre-wrap; }
 .story-dialog-inline-visual { margin: 1.4rem 0 1.7rem; padding: .45rem; border: 1px solid rgba(182,248,255,.24); background: rgba(0,0,0,.22); }
 .story-dialog-inline-visual img { display: block; width: 100%; max-height: 36rem; object-fit: contain; }
 .story-dialog-inline-visual figcaption { padding: .45rem .2rem .1rem; color: var(--atlas-soft); font-size: .64rem; text-align: center; }
 .story-dialog-empty,.story-detail-error { color: var(--atlas-soft); font-size: .8rem; }
-.story-dialog-resources { margin: 1.35rem 0 1.2rem; }
+.story-dialog-resource-jump { margin-block: .5rem; }
+.story-dialog-resources { margin: 1.35rem 0 1.2rem; scroll-margin-top: 60px; }
 .story-dialog-resource-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(13rem,1fr)); gap: .65rem; }
 .story-dialog-resource-strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(7rem,1fr)); gap: .45rem; }
 .story-dialog-resource-card { min-width: 0; padding: .35rem; border: 1px solid rgba(218,227,255,.14); border-radius: 9px 3px 9px 3px; background: rgba(255,255,255,.035); }
@@ -166,8 +167,8 @@ button.story-dialog-download { padding: 0; border: 0; background: transparent; }
   .story-atlas-section-title { min-width: 10rem; }
   .story-map-viewport { height: 65vh; min-height: 430px; }
   .story-atlas-part-tab img { display: none; }
-  .story-detail-dialog { place-items: stretch; padding: .5rem; }
-  .story-detail-dialog .story-detail-sheet { width: 100%; max-height: calc(100dvh - 1rem); border-radius: 20px; }
+  .story-detail-dialog { place-items: end center; padding: 0; }
+  .story-detail-dialog .story-detail-sheet { width: 100%; max-height: 90dvh; border-radius: 16px 16px 0 0; }
   .story-detail-dialog .story-detail-content { padding: 1.15rem .9rem 2rem; }
   .story-detail-meta-row { grid-template-columns: 5rem minmax(0,1fr); gap: .55rem; }
   .story-dialog-story-toolbar { align-items: flex-start; flex-direction: column; gap: .25rem; }
