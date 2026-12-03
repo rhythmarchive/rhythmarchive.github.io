@@ -90,7 +90,9 @@ Chart constant and BPM filters keep the two numeric fields and the dual slider a
 
     Header -> hero (APK entry, title, lead, visit stats, search | note stage) -> 收录游戏 -> Arcaea APK -> 最近更新 -> 热榜 -> Footer
 
-The hero keeps “音游图片下载站”, a one-line description and the shared SearchBox. The visit/download stats strip reads number-then-unit with thin separators and is filled by `renderSiteStats` from the existing site-visit response; static game/resource totals are omitted. Recent updates are a three-column grid (two at ≤1080px, swipe carousel on phones). On phones the game cards are two compact columns.
+The hero keeps “音游图片下载站”, a one-line description and the shared SearchBox. The visit/download stats strip reads number-then-unit with thin separators and is filled by `renderSiteStats` from the existing site-visit response. Recent updates show three batches in a grid with swipe on phones. On phones the game cards are two compact columns.
+
+Home and the update timeline share a card renderer. The batch link identifies the game and collection version when one is known. The date and per-category counts distinguish batches that share a version. Each preview links to its resource. Home shows up to two previews and the timeline shows up to four, with the fourth hidden on narrow screens. Mixed batches sample one preview per category before repeating a category. Filtered cards show the matching category count alongside the full batch total. Single previews retain a bounded frame beside the batch summary.
 
 Arcaea APK is discoverable from the first screen: the hero's small `.home-apk-entry` link (in the kicker position, quieter than search) jumps to `#arcaea-apk`, which follows the game list. The card reads the existing public manifest through the existing parser once; the same response fills the hero entry's version. Failure falls back to the official entry. A 2 GB file is never offered from the hero directly — the card shows size and date next to the download.
 
@@ -111,7 +113,7 @@ Async visit counts reserve their number slots from first paint when Stats is con
 
 Site totals: one `site_visit` request per page load (existing), rendered into the hero strip. Ranking (`ResourceRanking.astro` on home with 6 rows, `/ranking/` with 30): one `/v1/resources/ranking` request per period (the stats client caches it for the session), then only the card shards those IDs need from `data/ranking/<xx>.json` (128 shards by the UUID's random tail, `rankingShardKey`; ~4 KB gzip each). The ranking never loads `search-cards.json`.
 
-Rows are server-rendered as placeholders (all six on home, so the section does not jump) and replaced through `reconcileList`: rows that stay keep their node and thumbnail and glide to the new rank, new rows enter, dropped rows leave. A heat bar scales to the leader's views (`--share`, transform only). Top three get tinted rank badges; `/ranking/` shows them as a podium with the sharper existing preview via `srcset`. The status line names the period from the response dates (“10月10日至10月16日的浏览量”). Failure keeps the last rows with “刷新失败，下面仍是上次的热榜，可以重试。” and an inline 重试; with nothing to show it says so and offers 重试. When stats are not configured the home section hides.
+Rows are server-rendered as placeholders and replaced through `reconcileList`. Rows that stay keep their node and thumbnail as they move to the new rank. The homepage uses compact cards with heat bars scaled to the leader's views. `/ranking/` aligns counts in a continuous list, with the top three distinguished by tinted badges. Both use the existing small previews and defer their requests until visible. The status and retry control are above the results. When a switch fails, the last rows retain their actual period label and the selected period is available to retry. When stats are not configured the home section hides.
 
 ## Shared game index and navigation
 

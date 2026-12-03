@@ -611,12 +611,13 @@ test("public update surfaces filter internal content versions consistently", () 
   const card = fs.readFileSync(path.join(siteRoot, "src", "components", "UpdateCard.astro"), "utf8");
   const detail = fs.readFileSync(path.join(siteRoot, "src", "pages", "updates", "[id]", "index.astro"), "utf8");
   const client = fs.readFileSync(path.join(siteRoot, "src", "scripts", "updates-page.ts"), "utf8");
-  assert.match(card, /publicContentVersion\(update\.contentVersion\)/u);
+  const renderer = fs.readFileSync(path.join(siteRoot, "src", "lib", "render-update-card.ts"), "utf8");
+  assert.match(card, /renderUpdateCard\(update,/u);
+  assert.match(client, /renderUpdateCard\(update,/u);
+  assert.match(renderer, /publicContentVersion\(update\.contentVersion\)/u);
   assert.match(detail, /publicContentVersion\(update\.contentVersion\)/u);
-  assert.match(client, /publicContentVersion\(update\.contentVersion\)/u);
-  assert.doesNotMatch(card, /update\.contentVersion \?/u);
+  assert.doesNotMatch(renderer, /update\.contentVersion \?/u);
   assert.doesNotMatch(detail, /update\.contentVersion \?/u);
-  assert.doesNotMatch(client, /update\.contentVersion \?/u);
 });
 
 test("homepage uses the search-first entry architecture and a stable social image", () => {

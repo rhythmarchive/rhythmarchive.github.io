@@ -1,55 +1,15 @@
 ---
-import type { PublicUpdate, PublicUpdateItem } from "../lib/types";
-
-import { formatCount, resourceImageAlt } from "../lib/format";
-import { publicContentVersion } from "../lib/game-index";
+import { renderUpdateCard } from "../lib/render-update-card";
 import { urls } from "../lib/site-urls";
+import type { PublicUpdate } from "../lib/types";
+import "../styles/update-cards.css";
 
 interface Props {
   update: PublicUpdate;
   compact?: boolean;
-  items?: PublicUpdateItem[];
 }
 
-const { update, compact = false, items = update.items } = Astro.props;
-
-const previewItems = items.slice(0, compact ? 2 : 4);
-const summaryLabel = "更新 " + formatCount(update.summary.count) + " 项";
-const contentVersion = publicContentVersion(update.contentVersion);
-const dateLabel = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(update.publishedAt));
-const detailUrl = urls.sitePath("/updates/" + encodeURIComponent(update.id) + "/");
+const { update, compact = false } = Astro.props;
 ---
 
-<article class:list={["update-card", compact && "update-card-compact"]} data-update-card data-update-id={update.id} data-game={update.game}>
-  <div class="update-card-date">
-    <time datetime={update.publishedAt}>{dateLabel}</time>
-    <span>{update.displayName}</span>
-  </div>
-  <div class="update-card-body">
-    <div class="update-card-heading">
-      <div>
-        <h3><a href={detailUrl}>{update.displayName} 更新</a></h3>
-        <p class="update-card-meta">
-          {contentVersion ? "收录 " + contentVersion + " · " : ""}{summaryLabel}
-          {update.availableItemCount < update.totalItemCount ? " · 当前可见 " + formatCount(update.availableItemCount) + " 项" : ""}
-        </p>
-      </div>
-      {!compact && <a class="update-card-link" href={detailUrl}>查看本次更新</a>}
-    </div>
-    {previewItems.length > 0 && (
-      <div class="update-card-previews">
-        {previewItems.map((item) => (
-          <a class="update-preview" href={urls.sitePath(item.route)} title={item.displayTitle}>
-            {item.image ? (
-              <>
-              <img data-viewport-src={item.image.url} data-fallback-src={item.fallback?.url} alt={resourceImageAlt(item)} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" />
-              <noscript><img src={item.image.url} alt={resourceImageAlt(item)} width={item.image.width} height={item.image.height} loading="lazy" /></noscript>
-              </>
-            ) : <span class="update-preview-placeholder">图片暂不可用</span>}
-            <span class="update-preview-caption"><strong>{item.categoryLabel}</strong></span>
-          </a>
-        ))}
-      </div>
-    )}
-  </div>
-</article>
+<Fragment set:html={renderUpdateCard(update, urls.sitePath, { compact })} />

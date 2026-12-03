@@ -1,5 +1,6 @@
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { reconcileList } from "./motion";
+import { observeImages } from "./viewport-images";
 import { GAME_CONFIG } from "../lib/game-config";
 import { resourceImageAlt } from "../lib/format";
 import { sitePath } from "../lib/url";
@@ -57,7 +58,10 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
   updatePeriodButtons();
   if (!client.enabled) {
     if (compact) root.hidden = true;
-    else showMessage("热榜暂时不可用，请稍后再试。");
+    else {
+      for (const button of periodButtons) button.disabled = true;
+      showMessage("热榜暂时不可用。");
+    }
     return;
   }
   await run();
@@ -66,7 +70,7 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
     const token = ++runToken;
     root.hidden = false;
     list!.setAttribute("aria-busy", "true");
-    status!.textContent = displayedRange ? `正在获取热榜… 当前显示：${displayedRange}` : "正在获取热榜…";
+    status!.textContent = displayedRange ? `正在获取热榜，暂显示${displayedRange}。` : "正在获取热榜…";
     if (retry) retry.hidden = true;
     updatePeriodButtons();
     try {
@@ -77,6 +81,7 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
       const mapped = mapResourceRankingEntries(cards, ranking.entries);
       const top = mapped[0]?.views ?? 0;
       reconcileList(list!, mapped.map((row, index) => syncRow(row, index + 1, top)), (node) => node.dataset.rankingResourceId ?? "placeholder:" + node.dataset.rank);
+      observeImages(list!);
       list!.removeAttribute("aria-busy");
       displayedRange = mapped.length > 0 ? describeRange(ranking) : "";
       status!.textContent = displayedRange || (period === "7d" ? "近 7 天还没有浏览记录。" : "还没有浏览记录。");
@@ -86,7 +91,7 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
       const hasRows = rows.size > 0 && list!.querySelector("[data-ranking-resource-id]");
       if (!hasRows) list!.replaceChildren();
       list!.removeAttribute("aria-busy");
-      status!.textContent = hasRows ? `刷新失败。当前显示：${displayedRange}` : "热榜暂时不可用，请重试。";
+      status!.textContent = hasRows ? `刷新失败，仍显示${displayedRange}。` : "热榜暂时不可用，请重试。";
       if (retry) retry.hidden = false;
     }
   }
@@ -100,7 +105,7 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
   // One row node per resource for this list, so a period switch moves the rows
   // that stay (and keeps their loaded thumbnails) instead of rebuilding them.
   function syncRow(row: ResourceRankingRow, rank: number, top: number): HTMLAnchorElement {
-    const link = rows.get(row.resourceId) ?? createRankingRow(row, rank, compact);
+    const link = rows.get(row.resourceId) ?? createRankingRow(row, compact);
     rows.set(row.resourceId, link);
     link.dataset.rank = String(rank);
     link.style.setProperty("--share", String(top > 0 ? Math.max(.04, row.views / top) : 0));
@@ -109,7 +114,9 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
     const downloads = link.querySelector<HTMLElement>("[data-ranking-downloads]")!;
     downloads.textContent = row.downloads > 0 ? "下载 " + formatStatsCount(row.downloads) : "";
     downloads.hidden = row.downloads <= 0;
-    link.setAttribute("aria-label", `第 ${rank} 名 ${row.displayTitle}，${formatStatsCount(row.views)} 次浏览`);
+    const context = link.querySelector<HTMLElement>(".ranking-context")!.textContent;
+    const downloadLabel = row.downloads > 0 ? `，下载 ${formatStatsCount(row.downloads)} 次` : "";
+    link.setAttribute("aria-label", `第 ${rank} 名 ${row.displayTitle}，${context}，${formatStatsCount(row.views)} 次浏览${downloadLabel}`);
     return link;
   }
 
@@ -159,7 +166,7 @@ function formatDay(value: string): string | undefined {
   return match ? `${Number(match[1])}月${Number(match[2])}日` : undefined;
 }
 
-function createRankingRow(row: ResourceRankingRow, rank: number, compact: boolean): HTMLAnchorElement {
+function createRankingRow(row: ResourceRankingRow, compact: boolean): HTMLAnchorElement {
   const link = document.createElement("a");
   link.className = "ranking-item";
   link.href = resolveSitePath(row.route);
@@ -173,17 +180,11 @@ function createRankingRow(row: ResourceRankingRow, rank: number, compact: boolea
   thumb.className = "ranking-thumb";
   if (row.image) {
     const image = document.createElement("img");
-    image.src = row.image.url;
-    // The full ranking shows its podium larger; let the browser pick the sharper
-    // existing preview there instead of stretching the small one.
-    if (!compact && rank <= 3 && row.fallback?.url && row.image.width && row.fallback.width) {
-      image.srcset = `${row.image.url} ${row.image.width}w, ${row.fallback.url} ${row.fallback.width}w`;
-      image.sizes = "(max-width: 760px) 92vw, 400px";
-    }
+    image.dataset.viewportSrc = row.image.url;
     image.alt = resourceImageAlt(row);
     if (row.image.width) image.width = row.image.width;
     if (row.image.height) image.height = row.image.height;
-    image.loading = rank <= 3 ? "eager" : "lazy";
+    image.loading = "lazy";
     image.decoding = "async";
     if (row.fallback?.url) {
       image.dataset.fallbackSrc = row.fallback.url;
@@ -191,13 +192,18 @@ function createRankingRow(row: ResourceRankingRow, rank: number, compact: boolea
       if (row.fallback.height) image.dataset.fallbackHeight = String(row.fallback.height);
     }
     thumb.append(image);
+    const unavailable = document.createElement("span");
+    unavailable.className = "ranking-thumb-unavailable";
+    unavailable.textContent = "暂无图片";
+    thumb.append(unavailable);
   } else {
     thumb.textContent = "暂无图片";
   }
 
-  const copy = document.createElement("span");
+  const copy = document.createElement("div");
   copy.className = "ranking-copy";
-  const title = document.createElement("h3");
+  const title = document.createElement(compact ? "h3" : "h2");
+  title.className = "ranking-title";
   title.textContent = row.displayTitle;
   copy.append(title);
   if (row.artist) {

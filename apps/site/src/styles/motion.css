@@ -6,7 +6,7 @@
    ========================================================================== */
 
 /* Typography: one display face for Latin titles, numbers and the wordmark. */
-.brand-wordmark, .resource-card-body h3, .ranking-copy h3, .game-card-heading h3, .update-card-heading h3,
+.brand-wordmark, .resource-card-body h3, .ranking-title, .game-card-heading h3, .update-card-title,
 .home-stats strong, .ranking-position, .update-card-date time, .apk-card-identity strong, .site-footer-brand strong, .settings-panel-heading strong { font-family: var(--display-font); }
 .resource-card-body h3 { letter-spacing: .005em; }
 .archive-kicker, .section-kicker { font-family: var(--display-font); letter-spacing: .16em; }
@@ -175,7 +175,7 @@ html[data-theme-transition]::view-transition-old(site-header) { display: block; 
 .search-box:focus-within .search-box-icon { stroke: var(--accent); transform: scale(1.08); }
 .gallery-search input, .browse-search input, .popover-search { transition: border-color var(--transition-ui), background-color var(--transition-ui); }
 :is(.gallery-search, .browse-search) input:focus { background: var(--surface); }
-.text-link, .section-link, .back-link, .update-card-link { transition: color var(--transition-ui); }
+.text-link, .section-link, .back-link { transition: color var(--transition-ui); }
 .update-card { transition: border-color var(--transition-ui), box-shadow var(--transition-ui); }
 .update-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: var(--shadow-hover); }
 .update-preview { isolation: isolate; }

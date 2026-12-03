@@ -24,9 +24,9 @@ const placeholders = Math.min(limit, compact ? 6 : 10);
 >
   {compact ? (
     <div class="section-heading">
-      <div><span class="section-kicker">Discovery</span><h2 id={headingId}>热门资源</h2></div>
+      <h2 id={headingId}>热门资源</h2>
       <div class="resource-ranking-heading-actions">
-        <div class="ranking-period-switch" role="group" aria-label="热榜范围">
+        <div class="ranking-period-switch" role="group" aria-label="统计周期">
           <button type="button" data-ranking-period="7d" aria-pressed="true">近 7 天</button>
           <button type="button" data-ranking-period="all" aria-pressed="false">累计</button>
         </div>
@@ -35,11 +35,10 @@ const placeholders = Math.min(limit, compact ? 6 : 10);
     </div>
   ) : (
     <div class="ranking-page-head page-heading">
-      <span class="archive-kicker">Discovery</span>
       <h1 id={headingId}>资源热榜</h1>
-      <p class="ranking-page-lead">按详情页浏览量排序，点进去就能看原图和下载。</p>
+      <p class="ranking-page-lead">按资源详情页浏览量排序</p>
       <div class="ranking-page-controls">
-        <div class="ranking-period-switch" role="group" aria-label="热榜范围">
+        <div class="ranking-period-switch" role="group" aria-label="统计周期">
           <button type="button" data-ranking-period="7d" aria-pressed="true">近 7 天</button>
           <button type="button" data-ranking-period="all" aria-pressed="false">累计</button>
         </div>
@@ -48,6 +47,10 @@ const placeholders = Math.min(limit, compact ? 6 : 10);
     </div>
   )}
 
+  <div class="ranking-feedback">
+    <p class="ranking-status" data-ranking-status tabindex="-1" aria-live="polite">正在获取热榜…</p>
+    <button class="ranking-retry" type="button" data-ranking-retry hidden>重试</button>
+  </div>
   <div class="ranking-list" data-ranking-list aria-busy="true">
     {Array.from({ length: placeholders }, (_, index) => (
       <div class="ranking-item is-placeholder" data-rank={index + 1} aria-hidden="true">
@@ -55,10 +58,6 @@ const placeholders = Math.min(limit, compact ? 6 : 10);
         <span class="ranking-copy"><span></span><span></span></span>
       </div>
     ))}
-  </div>
-  <div class="ranking-footer">
-    <p class="ranking-status" data-ranking-status tabindex="-1" aria-live="polite">正在获取热榜…</p>
-    <button class="ranking-retry" type="button" data-ranking-retry hidden>重试</button>
   </div>
 </section>
 
