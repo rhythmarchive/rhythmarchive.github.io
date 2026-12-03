@@ -5,7 +5,6 @@ import path from "node:path";
 import test from "node:test";
 import { loadFormalCatalog, getSiteData } from "../src/lib/site-data.js";
 import { rankSearchEntries } from "../src/lib/search.js";
-import { buildSearchQuickLinks } from "../src/lib/search-quick-links.js";
 import type { PublicSearchEntry } from "../src/lib/types.js";
 
 test("Catalog cache reuses a validated snapshot and rejects edited invalid data", () => {
@@ -49,12 +48,10 @@ test("search understands game names, aliases and category scopes", () => {
   assert.equal(rankSearchEntries(entries, "", { game: "arcaea", category: "startup" }).length, 0);
 });
 
-test("site versions follow adopted sources and quick-link counts follow destinations", () => {
+test("site versions follow adopted sources", () => {
   const data = getSiteData();
   const manifest = JSON.parse(fs.readFileSync("catalog/browse/manifest.json", "utf8"));
   assert.equal(data.games.find((game) => game.slug === "arcaea")?.contentVersion, manifest.games.arcaea.sourceVersion);
-  const link = buildSearchQuickLinks(data).find((entry) => entry.href === "/arcaea/jacket/");
-  assert.equal(link?.count, data.games.find((game) => game.slug === "arcaea")?.categories.find((category) => category.slug === "jacket")?.count);
 });
 
 test("all game cards expose adopted game versions, including baseline-only games", () => {

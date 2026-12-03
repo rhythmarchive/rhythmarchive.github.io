@@ -1,3 +1,4 @@
+import { navigate } from "astro:transitions/client";
 import { sortResourcesByViews } from "../lib/resource-views-sort";
 import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
@@ -21,7 +22,9 @@ onPageLoad(() => {
 
 async function initializeSearch(root: HTMLElement): Promise<void> {
   const signal = pageSignal();
-  const input = root.previousElementSibling?.querySelector<HTMLInputElement>("input[name=q]") ?? document.querySelector<HTMLInputElement>(".search-page input[name=q]");
+  const page = root.closest<HTMLElement>(".discovery-page");
+  if (!page) return;
+  const input = page.querySelector<HTMLInputElement>("input[name=q]");
   const results = root.querySelector<HTMLElement>("[data-search-results]");
   const loading = root.querySelector<HTMLElement>("[data-search-loading]");
   const status = root.querySelector<HTMLElement>("[data-search-status]");
@@ -36,6 +39,35 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   const clearCategory = root.querySelector<HTMLButtonElement>("[data-search-clear-category]");
   const clearFilters = root.querySelector<HTMLButtonElement>("[data-search-clear-filters]");
   if (!input || !results || !status || !more || !game || !category || !sort) return;
+  const disclosures = [...page.querySelectorAll<HTMLDetailsElement>("[data-discovery-game]")];
+  const expandedGames = new Set<string>(Array.isArray(history.state?.discoveryOpenGames) ? history.state.discoveryOpenGames : []);
+  for (const disclosure of disclosures) {
+    disclosure.open = expandedGames.has(disclosure.dataset.discoveryGame ?? "") || location.hash === "#" + disclosure.id;
+    disclosure.addEventListener("toggle", () => {
+      const discoveryOpenGames = disclosures.filter((item) => item.open).map((item) => item.dataset.discoveryGame);
+      history.replaceState({ ...history.state, discoveryOpenGames }, "", window.location.href);
+    }, { signal });
+  }
+  let focusHref = typeof history.state?.discoveryKeyboardHref === "string" ? history.state.discoveryKeyboardHref : "";
+  for (const directory of page.querySelectorAll<HTMLElement>("[data-directory-mode]")) {
+    directory.addEventListener("click", (rawEvent) => {
+      const event = rawEvent as MouseEvent;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (link) history.replaceState({ ...history.state, discoveryKeyboardHref: event.detail === 0 ? link.getAttribute("href") : undefined }, "", window.location.href);
+    }, { capture: true, signal });
+  }
+  const scope = page.querySelector<HTMLDetailsElement>("[data-discovery-filters]");
+  const scopeTrigger = scope?.querySelector<HTMLElement>("[data-discovery-scope-trigger]");
+  const scopeCount = scope?.querySelector<HTMLElement>("[data-discovery-scope-count]");
+  const applyScope = scope?.querySelector<HTMLButtonElement>("[data-discovery-apply]");
+  const modes = [...page.querySelectorAll<HTMLAnchorElement>("[data-discovery-view]")];
+  const directories = [...page.querySelectorAll<HTMLElement>("[data-directory-mode]")];
+  const reset = root.querySelector<HTMLAnchorElement>("[data-discovery-reset]");
+  const valueForMode = new URLSearchParams(location.search).get("browse");
+  const incomingMode = valueForMode === "game" || valueForMode === "type" ? valueForMode : null;
+  const defaultDirectory = incomingMode === "type" || (incomingMode !== "game" && history.state?.discoveryMode === "type") ? "type" : "game";
+  let initialModeFocus = typeof history.state?.discoveryModeFocus === "string" ? history.state.discoveryModeFocus : "";
   const navigation = setupListNavigation(results, "search");
   const reconcile = createCardReconciler(results);
   let initialRun = true;
@@ -108,16 +140,21 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     void updateResourceStatsInDom(results);
   };
 
-  const syncQueryUrl = (value: string): void => {
+  const readQueryUrl = (value: string, keepBrowse: boolean): URL => {
     const url = new URL(window.location.href);
     url.searchParams.delete("ai");
+    if (!keepBrowse) {
+      url.searchParams.delete("browse");
+      url.hash = "";
+    }
     const query = value.trim();
+    if (!keepBrowse && !query && !game.value && !category.value && defaultDirectory === "type") url.searchParams.set("browse", "type");
     if (query) url.searchParams.set("q", query); else url.searchParams.delete("q");
     if (query && field && !field.disabled) url.searchParams.set("field", "artist"); else url.searchParams.delete("field");
     for (const [key, value] of [["game", game.value], ["category", category.value], ["sort", sort.value === "relevance" ? "" : sort.value]]) {
       if (value) url.searchParams.set(key!, value); else url.searchParams.delete(key!);
     }
-    window.history.replaceState({ ...history.state }, "", url);
+    return url;
   };
 
   const loadSearchIndex = async (): Promise<PublicSearchEntry[]> => {
@@ -163,7 +200,51 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
       : "没有符合筛选条件的资源。";
   };
 
-  const run = async (): Promise<void> => {
+  const updateView = (url: URL): boolean => {
+    const browse = url.searchParams.get("browse");
+    const hasCriteria = Boolean(url.searchParams.get("q") || game.value || category.value);
+    const directory = browse === "game" || browse === "type" ? browse : undefined;
+    const viewing = !directory && hasCriteria ? "results" : directory ?? defaultDirectory;
+    const showResults = viewing === "results";
+    const wasShowingResults = page.classList.contains("has-search-query");
+    page.classList.toggle("has-search-query", showResults);
+    for (const panel of directories) panel.hidden = panel.dataset.directoryMode !== viewing;
+    if (scope && (showResults || wasShowingResults)) scope.open = showResults;
+    if (scopeCount) {
+      const count = Number(Boolean(game.value)) + Number(Boolean(category.value));
+      scopeCount.hidden = count === 0;
+      scopeCount.textContent = count ? String(count) : "";
+    }
+    if (applyScope) applyScope.disabled = !hasCriteria;
+    if (filterNote && !showResults) filterNote.hidden = true;
+    for (const link of modes) {
+      const mode = link.dataset.discoveryView!;
+      const target = new URL(url);
+      target.hash = "";
+      target.searchParams.delete("list-return");
+      if (mode === "results") target.searchParams.delete("browse");
+      else target.searchParams.set("browse", mode);
+      link.href = target.href;
+      link.hidden = mode === "results" && !hasCriteria;
+      if (mode === viewing) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    if (reset) reset.href = url.pathname + "?browse=" + defaultDirectory;
+    const pendingFocusHref = focusHref;
+    const pendingModeFocus = initialModeFocus;
+    if (pendingFocusHref || pendingModeFocus) {
+      focusHref = "";
+      initialModeFocus = "";
+      const visibleDirectory = directories.find((panel) => !panel.hidden);
+      const links = visibleDirectory ? [...visibleDirectory.querySelectorAll<HTMLAnchorElement>("a[href]")] : [];
+      const target = links.find((link) => link.getAttribute("href") === pendingFocusHref)
+        ?? modes.find((link) => link.dataset.discoveryView === pendingModeFocus);
+      target?.focus({ preventScroll: true });
+    }
+    return showResults;
+  };
+
+  const run = async (keepBrowse = false): Promise<void> => {
     if (signal.aborted) return;
     window.clearTimeout(timer);
     timer = undefined;
@@ -178,12 +259,10 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     const invalidCategory = syncCategories();
     if (loading) loading.hidden = true;
     results.removeAttribute("aria-busy");
-    syncQueryUrl(rawQuery);
-    const page = root.closest(".search-page");
-    const head = root.previousElementSibling;
-    if (!query && !game.value && !category.value) {
-      page?.classList.remove("has-search-query");
-      head?.classList.remove("is-results");
+    const url = readQueryUrl(rawQuery, keepBrowse);
+    window.history.replaceState({ ...history.state, discoveryMode: defaultDirectory }, "", url);
+    const showResults = updateView(url);
+    if (!showResults) {
       results.replaceChildren();
       if (empty) empty.hidden = true;
       status.textContent = "输入关键词或选择游戏、分类";
@@ -191,8 +270,6 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
       return;
     }
 
-    page?.classList.add("has-search-query");
-    head?.classList.add("is-results");
     // Retain previous results while searching; only the first query needs placeholders.
     results.setAttribute("aria-busy", "true");
     if (loading) loading.hidden = results.childElementCount > 0;
@@ -255,14 +332,70 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   input.addEventListener("compositionend", () => { composing = false; schedule(); });
   input.addEventListener("input", schedule);
   input.closest("form")?.addEventListener("submit", (event) => { event.preventDefault(); if (!composing) void run(); });
-  game.addEventListener("change", () => void run());
-  category.addEventListener("change", () => void run());
+  const updateScope = (event: Event): void => {
+    if (page.classList.contains("has-search-query")) {
+      void run();
+      return;
+    }
+
+    // A directory scope is a preset. Keep it shareable without loading the search index.
+    if (syncCategories() && event.currentTarget === game) {
+      category.value = "";
+      syncCategories();
+    }
+    const url = readQueryUrl(input.value, true);
+    url.searchParams.set("browse", defaultDirectory);
+    history.replaceState({ ...history.state, discoveryMode: defaultDirectory }, "", url);
+    updateView(url);
+  };
+  game.addEventListener("change", updateScope, { signal });
+  category.addEventListener("change", updateScope, { signal });
   sort.addEventListener("change", () => void run());
   clearCategory?.addEventListener("click", () => { category.value = ""; void run(); });
   clearFilters?.addEventListener("click", () => { game.value = category.value = ""; sort.value = "relevance"; void run(); });
   more.addEventListener("click", () => { visibleCount += 48; render(); });
   retry?.addEventListener("click", () => void run());
-  void run();
+  const navigateToView = (view: string, control: HTMLElement, keyboard: boolean): void => {
+    const target = readQueryUrl(input.value, true);
+    target.hash = "";
+    if (view === "results") target.searchParams.delete("browse");
+    else target.searchParams.set("browse", view);
+    ++runToken;
+    window.clearTimeout(timer);
+    timer = undefined;
+    void navigate(target.href, {
+      sourceElement: control,
+      state: {
+        discoveryMode: defaultDirectory,
+        discoveryOpenGames: history.state?.discoveryOpenGames,
+        resourceListPosition: history.state?.resourceListPosition,
+        ...(keyboard ? { discoveryModeFocus: view } : {}),
+      },
+    });
+  };
+
+  for (const link of modes) {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const view = link.dataset.discoveryView;
+      if (!view || link.hasAttribute("aria-current")) return;
+      navigateToView(view, link, event.detail === 0);
+    }, { signal });
+  }
+  applyScope?.addEventListener("click", (event) => navigateToView("results", applyScope, event.detail === 0), { signal });
+  scope?.addEventListener("focusout", (event) => {
+    if (scope.open && !page.classList.contains("has-search-query") && event.relatedTarget instanceof Node && !scope.contains(event.relatedTarget)) scope.open = false;
+  }, { signal });
+  document.addEventListener("pointerdown", (event) => {
+    if (scope?.open && !page.classList.contains("has-search-query") && event.target instanceof Node && !scope.contains(event.target)) scope.open = false;
+  }, { signal });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !scope?.open || page.classList.contains("has-search-query") || !scope.contains(document.activeElement)) return;
+    scope.open = false;
+    scopeTrigger?.focus();
+  }, { signal });
+  void run(true);
 }
 
 function resultCardView(card: PublicSearchCard): CardViewModel {

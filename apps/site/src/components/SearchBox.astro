@@ -6,9 +6,10 @@ interface Props {
   compact?: boolean;
   initialQuery?: string;
   label?: string;
+  placeholder?: string;
 }
 
-const { compact = false, initialQuery = "", label = "搜索资源" } = Astro.props;
+const { compact = false, initialQuery = "", label = "搜索资源", placeholder = "曲名、曲师或资源名称" } = Astro.props;
 const inputId = `search-${compact ? "compact" : "main"}`;
 const suggestionsId = `${inputId}-suggestions`;
 
@@ -18,7 +19,7 @@ const suggestionsId = `${inputId}-suggestions`;
 <form class:list={["search-box", { "is-compact": compact }]} action={urls.sitePath("/search/")} method="get" role="search" data-search-entry>
   <label class="sr-only" for={inputId}>{label}</label>
   <svg class="search-box-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
-  <input id={inputId} name="q" type="search" value={initialQuery} placeholder="曲名、曲师或资源名称" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls={suggestionsId} aria-expanded="false" />
+  <input id={inputId} name="q" type="search" value={initialQuery} placeholder={placeholder} autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls={suggestionsId} aria-expanded="false" />
   <input type="hidden" name="field" value="artist" data-search-field disabled />
   <button type="submit">搜索</button>
 </form>

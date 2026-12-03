@@ -1,4 +1,4 @@
-import { onPageLoad } from "./page-lifecycle";
+import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { compareNaturalText } from "../lib/search";
 import { animateCards, captureCards } from "./motion";
 
@@ -11,6 +11,30 @@ onPageLoad(() => {
     const cards = [...grid.querySelectorAll<HTMLElement>("[data-game-card]")];
     const requestedSort = new URL(window.location.href).searchParams.get("sort");
     applySort(requestedSort === "name" ? "name" : "updated");
+
+    grid.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a") : null;
+      if (!link) return;
+      const panel = link.closest<HTMLElement>("[data-game-category-popover]");
+      history.replaceState({ ...history.state, gameCategoryReturn: {
+        id: panel?.id, href: link.getAttribute("href"), keyboard: event.detail === 0,
+      } }, "");
+    }, { signal: pageSignal() });
+
+    const context = history.state?.gameCategoryReturn;
+    if (typeof context?.href === "string") {
+      const panel = typeof context.id === "string" ? document.getElementById(context.id) : null;
+      const button = [...grid.querySelectorAll<HTMLButtonElement>("button[popovertarget]")].find((item) => item.getAttribute("popovertarget") === context.id);
+      if (panel && button && typeof panel.showPopover === "function") {
+        if (context.keyboard) button.focus({ preventScroll: true });
+        if (!panel.matches(":popover-open")) button.click();
+      }
+      if (context.keyboard) {
+        const links = panel ? panel.querySelectorAll<HTMLAnchorElement>("a") : grid.querySelectorAll<HTMLAnchorElement>("a");
+        [...links].find((link) => link.getAttribute("href") === context.href)?.focus({ preventScroll: true });
+      }
+    }
 
     for (const control of controls) {
       control.addEventListener("click", () => {

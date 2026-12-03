@@ -14,7 +14,6 @@ import { displayDifficultyLabel, displayFilterDifficultyLabel, displayVariantLab
 import { formatImageDimensions } from "../src/lib/format.js";
 import { formatContentVersion, formatGameUpdatedAt, isRecentlyUpdated, publicContentVersion, sortPublicGames } from "../src/lib/game-index.js";
 import { rankRelatedResources } from "../src/lib/related.js";
-import { buildSearchQuickLinks } from "../src/lib/search-quick-links.js";
 import { getCategoryBrowseConfig } from "../src/lib/category-browse.js";
 import { chartDifficultyHistogram, matchesChartFilters } from "../src/lib/chart-filters.js";
 import { buildRangeHistogram, histogramBins, numericIntervals } from "../src/lib/range-histogram.js";
@@ -650,7 +649,9 @@ test("games library covers every public game with shared cards and two sort mode
   const games = getPublicNavigationGames();
   assert.ok(games.length > 0);
   assert.match(source, /getPublicNavigationGames\(\)/u);
-  assert.match(source, /games\.map\(\(game\) => <GameCard game=\{game\} \/>\)/u);
+  assert.match(source, /games\.map\(\(game\) =>/u);
+  assert.match(source, /<GameCard game=\{game\} /u);
+  assert.match(source, /data-game-card data-game-name=\{game\.displayName\}/u);
   assert.match(source, /canonicalPath="\/games\/"/u);
   assert.match(source, /data-games-sort="updated"/u);
   assert.match(source, /data-games-sort="name"/u);
@@ -919,10 +920,6 @@ test("internal game entries link directly to each game's primary category", () =
   assert.match(footer, /urls\.sitePath\("\/games\/"\)/u);
   assert.doesNotMatch(footer, /getPublicNavigationGames|primaryCategorySlug/u);
   assert.ok(sources.every((source) => !/sitePath\(`\/\$\{(?:game\.slug|resource\.game)\}\/`\)/u.test(source)));
-  const quickLinks = buildSearchQuickLinks({ games: getPublicNavigationGames() });
-  assert.ok(quickLinks.filter((entry) => ["Arcaea", "Phigros", "Rizline", "In Falsus", "范式：起源", "Rotaeno"].includes(entry.label)).every((entry) => entry.href.endsWith("/jacket/")));
-  assert.ok(quickLinks.some((entry) => entry.label === "范式：起源 曲绘" && entry.href === "/paradigm-reboot/jacket/"));
-  assert.ok(quickLinks.some(entry => entry.label === "Dynamix 曲绘" && entry.href === "/dynamix/jacket/" && entry.count === 562));
   assert.equal(primaryCategorySlug("arcaea"), "jacket");
   assert.equal(primaryCategorySlug("paradigm-reboot"), "jacket");
 });
@@ -1045,19 +1042,6 @@ test("Arcaea icon does not retain an extracted blank black/white edge", async ()
   }
   const bottomCenterOffset = ((icon.info.height - 1) * icon.info.width + Math.floor(icon.info.width / 2)) * icon.info.channels;
   assert.ok((icon.data[bottomCenterOffset + 3] ?? 0) >= 200, "Arcaea icon should not retain a transparent drop-shadow strip at the bottom");
-});
-
-test("search quick links are explicit, count-gated, and game-scoped", () => {
-  const data = projectCatalog(catalog, rosBaseUrl);
-  const quickLinks = buildSearchQuickLinks(data);
-  assert.ok(quickLinks.every((entry) => entry.count > 0));
-  assert.ok(quickLinks.some((entry) => entry.label === "Arcaea 曲绘" && entry.href === "/arcaea/jacket/"));
-  assert.ok(quickLinks.some((entry) => entry.label === "范式：起源 曲绘" && entry.href === "/paradigm-reboot/jacket/"));
-  assert.ok(quickLinks.some((entry) => entry.label === "Rizline 精选集" && entry.href === "/rizline/track-series/"));
-  assert.equal(quickLinks.filter((entry) => entry.href === "/arcaea/jacket/").length, 1);
-  assert.ok(quickLinks.some((entry) => entry.label === "Rizline Rizcard" && entry.href === "/rizline/rizcard/"));
-  assert.ok(quickLinks.some((entry) => entry.label === "Rizline 角色头像" && entry.href === "/rizline/character-avatar/"));
-  assert.ok(quickLinks.every((entry) => entry.label !== "曲绘"));
 });
 
 function testResource(overrides: Partial<PublicResource> = {}): PublicResource {
@@ -1187,7 +1171,7 @@ test('Milthm reuses game routes, previews, search and native chart metadata', ()
   ]);
   assert.ok(facets.facets.find(facet => facet.key === 'constant')?.histogram);
   assert.ok(facets.facets.find(facet => facet.key === 'pack')?.options.length);
-  assert.ok(buildSearchQuickLinks(data).some(link => link.href === '/milthm/jacket/' && link.count === 123));
+  assert.equal(data.games.find(game => game.slug === 'milthm')?.categories.find(category => category.slug === 'jacket')?.count, 123);
   assert.ok(data.searchIndex.some(entry => entry.game === 'milthm' && entry.keywords.includes('Hoshifuru Yoruni')));
   assert.ok(fs.existsSync('apps/site/public/game-icons/milthm.webp'));
 });
@@ -1233,7 +1217,7 @@ test('Berry Melody preserves native Header art, chart grades and precise constan
   assert.ok(config.facets.find(f => f.key === 'constant')?.histogram);
   assert.equal(config.facets.find(f => f.key === 'level'), undefined);
   assert.equal(config.facets.find(f => f.key === 'pack')?.options.length, 34);
-  assert.ok(buildSearchQuickLinks(data).some(l => l.href === '/berrymelody/jacket/' && l.count === 251));
+  assert.equal(data.games.find(game => game.slug === 'berrymelody')?.categories.find(category => category.slug === 'jacket')?.count, 251);
   assert.ok(data.searchIndex.some(e => e.game === 'berrymelody' && e.keywords.includes('bexehendelta')));
   assert.ok(fs.existsSync('apps/site/public/game-icons/berrymelody.webp'));
 });

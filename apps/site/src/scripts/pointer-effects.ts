@@ -6,8 +6,8 @@ import { onPageCleanup, onPageLoad } from "./page-lifecycle";
 
 const TAP_TARGETS = [
   "button:not(:disabled)", ".button", "[role='tab']", ".segmented label", ".site-nav > a", ".category-nav a", ".resource-card-link",
-  ".game-card", ".ranking-item", ".update-preview", ".home-apk-entry", ".nav-game-list a", ".search-quick-links a",
-  ".search-browse-links a", ".range-histogram", ".header-icon-button", ".announcement-history > summary",
+  ".game-card", ".ranking-item", ".update-preview", ".home-apk-entry", ".nav-game-list a", ".discovery-directory a",
+  ".discovery-view-nav a", ".range-histogram", ".header-icon-button", ".announcement-history > summary",
 ].join(",");
 const FILLED = ".button-primary, .search-box button, .apk-download-button, .resource-select[aria-pressed='true']";
 

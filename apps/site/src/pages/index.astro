@@ -47,6 +47,7 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
       </p>
       <div class="home-search-block">
         <SearchBox label="搜索音游图片资源" />
+        <a class="text-link home-discovery-link" href={urls.sitePath("/search/")}>浏览资源库</a>
       </div>
     </div>
     <div class="home-hero-stage" aria-hidden="true">
@@ -101,3 +102,7 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
   <ResourceRanking compact limit={6} headingId="home-ranking-heading" />
   <script src="../scripts/apk-card.ts"></script>
 </BaseLayout>
+
+<style>
+  .home-discovery-link { display: inline-flex; align-items: center; min-height: 2.5rem; margin-top: .35rem; font-size: var(--type-control); }
+</style>

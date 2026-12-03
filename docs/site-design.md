@@ -119,6 +119,12 @@ The homepage shows at most ten recent games in compact icon-and-text cards (five
 
 `PublicGameIndex` may expose `contentVersion` and `lastUpdatedAt` (max public `lifecycle.updatedAt`; `contentVersion` only from a unique `provenance.gameVersion` of that update, never the official latest version). Home and `/games/` share the game card and link to each game's primary category; default order is `lastUpdatedAt DESC`. The header has one “游戏库” popover; at narrow widths primary nav moves into a menu while search and settings stay visible.
 
+## Resource discovery
+
+Home offers the shared keyword search, a link to the resource directory, and direct game shortcuts. The game library keeps one card per game. Its main link opens the primary gallery, a second category can have a direct link, and larger category lists open on request. The resource library switches between game and resource type directories on the same route. A type shared across games opens a filtered result set. A type held by one game links straight to its gallery.
+
+The search box carries an optional game/category preset when browsing. The preset updates the URL and the existing search suggestions without loading results. “查看资源” applies the preset with or without a keyword. Search results apply filter changes immediately. The directory view, criteria, and prior list position are preserved when switching views or returning from a resource.
+
 ## Local favorites and history
 
 `/library/` holds favorites (cap 500, no eviction) and history (dedup, cap 200, 90 days), browser-only. Records store identity, category, title and time, not URLs. The page reads category card indices for its visible slice and reuses the viewport image loader, card renderer, list navigation and batch tray.

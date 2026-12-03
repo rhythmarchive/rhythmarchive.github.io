@@ -2,7 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GameCard from "../../components/GameCard.astro";
 import { getPublicNavigationGames } from "../../lib/site-data";
-
+import { formatCount } from "../../lib/format";
+import { primaryCategorySlug } from "../../lib/game-config";
 import { urls } from "../../lib/site-urls";
 
 const games = getPublicNavigationGames();
@@ -10,23 +11,103 @@ const description = "Rhythm Archive 游戏库汇集 Arcaea、Phigros、Rizline�
 ---
 
 <BaseLayout title="游戏库 | Rhythm Archive" description={description} canonicalPath="/games/" bodyClass="games-page">
-  <section class="page-container games-page-head page-heading" aria-labelledby="games-library-heading">
-    <span class="archive-kicker">Rhythm Archive</span>
+  <section class="page-container games-page-head page-heading catalog-games-head" aria-labelledby="games-library-heading">
     <h1 id="games-library-heading">游戏库</h1>
-    <p>按游戏查找曲绘、立绘与 CG。</p>
-    <div class="games-sort" aria-label="游戏排序">
-      <span>排序</span>
-      <button type="button" data-games-sort="updated" aria-pressed="true">最近更新</button>
-      <button type="button" data-games-sort="name" aria-pressed="false">名称</button>
+    <div class="catalog-games-tools">
+      <div class="games-sort" aria-label="游戏排序">
+        <span>排序</span>
+        <button type="button" data-games-sort="updated" aria-pressed="true">最近更新</button>
+        <button type="button" data-games-sort="name" aria-pressed="false">名称</button>
+      </div>
+      <a class="text-link" href={urls.sitePath("/search/") + "?browse=type"}>按资源类型浏览</a>
     </div>
   </section>
 
   <section class="page-container games-library" aria-label="全部游戏">
-    <div class="game-card-grid" data-games-grid>
-      {games.map((game) => <GameCard game={game} />)}
+    <div class="game-card-grid catalog-game-grid" data-games-grid>
+      {games.map((game) => {
+        const categories = game.categories.filter((category) => category.count > 0);
+        const primary = primaryCategorySlug(game.slug);
+        const featured = categories.find((category) => category.slug !== primary);
+        const popoverId = "game-categories-" + game.slug;
+        return (
+          <article class="catalog-game" data-game-card data-game-name={game.displayName} data-game-updated-at={game.lastUpdatedAt ?? ""}>
+            <GameCard game={game} sortable={false} />
+            {categories.length === 2 && featured ? (
+              <a class="catalog-game-overview catalog-game-direct" href={urls.sitePath(`/${game.slug}/${featured.slug}/`)} data-game-category-direct>
+                <span>{featured.label}</span><span class="catalog-game-category-count">{formatCount(featured.count)} <i aria-hidden="true"></i></span>
+              </a>
+            ) : categories.length > 1 ? <>
+              <button class="catalog-game-overview" type="button" popovertarget={popoverId} aria-label={`${game.displayName} · 查看 ${categories.length} 个分类`}>
+                <span>查看分类</span><span class="catalog-game-category-count">{categories.length} 类 <i aria-hidden="true"></i></span>
+              </button>
+              <a class="catalog-game-overview catalog-game-fallback" href={urls.sitePath("/search/") + "?browse=game#browse-" + game.slug}>
+                <span>查看分类</span><span class="catalog-game-category-count">{categories.length} 类</span>
+              </a>
+              <section class="catalog-game-popover" id={popoverId} popover="auto" aria-labelledby={popoverId + "-title"} data-game-category-popover>
+                <header>
+                  <h2 id={popoverId + "-title"}>{game.displayName}<small>{categories.length} 个分类</small></h2>
+                  <button class="header-icon-button" type="button" popovertarget={popoverId} popovertargetaction="hide" aria-label="关闭分类">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                  </button>
+                </header>
+                <ul>
+                  {categories.map((category) => <li><a href={urls.sitePath(`/${game.slug}/${category.slug}/`)}>{category.label}<small>{formatCount(category.count)}</small></a></li>)}
+                </ul>
+              </section>
+            </> : <span class="catalog-game-overview catalog-game-single">{categories[0]?.label}</span>}
+          </article>
+        );
+      })}
     </div>
     {games.length === 0 && <p class="games-empty">暂无收录游戏。</p>}
     <a class="games-back-link" href={urls.sitePath("/")}>返回首页</a>
   </section>
   <script src="../../scripts/game-library.ts"></script>
 </BaseLayout>
+
+<style>
+  .catalog-games-head { padding-top: clamp(2rem, 5vw, 4.25rem); padding-bottom: 1.3rem; }
+  .catalog-games-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1rem; margin-top: 1.15rem; }
+  .catalog-games-tools :global(.games-sort) { margin: 0; }
+  .catalog-games-tools > a { font-size: var(--type-control); }
+  .catalog-game-grid { align-items: stretch; }
+  .catalog-game { display: grid; grid-template-rows: 1fr auto; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+  .catalog-game :global(.game-card) { min-height: 0; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: .8rem; padding: 13px; border: 0; border-radius: var(--radius-md) var(--radius-md) 0 0; background: transparent; box-shadow: none; transform: none; }
+  .catalog-game :global(.game-card::before) { display: none; }
+  .catalog-game :global(.game-card:focus-visible) { outline-offset: -3px; }
+  .catalog-game :global(.game-card-media) { width: 74px; height: 74px; min-height: 0; border-radius: var(--radius-sm); }
+  .catalog-game :global(.game-card-body) { padding: 0; gap: .28rem; }
+  .catalog-game-overview { display: flex; align-items: center; gap: .45rem; justify-content: space-between; min-width: 0; width: 100%; min-height: 44px; padding: .3rem .72rem; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--radius-md) var(--radius-md); background: transparent; color: var(--text); text-align: start; font: inherit; font-size: var(--type-control); }
+  .catalog-game-overview > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button.catalog-game-overview { cursor: pointer; }
+  .catalog-game-direct .catalog-game-category-count i { transform: rotate(-45deg); }
+  .catalog-game-direct:hover, button.catalog-game-overview:hover, .catalog-game:has(:popover-open) button.catalog-game-overview { background: var(--control-selected); }
+  .catalog-game-category-count { display: inline-flex; align-items: center; flex: none; gap: .45rem; color: var(--accent-strong); font-weight: var(--weight-control); white-space: nowrap; }
+  .catalog-game-category-count i { width: .38rem; height: .38rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
+  .catalog-game-single { color: var(--text-muted); }
+  .catalog-game-popover { position: fixed; inset: auto 1rem 1rem auto; width: min(23rem, calc(100vw - 2rem)); max-height: min(30rem, calc(100dvh - 2rem)); margin: 0; padding: .5rem .8rem .65rem; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--text); box-shadow: var(--shadow-hover); }
+  .catalog-game-popover header { position: sticky; top: -.5rem; z-index: 1; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: .3rem; }
+  .catalog-game-popover h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: .22rem .55rem; margin: 0; font-size: 1.1rem; }
+  .catalog-game-popover small { color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .catalog-game-popover ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; margin: 0; padding: 0; list-style: none; }
+  .catalog-game-popover li { border-top: 1px solid var(--line); }
+  .catalog-game-popover li a { display: flex; align-items: center; justify-content: space-between; gap: .4rem; min-height: 44px; padding: .3rem .25rem; color: var(--accent-strong); font-size: var(--type-control); overflow-wrap: anywhere; }
+  .catalog-game-popover li a:hover { background: var(--surface-muted); }
+  @supports (position-area: block-end span-inline-end) {
+    @media (min-width: 701px) {
+      .catalog-game-popover { inset: auto; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+    }
+  }
+  @media (max-width: 700px) {
+    .catalog-game :global(.game-card) { grid-template-columns: 44px minmax(0, 1fr); gap: .55rem; padding: .55rem; }
+    .catalog-game :global(.game-card-media) { width: 44px; height: 44px; }
+    .catalog-game-overview { padding-inline: .52rem; font-size: var(--type-meta); }
+    .catalog-game-popover { inset: auto .8rem max(.8rem, env(safe-area-inset-bottom)) .8rem; width: auto; max-height: min(55dvh, 25rem); }
+  }
+  .catalog-game-fallback { display: none; }
+  @supports not selector(:popover-open) {
+    .catalog-game-popover, button.catalog-game-overview { display: none; }
+    .catalog-game-fallback { display: flex; }
+  }
+</style>

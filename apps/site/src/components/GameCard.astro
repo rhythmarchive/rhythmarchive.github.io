@@ -9,9 +9,10 @@ import { urls } from "../lib/site-urls";
 
 interface Props {
   game: PublicGameIndex;
+  sortable?: boolean;
 }
 
-const { game } = Astro.props;
+const { game, sortable = true } = Astro.props;
 
 const updatedLabel = formatGameUpdatedAt(game.lastUpdatedAt);
 const versionLabel = formatContentVersion(game.contentVersion);
@@ -21,7 +22,7 @@ const primaryCategory = primaryCategorySlug(game.slug);
 <a
   class:list={["game-card", `game-${game.slug}`]}
   href={urls.sitePath(`/${game.slug}/${primaryCategory}/`)}
-  data-game-card
+  data-game-card={sortable || undefined}
   data-game-name={game.displayName}
   data-game-updated-at={game.lastUpdatedAt ?? ""}
 >
