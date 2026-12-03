@@ -335,8 +335,6 @@ html[data-navigating] .site-header::after { content: ""; position: absolute; ins
 .updates-filters select { min-width: 150px; }
 .updates-filters .text-link { min-height: 36px; padding: 0 2px; color: var(--accent); font-size: .74rem; }
 .updates-status { font-size: .75rem; }
-.updates-timeline { padding-top: .4rem; }
-.updates-timeline > [data-updates-list] { display: grid; gap: 14px; }
 .updates-empty { justify-items: center; text-align: center; }
 .updates-more { display: flex; justify-content: center; padding: 20px 0 8px; }
 .back-link { display: inline-block; margin-bottom: 1.3rem; color: var(--accent); font-size: .75rem; font-weight: var(--weight-title); }

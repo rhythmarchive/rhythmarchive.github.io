@@ -1,0 +1,70 @@
+.updates-page-head, .updates-timeline { max-width: 69rem; }
+.updates-page-head { padding-bottom: 1.15rem; }
+.updates-timeline { padding-top: .4rem; }
+
+.updates-timeline .update-card {
+  --preview-size: clamp(90px, 9vw, 126px);
+  grid-template-columns: 108px minmax(150px, 222px) minmax(0, 1fr);
+  grid-template-areas: "date summary previews";
+  gap: 14px;
+  padding: 13px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.updates-timeline .update-card::before { display: none; }
+.updates-timeline .update-card[data-day-start="true"] { margin-top: 9px; border-top: 1px solid var(--line); }
+.updates-timeline .update-card:first-child { margin-top: 0; }
+.updates-timeline .update-card:has(+ [data-day-start="true"]) { border-bottom-color: transparent; }
+
+.updates-timeline .update-card-date { grid-area: date; display: flex; flex-wrap: wrap; align-self: start; align-items: baseline; gap: 3px 8px; }
+.updates-timeline [data-day-start="true"] .update-card-date time { font-size: var(--type-control); font-weight: var(--weight-heading); }
+.update-card-clock { font-variant-numeric: tabular-nums; }
+.updates-timeline .update-card-heading { grid-area: summary; }
+.updates-timeline .update-card-types { margin-top: 5px; }
+.updates-timeline .update-card-previews { grid-area: previews; }
+.updates-timeline [data-preview-count="1"] .update-preview {
+  display: grid;
+  grid-template-columns: var(--preview-size) minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 18rem);
+}
+.updates-timeline [data-preview-count="1"] .update-preview-caption { margin-top: 0; }
+
+@media (min-width: 861px) {
+  .updates-timeline [data-day-start="false"] .update-card-date time {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 860px) {
+  .updates-timeline .update-card {
+    grid-template-columns: minmax(124px, 200px) minmax(0, 1fr);
+    grid-template-areas: "date previews" "summary previews";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 3px 11px;
+  }
+}
+
+@media (max-width: 700px) {
+  .updates-timeline .update-preview:nth-child(n+4) { display: none; }
+}
+
+@media (max-width: 610px) {
+  .updates-timeline .update-card {
+    --preview-size: min(28vw, 96px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "date" "summary" "previews";
+    grid-template-rows: auto;
+    gap: 3px;
+  }
+  .updates-timeline .update-card-previews { margin-top: 6px; }
+}

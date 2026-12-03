@@ -609,11 +609,13 @@ test("game index formatting and recent labels degrade safely when version or dat
 
 test("public update surfaces filter internal content versions consistently", () => {
   const card = fs.readFileSync(path.join(siteRoot, "src", "components", "UpdateCard.astro"), "utf8");
+  const timeline = fs.readFileSync(path.join(siteRoot, "src", "pages", "updates", "index.astro"), "utf8");
   const detail = fs.readFileSync(path.join(siteRoot, "src", "pages", "updates", "[id]", "index.astro"), "utf8");
   const client = fs.readFileSync(path.join(siteRoot, "src", "scripts", "updates-page.ts"), "utf8");
   const renderer = fs.readFileSync(path.join(siteRoot, "src", "lib", "render-update-card.ts"), "utf8");
   assert.match(card, /renderUpdateCard\(update,/u);
-  assert.match(client, /renderUpdateCard\(update,/u);
+  assert.match(timeline, /renderTimelineCards\(updates,/u);
+  assert.match(client, /renderTimelineCards\(filtered,/u);
   assert.match(renderer, /publicContentVersion\(update\.contentVersion\)/u);
   assert.match(detail, /publicContentVersion\(update\.contentVersion\)/u);
   assert.doesNotMatch(renderer, /update\.contentVersion \?/u);

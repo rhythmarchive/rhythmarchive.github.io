@@ -2,7 +2,7 @@ import { onPageLoad } from "./page-lifecycle";
 import { observeImages } from "./viewport-images";
 import { revealContent } from "./motion";
 import { setupListNavigation } from "./list-navigation";
-import { renderUpdateCard } from "../lib/render-update-card";
+import { renderTimelineCards, updatePageSize } from "../lib/render-update-card";
 import { formatCount } from "../lib/format";
 import { sitePath as withBasePath } from "../lib/url";
 import type { PublicUpdate } from "../lib/types";
@@ -20,10 +20,9 @@ onPageLoad(() => {
   if (!dataElement || !list || !gameSelect || !typeSelect || !clearButton || !emptyClearButton || !noResults || !status || !moreButton) return;
 
   const updates = JSON.parse(dataElement.textContent || "[]") as PublicUpdate[];
-  const pageSize = 20;
   const navigation = setupListNavigation(list, "updates", (id) =>
     list.querySelector<HTMLAnchorElement>(`[data-update-id="${CSS.escape(id)}"] [data-update-batch-link]`));
-  let visibleLimit = navigation.visibleCount(pageSize);
+  let visibleLimit = navigation.visibleCount(updatePageSize);
   const basePath = document.documentElement.dataset.basePath || "/";
   const sitePath = (pathname: string): string => withBasePath(pathname, basePath);
   const setTypeOptions = (game: string, selected: string): void => {
@@ -45,7 +44,7 @@ onPageLoad(() => {
     const shown = Math.min(filtered.length, visibleLimit);
     const existing = list.childElementCount;
     if (append || syncUrl || game || type || existing !== shown) {
-      const html = filtered.slice(append ? existing : 0, shown).map((update) => renderUpdateCard(update, sitePath, { type, detailQuery })).join("");
+      const html = renderTimelineCards(filtered, append ? existing : 0, shown, sitePath, { type, detailQuery });
       if (append) list.insertAdjacentHTML("beforeend", html);
       else list.innerHTML = html;
     }
@@ -70,12 +69,12 @@ onPageLoad(() => {
   const initialType = initialParams.get("type") || "";
   gameSelect.value = [...gameSelect.options].some((option) => option.value === initialGame) ? initialGame : "";
   setTypeOptions(gameSelect.value, initialType);
-  gameSelect.addEventListener("change", () => { visibleLimit = pageSize; const currentType = typeSelect.value; setTypeOptions(gameSelect.value, currentType); render(); });
-  typeSelect.addEventListener("change", () => { visibleLimit = pageSize; render(); });
-  const clearFilters = (): void => { visibleLimit = pageSize; gameSelect.value = ""; setTypeOptions("", ""); render(); };
+  gameSelect.addEventListener("change", () => { visibleLimit = updatePageSize; const currentType = typeSelect.value; setTypeOptions(gameSelect.value, currentType); render(); });
+  typeSelect.addEventListener("change", () => { visibleLimit = updatePageSize; render(); });
+  const clearFilters = (): void => { visibleLimit = updatePageSize; gameSelect.value = ""; setTypeOptions("", ""); render(); };
   clearButton.addEventListener("click", clearFilters);
   emptyClearButton.addEventListener("click", clearFilters);
-  moreButton.addEventListener("click", () => { visibleLimit += pageSize; render({ syncUrl: false, append: true }); });
+  moreButton.addEventListener("click", () => { visibleLimit += updatePageSize; render({ syncUrl: false, append: true }); });
   const capture = (event: MouseEvent): void => {
     if (event.defaultPrevented || (event.button !== 0 && event.button !== 1)) return;
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("[data-update-batch-link]") : null;

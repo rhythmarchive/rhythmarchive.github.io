@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { findWorkspaceRoot, getSiteData } from "../src/lib/site-data";
 import { loadRawUpdateHistory } from "../src/lib/update-history";
+import { formatUpdateDate, renderTimelineCards } from "../src/lib/render-update-card";
 
 test("update history keeps explicit per-game baselines out of public records", () => {
   const raw = loadRawUpdateHistory(findWorkspaceRoot());
@@ -58,4 +59,14 @@ test("public update projection omits Rizline internal resource versions", () => 
   const publicUpdate = getSiteData().updates.find((update) => update.id === internalRecord.id);
   assert.ok(publicUpdate);
   assert.equal(publicUpdate.contentVersion, undefined);
+});
+
+test("a timeline slice keeps its day and clock across the loading boundary", () => {
+  const sameDay = getSiteData().updates.filter((update) => update.game === "rizline" && formatUpdateDate(update.publishedAt) === "2026/11/28");
+  const first = renderTimelineCards(sameDay, 0, 1, (route) => route);
+  const next = renderTimelineCards(sameDay, 1, 2, (route) => route);
+  assert.match(first, /data-day-start="true"/u);
+  assert.match(first, /update-card-clock">16:34</u);
+  assert.match(next, /data-day-start="false"/u);
+  assert.match(next, /update-card-clock">16:12</u);
 });

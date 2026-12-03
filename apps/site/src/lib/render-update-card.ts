@@ -9,6 +9,19 @@ const dateFormat = new Intl.DateTimeFormat("zh-CN", {
   day: "2-digit",
 });
 
+const timeFormat = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+
+export const updatePageSize = 20;
+
+interface UpdateCardOptions {
+  compact?: boolean;
+  type?: string;
+  detailQuery?: string;
+  timeline?: { dayStart: boolean; clock: string };
+}
+
 export function formatUpdateDate(value: string): string {
   return dateFormat.format(new Date(value));
 }
@@ -47,10 +60,27 @@ function renderPreview(item: PublicUpdateItem, sitePath: (path: string) => strin
   </a>`;
 }
 
+export function renderTimelineCards(
+  updates: readonly PublicUpdate[],
+  start: number,
+  end: number,
+  sitePath: (path: string) => string,
+  { type = "", detailQuery = "" } = {},
+): string {
+  const dates = updates.map((update) => formatUpdateDate(update.publishedAt));
+  return updates.slice(start, end).map((update, offset) => {
+    const index = start + offset;
+    const dayStart = dates[index - 1] !== dates[index];
+    const sharedDay = !dayStart || dates[index + 1] === dates[index];
+    const clock = sharedDay ? timeFormat.format(new Date(update.publishedAt)) : "";
+    return renderUpdateCard(update, sitePath, { type, detailQuery, timeline: { dayStart, clock } });
+  }).join("");
+}
+
 export function renderUpdateCard(
   update: PublicUpdate,
   sitePath: (path: string) => string,
-  { compact = false, type = "", detailQuery = "" } = {},
+  { compact = false, type = "", detailQuery = "", timeline }: UpdateCardOptions = {},
 ): string {
   const titleLevel = compact ? "h3" : "h2";
   const items = type ? update.items.filter((item) => item.category === type) : update.items;
@@ -62,10 +92,14 @@ export function renderUpdateCard(
   const count = formatCount(update.availableItemCount);
   const batchSummary = type ? "本批共 " + count + " 项" : "更新 " + count + " 项";
   const categorySummary = categories.map((category) => `<li>${escapeHtml(category.label)} <b>${formatCount(category.count)}</b></li>`).join("");
+  const position = timeline ? ` data-day-start="${timeline.dayStart}"` : "";
+  const clock = timeline?.clock ? `<span class="update-card-clock">${timeline.clock}</span>` : "";
+  const date = `<p class="update-card-date" id="update-date-${id}"><time datetime="${escapeHtml(update.publishedAt)}">${formatUpdateDate(update.publishedAt)}</time>${clock}</p>`;
 
-  return `<article class="update-card${compact ? " update-card-compact" : ""}" data-update-card data-update-id="${id}" data-game="${escapeHtml(update.game)}" data-preview-count="${previews.length}">
+  return `<article class="update-card${compact ? " update-card-compact" : ""}" data-update-card data-update-id="${id}" data-game="${escapeHtml(update.game)}" data-preview-count="${previews.length}"${position}>
+    ${timeline ? date : ""}
     <div class="update-card-heading">
-      <p class="update-card-date" id="update-date-${id}"><time datetime="${escapeHtml(update.publishedAt)}">${formatUpdateDate(update.publishedAt)}</time></p>
+      ${timeline ? "" : date}
       <${titleLevel} class="update-card-title"><a href="${detailUrl}" data-update-batch-link aria-describedby="update-date-${id} update-types-${id}">${escapeHtml(update.displayName)}${version ? ` <span class="update-version">${escapeHtml(version)}</span>` : ""}</a></${titleLevel}>
       <p class="update-card-meta">${batchSummary}</p>
       <ul class="update-card-types" id="update-types-${id}">${categorySummary}</ul>
