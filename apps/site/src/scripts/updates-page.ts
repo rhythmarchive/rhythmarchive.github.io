@@ -1,6 +1,7 @@
 import { onPageLoad } from "./page-lifecycle";
 import { observeImages } from "./viewport-images";
 import { revealContent } from "./motion";
+import { setupListNavigation } from "./list-navigation";
 import { publicContentVersion } from "../lib/game-index";
 import { sitePath as withBasePath } from "../lib/url";
 import type { PublicUpdate, PublicUpdateItem } from "../lib/types";
@@ -19,7 +20,10 @@ onPageLoad(() => {
   if (!dataElement || !list || !gameSelect || !typeSelect || !clearButton || !emptyClearButton || !noResults || !status || !moreButton) return;
 
   const updates = JSON.parse(dataElement.textContent || "[]") as PublicUpdate[];
-  let visibleLimit = 20;
+  const pageSize = 20;
+  const navigation = setupListNavigation(list, "updates", (id) =>
+    list.querySelector<HTMLAnchorElement>(`[data-update-id="${CSS.escape(id)}"] h3 a`));
+  let visibleLimit = navigation.visibleCount(pageSize);
   const basePath = document.documentElement.dataset.basePath || "/";
   const sitePath = (pathname: string): string => withBasePath(pathname, basePath);
   const escapeHtml = (value: string): string => value.replace(/[&<>"']/gu, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character] ?? character));
@@ -33,7 +37,14 @@ onPageLoad(() => {
   const renderCard = (update: PublicUpdate, items: PublicUpdateItem[]): string => {
     const itemCount = items.length;
     const previews = items.slice(0, 4);
-    const detailUrl = escapeHtml(sitePath("/updates/" + encodeURIComponent(update.id) + "/"));
+    const detailParams = new URLSearchParams();
+    if (gameSelect.value) detailParams.set("from-game", gameSelect.value);
+    if (typeSelect.value) {
+      detailParams.set("from-type", typeSelect.value);
+      detailParams.set("type", typeSelect.value);
+    }
+    const query = detailParams.toString();
+    const detailUrl = escapeHtml(sitePath("/updates/" + encodeURIComponent(update.id) + "/") + (query ? "?" + query : ""));
     const contentVersion = publicContentVersion(update.contentVersion);
     const version = contentVersion ? "收录 " + escapeHtml(contentVersion) + " · " : "";
     const visibleSuffix = items.length < update.totalItemCount ? " · 当前可见 " + items.length + " 项" : "";
@@ -68,16 +79,26 @@ onPageLoad(() => {
       const query = params.toString();
       history.replaceState({ ...history.state }, "", query ? location.pathname + "?" + query : location.pathname);
     }
+    navigation.remember(list.childElementCount);
   };
   const initialParams = new URLSearchParams(location.search);
   const initialGame = initialParams.get("game") || "";
   const initialType = initialParams.get("type") || "";
   gameSelect.value = [...gameSelect.options].some((option) => option.value === initialGame) ? initialGame : "";
   setTypeOptions(gameSelect.value, initialType);
-  gameSelect.addEventListener("change", () => { visibleLimit = 20; const currentType = typeSelect.value; setTypeOptions(gameSelect.value, currentType); render(); });
-  typeSelect.addEventListener("change", () => { visibleLimit = 20; render(); });
-  clearButton.addEventListener("click", () => { visibleLimit = 20; gameSelect.value = ""; setTypeOptions("", ""); render(); });
-  emptyClearButton.addEventListener("click", () => { visibleLimit = 20; gameSelect.value = ""; setTypeOptions("", ""); render(); });
-  moreButton.addEventListener("click", () => { visibleLimit += 20; render(false); });
+  gameSelect.addEventListener("change", () => { visibleLimit = pageSize; const currentType = typeSelect.value; setTypeOptions(gameSelect.value, currentType); render(); });
+  typeSelect.addEventListener("change", () => { visibleLimit = pageSize; render(); });
+  const clearFilters = (): void => { visibleLimit = pageSize; gameSelect.value = ""; setTypeOptions("", ""); render(); };
+  clearButton.addEventListener("click", clearFilters);
+  emptyClearButton.addEventListener("click", clearFilters);
+  moreButton.addEventListener("click", () => { visibleLimit += pageSize; render(false); });
+  const capture = (event: MouseEvent): void => {
+    if (event.defaultPrevented || (event.button !== 0 && event.button !== 1)) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>(".update-card-heading a") : null;
+    if (link) navigation.capturePosition(link, link.closest<HTMLElement>("[data-update-id]")?.dataset.updateId);
+  };
+  list.addEventListener("click", capture);
+  list.addEventListener("auxclick", capture);
   render(false);
+  navigation.restore();
 });

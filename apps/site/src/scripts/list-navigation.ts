@@ -36,7 +36,7 @@ export function renderedListItems(grid: HTMLElement): ListContext["items"] {
     });
 }
 
-export function setupListNavigation(grid: HTMLElement, key: string) {
+export function setupListNavigation(grid: HTMLElement, key: string, focusLink?: (id: string) => HTMLAnchorElement | null | undefined) {
   const signal = pageSignal();
   const url = new URL(location.href);
   const returnToken = url.searchParams.get(RETURN_PARAM);
@@ -46,6 +46,20 @@ export function setupListNavigation(grid: HTMLElement, key: string) {
     url.searchParams.delete(RETURN_PARAM);
     history.replaceState({ ...history.state, resourceListPosition: position }, "", url);
   }
+  const capturePosition = (link: HTMLAnchorElement, focusId?: string, items: ListContext["items"] = []): void => {
+    const position: ListPosition = { url: currentUrl(), key, count: grid.childElementCount, scrollY: window.scrollY, ...(focusId ? { focusId } : {}) };
+    history.replaceState({ ...history.state, resourceListPosition: position }, "");
+    try {
+      const contexts = readContexts();
+      const token = crypto.randomUUID();
+      // Bound per-tab snapshots while retaining earlier lists in browser history.
+      const retained = Object.entries(contexts).slice(-19);
+      sessionStorage.setItem(CONTEXT_KEY, JSON.stringify(Object.fromEntries([...retained, [token, { position, items }]])));
+      const href = new URL(link.href);
+      href.searchParams.set(CONTEXT_PARAM, token);
+      link.href = href.href;
+    } catch { /* Navigation still works when browser storage is unavailable. */ }
+  };
   const captureLink = (link: HTMLAnchorElement): void => {
     const items = renderedListItems(grid);
     const focusId = link.closest<HTMLElement>("[data-resource-id]")?.dataset.resourceId;
@@ -54,19 +68,7 @@ export function setupListNavigation(grid: HTMLElement, key: string) {
       href.searchParams.delete(CONTEXT_PARAM);
       items.push({ id: focusId, href: href.pathname + href.search });
     }
-    if (!items.length) return;
-    const position: ListPosition = { url: currentUrl(), key, count: grid.childElementCount, scrollY: window.scrollY, ...(focusId ? { focusId } : {}) };
-    try {
-      const contexts = readContexts();
-      const token = crypto.randomUUID();
-      // Bound per-tab snapshots while retaining earlier lists in browser history.
-      const retained = Object.entries(contexts).slice(-19);
-      sessionStorage.setItem(CONTEXT_KEY, JSON.stringify(Object.fromEntries([...retained, [token, { position, items }]])));
-      history.replaceState({ ...history.state, resourceListPosition: position }, "");
-      const href = new URL(link.href);
-      href.searchParams.set(CONTEXT_PARAM, token);
-      link.href = href.href;
-    } catch { /* Navigation still works when browser storage is unavailable. */ }
+    if (items.length) capturePosition(link, focusId, items);
   };
   const capture = (event: MouseEvent): void => {
     if (event.defaultPrevented || (event.button !== 0 && event.button !== 1)) return;
@@ -89,6 +91,7 @@ export function setupListNavigation(grid: HTMLElement, key: string) {
   let restored = false;
   return {
     captureLink,
+    capturePosition,
     currentPosition,
     visibleCount: (fallback: number) => Math.max(fallback, position?.count ?? 0),
     remember: (count: number) => {
@@ -108,12 +111,25 @@ export function setupListNavigation(grid: HTMLElement, key: string) {
         if (signal.aborted || !grid.isConnected || currentUrl() !== position.url) return;
         window.scrollTo({ top: scrollY, behavior: "instant" });
         if (position.focusId) {
-          const card = [...grid.querySelectorAll<HTMLElement>("[data-resource-card]")].find((node) => node.dataset.resourceId === position.focusId);
-          card?.querySelector<HTMLAnchorElement>(".resource-card-link")?.focus({ preventScroll: true });
+          const link = focusLink ? focusLink(position.focusId) :
+            [...grid.querySelectorAll<HTMLElement>("[data-resource-card]")].find((node) => node.dataset.resourceId === position.focusId)
+              ?.querySelector<HTMLAnchorElement>(".resource-card-link");
+          link?.focus({ preventScroll: true });
         }
       });
     },
   };
+}
+
+export function setListReturnLink(link: HTMLAnchorElement, key: string): void {
+  const token = new URL(location.href).searchParams.get(CONTEXT_PARAM);
+  const position = token ? readContexts()[token]?.position : undefined;
+  if (!token || position?.key !== key || typeof position.url !== "string") return;
+  const fallback = new URL(link.href);
+  const href = new URL(position.url, location.origin);
+  if (href.origin !== fallback.origin || href.pathname !== fallback.pathname || href.search !== fallback.search) return;
+  href.searchParams.set(RETURN_PARAM, token);
+  link.href = href.href;
 }
 
 export function setupDetailNavigation(root: HTMLElement): void {

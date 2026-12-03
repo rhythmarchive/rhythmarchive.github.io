@@ -22,6 +22,7 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
   const list = root.querySelector<HTMLElement>("[data-ranking-list]");
   const status = root.querySelector<HTMLElement>("[data-ranking-status]");
   const retry = root.querySelector<HTMLButtonElement>("[data-ranking-retry]");
+  const periodLink = root.querySelector<HTMLAnchorElement>("[data-ranking-period-link]");
   const periodButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-ranking-period]")];
   const client = getBrowserStatsClient();
   const compact = root.dataset.rankingCompact === "true";
@@ -31,6 +32,7 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
   if (!list || !status) return;
 
   let period = readInitialPeriod();
+  let displayedRange = "";
   let runToken = 0;
   const rows = new Map<string, HTMLAnchorElement>();
 
@@ -46,8 +48,13 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
       void run();
     });
   }
-  retry?.addEventListener("click", () => void run());
+  retry?.addEventListener("click", () => {
+    const hadFocus = document.activeElement === retry;
+    void run();
+    if (hadFocus) status.focus({ preventScroll: true });
+  });
 
+  updatePeriodButtons();
   if (!client.enabled) {
     if (compact) root.hidden = true;
     else showMessage("热榜暂时不可用，请稍后再试。");
@@ -59,7 +66,7 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
     const token = ++runToken;
     root.hidden = false;
     list!.setAttribute("aria-busy", "true");
-    status!.textContent = "正在获取热榜…";
+    status!.textContent = displayedRange ? `正在获取热榜… 当前显示：${displayedRange}` : "正在获取热榜…";
     if (retry) retry.hidden = true;
     updatePeriodButtons();
     try {
@@ -71,14 +78,15 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
       const top = mapped[0]?.views ?? 0;
       reconcileList(list!, mapped.map((row, index) => syncRow(row, index + 1, top)), (node) => node.dataset.rankingResourceId ?? "placeholder:" + node.dataset.rank);
       list!.removeAttribute("aria-busy");
-      status!.textContent = mapped.length > 0 ? describeRange(ranking) : (period === "7d" ? "近 7 天还没有浏览记录。" : "还没有浏览记录。");
+      displayedRange = mapped.length > 0 ? describeRange(ranking) : "";
+      status!.textContent = displayedRange || (period === "7d" ? "近 7 天还没有浏览记录。" : "还没有浏览记录。");
     } catch (error) {
       if (signal.aborted || token !== runToken) return;
       console.error("Ranking data failed", error);
       const hasRows = rows.size > 0 && list!.querySelector("[data-ranking-resource-id]");
       if (!hasRows) list!.replaceChildren();
       list!.removeAttribute("aria-busy");
-      status!.textContent = hasRows ? "刷新失败，下面仍是上次的热榜，可以重试。" : "热榜暂时不可用，请重试。";
+      status!.textContent = hasRows ? `刷新失败。当前显示：${displayedRange}` : "热榜暂时不可用，请重试。";
       if (retry) retry.hidden = false;
     }
   }
@@ -111,6 +119,12 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
 
   function updatePeriodButtons(): void {
     for (const button of periodButtons) button.setAttribute("aria-pressed", String(button.dataset.rankingPeriod === period));
+    if (periodLink) {
+      const href = new URL(periodLink.href);
+      if (period === "all") href.searchParams.set("period", "all");
+      else href.searchParams.delete("period");
+      periodLink.href = href.href;
+    }
   }
 
   async function loadCards(resourceIds: readonly string[]): Promise<PublicRankingCard[]> {
