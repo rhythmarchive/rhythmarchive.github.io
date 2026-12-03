@@ -19,7 +19,10 @@ const size = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MiB`;
         <button type="button" class="media-play-button" data-play hidden={first.spoiler} aria-label="播放视频"><span class="media-play-icon" aria-hidden="true">▶</span><span>播放</span></button>
         <span class="media-screen-duration" data-screen-duration>{duration(clip.duration)}</span>
       </div>
-      <p class="media-player-error" data-player-error role="alert" hidden>视频无法播放，请切换线路或稍后重试。</p>
+      <div class="media-player-error" data-player-error hidden>
+        <p role="alert">视频无法播放。</p>
+        <button type="button" class="button button-secondary" data-player-retry>重试</button>
+      </div>
     </div>
     <div class="media-player-toolbar">
       <label data-clip-label hidden>片段 <select data-clip aria-label="演出片段"></select></label>

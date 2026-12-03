@@ -102,6 +102,7 @@ async function initialize(root: HTMLElement): Promise<void> {
   let activeSubworldId: string | undefined;
   let subworldOriginAct: string | undefined;
   let subworldOriginScrollY: number | undefined;
+  let subworldOriginFocus: HTMLElement | undefined;
   let suppressClickUntil = 0;
   let atlasPromise: Promise<ArcaeaStoryAtlasType> | undefined;
   const selectedLocale: Record<string, string> = {};
@@ -113,7 +114,6 @@ async function initialize(root: HTMLElement): Promise<void> {
   let savedBodyStyles: { position: string; top: string; width: string; overflow: string } | undefined;
 
   const CAMERA_MIN = 0.34;
-  const CAMERA_FIT_MIN = 0.14;
   const CAMERA_MAX = 1.8;
   const DRAG_THRESHOLD = 5;
   const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
@@ -158,7 +158,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     const world = panelWorld(panel);
     if (!viewport || !world) return;
     const camera = cameraFor(panel);
-    clampCamera(viewport, world, camera, camera.scale < CAMERA_MIN ? CAMERA_FIT_MIN : CAMERA_MIN);
+    clampCamera(viewport, world, camera, minimumZoom(viewport, world));
     world.style.transformOrigin = "0 0";
     world.style.transform = "translate3d(" + camera.x + "px," + camera.y + "px,0) scale(" + camera.scale + ")";
     panel.dataset.storyCameraScale = camera.scale.toFixed(3);
@@ -167,11 +167,22 @@ async function initialize(root: HTMLElement): Promise<void> {
   function fitCamera(viewport: HTMLElement, world: HTMLElement): Camera {
     const width = Number(world.dataset.worldWidth ?? viewport.dataset.worldWidth ?? 1600);
     const height = Number(world.dataset.worldHeight ?? viewport.dataset.worldHeight ?? 900);
-    const padding = cameraPadding(viewport);
-    const scale = clamp(Math.min((viewport.clientWidth - padding * 2) / width, (viewport.clientHeight - padding * 2) / height), CAMERA_FIT_MIN, 1.05);
+    const scale = overviewScale(viewport, width, height);
     const camera = { x: (viewport.clientWidth - width * scale) / 2, y: (viewport.clientHeight - height * scale) / 2, scale };
-    clampCamera(viewport, world, camera, CAMERA_FIT_MIN);
+    clampCamera(viewport, world, camera, scale);
     return camera;
+  }
+
+  function overviewScale(viewport: HTMLElement, width: number, height: number): number {
+    const padding = Math.min(cameraPadding(viewport), Math.min(viewport.clientWidth, viewport.clientHeight) / 4);
+    return clamp(Math.min((viewport.clientWidth - padding * 2) / width, (viewport.clientHeight - padding * 2) / height), 0.01, 1.05);
+  }
+
+  function minimumZoom(viewport: HTMLElement, world: HTMLElement | null): number {
+    if (!world) return CAMERA_MIN;
+    const width = Number(world.dataset.worldWidth ?? viewport.dataset.worldWidth ?? 1600);
+    const height = Number(world.dataset.worldHeight ?? viewport.dataset.worldHeight ?? 900);
+    return Math.min(CAMERA_MIN, overviewScale(viewport, width, height));
   }
 
   function fitPanel(panel: HTMLElement): void {
@@ -210,7 +221,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     const localY = clientY === undefined ? viewport.clientHeight / 2 : clientY - rect.top;
     const worldX = (localX - camera.x) / camera.scale;
     const worldY = (localY - camera.y) / camera.scale;
-    camera.scale = clamp(nextScale, CAMERA_MIN, CAMERA_MAX);
+    camera.scale = clamp(nextScale, minimumZoom(viewport, panelWorld(panel)), CAMERA_MAX);
     camera.x = localX - worldX * camera.scale;
     camera.y = localY - worldY * camera.scale;
     renderCamera(panel);
@@ -324,7 +335,7 @@ async function initialize(root: HTMLElement): Promise<void> {
         const midpoint = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
         const rect = viewport.getBoundingClientRect();
         const distance = Math.max(1, Math.hypot(first.x - second.x, first.y - second.y));
-        camera.scale = clamp(gesture.pinchStart.scale * distance / Math.max(1, gesture.pinchStart.distance), CAMERA_MIN, CAMERA_MAX);
+        camera.scale = clamp(gesture.pinchStart.scale * distance / Math.max(1, gesture.pinchStart.distance), minimumZoom(viewport, panelWorld(panel)), CAMERA_MAX);
         camera.x = midpoint.x - rect.left - gesture.pinchStart.worldX * camera.scale;
         camera.y = midpoint.y - rect.top - gesture.pinchStart.worldY * camera.scale;
         gesture.moved = true;
@@ -403,7 +414,10 @@ async function initialize(root: HTMLElement): Promise<void> {
   }
 
   function ensureAtlas(): Promise<ArcaeaStoryAtlasType> {
-    atlasPromise ??= loadStaticData<ArcaeaStoryAtlasType>(root.dataset.storyAtlasUrl ?? "");
+    atlasPromise ??= loadStaticData<ArcaeaStoryAtlasType>(root.dataset.storyAtlasUrl ?? "").catch((error) => {
+      atlasPromise = undefined;
+      throw error;
+    });
     return atlasPromise;
   }
 
@@ -767,8 +781,23 @@ async function initialize(root: HTMLElement): Promise<void> {
     renderDialogResources(resourceIds);
   }
 
-  function renderError(message: string): void {
-    detailContentElement.replaceChildren(textNode("p", message, "story-detail-error"));
+  function startDialogContent(key: string, title: string, pathTitle: string): HTMLElement {
+    detailContentElement.replaceChildren();
+    renderDialogHeader(key, title, "路径：" + pathTitle, []);
+    const status = textNode("p", "正在加载剧情…", "story-detail-error");
+    status.setAttribute("role", "status");
+    detailContentElement.append(status);
+    return status;
+  }
+
+  function renderError(status: HTMLElement, message: string, retry: () => void): void {
+    status.textContent = message;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button button-secondary";
+    button.textContent = "重试";
+    button.addEventListener("click", retry);
+    status.after(button);
   }
 
   async function openEntry(entry: CompactEntry): Promise<void> {
@@ -776,13 +805,14 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (document.activeElement instanceof HTMLElement && !detailElement.contains(document.activeElement)) lastFocusedElement = document.activeElement;
     openEntryId = entry.id;
     openSceneId = undefined;
+    const status = startDialogContent(entry.key, entry.endingLabel ?? entry.pathTitle, entry.pathTitle);
     void setSurfaceVisible(detailElement, true, "fade");
     root.classList.add("has-story-detail");
     root.querySelector<HTMLButtonElement>("button[data-story-detail-close]")?.focus({ preventScroll: true });
     try {
       await renderEntryDetail(entry);
     } catch {
-      if (openEntryId === entry.id) renderError("剧情内容加载失败，请稍后再试。");
+      if (openEntryId === entry.id && status.isConnected && !signal.aborted) renderError(status, "剧情内容加载失败。", () => void openEntry(entry));
     }
   }
 
@@ -791,13 +821,14 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (document.activeElement instanceof HTMLElement && !detailElement.contains(document.activeElement)) lastFocusedElement = document.activeElement;
     openEntryId = undefined;
     openSceneId = scene.sceneId;
+    const status = startDialogContent(sceneKindLabel(scene.kind), sceneDisplayTitle(scene), scene.pathTitle);
     void setSurfaceVisible(detailElement, true, "fade");
     root.classList.add("has-story-detail");
     root.querySelector<HTMLButtonElement>("button[data-story-detail-close]")?.focus({ preventScroll: true });
     try {
       await renderSceneDetail(scene);
     } catch {
-      if (openSceneId === scene.sceneId) renderError("剧情场景加载失败，请稍后再试。");
+      if (openSceneId === scene.sceneId && status.isConnected && !signal.aborted) renderError(status, "剧情场景加载失败。", () => void openScene(scene));
     }
   }
 
@@ -856,13 +887,21 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (!activeSubworldId) return;
     const origin = subworldOriginAct ?? "2";
     const restoreScrollY = subworldOriginScrollY;
+    const restoreFocus = subworldOriginFocus;
     activeSubworldId = undefined;
     subworldOriginAct = undefined;
     subworldOriginScrollY = undefined;
+    subworldOriginFocus = undefined;
     hideSubworldPanel();
     activateSection(origin);
     if (restoreScrollY !== undefined) window.scrollTo(0, restoreScrollY);
-    if (update) updateUrl({ "story-subworld": undefined, "story-path": undefined, "story-entry": undefined, "story-scene": undefined });
+    if (update) {
+      const target = restoreFocus?.isConnected && restoreFocus.getClientRects().length
+        ? restoreFocus
+        : tabs.find((tab) => tab.dataset.storySection === origin);
+      target?.focus({ preventScroll: true });
+      updateUrl({ "story-subworld": undefined, "story-path": undefined, "story-entry": undefined, "story-scene": undefined });
+    }
   }
 
   function focusSubworldNode(nodeKey: string, scale = 0.96): void {
@@ -879,7 +918,11 @@ async function initialize(root: HTMLElement): Promise<void> {
     const panel = subworldPanels.find((candidate) => candidate.dataset.storySubworldPanel === subworldId);
     if (!source || !panel) return;
     const origin = String(source.sectionAct);
-    if (!activeSubworldId) subworldOriginScrollY = window.scrollY;
+    if (!activeSubworldId) {
+      subworldOriginScrollY = window.scrollY;
+      const focused = document.activeElement;
+      subworldOriginFocus = focused instanceof HTMLElement && root.contains(focused) ? focused : undefined;
+    }
     if (activeSubworldId) {
       activeSubworldId = undefined;
       subworldOriginAct = undefined;
@@ -951,13 +994,13 @@ async function initialize(root: HTMLElement): Promise<void> {
   }
 
   root.addEventListener("click", (event) => {
-    if (Date.now() < suppressClickUntil) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (event.detail > 0 && target.closest("[data-story-map-viewport]") && Date.now() < suppressClickUntil) {
       event.preventDefault();
       event.stopPropagation();
       return;
     }
-    const target = event.target;
-    if (!(target instanceof Element)) return;
     if (target.closest("[data-story-detail-close]")) {
       event.preventDefault();
       closeDetail();
@@ -1060,7 +1103,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     searchStatus.textContent = "正在搜索…";
     try {
       const atlas = await ensureAtlas();
-      if (signal.aborted) return;
+      if (signal.aborted || search?.value !== value) return;
       const indexByNode = new Map(atlas.searchIndex.map((entry) => [entry.nodeKey, entry.terms.join(" ")]));
       const textByNode = new Map(atlas.text.entries.map((entry) => [
         entry.nodeKey,
@@ -1114,6 +1157,7 @@ async function initialize(root: HTMLElement): Promise<void> {
       searchStatus.textContent = count + " 个结果";
       if (count === 0) searchResults.append(textNode("p", "没有找到匹配的剧情节点或场景。", "story-search-empty"));
     } catch {
+      if (signal.aborted || search?.value !== value) return;
       searchResults.hidden = false;
       searchResults.replaceChildren(textNode("p", "搜索暂时不可用。", "story-search-empty"));
       searchStatus.textContent = "搜索不可用";

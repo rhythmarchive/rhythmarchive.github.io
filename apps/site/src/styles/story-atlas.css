@@ -184,4 +184,4 @@ button.story-dialog-download { padding: 0; border: 0; background: transparent; }
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion-level]) :is(.story-map-path-cluster,.story-atlas-part-tab,.story-detail-sheet,.story-map-node-image,.story-map-avatar img) { transition: none; }
 }
-.story-atlas-shell[data-story-mode="gallery"] :is(.story-atlas-search, .story-atlas-search-status, .story-atlas-search-results, .story-atlas-parts, .story-atlas-panels) { display: none; }
+.story-atlas-shell[data-story-mode="gallery"] :is(.story-atlas-search, .story-atlas-search-status, .story-atlas-search-results, .story-atlas-parts, .story-atlas-panels, .story-atlas-subworld) { display: none; }

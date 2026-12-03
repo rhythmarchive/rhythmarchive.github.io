@@ -27,6 +27,7 @@ function initialize(root: HTMLElement) {
   const playButton = el<HTMLButtonElement>("[data-play]");
   const status = el("[data-status]");
   const error = el("[data-player-error]");
+  const retry = el<HTMLButtonElement>("[data-player-retry]");
   const stop = el<HTMLButtonElement>("[data-stop]");
   let itemIndex = 0;
   let clipIndex = 0;
@@ -166,6 +167,11 @@ function initialize(root: HTMLElement) {
   }
 
   playButton.addEventListener("click", () => bindVideo(selectPlayback()));
+  retry.addEventListener("click", () => {
+    const hadFocus = document.activeElement === retry;
+    bindVideo(selectPlayback(), pendingPosition);
+    if (hadFocus) player.focus({ preventScroll: true });
+  });
   source.addEventListener("change", () => {
     setAutoLabel();
     updateDownloadSource();
@@ -179,8 +185,18 @@ function initialize(root: HTMLElement) {
     const sizeLabel = download.querySelector<HTMLElement>("[data-original-size]");
     if (sizeLabel) sizeLabel.textContent = size(currentClip().original.sizeBytes);
   });
-  stop.addEventListener("click", resetPlayer);
-  el("[data-reveal]").addEventListener("click", () => { revealed.add(currentItem().id); renderSelection(); });
+  stop.addEventListener("click", () => {
+    const hadFocus = document.activeElement === stop;
+    resetPlayer();
+    if (hadFocus) playButton.focus({ preventScroll: true });
+  });
+  const reveal = el<HTMLButtonElement>("[data-reveal]");
+  reveal.addEventListener("click", () => {
+    const hadFocus = document.activeElement === reveal;
+    revealed.add(currentItem().id);
+    renderSelection();
+    if (hadFocus) playButton.focus({ preventScroll: true });
+  });
   root.querySelectorAll<HTMLButtonElement>("[data-item]").forEach(button => button.addEventListener("click", () => { const next = Number(button.dataset.item); if (next === itemIndex) return; itemIndex = next; clipIndex = 0; renderSelection(); }));
   clips.addEventListener("change", () => { const next = Number(clips.value); if (next === clipIndex) return; clipIndex = next; renderSelection(); });
   player.addEventListener("playing", () => { status.textContent = `正在播放。`; });
