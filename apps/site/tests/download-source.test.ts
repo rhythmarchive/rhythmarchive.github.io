@@ -1,11 +1,33 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { checkDownloadLines } from '../src/lib/download-line-check';
-import { getDownloadLine, setDownloadLine } from '../src/lib/download-preference';
+import { getDownloadLine, getDownloadLineMode, setAutomaticDownloadLine, setDownloadLine } from '../src/lib/download-preference';
 import { fetchDownload, orderDownloadSources, readDownload } from '../src/lib/download-source';
 
 const r2 = 'https://dl.rhythmarchive.top/objects/';
 const ros = 'https://ros.example/objects/';
+
+test('line detection updates automatic mode without overriding explicit or cross-tab choices', t => {
+  t.after(() => {
+    setDownloadLine('auto', false);
+    setAutomaticDownloadLine('r2');
+  });
+  setDownloadLine('auto', false);
+  assert.equal(getDownloadLine(), 'r2');
+  setAutomaticDownloadLine('ros');
+  assert.equal(getDownloadLine(), 'ros');
+  setDownloadLine('r2', false);
+  setAutomaticDownloadLine('r2');
+  setAutomaticDownloadLine('ros');
+  assert.equal(getDownloadLineMode(), 'r2');
+  assert.equal(getDownloadLine(), 'r2');
+  setDownloadLine('ros', false);
+  setAutomaticDownloadLine('r2');
+  assert.equal(getDownloadLine(), 'ros');
+  setDownloadLine(null, false);
+  assert.equal(getDownloadLineMode(), 'auto');
+  assert.equal(getDownloadLine(), 'r2');
+});
 
 test('failed downloads do not bypass R2 for other objects or for the same object after recovery', async t => {
   const calls: string[] = [];

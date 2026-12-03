@@ -25,8 +25,18 @@ async function recoverMirror(image: HTMLImageElement, src: string) {
 }
 
 export function settleImage(image: HTMLImageElement, loaded: boolean): void {
+  if (image.hasAttribute("data-upscale-src")) return;
   if (loaded) {
     if (image.dataset.imageState) image.dataset.imageState = "ready";
+    if (image.hasAttribute("data-detail-image") && image.dataset.fallbackApplied === "true") {
+      const trigger = image.closest<HTMLElement>("[data-lightbox-open]");
+      if (trigger) {
+        trigger.dataset.lightboxPreviewUrl = image.currentSrc || image.src;
+        trigger.dataset.lightboxPreviewWidth = String(image.naturalWidth);
+        trigger.dataset.lightboxPreviewHeight = String(image.naturalHeight);
+        trigger.setAttribute("aria-label", `查看${image.alt}大图预览`);
+      }
+    }
     return;
   }
   const src=image.currentSrc||image.src;

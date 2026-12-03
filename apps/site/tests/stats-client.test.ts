@@ -172,7 +172,7 @@ test("configured client persists one random visitor ID and reads resource stats 
     [secondResourceId, { views: 0, downloads: 3 }],
   ]));
   assert.equal(batchCalls.length, 1);
-  assert.deepEqual(await client.trackResourceDetail(resourceId), { views: 12, downloads: 4 });
+  assert.deepEqual(await client.trackResourceDetail(resourceId), { state: "ready", stats: { views: 12, downloads: 4 } });
   assert.deepEqual(await client.trackResourceDownload(secondResourceId), { views: 12, downloads: 4 });
   assert.deepEqual(eventCalls, [
     { type: "site_visit", visitorId },
@@ -200,7 +200,7 @@ test("visitor IDs accept UUIDv4 while resource IDs still require UUIDv7", async 
   });
 
   assert.equal(await client.trackSiteVisit(), undefined);
-  assert.equal(await client.trackResourceDetail(resourceId), undefined);
+  assert.deepEqual(await client.trackResourceDetail(resourceId), { state: "missing" });
   assert.equal(fetchCalls, 0);
 });
 test("configured client reads and caches bounded resource rankings", async () => {
@@ -248,7 +248,7 @@ test("missing or unavailable stats API never blocks site behavior", async () => 
   const disabled = createStatsClient({ storage: new MemoryStorage(), fetchImpl: async () => { fetchCalls += 1; return new Response("", { status: 500 }); } });
   assert.equal(disabled.enabled, false);
   assert.equal(await disabled.trackSiteVisit(), undefined);
-  assert.equal(await disabled.trackResourceDetail(resourceId), undefined);
+  assert.deepEqual(await disabled.trackResourceDetail(resourceId), { state: "missing" });
   assert.equal((await disabled.getResourceStats([resourceId])).size, 0);
 
   const unavailable = createStatsClient({

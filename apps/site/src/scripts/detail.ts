@@ -5,7 +5,8 @@ import { downloadRendition } from "./download";
 import { setupDetailNavigation } from "./list-navigation";
 import { setupDetailLibrary } from "./detail-library";
 import { animateLightboxImage, revealContent, setSurfaceVisible } from "./motion";
-import { getBrowserStatsClient, updateResourceStatsInDom } from "../lib/stats-client";
+import { formatStatsCount, getBrowserStatsClient, updateResourceStatsInDom } from "../lib/stats-client";
+import { downloadLineChange, getDownloadLine } from "../lib/download-preference";
 
 onPageLoad(() => {
   const root = document.querySelector<HTMLElement>("[data-detail-root]");
@@ -16,15 +17,15 @@ onPageLoad(() => {
     setupDetailLibrary(root);
     const resourceId = root.dataset.resourceId;
     const statsClient = getBrowserStatsClient();
-    if (resourceId) {
-      void statsClient.trackResourceDetail(resourceId).then((stats) => {
-        if (signal.aborted || !stats) return;
+    if (resourceId && statsClient.enabled) {
+      void statsClient.trackResourceDetail(resourceId).then((result) => {
+        if (signal.aborted) return;
         const node = root.querySelector<HTMLElement>("[data-detail-resource-stats]");
         const value = root.querySelector<HTMLElement>("[data-detail-resource-views]");
         if (!node || !value) return;
-        value.textContent = stats.views.toLocaleString("zh-CN");
-        node.removeAttribute("data-stats-pending");
-        node.removeAttribute("aria-hidden");
+        node.dataset.statsState = result.state;
+        value.textContent = result.state === "ready" ? `${formatStatsCount(result.stats.views)} 次浏览`
+          : result.state === "missing" ? "暂无浏览量数据" : "浏览量加载失败";
       });
     }
     void updateResourceStatsInDom(root);
@@ -52,7 +53,16 @@ onPageLoad(() => {
 
     const openLightbox = (trigger: HTMLButtonElement, animate = true): void => {
       const url = trigger.dataset.lightboxPreviewUrl;
-      if (!lightbox || !lightboxImage || !url) return;
+      if (!lightbox || !lightboxImage || !url || trigger.ariaDisabled === "true") return;
+      const failedPreview = trigger.querySelector<HTMLImageElement>('img[data-image-state="error"]');
+      if (failedPreview) {
+        const failed = new URL(failedPreview.currentSrc || failedPreview.src, location.href);
+        const fullSize = new URL(url, location.href);
+        // Do not retry the same failed object when opening the viewer. A smaller
+        // inline rendition can fail independently of the full-size image.
+        if (failed.href === fullSize.href ||
+          (failed.pathname.startsWith("/objects/") && failed.pathname === fullSize.pathname)) return;
+      }
       lastLightboxTrigger = trigger;
       if (compositionStage && trigger.hasAttribute("data-lightbox-composition")) {
         lightboxImage.hidden = true;
@@ -102,8 +112,6 @@ onPageLoad(() => {
       loadSelectedDetailImages(root);
       const preview = root.querySelector<HTMLElement>('[data-variant-panel]:not([hidden])');
       if (preview) revealContent(preview);
-      const currentLabel = root.querySelector<HTMLElement>("[data-variant-current]");
-      if (currentLabel) currentLabel.textContent = button.dataset.variantLabel ?? "";
     };
     for (const [index, button] of variantButtons.entries()) {
       button.addEventListener("click", () => selectVariant(button));
@@ -122,37 +130,79 @@ onPageLoad(() => {
       });
     }
 
-    for (const button of root.querySelectorAll<HTMLButtonElement>("[data-detail-source-select]")) {
-      button.addEventListener("click", () => {
-        const source = button.dataset.detailSourceSelect;
-        const panelRoot = button.closest<HTMLElement>("[data-variant-panel]");
-        if (!source || !panelRoot || button.getAttribute("aria-selected") === "true") return;
-        closeLightbox();
-        for (const panel of panelRoot.querySelectorAll<HTMLElement>("[data-detail-source-panel]")) panel.hidden = panel.dataset.detailSourcePanel !== source;
-        loadSelectedDetailImages(root);
-        const preview = panelRoot.querySelector<HTMLElement>('[data-detail-source-panel]:not([hidden])');
-        if (preview) revealContent(preview);
-        for (const item of panelRoot.querySelectorAll<HTMLButtonElement>("[data-detail-source-select]")) {
-          const active = item.dataset.detailSourceSelect === source;
-          item.classList.toggle("is-active", active);
-          item.setAttribute("aria-selected", String(active));
-          item.tabIndex = active ? 0 : -1;
+    for (const panel of root.querySelectorAll<HTMLElement>("[data-variant-panel]")) {
+      const original = panel.querySelector<HTMLButtonElement>('[data-detail-source-select="original"]');
+      const upscale = panel.querySelector<HTMLButtonElement>('[data-detail-source-select="upscaled"]');
+      const image = panel.querySelector<HTMLImageElement>("img[data-upscale-src]");
+      const trigger = image?.closest<HTMLButtonElement>("[data-lightbox-open]");
+      const recovery = panel.querySelector<HTMLElement>("[data-preview-recovery]");
+      const message = recovery?.querySelector<HTMLElement>("[data-preview-recovery-message]");
+      const retry = recovery?.querySelector<HTMLButtonElement>("[data-preview-retry]");
+      if (!original || !upscale || !image || !trigger || !recovery || !message || !retry) continue;
+      const upscaleUrl = image.dataset.upscaleSrc!;
+      const mirror = image.dataset.upscaleMirror;
+      const selectSource = (button: HTMLButtonElement) => {
+        if (button.ariaSelected === "true") return;
+        if (!panel.hidden) closeLightbox();
+        for (const sourcePanel of panel.querySelectorAll<HTMLElement>("[data-detail-source-panel]")) {
+          sourcePanel.hidden = sourcePanel.dataset.detailSourcePanel !== button.dataset.detailSourceSelect;
+          if (!panel.hidden && !sourcePanel.hidden) revealContent(sourcePanel);
         }
+        for (const tab of [original, upscale]) {
+          tab.classList.toggle("is-active", tab === button);
+          tab.ariaSelected = String(tab === button);
+          tab.tabIndex = tab === button ? 0 : -1;
+        }
+        if (button === upscale && !image.hasAttribute("src")) {
+          image.dataset.imageState = "loading";
+          image.src = upscaleUrl;
+        }
+      };
+      upscale.tabIndex = -1;
+      for (const button of [original, upscale]) {
+        button.addEventListener("click", () => selectSource(button));
+        button.addEventListener("keydown", (event) => {
+          const target = event.key === "Home" ? original : event.key === "End" ? upscale
+            : event.key === "ArrowRight" || event.key === "ArrowLeft" ? button === original ? upscale : original : undefined;
+          if (!target) return;
+          event.preventDefault();
+          selectSource(target);
+          target.focus();
+        });
+      }
+      retry.addEventListener("click", () => {
+        selectSource(upscale);
+        upscale.focus({ preventScroll: true });
       });
-      button.tabIndex = button.getAttribute("aria-selected") === "true" ? 0 : -1;
-      button.addEventListener("keydown", (event) => {
-        const buttons = [...button.closest<HTMLElement>("[data-variant-panel]")!.querySelectorAll<HTMLButtonElement>("[data-detail-source-select]")];
-        const index = buttons.indexOf(button);
-        const next = event.key === "ArrowRight" ? (index + 1) % buttons.length : event.key === "ArrowLeft" ? (index + buttons.length - 1) % buttons.length : event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : -1;
-        if (next < 0) return;
-        event.preventDefault(); buttons[next]?.click(); buttons[next]?.focus();
+      image.addEventListener("load", () => {
+        image.dataset.imageState = "ready";
+        trigger.dataset.lightboxPreviewUrl = image.currentSrc || image.src;
+        trigger.dataset.lightboxPreviewWidth = String(image.naturalWidth);
+        trigger.dataset.lightboxPreviewHeight = String(image.naturalHeight);
+        trigger.ariaDisabled = null;
+        recovery.hidden = true;
+        message.textContent = "";
+      });
+      image.addEventListener("error", () => {
+        if (!image.hasAttribute("src")) return;
+        if (mirror && mirror !== upscaleUrl && image.src === upscaleUrl) {
+          image.src = mirror;
+          return;
+        }
+        image.removeAttribute("src");
+        image.dataset.imageState = "error";
+        const restoreFocus = document.activeElement === upscale || document.activeElement === trigger;
+        selectSource(original);
+        if (restoreFocus) original.focus({ preventScroll: true });
+        recovery.hidden = false;
+        message.textContent = "超分预览加载失败，已切回原图预览。";
       });
     }
 
     for (const trigger of root.querySelectorAll<HTMLButtonElement>("[data-lightbox-open]")) {
       trigger.addEventListener("click", () => openLightbox(trigger));
     }
-    for (const button of root.querySelectorAll<HTMLButtonElement>("[data-lightbox-close]")) {
+    for (const button of root.querySelectorAll<HTMLElement>("[data-lightbox-close]")) {
       button.addEventListener("click", closeLightbox);
     }
     const stepDetail = (direction: "previous" | "next", viewer: boolean) => {
@@ -168,7 +218,7 @@ onPageLoad(() => {
     // Mobile browsers can suppress the compatibility click immediately after a
     // swipe. Activate an actual tap on viewer controls at touchend, suppressing
     // the later synthetic click so one tap still causes exactly one action.
-    for (const button of root.querySelectorAll<HTMLButtonElement>("[data-lightbox-step], [data-lightbox-close]")) {
+    for (const button of root.querySelectorAll<HTMLButtonElement>("[data-lightbox-step], button[data-lightbox-close]")) {
       let start: { x: number; y: number } | undefined;
       button.addEventListener("touchstart", (event) => {
         const touch = event.touches.length === 1 ? event.touches[0] : undefined;
@@ -247,5 +297,24 @@ onPageLoad(() => {
     for (const button of root.querySelectorAll<HTMLButtonElement>("[data-download-kind]")) {
       button.addEventListener("click", () => void downloadRendition(button));
     }
+    const backupButtons = root.querySelectorAll<HTMLButtonElement>('[data-download-variant] [data-download-kind="backup"]');
+    if (backupButtons.length) {
+      const updateBackupLine = () => {
+        const alternate = getDownloadLine() === "r2" ? "ros" : "r2";
+        for (const button of backupButtons) button.dataset.downloadLine = alternate;
+      };
+      updateBackupLine();
+      window.addEventListener(downloadLineChange, updateBackupLine, { signal });
+    }
+    root.querySelector<HTMLButtonElement>("[data-detail-download-entry]")?.addEventListener("click", () => {
+      const heading = root.querySelector<HTMLElement>("[data-download-panel]:not([hidden]) [data-detail-download-heading]");
+      if (!heading) return;
+      const title = root.querySelector<HTMLElement>(".detail-info h1");
+      const firstDownload = heading.closest("[data-download-panel]")?.querySelector(".download-file-primary");
+      const fitsWithTitle = title && firstDownload &&
+        firstDownload.getBoundingClientRect().bottom - title.getBoundingClientRect().top < window.innerHeight - 110;
+      (fitsWithTitle ? title : heading)?.scrollIntoView({ block: "start", behavior: "instant" });
+      heading.focus({ preventScroll: true });
+    });
   }
 });

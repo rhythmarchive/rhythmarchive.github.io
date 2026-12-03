@@ -1,7 +1,7 @@
 import { finishMotion, setSurfaceVisible } from "./motion";
 import { setupAnnouncements } from "./announcements";
 import { motionLevel, motionStorageKey, normalizeMotion, resolveMotion } from "./motion-preference";
-import { downloadLineChange, downloadLineNames, downloadLineStorageKey, getDownloadLine, setDownloadLine } from "../lib/download-preference";
+import { downloadLineChange, downloadLineNames, downloadLineStorageKey, getDownloadLine, getDownloadLineMode, setAutomaticDownloadLine, setDownloadLine } from "../lib/download-preference";
 import { checkDownloadLines } from "../lib/download-line-check";
 
 const root = document.documentElement;
@@ -27,7 +27,6 @@ window.addEventListener("storage", (event) => {
   if (event.key === motionStorageKey || event.key === null) applyMotion(event.newValue);
   if (event.key === themeKey || event.key === null) applyTheme(event.newValue ?? "system");
   if (event.key === downloadLineStorageKey || event.key === null) {
-    autoSelectDownloadLine = false;
     setDownloadLine(event.newValue, false);
   }
 });
@@ -70,11 +69,11 @@ const currentLine = settingsPanel.querySelector<HTMLElement>("[data-download-lin
 const checkLines = settingsPanel.querySelector<HTMLButtonElement>("[data-check-download-lines]")!;
 const lineResults = settingsPanel.querySelector<HTMLElement>("[data-download-line-results]")!;
 const lineStatus = { reachable: "可连通", unavailable: "不可用", unknown: "无法确认", timeout: "超时" };
-let autoSelectDownloadLine = false;
 
 function renderDownloadLine() {
   const line = getDownloadLine();
-  for (const option of lineOptions) option.checked = option.value === line;
+  const mode = getDownloadLineMode();
+  for (const option of lineOptions) option.checked = option.value === mode;
   currentLine.textContent = `当前首选 ${downloadLineNames[line]}`;
 }
 
@@ -82,13 +81,12 @@ window.addEventListener(downloadLineChange, renderDownloadLine);
 renderDownloadLine();
 checkLines.addEventListener("click", async () => {
   if (checkLines.getAttribute("aria-disabled") === "true") return;
-  autoSelectDownloadLine = true;
   checkLines.setAttribute("aria-disabled", "true");
   checkLines.textContent = "检测中…";
   lineResults.textContent = "";
   try {
     const { r2, ros, preferred } = await checkDownloadLines(checkLines.dataset.checkDownloadLines!);
-    if (preferred && autoSelectDownloadLine) setDownloadLine(preferred);
+    if (preferred) setAutomaticDownloadLine(preferred);
     lineResults.textContent = `R2 ${lineStatus[r2]} · ROS ${lineStatus[ros]}`;
   } finally {
     checkLines.removeAttribute("aria-disabled");
@@ -168,7 +166,6 @@ settingsPanel.addEventListener("change", (event) => {
     try { localStorage.setItem(motionStorageKey, input.value); } catch { /* Session still works. */ }
   }
   if (input.matches("[data-download-line-option]")) {
-    autoSelectDownloadLine = false;
     setDownloadLine(input.value);
   }
 });

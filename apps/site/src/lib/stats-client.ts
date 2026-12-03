@@ -15,6 +15,8 @@ export type ResourceStats = {
   downloads: number;
 };
 
+type DetailStatsResult = { state: "ready"; stats: ResourceStats } | { state: "missing" | "failed" };
+
 export type ResourceRankingPeriod = "7d" | "all";
 
 export type ResourceRankingEntry = ResourceStats & {
@@ -33,7 +35,7 @@ export type StatsClient = {
   getVisitorId(): string | undefined;
   trackSiteVisit(includeDownloads?: boolean): Promise<SiteStats | undefined>;
   getSiteStats(includeDownloads?: boolean): Promise<SiteStats | undefined>;
-  trackResourceDetail(resourceId: string): Promise<ResourceStats | undefined>;
+  trackResourceDetail(resourceId: string): Promise<DetailStatsResult>;
   trackApkDownload(source?: "r2" | "github"): Promise<void>;
   trackResourceDownload(resourceId: string, delivery?: { source: "r2" | "ros"; bytes: number; automatic?: boolean; manual?: boolean }): Promise<ResourceStats | undefined>;
   getResourceStats(resourceIds: readonly string[]): Promise<Map<string, ResourceStats>>;
@@ -162,21 +164,24 @@ export function createStatsClient(options: {
     try { return await request; } finally { pendingSite.delete(includeDownloads); }
   }
 
-  async function trackResourceDetail(resourceId: string): Promise<ResourceStats | undefined> {
+  async function trackResourceDetail(resourceId: string): Promise<DetailStatsResult> {
     return trackResourceEvent({ type: "resource_detail", resourceId });
   }
 
   async function trackResourceDownload(resourceId: string, delivery?: { source: "r2" | "ros"; bytes: number; automatic?: boolean; manual?: boolean }): Promise<ResourceStats | undefined> {
-    return trackResourceEvent({ type: "resource_download", resourceId, ...delivery });
+    const result = await trackResourceEvent({ type: "resource_download", resourceId, ...delivery });
+    return result.state === "ready" ? result.stats : undefined;
   }
 
-  async function trackResourceEvent(event: { type: "resource_detail" | "resource_download"; resourceId: string }): Promise<ResourceStats | undefined> {
+  async function trackResourceEvent(event: { type: "resource_detail" | "resource_download"; resourceId: string }): Promise<DetailStatsResult> {
     const visitorId = getVisitorId();
-    if (!apiUrl || !visitorId || !isValidResourceId(event.resourceId)) return undefined;
+    if (!apiUrl || !visitorId || !isValidResourceId(event.resourceId)) return { state: "missing" };
     const payload = await postEvent({ ...event, visitorId });
-    const stats = payload ? parseResourceStats(payload.resource) : undefined;
-    if (stats) resourceCache.set(event.resourceId, stats);
-    return stats;
+    if (!payload) return { state: "failed" };
+    const stats = parseResourceStats(payload.resource);
+    if (!stats) return { state: "missing" };
+    resourceCache.set(event.resourceId, stats);
+    return { state: "ready", stats };
   }
 
   async function getResourceRanking(period: ResourceRankingPeriod, limit: number): Promise<ResourceRanking | undefined> {

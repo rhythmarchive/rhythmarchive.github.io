@@ -92,10 +92,11 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
           </fieldset>
           <fieldset class="settings-group">
             <legend>下载线路</legend>
-            <div class="segmented" style="--segments: 2">
+            <div class="segmented" style="--segments: 3">
               <span class="segmented-thumb" aria-hidden="true"></span>
-              <label><input type="radio" name="download-line" value="r2" data-download-line-option checked /><span>{downloadLineNames.r2}</span><small>推荐</small></label>
-              <label><input type="radio" name="download-line" value="ros" data-download-line-option /><span>{downloadLineNames.ros}</span><small>备用</small></label>
+              <label><input type="radio" name="download-line" value="auto" data-download-line-option checked /><span>自动</span></label>
+              <label><input type="radio" name="download-line" value="r2" data-download-line-option aria-label={downloadLineNames.r2} /><span>R2</span></label>
+              <label><input type="radio" name="download-line" value="ros" data-download-line-option aria-label={downloadLineNames.ros} /><span>ROS</span></label>
             </div>
             <div class="settings-line-actions">
               <span data-download-line-current>当前首选 {downloadLineNames.r2}</span>

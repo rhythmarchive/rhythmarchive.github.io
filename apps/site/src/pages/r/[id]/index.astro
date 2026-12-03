@@ -8,12 +8,13 @@ import VariantPanel from "../../../components/VariantPanel.astro";
 import ResourceCard from "../../../components/ResourceCard.astro";
 import ArtworkSwitcher from "../../../components/ArtworkSwitcher.astro";
 import { displayDifficultyLabel, GAME_CONFIG } from "../../../lib/game-config";
-import { formatImageDimensions, resourceImageAlt } from "../../../lib/format";
+import { formatBytes, formatImageDimensions, resourceImageAlt } from "../../../lib/format";
 
 import { getSiteData } from "../../../lib/site-data";
 import { rankRelatedResources } from "../../../lib/related";
 import { urls } from "../../../lib/site-urls";
 import { cardFrameForPreviews } from "../../../lib/card-frame";
+import { PUBLIC_STATS_API_URL } from "../../../lib/site-config";
 import type { PublicResource } from "../../../lib/types";
 import "../../../styles/local-library.css";
 
@@ -33,7 +34,22 @@ const firstVariant = variants.find((variant) => variant.preferred) ?? variants[0
 const activeVariantIndex = Math.max(0, firstVariant ? variants.findIndex((variant) => variant.variantId === firstVariant.variantId) : 0);
 const related = rankRelatedResources(resource, data.resources);
 const hiddenDetailMetadata = new Set(["artist", "bpmSource", "charter", "gameVersion", "metadataStatus", "songId", "wikiBpm"]);
-const metadata = Object.entries(resource.metadata).filter(([key]) => (!hiddenDetailMetadata.has(key) || (resource.game === "infalsus" && key === "gameVersion")) && GAME_CONFIG[resource.game].metadataLabels[key]);
+const credits = [
+  ...(resource.artist ? [{ label: resource.resourceType === "jacket" ? "曲师" : undefined, value: resource.artist }] : []),
+  ...["illustrator", "jacketIllustrator"].flatMap((key) => {
+    const value = resource.metadata[key];
+    const label = GAME_CONFIG[resource.game].metadataLabels[key];
+    return typeof value === "string" && value.trim() && label ? [{ label, value }] : [];
+  }),
+];
+const metadata = Object.entries(resource.metadata).filter(([key, value]) => {
+  if (typeof value === "string" && !value.trim()) return false;
+  if ((hiddenDetailMetadata.has(key) && !(resource.game === "infalsus" && key === "gameVersion")) || !GAME_CONFIG[resource.game].metadataLabels[key]) return false;
+  if (key === "illustrator" || key === "jacketIllustrator") return !credits.some((credit) => credit.label === GAME_CONFIG[resource.game].metadataLabels[key] && credit.value === value);
+  if (key === "composer" || key === "musicArtist") return value !== resource.artist;
+  if (key === "songName") return value !== resource.displayTitle;
+  return true;
+});
 const facetLabels: Record<string, string> = {
   path: "剧情路径",
   chapter: "章节",
@@ -63,19 +79,24 @@ const chartPanels = variants.map((variant) => {
 });
 const primaryDownload = resource.original ?? firstVariant?.original;
 const primaryPreview = firstVariant?.preview.large ?? firstVariant?.preview.medium ?? firstVariant?.preview.small;
-const dimensions = formatImageDimensions(primaryDownload?.width, primaryDownload?.height)
-  ?? formatImageDimensions(primaryPreview?.width, primaryPreview?.height);
-const technicalMetadata: Array<[string, string]> = [];
-if (difficultyValues.length > 0 && !metadata.some(([key]) => key === "difficulty")) technicalMetadata.push(["难度", difficultyValues.join(" / ")]);
-if (dimensions) technicalMetadata.push(["图片尺寸", dimensions]);
-const sizeBytes = primaryDownload?.sizeBytes ?? resource.sizeBytes;
-if (sizeBytes !== undefined) technicalMetadata.push(["文件大小", formatBytes(sizeBytes)]);
-
-function formatBytes(value: number): string {
-  if (value < 1024) return String(value) + " B";
-  if (value < 1024 * 1024) return (value / 1024).toFixed(1) + " KB";
-  return (value / (1024 * 1024)).toFixed(1) + " MB";
+const details: Array<[string, string]> = metadata.map(([key, value]) => [GAME_CONFIG[resource.game].metadataLabels[key]!, formatMetadataValue(value)]);
+details.push(...facetMetadata);
+if (difficultyValues.length > 0 && !metadata.some(([key]) => key === "difficulty")) details.push(["难度", difficultyValues.join(" / ")]);
+// Download rows own per-file sizes. Only retain specs which lack a matching row.
+const listedOriginal = firstVariant?.originals?.[0] ?? firstVariant?.original;
+if (!formatImageDimensions(listedOriginal?.width, listedOriginal?.height)) {
+  const dimensions = formatImageDimensions(primaryDownload?.width, primaryDownload?.height)
+    ?? formatImageDimensions(primaryPreview?.width, primaryPreview?.height);
+  if (dimensions) details.push([primaryDownload?.width && primaryDownload.height ? "原图尺寸" : "预览尺寸", dimensions]);
 }
+const sizeBytes = primaryDownload?.sizeBytes ?? resource.sizeBytes;
+if (listedOriginal?.sizeBytes === undefined && sizeBytes !== undefined) details.push(["文件大小", formatBytes(sizeBytes)]);
+const uniqueDetails = details.filter(([label, value], index) => details.findIndex(([otherLabel, otherValue]) => label === otherLabel && value === otherValue) === index);
+const wideFields = new Set(["曲包", "说明", "组成关系", "关联歌曲", "技能类别", "游戏内曲名", "特殊难度名称", "特殊难度曲师"]);
+const hasFacts = uniqueDetails.length > 0 || Boolean(resource.badges?.length);
+const primaryFields = ["曲包", "剧情章节", "章节", "关联歌曲"];
+uniqueDetails.sort(([left], [right]) => (primaryFields.includes(left) ? primaryFields.indexOf(left) : primaryFields.length) - (primaryFields.includes(right) ? primaryFields.indexOf(right) : primaryFields.length));
+
 function formatMetadataValue(value: string | number | boolean): string {
   if (typeof value === "boolean") return value ? "是" : "否";
   if (value === "complete") return "完整";
@@ -101,19 +122,27 @@ const description = resource.resourceType === "video"
 
 <BaseLayout title={`${resource.displayTitle} - ${resourceSubject}${resource.resourceType === "video" ? "" : "下载"} | Rhythm Archive`} description={description} canonicalPath={resource.route} ogImage={preview} bodyClass="detail-page">
   <div class="page-container detail-shell" data-detail-root data-resource-id={resource.resourceId} data-game={resource.game} data-category={resource.category} data-resource-title={resource.displayTitle}>
-    <div class="detail-breadcrumb"><a href={urls.sitePath("/games/")}>游戏库</a><span>/</span><a href={urls.sitePath(`/${resource.game}/${resource.category}/`)}>{GAME_CONFIG[resource.game].displayName}</a><span>/</span><span>{resource.categoryLabel}</span></div>
+    <div class="detail-breadcrumb"><a href={urls.sitePath("/games/")}>游戏库</a><span>/</span><a href={urls.sitePath(`/${resource.game}/${resource.category}/`)}>{GAME_CONFIG[resource.game].displayName}</a><span>/</span><span>{resource.categoryLabel}</span>
+      {resource.resourceType !== "video" && variants.some(variant => variant.original || variant.originals?.length || variant.upscaled) && <button type="button" class="button button-secondary detail-download-entry" data-detail-download-entry>下载文件 <span aria-hidden="true">↓</span></button>}
+    </div>
     {resource.resourceType === "video" ? <><h1 class="sr-only">{resource.displayTitle}</h1><VideoGallery resources={[resource]}>
       <div slot="resource-info">
         <div class="detail-resource-heading"><span class="section-kicker">{resource.categoryLabel}</span><div class="detail-resource-actions"><button class="button button-secondary" type="button" data-favorite-toggle aria-pressed="false" hidden>收藏</button><ResourceFeedback resourceId={resource.resourceId} name={resource.displayTitle} /></div></div>
         <p class="detail-note detail-library-status" data-library-status role="status"></p>
       </div>
-    </VideoGallery></> : <div class="detail-layout">
+    </VideoGallery></> : <div class="detail-layout detail-archive-layout">
+      <header class="detail-info detail-identity">
+        <h1>{resource.displayTitle}</h1>
+        {credits.length > 0 && <div class="detail-credit-list">{credits.map(({ label, value }) => <p>{label && <span>{label}</span>}{value}</p>)}</div>}
+        {resource.subtitle && !credits.some(({ value }) => value === resource.subtitle) ? <p class="detail-subtitle">{resource.subtitle}</p> : null}
+        {resource.composition && variants.length > 1 && <a class="detail-cg-entry" href="#cg-frames">切换画面 · {variants.length} 张 <span aria-hidden="true">↓</span></a>}
+      </header>
       <div class="detail-visual">
         {resource.composition ? <StoryComposition resource={resource} /> : hasDifficultyArtwork && firstVariant ? <ArtworkSwitcher variants={variants} activeVariantId={firstVariant.variantId} /> : variants.length > 1 ? (
           <>
-          {compactVariants ? <label class="sort-control"><span>图片</span> <select data-variant-dropdown aria-label="选择角色图片">{variants.map((variant, index) => <option value={variant.variantId} selected={index === activeVariantIndex}>{variant.label}</option>)}</select></label> : null}
+          {compactVariants ? <label class="sort-control"><span>图片 · {variants.length} 张</span> <select data-variant-dropdown aria-label={`选择角色图片，共 ${variants.length} 张`}>{variants.map((variant, index) => <option value={variant.variantId} selected={index === activeVariantIndex}>{variant.label}</option>)}</select></label> : null}
           <div class="variant-tabs" role="tablist" aria-label="资源版本" hidden={compactVariants}>
-            {variants.map((variant, index) => <button class:list={{ "is-active": index === activeVariantIndex }} type="button" id={`variant-tab-${variant.variantId}`} data-variant-select={variant.variantId} data-variant-label={variant.label} role="tab" tabindex={index === activeVariantIndex ? 0 : -1} aria-selected={index === activeVariantIndex ? "true" : "false"} aria-controls={`variant-panel-${variant.variantId}`}>{variant.label}</button>)}
+            {variants.map((variant, index) => <button class:list={{ "is-active": index === activeVariantIndex }} type="button" id={`variant-tab-${variant.variantId}`} data-variant-select={variant.variantId} role="tab" tabindex={index === activeVariantIndex ? 0 : -1} aria-selected={index === activeVariantIndex ? "true" : "false"} aria-controls={`variant-panel-${variant.variantId}`}>{variant.label}</button>)}
           </div>
           </>
         ) : null}
@@ -126,59 +155,68 @@ const description = resource.resourceType === "video"
           <a class="button button-secondary" data-detail-next aria-label="下一项">下一项 →</a>
         </nav>
       </div>
-      <aside class="detail-info">
-        <div class="detail-resource-heading">
-          <span class="section-kicker">{resource.categoryLabel}</span>
+      <div class="detail-archive-info">
+        <div class="detail-downloads">
+          {variants.map((variant, index) => <DownloadActions variant={variant} resourceId={resource.resourceId} active={index === activeVariantIndex} artworkLabel={variants.length > 1 ? (hasDifficultyArtwork ? `${variant.label} 曲绘` : variant.label) : undefined} />)}
+        </div>
+        <div class="detail-resource-heading detail-archive-actions">
           <div class="detail-resource-actions">
             <button class="button button-secondary" type="button" data-favorite-toggle aria-pressed="false" hidden>收藏</button>
             <ResourceFeedback resourceId={resource.resourceId} name={resource.displayTitle} />
           </div>
         </div>
         <p class="detail-note detail-library-status" data-library-status role="status"></p>
-        <h1>{resource.displayTitle}</h1>
-        {resource.artist ? <p class="detail-artist">{resource.artist}</p> : null}
-        {resource.subtitle && resource.subtitle !== resource.artist ? <p class="detail-subtitle">{resource.subtitle}</p> : null}
-        {hasDifficultyArtwork ? <a class="detail-artwork-entry" href="#artwork-variants"><span>{variants.length} 张难度差分曲绘</span><strong>切换曲绘 <span aria-hidden="true">↗</span></strong></a> : null}
-        <div class="detail-downloads">
-          {variants.map((variant, index) => <DownloadActions variant={variant} resourceId={resource.resourceId} active={index === activeVariantIndex} artworkLabel={hasDifficultyArtwork ? `${variant.label} 曲绘` : undefined} />)}
-        </div>
-        <div class="detail-resource-stats" data-detail-resource-stats data-stats-pending aria-hidden="true" aria-live="polite" aria-label="浏览量">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
-          <span data-detail-resource-views>0</span> 次浏览
-        </div>
-        {resource.badges && resource.badges.length > 0 ? <div class="detail-badges" aria-label="资源标签">{resource.badges.map((badge) => <span class="detail-badge">{badge}</span>)}</div> : null}
-        <dl class="detail-meta">
-          <div><dt>游戏</dt><dd>{GAME_CONFIG[resource.game].displayName}</dd></div>
-          <div><dt>分类</dt><dd>{resource.categoryLabel}</dd></div>
-          {metadata.map(([key, value]) => <div><dt>{GAME_CONFIG[resource.game].metadataLabels[key]}</dt><dd>{formatMetadataValue(value)}</dd></div>)}
-          {facetMetadata.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-          {technicalMetadata.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
-        </dl>
+      </div>
+      <div class="detail-archive-reference">
+        {(hasFacts || PUBLIC_STATS_API_URL) && <section class:list={["detail-facts", { "detail-facts-stats-only": !hasFacts }]} aria-label={hasFacts ? undefined : "浏览量"} aria-labelledby={hasFacts ? "detail-facts-title" : undefined}>
+          <div class="detail-facts-heading">
+            {hasFacts && <h2 id="detail-facts-title">{resource.resourceType === "jacket" ? "曲目资料" : "资源资料"}</h2>}
+            <p class="detail-resource-stats" data-detail-resource-stats data-stats-state="loading" hidden={!PUBLIC_STATS_API_URL} role="status">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5-9.5-5.5-9.5-5.5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+              <span data-detail-resource-views>浏览量 —</span>
+            </p>
+          </div>
+          {resource.badges && resource.badges.length > 0 && <div class="detail-badges" aria-label="资源标签">{resource.badges.map((badge) => <span class="detail-badge">{badge}</span>)}</div>}
+          {uniqueDetails.length > 0 && <dl class="detail-fact-list">
+            {uniqueDetails.map(([label, value]) => <div class:list={{ "detail-fact-wide": wideFields.has(label) || value.length > 24 }}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>}
+        </section>}
         {resource.resourceType === "jacket" && !(resource.game === "dynamix" && resource.metadata.contentKind === "段位封面") ? (
           <section class="detail-chart-section" aria-labelledby="detail-chart-heading">
-            <div class="detail-section-heading"><h2 id="detail-chart-heading">谱面难度</h2>{chartPanels.map((panel, index) => <span data-chart-variant={panel.variantId} hidden={index !== activeVariantIndex}>{panel.charts.length > 0 ? `${panel.charts.length} 个` : "暂无数据"}</span>)}</div>
+            <div class="detail-section-heading"><h2 id="detail-chart-heading">谱面难度</h2></div>
             {chartPanels.map((panel, index) => <div data-chart-variant={panel.variantId} hidden={index !== activeVariantIndex}>
             {panel.charts.length > 0 ? (
-              <div class="detail-chart-list">
-                {panel.charts.map((chart) => (
-                  <div class="detail-chart-row">
-                    <div class="detail-chart-main"><strong>{chartDifficultyLabel(chart.difficulty)}</strong><span>等级 {chart.level ?? "—"}</span><span>定数 {chart.constant && Number.isFinite(Number(chart.constant)) ? Number(chart.constant).toFixed(1) : "—"}</span><span>{resource.game === "rizline" ? "击打数" : "物量"} {chart.notes ?? "—"}</span>{chart.combo !== undefined ? <span>最大连击 {chart.combo}</span> : null}</div>
-                    <div class="detail-chart-copy">
-                      {chart.title ? <span>{chart.title}</span> : null}
-                      {chart.artist && resource.game !== "rotaeno" ? <span>{chart.artist}</span> : null}
-                      <span>谱师：{chart.noter ?? "—"}</span>
-                      {chart.sourceUrl ? <a href={chart.sourceUrl} target="_blank" rel="noopener noreferrer">资料来源</a> : null}
-                      {chartStatusLabel(chart.status) ? <span class="detail-chart-status">{chartStatusLabel(chart.status)}</span> : null}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <table class="detail-chart-table" aria-labelledby="detail-chart-heading">
+                <colgroup><col class="detail-chart-difficulty" /><col /><col /><col /></colgroup>
+                <thead><tr><th scope="col">难度</th><th scope="col">等级</th><th scope="col">定数</th><th scope="col">{resource.game === "rizline" ? "击打数" : "物量"}</th></tr></thead>
+                {panel.charts.map((chart) => {
+                  const extra = Boolean((chart.title && chart.title !== resource.displayTitle) || (chart.artist && chart.artist !== resource.artist && resource.game !== "rotaeno") || chart.noter || chart.combo !== undefined || chart.sourceUrl || chartStatusLabel(chart.status));
+                  return <tbody>
+                    <tr>
+                      <th scope="row">{chartDifficultyLabel(chart.difficulty)}</th>
+                      <td>{chart.level ?? "—"}</td>
+                      <td>{chart.constant && Number.isFinite(Number(chart.constant)) ? Number(chart.constant).toFixed(1) : "—"}</td>
+                      <td>{chart.notes ?? "—"}</td>
+                    </tr>
+                    {extra && <tr><td colspan="4">
+                      <div class="detail-chart-copy">
+                        {chart.title && chart.title !== resource.displayTitle ? <span>{chart.title}</span> : null}
+                        {chart.artist && chart.artist !== resource.artist && resource.game !== "rotaeno" ? <span>{chart.artist}</span> : null}
+                        {chart.noter ? <span>谱师：{chart.noter}</span> : null}
+                        {chart.combo !== undefined ? <span>最大连击 {chart.combo}</span> : null}
+                        {chart.sourceUrl ? <a href={chart.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${chartDifficultyLabel(chart.difficulty)} 谱面资料来源`}>资料来源</a> : null}
+                        {chartStatusLabel(chart.status) ? <span>{chartStatusLabel(chart.status)}</span> : null}
+                      </div>
+                    </td></tr>}
+                  </tbody>;
+                })}
+              </table>
             ) : <p class="detail-note">暂无谱面难度数据。</p>}
             </div>)}
           </section>
         ) : null}
 
-      </aside>
+      </div>
     </div>}
     {related.length > 0 ? (
       <section class="related-section" aria-labelledby="related-heading">
@@ -187,7 +225,7 @@ const description = resource.resourceType === "video"
       </section>
     ) : null}
     <div class="detail-lightbox" data-detail-lightbox hidden role="dialog" aria-modal="true" aria-label="大图预览">
-      <button class="detail-lightbox-backdrop" type="button" data-lightbox-close aria-label="关闭大图预览"></button>
+      <div class="detail-lightbox-backdrop" data-lightbox-close aria-hidden="true"></div>
       <div class="detail-lightbox-content">
         <img data-lightbox-image alt="" decoding="async" />
         <button class="detail-lightbox-close" type="button" data-lightbox-close aria-label="关闭大图预览">×</button>
@@ -202,5 +240,52 @@ const description = resource.resourceType === "video"
 </BaseLayout>
 
 <style>
-  .detail-resource-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .detail-resource-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .detail-archive-layout { grid-template-areas: "art identity" "art info" "art reference"; grid-template-rows: auto auto 1fr; row-gap: 18px; }
+  .detail-identity { grid-area: identity; position: static; min-width: 0; padding: 7px 0 0; }
+  .detail-identity h1 { margin-top: 0; }
+  .detail-cg-entry { display: none; align-items: center; gap: 6px; min-height: var(--control-height); color: var(--accent-strong); font-size: .84rem; }
+  :global(.has-js) .detail-cg-entry { display: inline-flex; }
+  .detail-archive-layout .detail-visual { grid-area: art; }
+  .detail-archive-info { grid-area: info; min-width: 0; }
+  .detail-archive-reference { grid-area: reference; min-width: 0; }
+  .detail-archive-info .detail-downloads { margin-top: 0; }
+  .detail-archive-actions { margin: 0; }
+  .detail-credit-list { display: flex; flex-wrap: wrap; gap: 3px 16px; color: var(--text-muted); font-size: .88rem; }
+  .detail-credit-list p { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .detail-credit-list span { margin-inline-end: .45em; font-size: .75rem; }
+  .detail-facts { border-block-start: 1px solid var(--line); padding-block-start: 14px; }
+  .detail-facts-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .detail-facts-stats-only .detail-facts-heading { justify-content: end; }
+  .detail-facts-heading h2 { margin: 0; font-size: 1rem; }
+  .detail-facts .detail-resource-stats { white-space: nowrap; }
+  .detail-fact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 12px 0 0; }
+  .detail-fact-wide { grid-column: 1 / -1; }
+  .detail-fact-list dt { color: var(--text-muted); font-size: .75rem; }
+  .detail-fact-list dd { margin: 1px 0 0; color: var(--text); font-size: .875rem; overflow-wrap: anywhere; }
+  .detail-chart-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+  .detail-chart-difficulty { width: 34%; }
+  .detail-chart-table thead { color: var(--text-muted); background: var(--surface-muted); font-size: .75rem; }
+  .detail-chart-table :is(th, td) { padding: 7px 4px; text-align: end; overflow-wrap: anywhere; }
+  .detail-chart-table th:first-child { padding-inline-start: 8px; text-align: start; }
+  .detail-chart-table :is(th, td):last-child { padding-inline-end: 8px; }
+  .detail-chart-table tbody { border-block-end: 1px solid var(--line); }
+  .detail-chart-table tbody th { color: var(--accent-strong); }
+  .detail-chart-table td[colspan] { padding: 0 8px 8px; text-align: start; }
+  .detail-chart-copy { font-size: .75rem; }
+  .detail-chart-copy a { text-decoration: underline; text-underline-offset: .2em; }
+  .detail-archive-layout .detail-preview-hint { font-size: .75rem; background: rgb(8 18 35 / .88); }
+  @media (max-width: 1080px) {
+    .detail-archive-layout { grid-template-areas: "identity" "art" "info" "reference"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+    .detail-identity { padding: 0; }
+  }
+  @media (min-width: 840px) and (max-width: 1080px) {
+    .detail-archive-layout { grid-template-areas: "identity identity" "art art" "info reference"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
+    .detail-archive-info, .detail-archive-reference { border-block-start: 1px solid var(--line); padding-block-start: 14px; }
+    .detail-facts { border: 0; padding-block-start: 0; }
+  }
+  @media (max-width: 360px) {
+    .detail-facts-heading { display: grid; grid-template-columns: 1fr; gap: 3px; }
+    .detail-facts-heading .detail-resource-stats { justify-self: start; white-space: normal; overflow-wrap: anywhere; }
+  }
 </style>

@@ -19,20 +19,48 @@ if (variant.upscaled) options.push({ download: variant.upscaled, kind: "upscaled
 
 <div class="download-panel" data-download-panel data-download-variant={variant.variantId} hidden={!active}>
   <div class="download-panel-heading">
-    <span class="section-kicker">下载{artworkLabel ? ` · ${artworkLabel}` : ""}</span>
-    <span data-download-status aria-live="polite"></span>
+    <h2 tabindex="-1" data-detail-download-heading>下载{artworkLabel ? ` · ${artworkLabel}` : ""}</h2>
   </div>
   <div class="download-actions">
     {options.map(({ download, kind, label }) => {
       const dimensions = formatImageDimensions(download.width, download.height);
-      return <div class="download-action-pair">
-        <button class="button button-primary download-button" type="button" data-download-kind={kind} data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-filename={download.downloadFilename}>
-          <span>下载{label}{dimensions ? <em class="download-dimensions">{dimensions}</em> : null}</span><small>{formatBytes(download.sizeBytes)}</small>
+      return <div class="download-file-row">
+        <div class="download-file-info">
+          <strong>{label}</strong>
+          <span class="download-file-meta">{dimensions && <span>{dimensions}</span>}<span>{formatBytes(download.sizeBytes)}</span></span>
+        </div>
+        <button class="button button-secondary detail-file-download download-file-primary" type="button" aria-label={`下载${label}`} data-download-kind={kind} data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-filename={download.downloadFilename}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg><span>下载{options.length > 1 ? label : ""}</span>
         </button>
-        {download.fallbackUrl && <button class="button button-secondary download-button" type="button" data-download-kind="backup" data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-line="ros" data-download-filename={download.downloadFilename}>
-          <span>备用下载{label}</span>
+        {download.fallbackUrl && <button class="button detail-file-download download-file-backup" type="button" aria-label={`备用下载${label}`} data-download-kind="backup" data-resource-id={resourceId} data-download-url={download.url} data-backup-url={download.fallbackUrl} data-download-line="ros" data-download-filename={download.downloadFilename}>
+          备用下载
         </button>}
       </div>;
     })}
   </div>
+  <p class="download-result" data-download-status role="status"></p>
 </div>
+
+<style>
+  .download-panel { padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .download-panel-heading { margin-bottom: 7px; }
+  h2 { margin: 0; color: var(--text); font-size: 1rem; font-weight: var(--weight-heading); }
+  h2:focus-visible { outline-offset: 4px; }
+  .download-file-meta, .download-result { color: var(--text-muted); font-size: .75rem; }
+  .download-actions { gap: 0; border-block: 1px solid var(--line); }
+  .download-file-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(62px, auto); align-items: center; gap: 8px; padding-block: 8px; }
+  .download-actions:not(:has(.download-file-backup)) .download-file-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .download-file-row + .download-file-row { border-top: 1px solid var(--line); }
+  .download-file-info { display: grid; gap: 1px; }
+  .download-file-info strong { color: var(--text); font-size: .87rem; }
+  .download-file-meta { display: flex; flex-wrap: wrap; column-gap: 8px; font-variant-numeric: tabular-nums; }
+  .download-file-meta span { white-space: nowrap; }
+  .download-file-primary { white-space: nowrap; grid-column: 2; gap: 5px; min-height: var(--control-height); padding-inline: 11px; border-color: var(--accent); color: var(--accent-strong); }
+  .download-file-primary:hover:not([aria-disabled="true"]) { background: var(--control-selected); }
+  .download-file-primary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .download-file-backup { grid-column: 3; justify-content: center; min-height: var(--control-height); padding: 3px 6px; background: transparent; color: var(--text-muted); font-size: .75rem; white-space: nowrap; }
+  .download-file-backup:hover:not([aria-disabled="true"]) { color: var(--accent-strong); background: var(--surface-muted); }
+  .detail-file-download[aria-busy="true"] { cursor: wait; color: var(--text-muted); background: var(--surface-muted); transform: none; }
+  @media (max-width: 360px) { .download-file-primary svg { display: none; } }
+  .download-result { min-height: 1.25em; margin: 5px 0 0; }
+</style>

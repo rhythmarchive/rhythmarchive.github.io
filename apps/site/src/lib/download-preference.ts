@@ -1,26 +1,46 @@
 export type DownloadLine = "r2" | "ros";
+export type DownloadLineMode = "auto" | DownloadLine;
 
 export const downloadLineStorageKey = "rhythm-archive-download-line";
 export const downloadLineChange = "rhythm-download-line-change";
 export const downloadLineNames = { r2: "Cloudflare R2", ros: "RainYun ROS" } as const;
 
-function savedLine(): DownloadLine {
-  try { return localStorage.getItem(downloadLineStorageKey) === "ros" ? "ros" : "r2"; }
-  catch { return "r2"; }
+function normalizeMode(value: unknown): DownloadLineMode {
+  return value === "r2" || value === "ros" ? value : "auto";
 }
 
-let preference = savedLine();
+function savedMode(): DownloadLineMode {
+  try { return normalizeMode(localStorage.getItem(downloadLineStorageKey)); }
+  catch { return "auto"; }
+}
+
+let mode = savedMode();
+let automaticLine: DownloadLine = "r2";
+
+export function getDownloadLineMode(): DownloadLineMode {
+  return mode;
+}
 
 export function getDownloadLine(): DownloadLine {
-  return preference;
+  return mode === "auto" ? automaticLine : mode;
 }
 
 export function setDownloadLine(value: unknown, persist = true): void {
-  const line = value === "ros" ? "ros" : "r2";
+  const next = normalizeMode(value);
   if (persist) {
-    try { localStorage.setItem(downloadLineStorageKey, line); } catch { /* Session preference still works. */ }
+    try { localStorage.setItem(downloadLineStorageKey, next); } catch { /* Session preference still works. */ }
   }
-  if (line === preference) return;
-  preference = line;
+  if (next === mode) return;
+  mode = next;
+  announceChange();
+}
+
+export function setAutomaticDownloadLine(line: DownloadLine): void {
+  if (line === automaticLine) return;
+  automaticLine = line;
+  if (mode === "auto") announceChange();
+}
+
+function announceChange(): void {
   if (typeof window !== "undefined") window.dispatchEvent(new Event(downloadLineChange));
 }

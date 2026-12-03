@@ -89,7 +89,7 @@ html[data-theme-transition]::view-transition-old(site-header) { display: block; 
 .detail-lightbox[inert] { background: rgb(8 18 32 / 0); }
 .detail-lightbox-close, .detail-lightbox-navigation { transition: opacity var(--motion-ui) var(--motion-ease), transform var(--motion-ui) var(--motion-spring); }
 .detail-lightbox[inert] :is(.detail-lightbox-close, .detail-lightbox-navigation) { opacity: 0; transform: scale(.85); }
-.detail-lightbox-close:hover { transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) { .detail-lightbox-close:hover { transform: rotate(90deg); } }
 
 /* Popover API listbox: enters and leaves via discrete display transitions. */
 .searchable-filter-panel { opacity: 0; transform: translateY(-4px) scale(.98); transition: opacity var(--motion-fast) var(--motion-exit-ease), transform var(--motion-fast) var(--motion-exit-ease), overlay var(--motion-fast) allow-discrete, display var(--motion-fast) allow-discrete; }
@@ -163,14 +163,9 @@ html[data-theme-transition]::view-transition-old(site-header) { display: block; 
 :is(.ranking-period-switch, .library-tabs, .variant-tabs) button { transition: background-color var(--transition-ui), border-color var(--transition-ui), color var(--transition-ui), box-shadow var(--transition-ui), transform var(--motion-ui) var(--motion-spring); }
 .library-tab-count { transition: background-color var(--transition-ui), color var(--transition-ui); }
 .library-tabs [aria-selected="true"] .library-tab-count { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent-strong); }
-.download-button { transition: background-color var(--transition-ui), border-color var(--transition-ui), box-shadow var(--transition-ui), transform var(--motion-ui) var(--motion-spring); }
-@media (hover: hover) and (pointer: fine) { .download-button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow); } }
-.download-button[aria-busy="true"] span::after { content: ""; display: inline-block; width: .7em; height: .7em; margin-left: .45em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -.05em; animation: archive-spin .7s linear infinite; }
-@keyframes archive-spin { to { transform: rotate(360deg); } }
 .detail-resource-heading [data-favorite-toggle]::before { content: "♡"; display: inline-block; margin-right: 5px; transition: color var(--transition-ui); }
 .detail-resource-heading [data-favorite-toggle][aria-pressed="true"]::before { content: "♥"; color: #e45d84; animation: archive-pop var(--motion-surface) var(--motion-spring); }
 .detail-resource-stats { transition: opacity var(--motion-surface) var(--motion-ease), transform var(--motion-surface) var(--motion-ease); }
-.detail-resource-stats[data-stats-pending] { visibility: visible; opacity: 0; transform: translateY(4px); }
 .filter-range-slider input[type="range"]::-webkit-slider-thumb { transition: transform var(--motion-ui) var(--motion-spring), box-shadow var(--transition-ui); }
 .filter-range-slider input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.18); cursor: grabbing; }
 .filter-range-fill { transition: left var(--motion-fast) linear, right var(--motion-fast) linear; }
@@ -208,7 +203,7 @@ html[data-theme-transition]::view-transition-old(site-header) { display: block; 
 :root[data-motion-level="reduced"] :is(.searchable-filter-panel, .resource-select span, .detail-resource-stats),
 :root[data-motion-level="reduced"] .resource-select:active,
 :root[data-motion-level="reduced"] .gallery-shell .resource-select:hover::before { transform: none; }
-:root[data-motion-level="reduced"] :is(.settings-toggle circle, .segmented svg, .brand-mark img, .nav-game-list a, .detail-lightbox-close, .batch-selected-close, .header-icon-button, .download-button) { transform: none !important; }
+:root[data-motion-level="reduced"] :is(.settings-toggle circle, .segmented svg, .brand-mark img, .nav-game-list a, .detail-lightbox-close, .batch-selected-close, .header-icon-button) { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion-level]) * { animation-delay: 0s !important; }
 }

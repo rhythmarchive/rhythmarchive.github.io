@@ -1093,7 +1093,8 @@ test("detail lightbox opens only an existing preview rendition", () => {
   assert.match(panel, /data-detail-source-select="original"/u);
   assert.match(panel, /data-detail-source-select="upscaled"/u);
   assert.match(panel, /data-lightbox-preview-url=\{variant\.original!\.url\}/u);
-  assert.match(panel, /data-lightbox-preview-url=\{variant\.upscaled!\.url\}/u);
+  assert.match(panel, /data-upscale-src=\{variant\.upscaled!\.url\}/u);
+  assert.match(script, /dataset\.lightboxPreviewUrl =/u);
   assert.match(script, /Escape/u);
   assert.match(script, /event\.key !== "Tab"/u);
   assert.match(script, /data-detail-source-select/u);
@@ -1127,21 +1128,20 @@ test("card previews stay separate from download renditions", () => {
   assert.doesNotMatch(astroCard, /set:html/u);
   assert.doesNotMatch(dynamicCard, /innerHTML|insertAdjacentHTML/u);
 });
-test("detail downloads show image dimensions without the recommendation label", () => {
+test("detail downloads show per-file dimensions and sizes with backup only for mirrors", () => {
   const page = fs.readFileSync(path.join(siteRoot, "src", "pages", "r", "[id]", "index.astro"), "utf8");
   const component = fs.readFileSync(path.join(siteRoot, "src", "components", "DownloadActions.astro"), "utf8");
   const styles = fs.readFileSync(path.join(siteRoot, "src", "styles", "global.css"), "utf8");
   assert.equal(formatImageDimensions(500, 500), "500 × 500");
   assert.equal(formatImageDimensions(undefined, 500), undefined);
-  assert.match(component, /formatImageDimensions\(original\.width, original\.height\)/u);
-  assert.match(component, /formatImageDimensions\(upscaled\.width, upscaled\.height\)/u);
-  assert.match(component, /download-dimensions/u);
+  assert.match(component, /formatImageDimensions\(download\.width, download\.height\)/u);
+  assert.match(component, /formatBytes\(download\.sizeBytes\)/u);
+  assert.match(component, /download\.fallbackUrl && <button[^>]*data-download-kind="backup"/u);
   assert.doesNotMatch(component, /推荐|download-recommend/u);
   assert.doesNotMatch(component, /attachments|music|preview|chart/u);
   assert.doesNotMatch(page, /来源：|APK \+ Wiki|元数据状态|文件格式|歌曲 ID|游戏版本|Wiki BPM/u);
   assert.doesNotMatch(page, /chartSourceLabel|chart\.source(?!Url)/u);
   assert.match(page, /chart\.sourceUrl/u);
-  assert.match(styles, /\.download-dimensions/u);
   assert.doesNotMatch(styles, /\.download-recommend/u);
 });
 
