@@ -92,7 +92,7 @@ function initialize(root: HTMLElement): void {
     await request;
   }
 
-  async function refresh(message = ""): Promise<void> {
+  async function refresh(message = "", focusAfterRemove?: { origin: HTMLButtonElement; id?: string }): Promise<void> {
     if (signal.aborted) return;
     const token = ++runToken;
     const state = library.read();
@@ -111,6 +111,10 @@ function initialize(root: HTMLElement): void {
       button.tabIndex = active ? 0 : -1;
     }
     panel.setAttribute("aria-labelledby", `${tab}-tab`);
+    const active = document.activeElement;
+    if (tab === "history" && !entries.length && (active === clear || active === toolsToggle || tools.contains(active))) {
+      tabs.find((button) => button.dataset.libraryTab === tab)?.focus();
+    }
     clear.hidden = tab !== "history" || !entries.length;
     toolsToggle.hidden = clear.hidden;
     if (clear.hidden) toggleHistoryTools(false, false);
@@ -144,7 +148,13 @@ function initialize(root: HTMLElement): void {
     if (signal.aborted || token !== runToken) return;
     if (loading) loading.hidden = true;
     grid.removeAttribute("aria-busy");
+    const restoreRemoveFocus = focusAfterRemove && document.activeElement === focusAfterRemove.origin;
     grid.replaceChildren(...visible.map((entry, index) => renderEntry(entry, index, failed.has(categoryKey(entry)))));
+    if (restoreRemoveFocus) {
+      const next = [...grid.querySelectorAll<HTMLButtonElement>("[data-library-remove]")]
+        .find((button) => button.dataset.libraryRemove === focusAfterRemove.id);
+      (next ?? tabs.find((button) => button.dataset.libraryTab === tab))?.focus();
+    }
     navigation.remember(visibleCount);
     revealContent(grid);
     count.textContent = `${entries.length} 项资源`;
@@ -243,7 +253,12 @@ function initialize(root: HTMLElement): void {
     if (!button || busy) return;
     const id = button.dataset.libraryRemove!;
     if (tray.isSelected(id)) { warning.textContent = "请先取消选择，再移除此资源。"; return; }
-    void refresh(library.remove(tab, id));
+    const entry = button.closest(".library-entry");
+    const neighbor = entry?.nextElementSibling ?? entry?.previousElementSibling;
+    const nextId = neighbor?.querySelector<HTMLElement>("[data-library-remove]")?.dataset.libraryRemove;
+    const message = library.remove(tab, id);
+    const focusId = message ? id : nextId;
+    void refresh(message, { origin: button, ...(focusId ? { id: focusId } : {}) });
   });
   clear.addEventListener("click", () => {
     if (busy) return;

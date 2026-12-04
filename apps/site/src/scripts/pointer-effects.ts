@@ -1,3 +1,4 @@
+import { navigate } from "astro:transitions/client";
 import { motionLevel } from "./motion-preference";
 import { onPageCleanup, onPageLoad } from "./page-lifecycle";
 
@@ -84,18 +85,25 @@ document.addEventListener("pointermove", (event) => {
   });
 }, { passive: true });
 
-// "/" focuses the page's own search field (or opens the search page).
+function visibleSearchField(): HTMLInputElement | undefined {
+  return [...document.querySelectorAll<HTMLInputElement>("main input[type='search']")].find((input) => input.offsetParent !== null);
+}
+
+// "/" focuses the page's search field, including after navigating to search.
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented || event.isComposing || document.querySelector("dialog[open]")) return;
   const active = document.activeElement;
   if (active instanceof HTMLElement && (active.isContentEditable || active.matches("input, textarea, select"))) return;
-  const field = [...document.querySelectorAll<HTMLInputElement>("main input[type='search']")].find((input) => input.offsetParent !== null);
+  const field = visibleSearchField();
   event.preventDefault();
   if (field) {
     field.focus();
     field.select();
   } else {
-    document.querySelector<HTMLAnchorElement>(".nav-search")?.click();
+    const link = document.querySelector<HTMLAnchorElement>(".nav-search");
+    if (link) void navigate(link.href).then(() => {
+      if (location.pathname === link.pathname) visibleSearchField()?.focus();
+    });
   }
 });
 

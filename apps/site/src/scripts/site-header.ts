@@ -177,6 +177,12 @@ toggle.addEventListener("click", () => {
 nav.addEventListener("click", (event) => {
   if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
 });
+nav.addEventListener("focusout", (event) => {
+  if (mobile.matches && event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) setOpen(false);
+});
+library.addEventListener("focusout", (event) => {
+  if (!mobile.matches && event.relatedTarget instanceof Node && !library.contains(event.relatedTarget)) setLibraryOpen(false);
+});
 document.addEventListener("pointerdown", (event) => {
   if (!(event.target instanceof Node)) return;
   if (mobile.matches && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
