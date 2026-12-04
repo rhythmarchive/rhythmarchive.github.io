@@ -11,7 +11,10 @@ type CompactResource = {
   subtitle?: string;
   thumb?: string;
   preview?: string;
-  original?: string;
+  previewWidth?: number;
+  previewHeight?: number;
+  role?: string;
+  canonicalResourceId?: string;
   download?: string;
   downloadBackup?: string;
   downloadFilename?: string;
@@ -46,7 +49,6 @@ type CompactScene = {
   kind: string;
   displayTitle: string;
   isUnassignedCg?: boolean;
-  scriptStem?: string;
   resourceIds: string[];
 };
 type ClientPayload = {
@@ -115,6 +117,39 @@ async function initialize(root: HTMLElement): Promise<void> {
 
   const CAMERA_MIN = 0.34;
   const CAMERA_MAX = 1.8;
+  const compactCameraWidth = 900;
+  const localScale = (viewport: HTMLElement): number => clamp(viewport.clientWidth / 860, 0.39, 0.78);
+
+  function routeStart(viewport: HTMLElement, path?: HTMLElement): [number, number] | undefined {
+    const region = path ?? viewport;
+    const nodes = [...region.querySelectorAll<HTMLElement>("[data-story-map-entry]")];
+    // Start with the earliest numbered route, with prologues before their numbered chapters.
+    const prefixes = (node: HTMLElement): number[] => node.dataset.storyEntryKey?.match(/\d+/gu)?.map(Number) ?? [];
+    if (!viewport.hasAttribute("data-story-subworld-viewport")) {
+      nodes.sort((a, b) => {
+        const [ap, an] = prefixes(a), [bp, bn] = prefixes(b);
+        return (ap ?? Infinity) - (bp ?? Infinity) || (an ?? Infinity) - (bn ?? Infinity);
+      });
+    }
+    const first = nodes[0];
+    if (!first) return;
+    const x = Number(first.dataset.storyX), y = Number(first.dataset.storyY);
+    if (viewport.hasAttribute("data-story-subworld-viewport")) {
+      const next = nodes[1];
+      return next && Math.hypot(Number(next.dataset.storyX) - x, Number(next.dataset.storyY) - y) < 420
+        ? [(x + Number(next.dataset.storyX)) / 2, (y + Number(next.dataset.storyY)) / 2]
+        : [x, y];
+    }
+    const available = viewport.clientWidth / localScale(viewport) - 236;
+    let endX = x;
+    for (const node of nodes.slice(1)) {
+      const nx = Number(node.dataset.storyX);
+      const ny = Number(node.dataset.storyY);
+      if (Math.abs(ny - y) > 96 || nx < x || nx - x > available) break;
+      endX = nx;
+    }
+    return [(x + endX) / 2, y];
+  }
   const DRAG_THRESHOLD = 5;
   const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
   const panelViewport = (panel: HTMLElement): HTMLElement | null => panel.querySelector<HTMLElement>("[data-story-map-viewport]");
@@ -141,9 +176,11 @@ async function initialize(root: HTMLElement): Promise<void> {
   function initialCamera(viewport: HTMLElement, world: HTMLElement): Camera {
     const width = Number(world.dataset.worldWidth ?? viewport.dataset.worldWidth ?? 1600);
     const height = Number(world.dataset.worldHeight ?? viewport.dataset.worldHeight ?? 900);
-    const scale = clamp(Number(viewport.dataset.storyInitialScale ?? 0.78), CAMERA_MIN, CAMERA_MAX);
-    const focusX = Number(viewport.dataset.storyInitialX ?? width / 2);
-    const focusY = Number(viewport.dataset.storyInitialY ?? height / 2);
+    const start = viewport.clientWidth < compactCameraWidth ? routeStart(viewport) : undefined;
+    const scale = start ? localScale(viewport) : clamp(Number(viewport.dataset.storyInitialScale ?? 0.78), CAMERA_MIN, CAMERA_MAX);
+    const focusX = start?.[0] ?? Number(viewport.dataset.storyInitialX ?? width / 2);
+    const desktopHeadroom = viewport.clientWidth >= compactCameraWidth && viewport.clientHeight < 660 && !viewport.hasAttribute("data-story-subworld-viewport") ? 56 : 0;
+    const focusY = start?.[1] ?? Number(viewport.dataset.storyInitialY ?? height / 2) - desktopHeadroom;
     const camera = {
       x: viewport.clientWidth / 2 - (Number.isFinite(focusX) ? focusX : width / 2) * scale,
       y: viewport.clientHeight / 2 - (Number.isFinite(focusY) ? focusY : height / 2) * scale,
@@ -159,7 +196,6 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (!viewport || !world) return;
     const camera = cameraFor(panel);
     clampCamera(viewport, world, camera, minimumZoom(viewport, world));
-    world.style.transformOrigin = "0 0";
     world.style.transform = "translate3d(" + camera.x + "px," + camera.y + "px,0) scale(" + camera.scale + ")";
     panel.dataset.storyCameraScale = camera.scale.toFixed(3);
   }
@@ -252,6 +288,12 @@ async function initialize(root: HTMLElement): Promise<void> {
       image.src = source;
       delete image.dataset.src;
     }
+    for (const image of panel.querySelectorAll<SVGImageElement>("image[data-href]")) {
+      const href = image.getAttribute("data-href");
+      if (!href || image.hasAttribute("href")) continue;
+      image.addEventListener("load", () => image.previousElementSibling?.classList.add("has-texture"), { once: true });
+      image.setAttribute("href", href);
+    }
   }
 
   function activateSection(act: string): void {
@@ -268,12 +310,19 @@ async function initialize(root: HTMLElement): Promise<void> {
       const active = tab.dataset.storySection === act;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active) {
+        const strip = tab.parentElement;
+        if (strip) {
+          const tabRect = tab.getBoundingClientRect();
+          const stripRect = strip.getBoundingClientRect();
+          if (tabRect.left < stripRect.left) strip.scrollLeft -= stripRect.left - tabRect.left + 8;
+          if (tabRect.right > stripRect.right) strip.scrollLeft += tabRect.right - stripRect.right + 8;
+        }
+      }
     }
     if (!cameras.has(panel)) resetPanel(panel); else renderCamera(panel);
   }
-
-  const interactiveSelector = "button, a, input, select, textarea, [data-story-map-entry], [data-story-avatar], [data-story-scene], [data-story-path], [data-story-portal]";
-  const isInteractiveTarget = (target: EventTarget | null): boolean => target instanceof Element && Boolean(target.closest(interactiveSelector));
 
   for (const viewport of root.querySelectorAll<HTMLElement>("[data-story-map-viewport]")) {
     const panel = panelForViewport(viewport);
@@ -285,22 +334,20 @@ async function initialize(root: HTMLElement): Promise<void> {
       try { if (viewport.hasPointerCapture(pointerId)) viewport.releasePointerCapture(pointerId); } catch { /* already released */ }
     };
     viewport.addEventListener("wheel", (event) => {
-      if (!event.ctrlKey && !event.metaKey && Math.abs(event.deltaY) < 2) return;
+      if ((!event.ctrlKey && !event.metaKey) || Math.abs(event.deltaY) < 2) return;
       event.preventDefault();
       zoomAround(panel, cameraFor(panel).scale * Math.pow(0.998, event.deltaY), event.clientX, event.clientY);
     }, { passive: false });
     viewport.addEventListener("pointerdown", (event) => {
       if (event.button !== 0 && event.pointerType === "mouse") return;
-      if (isInteractiveTarget(event.target)) return;
       const gesture = gestureFor(viewport);
+      if (gesture.pointers.size === 0) suppressClickUntil = 0;
       gesture.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY });
       if (gesture.pointers.size === 1) {
         gesture.dragging = true;
         gesture.moved = false;
-        capturePointer(event.pointerId);
-        viewport.dataset.storyPanning = "true";
       }
-      if (gesture.pointers.size === 2) {
+      if (gesture.pointers.size === 2 && viewport.dataset.storyEngaged === "true") {
         const [first, second] = [...gesture.pointers.values()];
         if (first && second) {
           const midpoint = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
@@ -343,21 +390,28 @@ async function initialize(root: HTMLElement): Promise<void> {
         event.preventDefault();
         return;
       }
-      if (gesture.pointers.size !== 1 || !gesture.dragging || viewport.dataset.storyPanning !== "true") return;
-      if (Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) < DRAG_THRESHOLD) return;
-      camera.x += event.clientX - previous.x;
-      camera.y += event.clientY - previous.y;
+      if (gesture.pointers.size !== 1 || !gesture.dragging) return;
+      const dx = event.clientX - pointer.startX;
+      const dy = event.clientY - pointer.startY;
+      const horizontalOnly = event.pointerType === "touch" && viewport.dataset.storyEngaged !== "true";
+      if (!gesture.moved) {
+        if (Math.hypot(dx, dy) < DRAG_THRESHOLD || (horizontalOnly && Math.abs(dy) > Math.abs(dx))) return;
+        capturePointer(event.pointerId);
+        viewport.dataset.storyPanning = "true";
+      }
+      camera.x += gesture.moved ? event.clientX - previous.x : dx;
+      if (!horizontalOnly) camera.y += gesture.moved ? event.clientY - previous.y : dy;
       gesture.moved = true;
       renderCamera(panel);
       event.preventDefault();
     }, { passive: false });
     const stopPointer = (event: PointerEvent): void => {
       const gesture = gestureFor(viewport);
-      const wasPinching = Boolean(gesture.pinchStart);
-      gesture.pointers.delete(event.pointerId);
-      if (gesture.moved) suppressClickUntil = Date.now() + 180;
+      const wasMultiTouch = gesture.pointers.size > 1;
+      if (!gesture.pointers.delete(event.pointerId)) return;
+      if (gesture.moved && event.type !== "pointercancel") suppressClickUntil = Date.now() + 180;
       if (gesture.pointers.size < 2) delete gesture.pinchStart;
-      if (wasPinching && gesture.pointers.size === 1) gesture.dragging = false;
+      if (wasMultiTouch && gesture.pointers.size === 1) gesture.dragging = false;
       if (gesture.pointers.size === 0) {
         delete viewport.dataset.storyPanning;
         gesture.dragging = false;
@@ -409,7 +463,11 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (!button) return;
     for (const path of root.querySelectorAll<HTMLElement>("[data-story-map-path]")) path.classList.toggle("is-focused", path.dataset.storyMapPath === String(pathId));
     for (const line of root.querySelectorAll<SVGLineElement>("[data-story-link-path-ids]")) line.classList.toggle("is-related", line.dataset.storyLinkPathIds?.split(",").includes(String(pathId)) === true);
-    focusElement(activePanel, button, 0.86);
+    const viewport = panelViewport(activePanel);
+    const path = button.closest<HTMLElement>("[data-story-map-path]");
+    const start = viewport && path ? routeStart(viewport, path) : undefined;
+    if (viewport && start) focusPoint(activePanel, start[0], start[1], localScale(viewport));
+    else focusElement(activePanel, button, 0.78);
     if (update) updateUrl({ "story-view": "game", "story-path": String(pathId), "story-entry": undefined, "story-scene": undefined, "story-subworld": undefined });
   }
 
@@ -562,6 +620,7 @@ async function initialize(root: HTMLElement): Promise<void> {
       button.dataset.storyLocale = locale;
       button.dataset.storyLocaleTarget = targetKey;
       button.classList.toggle("is-active", locale === activeLocale);
+      button.setAttribute("aria-pressed", String(locale === activeLocale));
       button.textContent = localeLabel(locale);
       switcher.append(button);
     }
@@ -574,92 +633,186 @@ async function initialize(root: HTMLElement): Promise<void> {
     parent.append(row);
   }
 
-  function renderResources(resourceIds: string[], compact: boolean): HTMLElement | undefined {
-    const items = resourcesForIds([...new Set(resourceIds)]);
-    if (items.length === 0) return undefined;
-    const section = element("section", compact ? "story-dialog-resources is-compact" : "story-dialog-resources");
-    section.append(textNode("div", "相关资源", "story-detail-section-label"));
-    const grid = element("div", compact ? "story-dialog-resource-strip" : "story-dialog-resource-grid");
-    for (const resource of items) {
-      const card = element("article", "story-dialog-resource-card");
-      const link = document.createElement("a");
-      link.href = resource.route;
-      link.className = "story-dialog-resource-link";
-      const imageSource = compact ? resource.thumb ?? resource.preview : resource.preview ?? resource.thumb;
-      if (imageSource) {
-        const image = document.createElement("img");
-        image.src = imageSource;
-        image.alt = resource.title;
-        image.loading = "lazy";
-        image.decoding = "async";
-        link.append(image);
-      }
-      link.append(textNode("span", resource.title));
-      card.append(link);
-      if (resource.download && resource.downloadBackup && resource.downloadFilename) {
-        card.dataset.downloadPanel = "";
-        const download = document.createElement("button");
-        download.type = "button";
-        download.className = "story-dialog-download";
-        download.dataset.resourceId = resource.resourceId;
-        download.dataset.downloadUrl = resource.download;
-        download.dataset.backupUrl = resource.downloadBackup;
-        download.dataset.downloadFilename = resource.downloadFilename;
-        download.textContent = "下载原图";
-        download.addEventListener("click", () => void downloadRendition(download));
-        const status = element("span", "story-dialog-download-status");
-        status.dataset.downloadStatus = "";
-        status.setAttribute("role", "status");
-        card.append(download, status);
-      } else if (resource.download) {
-        const download = document.createElement("a");
-        download.className = "story-dialog-download";
-        download.dataset.statsDownload = "true";
-        download.dataset.resourceId = resource.resourceId;
-        download.href = resource.download;
-        download.textContent = "下载原图";
-        download.target = "_blank";
-        download.rel = "noopener";
-        download.referrerPolicy = "strict-origin-when-cross-origin";
-        if (resource.downloadFilename) download.download = resource.downloadFilename;
-        card.append(download);
-      }
-      grid.append(card);
-    }
-    section.append(grid);
-    return section;
+  function visualName(resource: CompactResource): string {
+    return resource.subtitle ?? resource.title;
   }
 
-  function renderStoryFlow(textEntry: StoryTextEntry | undefined, resourceIds: string[], targetKey: string): HTMLElement {
+  function previewImage(resource: CompactResource, thumbnail: boolean): HTMLImageElement | undefined {
+    const source = thumbnail ? resource.thumb ?? resource.preview : resource.preview ?? resource.thumb;
+    if (!source) return undefined;
+    const image = document.createElement("img");
+    image.alt = resource.title + " · " + visualName(resource);
+    image.loading = "lazy";
+    image.decoding = "async";
+    if (!thumbnail && resource.previewWidth && resource.previewHeight) {
+      image.width = resource.previewWidth;
+      image.height = resource.previewHeight;
+    }
+    image.src = source;
+    return image;
+  }
+
+  function resourceActions(resource: CompactResource): HTMLElement {
+    const actions = element("div", "story-art-actions");
+    const link = document.createElement("a");
+    link.href = resource.route;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "资源页 ↗";
+    link.setAttribute("aria-label", visualName(resource) + " 的资源页（新标签页）");
+    actions.append(link);
+    if (resource.download && resource.downloadBackup && resource.downloadFilename) {
+      actions.dataset.downloadPanel = "";
+      const download = document.createElement("button");
+      download.type = "button";
+      download.className = "story-dialog-download";
+      download.dataset.resourceId = resource.resourceId;
+      download.dataset.downloadUrl = resource.download;
+      download.dataset.backupUrl = resource.downloadBackup;
+      download.dataset.downloadFilename = resource.downloadFilename;
+      download.textContent = "下载原图";
+      download.setAttribute("aria-label", "下载原图 " + visualName(resource));
+      download.addEventListener("click", () => void downloadRendition(download));
+      const status = element("span", "story-dialog-download-status");
+      status.dataset.downloadStatus = "";
+      status.setAttribute("role", "status");
+      actions.append(download, status);
+    } else if (resource.download) {
+      const download = document.createElement("a");
+      download.className = "story-dialog-download";
+      download.dataset.statsDownload = "true";
+      download.dataset.resourceId = resource.resourceId;
+      download.href = resource.download;
+      download.textContent = "下载原图";
+      download.setAttribute("aria-label", "下载原图 " + visualName(resource));
+      download.target = "_blank";
+      download.rel = "noopener";
+      download.referrerPolicy = "strict-origin-when-cross-origin";
+      if (resource.downloadFilename) download.download = resource.downloadFilename;
+      actions.append(download);
+    }
+    return actions;
+  }
+
+  function openArt(resource: CompactResource, source: HTMLButtonElement): void {
+    if (detailElement.querySelector(".story-art-viewer[open]")) return;
+    const viewer = document.createElement("dialog");
+    viewer.className = "story-art-viewer";
+    viewer.setAttribute("aria-label", visualName(resource));
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "story-detail-close";
+    close.setAttribute("aria-label", "关闭大图");
+    close.textContent = "×";
+    close.addEventListener("click", () => viewer.close());
+    const image = previewImage(resource, false);
+    const status = textNode("p", "", "story-art-error");
+    status.setAttribute("role", "status");
+    image?.addEventListener("error", () => { status.textContent = "图片加载失败，可打开资源页查看。"; });
+    viewer.append(close);
+    if (image) {
+      image.loading = "eager";
+      viewer.append(image);
+    }
+    const footer = element("div", "story-art-viewer-footer");
+    footer.append(textNode("strong", visualName(resource)), resourceActions(resource), status);
+    viewer.append(footer);
+    viewer.addEventListener("close", () => {
+      viewer.remove();
+      if (source.isConnected && !detailElement.inert) source.focus({ preventScroll: true });
+    });
+    viewer.addEventListener("keydown", (event) => event.stopPropagation());
+    detailElement.append(viewer);
+    viewer.showModal();
+    close.focus({ preventScroll: true });
+  }
+
+  function artButton(resource: CompactResource, image: HTMLImageElement): HTMLButtonElement {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "story-art-trigger";
+    button.setAttribute("aria-label", "查看大图 " + visualName(resource));
+    button.append(image, textNode("span", "查看大图", "story-art-trigger-label"));
+    button.addEventListener("click", () => openArt(resource, button));
+    return button;
+  }
+
+  function resourceGroup(label: string, ids: string[]): HTMLElement | undefined {
+    const items = resourcesForIds([...new Set(ids)]);
+    const aliases = items.filter((item) => item.canonicalResourceId && ids.includes(item.canonicalResourceId));
+    if (!items.length) return undefined;
+    const group = document.createElement("details");
+    group.className = "story-art-group";
+    group.append(textNode("summary", label + " · " + items.length));
+    group.addEventListener("toggle", () => {
+      if (!group.open || group.childElementCount > 1) return;
+      const list = element("ul", "story-art-list");
+      for (const resource of items) {
+        if (aliases.includes(resource)) continue;
+        const item = element("li", "story-art-item");
+        const image = previewImage(resource, true);
+        if (image) item.append(artButton(resource, image));
+        const body = element("div", "story-art-item-body");
+        body.append(textNode("strong", visualName(resource)));
+        if (resource.role) body.append(textNode("div", resource.role, "story-art-role"));
+        body.append(resourceActions(resource));
+        for (const alias of aliases.filter((candidate) => candidate.canonicalResourceId === resource.resourceId)) {
+          body.append(textNode("div", "同图别名 · " + visualName(alias), "story-art-role"), resourceActions(alias));
+        }
+        item.append(body);
+        list.append(item);
+      }
+      group.append(list);
+      if (group.contains(document.activeElement)) group.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+    return group;
+  }
+
+  function renderStoryFlow(textEntry: StoryTextEntry | undefined, nodeIds: string[], sceneIds: string[], pathIds: string[], targetKey: string, atlas?: ArcaeaStoryAtlasType): HTMLElement {
     const section = element("section", "story-dialog-story");
     const choice = textEntry ? chooseLocale(textEntry, targetKey) : undefined;
     const segments = choice ? buildStorySegments(choice.text) : [];
-    const hasInlineVisual = segments.some((segment) => segment.kind === "visual" && Boolean(segment.resource?.preview));
-    const flowResourceIds = [...new Set([
-      ...resourceIds,
-      ...segments.flatMap((segment) => segment.kind === "visual" && segment.resource ? [segment.resource.resourceId] : []),
-    ])];
-    if (!hasInlineVisual) {
-      const gallery = renderResources(resourceIds, false);
-      if (gallery) section.append(gallery);
+    const inlineIds = new Set(segments.flatMap((segment) => segment.kind === "visual" && segment.resource ? [segment.resource.resourceId] : []));
+    const entryCover = textEntry && atlas?.relationEvidence.find((relation) => relation.assetPath === textEntry.storyCgPaths[0]
+      && relation.evidence.some((item) => item.kind === "entry-storyCgPath" && item.recordKey === textEntry.rawEntryKey));
+    const opening = resourceForAsset(entryCover?.assetPath);
+    if (opening && !inlineIds.has(opening.resourceId)) {
+      segments.unshift({ kind: "visual", resource: opening, page: 0 });
+      inlineIds.add(opening.resourceId);
     }
-    if (textEntry && choice) {
-      const toolbar = element("div", "story-dialog-story-toolbar");
-      toolbar.append(textNode("div", "完整剧情", "story-detail-section-label"));
-      appendLocaleSwitch(toolbar, textEntry, targetKey, choice.locale);
-      section.append(toolbar);
+    const groups = [
+      resourceGroup("同节点其他画面", nodeIds.filter((id) => !inlineIds.has(id) && !sceneIds.includes(id))),
+      resourceGroup("场景素材", sceneIds.filter((id) => !inlineIds.has(id))),
+      resourceGroup("同路径资料", pathIds.filter((id) => !inlineIds.has(id) && !nodeIds.includes(id) && !sceneIds.includes(id))),
+    ].filter((group): group is HTMLElement => Boolean(group));
+    const toolbar = element("div", "story-dialog-story-toolbar");
+    if (textEntry && choice) appendLocaleSwitch(toolbar, textEntry, targetKey, choice.locale);
+    const related = element("section", "story-dialog-resources");
+    if (groups.length) {
+      const title = textNode("h4", "相关资源");
+      related.append(title, ...groups);
+      const jump = document.createElement("button");
+      jump.className = "story-art-jump";
+      jump.type = "button";
+      jump.textContent = "跳到相关资源";
+      jump.addEventListener("click", () => {
+        related.scrollIntoView({ behavior: "instant", block: "start" });
+        related.querySelector<HTMLElement>("summary")?.focus({ preventScroll: true });
+      });
+      toolbar.append(jump);
     }
+    if (toolbar.childElementCount) section.append(toolbar);
     const flow = element("div", "story-dialog-story-flow");
     for (const segment of segments) {
       if (segment.kind === "visual") {
-        if (!segment.resource?.preview) continue;
+        const resource = segment.resource;
+        const image = resource && previewImage(resource, false);
+        if (!resource || !image) continue;
         const figure = element("figure", "story-dialog-inline-visual");
-        const image = document.createElement("img");
-        image.src = segment.resource.preview;
-        image.alt = segment.resource.title;
-        image.loading = "lazy";
-        image.decoding = "async";
-        figure.append(image, textNode("figcaption", segment.resource.title));
+        figure.dataset.storyPage = String(segment.page);
+        const caption = element("figcaption");
+        caption.append(textNode("span", (segment.assetPath ? "剧情插图" : "开篇插图") + " · " + visualName(resource)), resourceActions(resource));
+        figure.append(artButton(resource, image), caption);
         flow.append(figure);
         continue;
       }
@@ -670,26 +823,11 @@ async function initialize(root: HTMLElement): Promise<void> {
       }
       if (article.childElementCount > 0) flow.append(article);
     }
-    if (flow.childElementCount === 0 && (!textEntry || !choice || segments.length === 0)) {
-      flow.append(textNode("p", resourceIds.length > 0 ? "此节点暂无剧情正文，可查看相关图片。" : "暂无剧情正文。", "story-dialog-empty"));
+    if (!segments.some((segment) => segment.kind === "text") && textEntry) {
+      flow.prepend(textNode("p", "暂无剧情正文。", "story-dialog-empty"));
     }
-    if (flow.childElementCount > 0) section.append(flow);
-    if (hasInlineVisual) {
-      const related = renderResources(flowResourceIds, true);
-      if (related) {
-        const jump = document.createElement("button");
-        jump.className = "button button-secondary story-dialog-resource-jump";
-        jump.type = "button";
-        jump.textContent = "跳到相关资源";
-        related.setAttribute("aria-label", "相关资源");
-        jump.addEventListener("click", () => {
-          related.scrollIntoView({ behavior: "instant", block: "start" });
-          related.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
-        });
-        section.prepend(jump);
-        section.append(related);
-      }
-    }
+    if (flow.childElementCount) section.append(flow);
+    if (groups.length) section.append(related);
     return section;
   }
 
@@ -697,15 +835,10 @@ async function initialize(root: HTMLElement): Promise<void> {
     return kind === "path-scene" ? "相关场景" : "剧情场景";
   }
 
-  function sceneDisplayTitle(scene: CompactScene): string {
-    if (scene.isUnassignedCg) return "未归类 CG";
-    if (scene.kind === "epilogue") return "One Last Dream";
-    return scene.displayTitle.replace(/\s*·\s*VN scene$/u, "");
-  }
-
   function renderDialogHeader(key: string, title: string, summary: string, metadata: Array<[string, string]>): void {
     const summaryNode = textNode("p", summary, "story-detail-path");
     summaryNode.id = "story-detail-summary";
+    summaryNode.hidden = !summary;
     const heading = textNode("h3", title);
     heading.id = "story-detail-heading";
     detailContentElement.append(
@@ -720,29 +853,15 @@ async function initialize(root: HTMLElement): Promise<void> {
     }
   }
 
-  function renderDialogResources(resourceIds: string[]): void {
-    const resource = resourcesForIds(resourceIds)[0];
-    if (resource?.route) {
-      const actions = element("div", "story-detail-actions");
-      const link = document.createElement("a");
-      link.className = "button button-secondary";
-      link.href = resource.route;
-      link.textContent = "打开资源页";
-      actions.append(link);
-      detailContentElement.append(actions);
-    }
-  }
-
   async function renderEntryDetail(entry: CompactEntry): Promise<void> {
     const atlas = await ensureAtlas();
     if (signal.aborted) return;
     if (openEntryId !== entry.id) return;
     const textEntry = atlas.text.entries.find((candidate) => candidate.nodeKey === entry.key);
-    const scenes = atlas.scenes.filter((scene) => entry.sceneIds.includes(scene.sceneId));
-    const resourceIds = [...new Set([
-      ...entry.resourceIds,
-      ...scenes.flatMap((scene) => scene.resourceIds),
-    ])];
+    const scenes = payload.scenes.filter((scene) => entry.sceneIds.includes(scene.sceneId));
+    const sceneIds = scenes.filter((scene) => scene.kind === "epilogue" || scene.kind === "vn-scene")
+      .flatMap((scene) => scene.resourceIds);
+    const pathIds = payload.scenes.find((scene) => scene.pathId === entry.pathId && scene.isUnassignedCg)?.resourceIds ?? [];
     detailContentElement.replaceChildren();
     const metadata: Array<[string, string]> = [
       ["章节", entry.sectionLabel],
@@ -750,19 +869,20 @@ async function initialize(root: HTMLElement): Promise<void> {
       ...(entry.relatedSongs.length > 0 ? [["相关歌曲", entry.relatedSongs.join(" / ")] as [string, string]] : []),
     ];
     const title = entry.endingLabel ?? entry.pathTitle;
-    renderDialogHeader(entry.key, title, "路径：" + entry.pathTitle, metadata);
-    detailContentElement.append(renderStoryFlow(textEntry, resourceIds, entry.id));
-    renderDialogResources(resourceIds);
+    renderDialogHeader(entry.key, title, title !== entry.pathTitle ? entry.pathTitle : "", metadata);
+    detailContentElement.append(renderStoryFlow(textEntry, entry.resourceIds, sceneIds, pathIds, entry.id, atlas));
   }
 
   async function renderSceneDetail(scene: CompactScene): Promise<void> {
     if (scene.isUnassignedCg) {
       if (openSceneId !== scene.sceneId) return;
       detailContentElement.replaceChildren();
-      renderDialogHeader("未归类 CG", "未归类 CG", "路径：" + scene.pathTitle, [["章节", scene.sectionLabel], ["资源数量", String(scene.resourceIds.length)]]);
-      const gallery = renderResources(scene.resourceIds, false);
-      if (gallery) detailContentElement.append(gallery);
-      renderDialogResources(scene.resourceIds);
+      renderDialogHeader("档案资料", scene.pathTitle, scene.sectionLabel, []);
+      const gallery = resourceGroup("路径资料", scene.resourceIds);
+      if (gallery instanceof HTMLDetailsElement) {
+        gallery.open = true;
+        detailContentElement.append(gallery);
+      }
       return;
     }
     const atlas = await ensureAtlas();
@@ -774,13 +894,8 @@ async function initialize(root: HTMLElement): Promise<void> {
       : definition?.storyData
         ? atlas.text.entries.find((entry) => entry.storyData === definition.storyData)
         : undefined;
-    detailContentElement.replaceChildren();
-    const sceneTitle = sceneDisplayTitle(scene);
+    const sceneTitle = scene.displayTitle;
     const entry = textEntry ? payload.entries.find((candidate) => candidate.key === textEntry.nodeKey) : undefined;
-    const resourceIds = [...new Set([
-      ...scene.resourceIds,
-      ...(entry?.resourceIds ?? []),
-    ])];
     const metadata: Array<[string, string]> = [
       ["章节", scene.sectionLabel],
       ["路径", scene.pathTitle],
@@ -789,8 +904,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     ];
     detailContentElement.replaceChildren();
     renderDialogHeader(textEntry?.nodeKey ?? sceneKindLabel(scene.kind), sceneTitle, "路径：" + scene.pathTitle, metadata);
-    detailContentElement.append(renderStoryFlow(textEntry, resourceIds, scene.sceneId));
-    renderDialogResources(resourceIds);
+    detailContentElement.append(renderStoryFlow(textEntry, entry?.resourceIds ?? [], scene.resourceIds, [], scene.sceneId, atlas));
   }
 
   function startDialogContent(key: string, title: string, pathTitle: string): HTMLElement {
@@ -813,7 +927,11 @@ async function initialize(root: HTMLElement): Promise<void> {
   }
 
   async function openEntry(entry: CompactEntry): Promise<void> {
-    if (detailElement.hidden) lockBody();
+    if (detailElement.hidden) {
+      lockBody();
+      const sheet = detailElement.querySelector<HTMLElement>(".story-detail-sheet");
+      if (sheet) sheet.scrollTop = 0;
+    }
     if (document.activeElement instanceof HTMLElement && !detailElement.contains(document.activeElement)) lastFocusedElement = document.activeElement;
     openEntryId = entry.id;
     openSceneId = undefined;
@@ -829,11 +947,15 @@ async function initialize(root: HTMLElement): Promise<void> {
   }
 
   async function openScene(scene: CompactScene): Promise<void> {
-    if (detailElement.hidden) lockBody();
+    if (detailElement.hidden) {
+      lockBody();
+      const sheet = detailElement.querySelector<HTMLElement>(".story-detail-sheet");
+      if (sheet) sheet.scrollTop = 0;
+    }
     if (document.activeElement instanceof HTMLElement && !detailElement.contains(document.activeElement)) lastFocusedElement = document.activeElement;
     openEntryId = undefined;
     openSceneId = scene.sceneId;
-    const status = startDialogContent(sceneKindLabel(scene.kind), sceneDisplayTitle(scene), scene.pathTitle);
+    const status = startDialogContent(sceneKindLabel(scene.kind), scene.displayTitle, scene.pathTitle);
     void setSurfaceVisible(detailElement, true, "fade");
     root.classList.add("has-story-detail");
     root.querySelector<HTMLButtonElement>("button[data-story-detail-close]")?.focus({ preventScroll: true });
@@ -846,6 +968,7 @@ async function initialize(root: HTMLElement): Promise<void> {
 
   function closeDetail(update = true): void {
     if (detailElement.hidden || detailElement.inert && !signal.aborted) return;
+    detailElement.querySelector<HTMLDialogElement>(".story-art-viewer[open]")?.close();
     openEntryId = undefined;
     openSceneId = undefined;
     if (update) updateUrl({ "story-entry": undefined, "story-scene": undefined });
@@ -906,7 +1029,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     subworldOriginFocus = undefined;
     hideSubworldPanel();
     activateSection(origin);
-    if (restoreScrollY !== undefined) window.scrollTo(0, restoreScrollY);
+    if (restoreScrollY !== undefined) window.scrollTo({ top: restoreScrollY, behavior: "instant" });
     if (update) {
       const target = restoreFocus?.isConnected && restoreFocus.getClientRects().length
         ? restoreFocus
@@ -916,19 +1039,24 @@ async function initialize(root: HTMLElement): Promise<void> {
     }
   }
 
-  function focusSubworldNode(nodeKey: string, scale = 0.96): void {
+  function focusSubworldNode(nodeKey: string): void {
     const panel = subworldPanels.find((candidate) => candidate.dataset.storySubworldPanel === activeSubworldId);
     if (!panel) return;
     const button = [...panel.querySelectorAll<HTMLButtonElement>("[data-story-subworld-node]")].find((candidate) => candidate.dataset.storyEntryKey === nodeKey);
     if (!button) return;
     setSelection(19, nodeKey);
-    focusElement(panel, button, scale);
+    const viewport = panelViewport(panel);
+    focusElement(panel, button, viewport ? localScale(viewport) : undefined);
   }
 
   function enterSubworld(subworldId: string, focusKey?: string, update = true): void {
     const source = payload.subworlds.find((subworld) => subworld.id === subworldId);
     const panel = subworldPanels.find((candidate) => candidate.dataset.storySubworldPanel === subworldId);
     if (!source || !panel) return;
+    if (activeSubworldId === subworldId) {
+      if (focusKey) focusSubworldNode(focusKey);
+      return;
+    }
     const origin = String(source.sectionAct);
     if (!activeSubworldId) {
       subworldOriginScrollY = window.scrollY;
@@ -950,9 +1078,9 @@ async function initialize(root: HTMLElement): Promise<void> {
     activePanel = panel;
     activateLazyImages(panel);
     if (!cameras.has(panel)) resetPanel(panel); else renderCamera(panel);
-    const panelTop = panel.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo(0, Math.max(0, panelTop - 24));
+    panel.scrollIntoView({ block: "start", behavior: "instant" });
     if (focusKey) focusSubworldNode(focusKey);
+    else panelViewport(panel)?.focus({ preventScroll: true });
     if (update) updateUrl({ "story-view": "game", "story-subworld": subworldId });
   }
 
@@ -960,12 +1088,12 @@ async function initialize(root: HTMLElement): Promise<void> {
     return [...panel.querySelectorAll<HTMLButtonElement>("[data-story-map-entry]")].find((candidate) => candidate.dataset.storyPathId === String(pathId) && candidate.dataset.storyEntryKey === key);
   }
 
-  function selectEntry(pathId: number, key: string, update = true, open = true): void {
+  function selectEntry(pathId: number, key: string, update = true, open = true, fromMap = false): void {
     const entry = payload.entries.find((candidate) => candidate.pathId === pathId && candidate.key === key)
       ?? payload.entries.find((candidate) => candidate.key === key);
     if (!entry) return;
     if (entry.subworldId) {
-      enterSubworld(entry.subworldId, key, update);
+      enterSubworld(entry.subworldId, fromMap ? undefined : key, update);
       setSelection(entry.pathId, key);
       if (open) void openEntry(entry);
       if (update) updateUrl({ "story-path": String(entry.pathId), "story-entry": entry.key, "story-scene": undefined, "story-subworld": entry.subworldId });
@@ -974,18 +1102,23 @@ async function initialize(root: HTMLElement): Promise<void> {
     activateSection(String(entry.sectionAct));
     const button = focusEntryButton(entry.pathId, entry.key, activePanel);
     setSelection(entry.pathId, entry.key);
-    if (button) focusElement(activePanel, button, 0.98);
+    const viewport = panelViewport(activePanel);
+    if (button && !fromMap) focusElement(activePanel, button, viewport ? localScale(viewport) : undefined);
     if (update) updateUrl({ "story-view": "game", "story-path": String(entry.pathId), "story-entry": entry.key, "story-scene": undefined, "story-subworld": undefined });
     if (open) void openEntry(entry);
   }
 
   function selectScene(sceneId: string, update = true): void {
     const scene = payload.scenes.find((candidate) => candidate.sceneId === sceneId);
-    if (!scene) return;
+    if (!scene) {
+      if (sceneId === "unassigned-cg:5") selectEntry(5, "V-4");
+      if (sceneId === "unassigned-cg:19") selectEntry(19, "E-1");
+      return;
+    }
     if (scene.pathId === 19 || scene.kind === "epilogue") enterSubworld("final-verdict", undefined, update);
     else activateSection(String(scene.sectionAct));
     const button = activePanel.querySelector<HTMLButtonElement>("[data-story-scene='" + CSS.escape(sceneId) + "']");
-    if (button) focusElement(activePanel, button, 0.98);
+    if (button?.closest("[data-story-map-viewport]")) focusElement(activePanel, button, 0.98);
     if (update) updateUrl({ "story-view": "game", "story-path": scene.pathId === undefined ? undefined : String(scene.pathId), "story-entry": undefined, "story-scene": sceneId, "story-subworld": scene.pathId === 19 ? "final-verdict" : undefined });
     void openScene(scene);
   }
@@ -995,10 +1128,19 @@ async function initialize(root: HTMLElement): Promise<void> {
     else if (action === "zoom-out") zoomAround(panel, cameraFor(panel).scale / 1.16);
     else if (action === "fit") fitPanel(panel);
     else if (action === "initial") resetPanel(panel);
+    else if (action === "engage") {
+      const viewport = panelViewport(panel);
+      const button = panel.querySelector<HTMLButtonElement>("[data-story-camera='engage']");
+      if (!viewport || !button) return;
+      const engaged = viewport.dataset.storyEngaged !== "true";
+      viewport.dataset.storyEngaged = String(engaged);
+      button.setAttribute("aria-pressed", String(engaged));
+      button.textContent = engaged ? "完成操作" : "操作地图";
+    }
   }
 
   function focusable(container: HTMLElement): HTMLElement[] {
-    return [...container.querySelectorAll<HTMLElement>("button:not([disabled]), a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])")].filter((candidate) => !candidate.hidden && candidate.getClientRects().length > 0);
+    return [...container.querySelectorAll<HTMLElement>("button:not([disabled]), a[href], input, select, textarea, summary, [tabindex]:not([tabindex='-1'])")].filter((candidate) => !candidate.hidden && candidate.getClientRects().length > 0);
   }
 
   function activeModal(): HTMLElement | null {
@@ -1052,13 +1194,15 @@ async function initialize(root: HTMLElement): Promise<void> {
     const portal = target.closest<HTMLButtonElement>("[data-story-portal]");
     if (portal?.dataset.storySubworld) {
       event.preventDefault();
+      portal.focus({ preventScroll: true });
       enterSubworld(portal.dataset.storySubworld, undefined, true);
       return;
     }
     const node = target.closest<HTMLButtonElement>("[data-story-map-entry]");
     if (node?.dataset.storyPathId && node.dataset.storyEntryKey) {
       event.preventDefault();
-      selectEntry(Number(node.dataset.storyPathId), node.dataset.storyEntryKey);
+      node.focus({ preventScroll: true });
+      selectEntry(Number(node.dataset.storyPathId), node.dataset.storyEntryKey, true, true, true);
       return;
     }
     const avatar = target.closest<HTMLButtonElement>("[data-story-avatar]");
@@ -1072,6 +1216,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     const scene = target.closest<HTMLButtonElement>("[data-story-scene]");
     if (scene?.dataset.storyScene) {
       event.preventDefault();
+      scene.focus({ preventScroll: true });
       selectScene(scene.dataset.storyScene);
       return;
     }
@@ -1098,8 +1243,15 @@ async function initialize(root: HTMLElement): Promise<void> {
       if (openEntryId || openSceneId) {
         const entry = openEntryId ? payload.entries.find((candidate) => candidate.id === openEntryId) : undefined;
         const sceneValue = openSceneId ? payload.scenes.find((candidate) => candidate.sceneId === openSceneId) : undefined;
-        if (entry) void renderEntryDetail(entry);
-        else if (sceneValue) void renderSceneDetail(sceneValue);
+        const sheet = detailElement.querySelector<HTMLElement>(".story-detail-scroll, .story-detail-sheet");
+        const offset = sheet?.scrollTop ?? 0;
+        const localeKey = locale.dataset.storyLocale;
+        const render = entry ? renderEntryDetail(entry) : sceneValue ? renderSceneDetail(sceneValue) : undefined;
+        void render?.then(() => {
+          if (selectedLocale[key] !== localeKey || key !== (openEntryId ?? openSceneId)) return;
+          detailContentElement.querySelector<HTMLElement>(`[data-story-locale="${CSS.escape(localeKey)}"]`)?.focus({ preventScroll: true });
+          if (sheet) sheet.scrollTop = offset;
+        });
       }
     }
   });
@@ -1116,15 +1268,15 @@ async function initialize(root: HTMLElement): Promise<void> {
     try {
       const atlas = await ensureAtlas();
       if (signal.aborted || search?.value !== value) return;
-      const indexByNode = new Map(atlas.searchIndex.map((entry) => [entry.nodeKey, entry.terms.join(" ")]));
+      const scriptStems = new Set(atlas.scenes.flatMap((scene) => scene.scriptStem ? [scene.scriptStem] : []));
+      const indexByNode = new Map(atlas.searchIndex.map((entry) => [entry.nodeKey, entry.terms.filter((term) => !scriptStems.has(term)).join(" ")]));
       const textByNode = new Map(atlas.text.entries.map((entry) => [
         entry.nodeKey,
         Object.values(entry.texts).flatMap((locale) => locale.blocks.map((block) => block.text ?? block.assetPath ?? "")).join(" "),
       ]));
       const matches = payload.entries.filter((entry) => {
-        const resources = entry.resourceIds.map((id) => payload.resources[id]).filter(Boolean).flatMap((resource) => [resource!.title, resource!.subtitle ?? "", resource!.resourceId]);
+        const resources = entry.resourceIds.map((id) => payload.resources[id]).filter(Boolean).flatMap((resource) => [resource!.title, resource!.subtitle ?? ""]);
         const haystack = [
-          entry.id,
           entry.key,
           entry.pathTitle,
           entry.sectionLabel,
@@ -1140,11 +1292,9 @@ async function initialize(root: HTMLElement): Promise<void> {
         return haystack.includes(query);
       }).slice(0, 12);
       const sceneMatches = payload.scenes.filter((scene) => [
-        scene.sceneId,
         scene.displayTitle,
         scene.pathTitle,
-        scene.scriptStem ?? "",
-        scene.kind === "epilogue" ? "epilogue" : "story scene",
+        sceneKindLabel(scene.kind),
       ].join(" ").normalize("NFKC").toLocaleLowerCase("en").includes(query)).slice(0, 4);
       searchResults.replaceChildren();
       for (const entry of matches) {
@@ -1161,7 +1311,7 @@ async function initialize(root: HTMLElement): Promise<void> {
         const button = document.createElement("button");
         button.type = "button";
         button.dataset.storySearchResult = scene.sceneId;
-        button.append(textNode("strong", sceneDisplayTitle(scene)), textNode("span", scene.pathTitle + " / " + sceneKindLabel(scene.kind)));
+        button.append(textNode("strong", scene.displayTitle), textNode("span", scene.pathTitle + " / " + sceneKindLabel(scene.kind)));
         searchResults.append(button);
       }
       const count = matches.length + sceneMatches.length;
@@ -1192,8 +1342,8 @@ async function initialize(root: HTMLElement): Promise<void> {
     const requestedSubworld = params.get("story-subworld");
     if (requestedScene) {
       const scene = payload.scenes.find((candidate) => candidate.sceneId === requestedScene);
-      if (scene) {
-        selectScene(scene.sceneId, false);
+      if (scene || requestedScene === "unassigned-cg:5" || requestedScene === "unassigned-cg:19") {
+        selectScene(requestedScene, false);
         return;
       }
     }
@@ -1222,11 +1372,46 @@ async function initialize(root: HTMLElement): Promise<void> {
     activateSection(firstAct);
   }
 
+  root.addEventListener("change", (event) => {
+    if (!(event.target instanceof HTMLSelectElement) || !event.target.matches("[data-story-locate]")) return;
+    const control = event.target;
+    const [kind, value] = control.value.split(":");
+    if (!kind || !value) return;
+    const viewport = panelViewport(activePanel);
+    if (kind === "path") focusPath(Number(value), activePanel.dataset.storySectionPanel ?? "0");
+    if (kind === "node") focusSubworldNode(value);
+    if (kind === "portal" && viewport) {
+      const portal = viewport.querySelector<HTMLElement>("[data-story-portal]");
+      if (portal) {
+        focusElement(activePanel, portal, localScale(viewport));
+        portal.focus({ preventScroll: true });
+      }
+    }
+    control.value = "";
+  });
+
+  root.addEventListener("focusin", (event) => {
+    if (!(event.target instanceof HTMLElement) || !event.target.matches("[data-story-x]:focus-visible")) return;
+    const viewport = event.target.closest<HTMLElement>("[data-story-map-viewport]");
+    if (!viewport) return;
+    const target = event.target.getBoundingClientRect();
+    const rect = viewport.getBoundingClientRect();
+    if (target.left < rect.left || target.right > rect.right || target.top < rect.top || target.bottom > rect.bottom) {
+      focusElement(activePanel, event.target, Math.max(localScale(viewport), cameraFor(activePanel).scale));
+    }
+  });
+
   root.addEventListener("keydown", (event) => {
     const modal = activeModal();
     if (event.key === "Escape" && modal === detailElement) {
       event.preventDefault();
       closeDetail();
+      return;
+    }
+    if (event.key === "Escape" && panelViewport(activePanel)?.dataset.storyEngaged === "true") {
+      event.preventDefault();
+      handleCamera(activePanel, "engage");
+      activePanel.querySelector<HTMLButtonElement>("[data-story-camera='engage']")?.focus({ preventScroll: true });
       return;
     }
     if (event.key === "Tab" && modal) {
@@ -1241,6 +1426,44 @@ async function initialize(root: HTMLElement): Promise<void> {
         next.focus();
       }
       return;
+    }
+    const tabIndex = tabs.indexOf(event.target as HTMLButtonElement);
+    const tabKeys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (tabIndex >= 0 && tabKeys.includes(event.key)) {
+      event.preventDefault();
+      const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (tabIndex + tabs.length + (event.key === "ArrowRight" ? 1 : -1)) % tabs.length;
+      tabs[next]?.click();
+      tabs[next]?.focus({ preventScroll: true });
+      return;
+    }
+    const viewport = panelViewport(activePanel);
+    if (viewport && event.target === viewport) {
+      if (event.key === "Tab" && !event.shiftKey) {
+        const bounds = viewport.getBoundingClientRect();
+        const visible = [...viewport.querySelectorAll<HTMLButtonElement>("[data-story-map-entry]")].map((node) => ({ node, rect: node.getBoundingClientRect() }))
+          .filter(({ rect }) => rect.top >= bounds.top && rect.bottom <= bounds.bottom && rect.left >= bounds.left && rect.right <= bounds.right)
+          .sort((a, b) => a.rect.top - b.rect.top || a.rect.left - b.rect.left);
+        if (visible[0]) {
+          event.preventDefault();
+          visible[0].node.focus({ preventScroll: true });
+          return;
+        }
+      }
+      const directions: Record<string, [number, number]> = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+      const direction = directions[event.key];
+      if (direction) {
+        event.preventDefault();
+        const camera = cameraFor(activePanel);
+        camera.x += direction[0] * 80;
+        camera.y += direction[1] * 80;
+        renderCamera(activePanel);
+        return;
+      }
+      if (event.key === "Home") {
+        event.preventDefault();
+        resetPanel(activePanel);
+        return;
+      }
     }
     if ((event.key === "+" || event.key === "=" || event.key === "-" || event.key === "_") && event.target instanceof HTMLElement && event.target.closest("[data-story-map-viewport]")) {
       event.preventDefault();

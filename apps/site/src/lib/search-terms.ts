@@ -1,14 +1,21 @@
 import type { PublicResource } from "./types";
+import { hasPublicTitleExtractionMarkers } from "./public-display";
 
-/**
- * The single source of searchable text for a public Resource: its display title, artist,
- * every metadata value, variant label and chart field the public card and detail expose.
- *
- * Rotaeno keeps internal identifiers out of search; other games have no such metadata.
- * Catalog source filenames and working titles are deliberately not searchable here; the
- * public title, artist and semantic search terms carry the user-facing names instead.
- */
-const ROTAENO_INTERNAL_METADATA_KEYS = ["songId", "packId", "relatedSongId"];
+const INTERNAL_METADATA_KEYS = new Set([
+  "songId", "songKey", "musicId", "packId", "relatedSongId", "fileName", "bpmSource", "wikiBpm", "metadataStatus",
+  "displayMetadataSource", "specialArtId", "layoutId", "rizcardId", "isRuntimeComposite", "hasOfficialStaticRender",
+  "componentRelations", "storyRelationKind", "storySceneId", "storyEvidenceConfidence", "storyData",
+  "chartDataVersion", "chartDataUpdatedAt", "mediaKind", "mediaOrder", "spoiler",
+]);
+
+/** Browse search terms can repeat fields that the public search does not use. */
+export function publicBrowseSearchTerms(terms: string[], metadata: PublicResource["metadata"]): string[] {
+  const internalValues = new Set(Object.entries(metadata)
+    .filter(([key]) => INTERNAL_METADATA_KEYS.has(key))
+    .map(([, value]) => String(value)));
+  return terms.filter((term) => !internalValues.has(term) && !hasPublicTitleExtractionMarkers(term)
+    && !/^(?:assets[\\/]|Steam build \d+$)/iu.test(term));
+}
 
 export function resourceSearchTerms(resource: PublicResource): string[] {
   const terms: string[] = [];
@@ -18,7 +25,7 @@ export function resourceSearchTerms(resource: PublicResource): string[] {
   add(resource.displayTitle);
   add(resource.artist);
   for (const [key, value] of Object.entries(resource.metadata)) {
-    if (resource.game === "rotaeno" && ROTAENO_INTERNAL_METADATA_KEYS.includes(key)) continue;
+    if (INTERNAL_METADATA_KEYS.has(key) || (key === "gameVersion" && /^Steam build \d+$/iu.test(String(value)))) continue;
     add(String(value));
   }
   for (const variant of resource.variants) add(variant.label);

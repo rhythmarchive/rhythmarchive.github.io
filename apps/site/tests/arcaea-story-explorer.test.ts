@@ -2,8 +2,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { buildArcaeaStoryAtlasLayout, buildArcaeaStorySubworldLayout } from "../src/lib/arcaea-story-layout.js";
 import { buildArcaeaStoryExplorerModel, isArcaeaStoryCgResource, isArcaeaVnCgResource } from "../src/lib/arcaea-story-explorer.js";
-import { getSiteData, loadCategoryBrowseProjections } from "../src/lib/site-data.js";
+import { getSiteData, loadCategoryBrowseProjections, loadFormalBrowseProjections } from "../src/lib/site-data.js";
 import type { PublicResource } from "../src/lib/types.js";
+
+test("story unlock text resolves song names through Browse", () => {
+  const { storyStructure, storyAtlas } = loadCategoryBrowseProjections().arcaea;
+  const songTitles = new Map(loadFormalBrowseProjections().arcaea.songs.map(song => [song.songId, song.displayTitle]));
+  const model = buildArcaeaStoryExplorerModel([], storyStructure!, storyAtlas, songTitles);
+  const annotations = storyStructure!.nodeAnnotations.filter(annotation => annotation.unlockKind !== "pack" && songTitles.has(annotation.relatedSongId ?? ""));
+  assert.ok(annotations.length > 0);
+  for (const annotation of annotations) {
+    const entry = model.paths.flatMap(path => path.entries).find(item => item.key === annotation.nodeKey)!;
+    assert.equal(entry.unlockLabel, `解锁：${songTitles.get(annotation.relatedSongId!)}`);
+  }
+});
 
 test("Arknights keeps native path 104, four entries and all eleven CG relations", () => {
   const browse = loadCategoryBrowseProjections().arcaea;
@@ -48,16 +60,16 @@ test("Arcaea Story Mode explorer keeps APK Act/Part, Path and Entry order", () =
   const divine = model.paths.find((path) => path.pathId === 33);
   assert.ok(divine);
   assert.deepEqual(divine.entries.map((entry) => entry.key), ["C-1", "C-2", "C-3", "C-4", "C-5", "C-6", "C-7", "C-8", "C-9", "C-10"]);
-  assert.deepEqual(divine.entries.map((entry) => entry.resources.length), [10, 2, 20, 11, 1, 14, 3, 30, 3, 4]);
-  assert.equal(divine.vnResources.length, 7);
+  assert.deepEqual(divine.entries.map((entry) => entry.resources.length), [10, 2, 20, 11, 1, 14, 3, 32, 3, 4]);
+  assert.equal(divine.vnResources.length, 5);
   assert.equal(divine.entries.find((entry) => entry.key === "C-8")?.resources.some((resource) => resource.downloadFilename === "cat_8_1.jpg"), true);
-  assert.equal(divine.unassignedCg?.displayTitle, "未归类 CG");
-  assert.equal(divine.unassignedCg?.resources.length, 7);
+  assert.equal(divine.unassignedCg?.displayTitle, "路径补充资料");
+  assert.equal(divine.unassignedCg?.resources.length, 5);
   assert.equal(divine.entries.find((entry) => entry.key === "C-8")?.staffRoll, true);
   assert.equal(model.counts.total, 252);
   assert.equal(model.counts.storyCg, 81);
   assert.equal(model.counts.vnCg, 171);
-  assert.equal(model.counts.unassigned, 24);
+  assert.equal(model.counts.unassigned, 5);
   assert.equal(model.counts.assigned + model.counts.unassigned, model.counts.total);
   const nestedVnCgIds = story.filter(isArcaeaVnCgResource).map((resource) => resource.resourceId).sort();
   const explorerVnCgIds = model.paths
@@ -126,15 +138,19 @@ test("Arcaea Story Mode maps APK Entry icons into an isolated UI projection", ()
 
 test("Arcaea Story Mode keeps APK source filenames separate from displayed Entry keys", () => {
   const siteData = getSiteData();
-  const structure = loadCategoryBrowseProjections().arcaea.storyStructure;
+  const { resources: annotations, storyStructure: structure } = loadCategoryBrowseProjections().arcaea;
   assert.ok(structure);
   const story = siteData.galleries["arcaea/story-cg"] ?? [];
   const rotaenoOne = story.find((resource) => resource.metadata.storyNode === "19-1");
   const rotaenoTwo = story.find((resource) => resource.metadata.storyNode === "19-2");
   assert.equal(rotaenoOne?.metadata.storyPathTitle, "Rotaeno");
   assert.equal(rotaenoTwo?.metadata.storyPathTitle, "Rotaeno");
-  assert.ok(rotaenoOne?.searchTerms?.some((term) => term.endsWith("story/cg/18-1.jpg")));
-  assert.ok(rotaenoTwo?.searchTerms?.some((term) => term.endsWith("story/cg/18-2.jpg")));
+  for (const [resource, sourceFilename] of [[rotaenoOne, "18-1.jpg"], [rotaenoTwo, "18-2.jpg"]] as const) {
+    assert.ok(resource);
+    const annotation = annotations.find((item) => item.resourceId === resource.resourceId);
+    assert.ok(annotation?.searchTerms.some((term) => term.endsWith(`story/cg/${sourceFilename}`)));
+    assert.ok(!resource.searchTerms?.some((term) => term.endsWith(sourceFilename)));
+  }
   assert.equal(story.some((resource) => resource.metadata.storyNode === "18-1" && resource.metadata.storyPathTitle === "Absolute Nihil"), false);
   assert.deepEqual(structure.paths.find((path) => path.pathId === 28)?.characters, [11, 12]);
   assert.deepEqual(structure.paths.find((path) => path.pathId === 1)?.characters, [0, 1]);
@@ -257,9 +273,10 @@ test("Arcaea authored CSB layout covers overviews, worlds, portal and opaque nod
   assert.equal(finale.composite?.forkLines.some((line) => line.from === "E-1" && line.to === "E-2"), false);
   assert.ok(finale.bounds.height > (finale.continuation?.bounds.height ?? 0));
   const finalVerdictPath = model.paths.find((path) => path.pathId === 19);
-  assert.equal(finalVerdictPath?.unassignedCg?.sceneId, "unassigned-cg:19");
+  assert.equal(finalVerdictPath?.unassignedCg, undefined);
   const composite = buildArcaeaStorySubworldLayout(finale, finalVerdictPath?.unassignedCg);
-  assert.equal(composite.unassignedCg?.sceneId, "unassigned-cg:19");
+  assert.equal(composite.unassignedCg, undefined);
+  assert.equal(composite.lines.filter((line) => line.provenance === "composite-generated").length, 2);
   assert.equal(composite.continuation?.nodes.epilogue_a !== undefined, true);
   assert.equal(composite.continuation?.nodes.epilogue_b !== undefined, true);
   assert.equal(composite.lines.some((line) => line.from === "F-7" && line.to === "E-1"), true);

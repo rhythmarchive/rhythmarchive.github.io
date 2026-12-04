@@ -2,7 +2,9 @@
 import type { ArcaeaStoryAtlasType, ArcaeaStoryStructureType } from "../../../../packages/domain/src/browse.js";
 import { buildArcaeaStoryAtlasLayout, buildArcaeaStorySubworldLayout, type StoryAtlasNodeLabel } from "../lib/arcaea-story-layout";
 import { buildArcaeaStoryExplorerModel, type ArcaeaStoryExplorerEntry, type ArcaeaStoryExplorerScene } from "../lib/arcaea-story-explorer";
+import { auditedStoryResources } from "../lib/arcaea-story-relations";
 import { BASE_PATH } from "../lib/site-config";
+import { loadCategoryBrowseProjections, loadFormalBrowseProjections } from "../lib/site-data";
 import { sitePath } from "../lib/url";
 import type { PublicAsset, PublicResource } from "../lib/types";
 
@@ -15,12 +17,16 @@ interface Props {
 }
 
 const { resources, storyStructure, storyAtlas, storyUi = {}, storyAvatars = [] } = Astro.props as Props;
-const model = buildArcaeaStoryExplorerModel(resources, storyStructure, storyAtlas);
+const songTitles = new Map(loadFormalBrowseProjections().arcaea.songs.map((song) => [song.songId, song.displayTitle]));
+const sourcePathsByResource = new Map(loadCategoryBrowseProjections().arcaea.resources
+  .filter((resource) => resource.resourceType === "story-cg" || resource.resourceType === "story-texture")
+  .map((resource) => [resource.resourceId, resource.searchTerms.filter((term) => /^assets\/app-data\/story\//u.test(term))]));
+const model = buildArcaeaStoryExplorerModel(resources, storyStructure, storyAtlas, songTitles);
 const layouts = new Map(model.sections.map((section) => [section.act, buildArcaeaStoryAtlasLayout(section, storyAtlas)]));
 const finaleSource = storyAtlas?.layout?.subworlds?.find((subworld) => subworld.subworldId === "final-verdict");
 const finalVerdictPath = model.paths.find((storyPath) => storyPath.pathId === 19);
 const finalUnassignedCg = finalVerdictPath?.unassignedCg;
-const finaleLayout = finaleSource ? buildArcaeaStorySubworldLayout(finaleSource, finalVerdictPath?.unassignedCg) : undefined;
+const finaleLayout = finaleSource ? buildArcaeaStorySubworldLayout(finaleSource) : undefined;
 const firstSection = model.sections[0];
 const firstPath = firstSection?.paths[0];
 const firstEntry = firstPath?.entries[0];
@@ -125,6 +131,9 @@ function compactEntry(entry: ArcaeaStoryExplorerEntry, pathTitle: string, sectio
 }
 
 function compactScene(scene: ArcaeaStoryExplorerScene, pathTitle: string, sectionLabel: string, sectionAct: number): Record<string, unknown> {
+  const displayTitle = scene.isUnassignedCg ? "路径补充资料"
+    : scene.kind === "epilogue" ? "One Last Dream"
+    : scene.nodeKey ? `剧情 ${scene.nodeKey}` : "相关场景";
   return {
     sceneId: scene.sceneId,
     pathId: scene.pathId,
@@ -132,9 +141,8 @@ function compactScene(scene: ArcaeaStoryExplorerScene, pathTitle: string, sectio
     sectionLabel,
     sectionAct,
     kind: scene.kind,
-    displayTitle: scene.displayTitle ?? scene.sceneId,
+    displayTitle,
     ...(scene.isUnassignedCg ? { isUnassignedCg: true } : {}),
-    scriptStem: scene.scriptStem,
     resourceIds: scene.resources.map((resource) => resource.resourceId),
   };
 }
@@ -142,18 +150,22 @@ function compactScene(scene: ArcaeaStoryExplorerScene, pathTitle: string, sectio
 function compactResource(resource: PublicResource): Record<string, unknown> {
   const thumb = derivativeResource(resource, "thumb");
   const preview = derivativeResource(resource, "preview");
+  const audit = auditedStoryResources[resource.resourceId];
   return {
     resourceId: resource.resourceId,
+    role: audit?.role,
+    canonicalResourceId: audit?.canonicalResourceId,
     route: resourceHref(resource),
     title: resource.displayTitle,
     subtitle: resource.subtitle,
     thumb: thumb?.url,
     preview: preview?.url,
-    original: resource.original?.url,
+    previewWidth: preview?.width,
+    previewHeight: preview?.height,
     download: resource.original?.url,
     downloadBackup: resource.original?.fallbackUrl,
     downloadFilename: resource.original?.downloadFilename ?? resource.downloadFilename,
-    assetPaths: (resource.searchTerms ?? []).filter((term) => /^assets\/app-data\/story\//u.test(term)),
+    assetPaths: sourcePathsByResource.get(resource.resourceId) ?? [],
   };
 }
 
@@ -216,19 +228,19 @@ function authoredLabelStyle(point: { x: number; y: number }, label: StoryAtlasNo
     </div>
     <label class="story-atlas-search">
       <span class="sr-only">搜索剧情节点、章节或角色</span>
-      <input type="search" data-story-search placeholder="搜索剧情节点、章节或角色……" autocomplete="off" />
+      <input type="search" data-story-search placeholder="搜索剧情" autocomplete="off" />
     </label>
     <span class="story-atlas-search-status" data-story-search-status aria-live="polite"></span>
   </div>
   <div class="story-atlas-search-results" data-story-search-results hidden></div>
 
-  <nav class="story-atlas-parts" data-story-part-tabs aria-label="章节">
+  <nav class="story-atlas-parts" data-story-part-tabs aria-label="剧情章节" role="tablist">
     {model.sections.map((section, index) => {
       const artwork = sectionArtwork(section.label);
       const parts = sectionParts(section.label);
-      return <button class:list={{ "story-atlas-part-tab": true, "is-active": index === 0 }} type="button" role="tab" data-story-section={section.act} aria-selected={index === 0} aria-controls={"story-atlas-section-" + section.act}>
+      return <button class:list={{ "story-atlas-part-tab": true, "is-active": index === 0 }} type="button" role="tab" id={"story-atlas-tab-" + section.act} tabindex={index === 0 ? 0 : -1} data-story-section={section.act} aria-selected={index === 0} aria-controls={"story-atlas-section-" + section.act}>
         {artwork ? <img {...imageAttributes(artwork, true)} alt="" decoding="async" /> : null}
-        <span><small>{parts.act}</small><strong>{parts.part}</strong>{section.resourceCount > 0 ? <em>{section.resourceCount} 项资源</em> : null}</span>
+        <span><small>{parts.act}</small><strong>{parts.part}</strong></span>
       </button>;
     })}
   </nav>
@@ -242,24 +254,36 @@ function authoredLabelStyle(point: { x: number; y: number }, label: StoryAtlasNo
       const divider = storyUiAsset("story_pack_divider_horizontal.png");
       const titleBacking = storyUiAsset("act-title-backing.png");
       if (!layout) return null;
-      return <section class:list={{ "story-atlas-section": true, "is-active": active }} id={"story-atlas-section-" + section.act} data-story-section-panel={section.act} role="tabpanel" aria-label={section.label} hidden={!active}>
+      const extras = section.paths.filter((path) => path.pathId !== 19 && path.unassignedCg);
+      return <section class:list={{ "story-atlas-section": true, "is-active": active }} id={"story-atlas-section-" + section.act} data-story-section-panel={section.act} role="tabpanel" aria-labelledby={"story-atlas-tab-" + section.act} hidden={!active}>
         <header class="story-atlas-section-heading">
           <div class="story-atlas-section-title" style={titleBacking ? "--story-title-backing: url('" + titleBacking.url + "')" : undefined}>
             <span class="story-atlas-section-act">{parts.act}</span>
             <h3>{parts.part}</h3>
           </div>
-          <div class="story-camera-controls" role="group" aria-label="剧情地图视角">
-            <button type="button" class="icon-button" data-story-camera="zoom-out" aria-label="缩小">−</button>
-            <button type="button" class="icon-button" data-story-camera="zoom-in" aria-label="放大">＋</button>
-            <button type="button" class="button button-secondary" data-story-camera="fit">总览</button>
-            <button type="button" class="button button-secondary" data-story-camera="initial">初始视角</button>
-          </div>
+          <label class="story-map-locate">
+            <span class="sr-only">定位剧情路径</span>
+            <select data-story-locate aria-controls={"story-map-" + section.act}>
+              <option value="">定位路径</option>
+              {layout.paths.map(({ path }) => <option value={"path:" + path.pathId}>{path.title}</option>)}
+              {layout.portals.length ? <option value="portal:final-verdict">Final Verdict</option> : null}
+            </select>
+          </label>
         </header>
-        <div class="story-map-viewport" data-story-map-viewport tabindex="0" aria-label={section.label + " 剧情地图"} data-world-width={layout.width} data-world-height={layout.height} data-story-initial-x={layout.initialCamera.x} data-story-initial-y={layout.initialCamera.y} data-story-initial-scale={layout.initialCamera.scale}>
+        <div class="story-map-dock">
+            <p class="story-map-help" id={"story-map-help-" + section.act}><span class="story-map-help-default">拖动探索剧情 · 点按节点阅读</span><span class="story-map-help-touch">横滑地图 · 竖滑页面</span><span class="story-map-help-engaged">拖动地图 · 双指缩放</span><span class="sr-only">聚焦地图后可用方向键平移，加号和减号缩放，Home 返回起始位置。</span></p>
+            <div class="story-camera-controls" role="group" aria-label="剧情地图视角">
+              <button type="button" class="button button-secondary story-map-gesture" data-story-camera="engage" aria-pressed="false">操作地图</button>
+              <button type="button" class="icon-button" data-story-camera="zoom-out" aria-label="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+              <button type="button" class="icon-button" data-story-camera="zoom-in" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-6-6v12" /></svg></button>
+              <button type="button" class="button button-secondary" data-story-camera="fit">总览</button>
+              <button type="button" class="button button-secondary" data-story-camera="initial" aria-label="初始视角">起点</button>
+            </div>
+          </div>
+        <div class="story-map-viewport" id={"story-map-" + section.act} data-story-map-viewport tabindex="0" aria-label={section.label + " 剧情地图"} aria-describedby={"story-map-help-" + section.act} data-story-act={parts.act === "Act II" ? "2" : "1"} data-world-width={layout.width} data-world-height={layout.height} data-story-initial-x={layout.initialCamera.x} data-story-initial-y={layout.initialCamera.y} data-story-initial-scale={layout.initialCamera.scale}>
+          {backdrop ? <img class="story-map-background" {...imageAttributes(backdrop, active)} alt="" decoding="async" /> : null}
+          <div class="story-map-wash" aria-hidden="true"></div>
           <div class="story-map-world" data-story-map-world data-story-world-source={layout.layoutSource} style={"width:" + layout.width + "px;height:" + layout.height + "px;"}>
-            {backdrop ? <img class="story-map-background" {...imageAttributes(backdrop, active)} alt="" decoding="async" /> : null}
-            <div class="story-map-wash" aria-hidden="true"></div>
-            <div class="story-map-grid" aria-hidden="true"></div>
             <svg class="story-map-links" viewBox={"0 0 " + layout.width + " " + layout.height} role="presentation" aria-hidden="true">
               {layout.lines.map((line) => <line class:list={{ "story-map-link": true, "is-authored": line.provenance === "authored-csb", "is-fallback": line.provenance === "sequential-fallback", "is-external": line.external === true }} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke-width={line.thickness} data-story-link-from={line.from} data-story-link-to={line.to} data-story-link-path-ids={line.pathIds.join(",")} data-story-link-provenance={line.provenance} />)}
             </svg>
@@ -268,7 +292,7 @@ function authoredLabelStyle(point: { x: number; y: number }, label: StoryAtlasNo
                 const pathTitle = pathLayout.title ?? { x: pathLayout.x + pathLayout.width / 2, y: pathLayout.y + 30 };
                 return <section class:list={{ "story-map-path-cluster": true, "is-active": pathLayout.path.pathId === firstPath?.pathId }} data-story-map-path={pathLayout.path.pathId} data-story-path-x={pathTitle.x} data-story-path-y={pathTitle.y} style={"left:" + pathLayout.x + "px;top:" + pathLayout.y + "px;width:" + pathLayout.width + "px;height:" + pathLayout.height + "px;"}>
                   <button class="story-map-path-title" type="button" data-story-path={pathLayout.path.pathId} data-story-path-section={section.act} data-story-x={pathTitle.x} data-story-y={pathTitle.y} style={"left:" + (pathTitle.x - pathLayout.x) + "px;top:" + (pathTitle.y - pathLayout.y) + "px;"} aria-label={"定位 " + pathLayout.path.title + " 路径"}>
-                    <strong style={pathLayout.titleLabel ? authoredLabelStyle(pathTitle, pathLayout.titleLabel) : undefined}>{pathLayout.path.title}</strong>
+                    <strong style={pathLayout.titleLabel ? authoredLabelStyle(pathTitle, pathLayout.titleLabel) : undefined}>{pathLayout.path.mapTitle}</strong>
                   </button>
                   <div class="story-map-avatars">
                     {pathLayout.avatars.map((avatar) => {
@@ -284,26 +308,12 @@ function authoredLabelStyle(point: { x: number; y: number }, label: StoryAtlasNo
                       const transform = pathLayout.nodeTransforms[entry.key];
                       const image = nodeImage(entry);
                       if (!point || !transform) return null;
-                      return <button class:list={{ "story-map-node": true, "has-cg": entry.resources.length > 0, "has-scene": entry.sceneIds.length > 0, "is-active": entry.key === firstEntry?.key && pathLayout.path.pathId === firstPath?.pathId }} type="button" data-story-map-entry data-story-node-variant={/^VS-/u.test(entry.key) ? "vs" : /^F-/u.test(entry.key) ? "finale" : /^(?:V|E)-/u.test(entry.key) ? "special" : "standard"} data-story-path-id={entry.pathId} data-story-entry-key={entry.key} data-story-x={point.x} data-story-y={point.y} style={"left:" + (point.x - pathLayout.x) + "px;top:" + (point.y - pathLayout.y) + "px;--story-node-width:" + transform.width + "px;--story-node-height:" + transform.height + "px;--story-node-scale-x:" + transform.scaleX + ";--story-node-scale-y:" + transform.scaleY + ";--story-node-rotation:" + transform.rotation + "deg;"} aria-label={pathLayout.path.title + " Entry " + entry.key} aria-controls="story-story-dialog">
-                        {image ? <img class="story-map-node-image" {...imageAttributes(image, active)} alt="" decoding="async" /> : <span class="story-map-node-fallback">?</span>}
-                        {transform.labelMode === "overlay" ? <span class="story-map-node-label" style={transform.label ? authoredLabelStyle(point, transform.label) : undefined}>{entry.key}</span> : null}
-                        {entry.resources.length > 0 ? <span class="story-map-node-count">{entry.resources.length}</span> : null}
+                      return <button class:list={{ "story-map-node": true, "has-cg": entry.resources.length > 0, "has-scene": entry.sceneIds.length > 0, "is-active": entry.key === firstEntry?.key && pathLayout.path.pathId === firstPath?.pathId }} type="button" data-story-map-entry data-story-node-art={image && image.width && image.height && image.width > image.height * 1.4 ? "wide" : "diamond"} data-story-node-variant={/^VS-/u.test(entry.key) ? "vs" : /^F-/u.test(entry.key) ? "finale" : /^(?:V|E)-/u.test(entry.key) ? "special" : "standard"} data-story-path-id={entry.pathId} data-story-entry-key={entry.key} data-story-x={point.x} data-story-y={point.y} style={"left:" + (point.x - pathLayout.x) + "px;top:" + (point.y - pathLayout.y) + "px;--story-node-width:" + transform.width + "px;--story-node-height:" + transform.height + "px;--story-node-scale-x:" + transform.scaleX + ";--story-node-scale-y:" + transform.scaleY + ";--story-node-rotation:" + transform.rotation + "deg;"} aria-label={pathLayout.path.title + " Entry " + entry.key} aria-controls="story-story-dialog">
+                        {image ? <img class="story-map-node-image" {...imageAttributes(image, active)} alt="" decoding="async" /> : <span class="story-map-node-fallback" aria-hidden="true"></span>}
+                        {transform.labelMode === "overlay" ? <span class="story-map-node-label" aria-hidden="true" data-story-long-label={entry.key.length >= 5 ? "" : undefined}>{entry.key}</span> : null}
                       </button>;
                     })}
                   </div>
-                  {pathLayout.scenes.map((scene) => {
-                    const source = pathLayout.path.pathScenes.find((candidate) => candidate.sceneId === scene.sceneId);
-                    const isUnassignedCg = source?.isUnassignedCg === true;
-                    const image = isUnassignedCg && source?.resources[0] ? resourceImage(source.resources[0]) : undefined;
-                    return <button class:list={{ "story-map-scene": true, "story-map-unassigned-cg": isUnassignedCg }} type="button" data-story-scene={scene.sceneId} data-story-path-id={pathLayout.path.pathId} data-story-section={section.act} data-story-x={scene.x} data-story-y={scene.y} style={"left:" + (scene.x - pathLayout.x) + "px;top:" + (scene.y - pathLayout.y) + "px;"} aria-label={isUnassignedCg ? pathLayout.path.title + " 未归类 CG" : scene.title} aria-controls="story-story-dialog">
-                      {isUnassignedCg ? <>
-                        {image ? <img {...imageAttributes(image, active)} alt="" decoding="async" /> : null}
-                        <strong>未归类 CG</strong><small>{source?.resources.length ?? 0} 张</small>
-                      </> : <>
-                        <span class="story-map-scene-mark">+</span><span>{scene.title}</span><small>场景</small>
-                      </>}
-                    </button>;
-                  })}
                   <div class="story-map-path-divider" style={divider ? "--story-divider: url('" + divider.url + "')" : undefined} aria-hidden="true"></div>
                 </section>;
               })}
@@ -317,6 +327,12 @@ function authoredLabelStyle(point: { x: number; y: number }, label: StoryAtlasNo
             })}
           </div>
         </div>
+        {extras.length ? <details class="story-archive-extras">
+          <summary>档案补充资料</summary>
+          <div class="story-archive-links">
+            {extras.map((path) => <button type="button" data-story-scene={path.unassignedCg!.sceneId} aria-controls="story-story-dialog">{path.title} · {path.unassignedCg!.resources.length} 张</button>)}
+          </div>
+        </details> : null}
       </section>;
     })}
   </div>
@@ -325,22 +341,43 @@ function authoredLabelStyle(point: { x: number; y: number }, label: StoryAtlasNo
       <div>
         <span class="story-atlas-section-act">Act I · Part III</span>
         <h3>Final Verdict</h3>
-        <p>最终章节的连续剧情路径。</p>
       </div>
-      <div class="story-camera-controls">
-        <button type="button" class="icon-button" data-story-camera="zoom-out" aria-label="缩小">−</button>
-        <button type="button" class="icon-button" data-story-camera="zoom-in" aria-label="放大">＋</button>
-        <button type="button" class="button button-secondary" data-story-camera="fit">总览</button>
-        <button type="button" class="button button-secondary" data-story-camera="initial">初始视角</button>
-        <button type="button" class="button button-secondary" data-story-subworld-back>返回 Part III</button>
-      </div>
+      <label class="story-map-locate">
+        <span class="sr-only">定位 Final Verdict 节点</span>
+        <select data-story-locate aria-controls="story-map-finale">
+          <option value="">定位节点</option>
+          {finaleLayout.subworld.nodes.map((node) => <option value={"node:" + node.nodeKey}>{node.nodeKey}</option>)}
+          {finaleLayout.continuation ? <><option value="node:E-1">E-1</option><option value="node:E-2">E-2</option></> : null}
+        </select>
+      </label>
+      <button type="button" class="button button-secondary" data-story-subworld-back>返回 Part III</button>
     </header>
-    <div class="story-map-viewport story-map-viewport-subworld" data-story-map-viewport data-story-subworld-viewport data-story-subworld-id="final-verdict" tabindex="0" aria-label="Final Verdict 剧情地图" data-world-width={finaleLayout.width} data-world-height={finaleLayout.height} data-story-initial-x={finaleLayout.initialCamera.x} data-story-initial-y={finaleLayout.initialCamera.y} data-story-initial-scale={finaleLayout.initialCamera.scale}>
+    <div class="story-map-dock">
+            <p class="story-map-help" id="story-map-help-finale"><span class="story-map-help-default">拖动探索剧情 · 点按节点阅读</span><span class="story-map-help-touch">横滑地图 · 竖滑页面</span><span class="story-map-help-engaged">拖动地图 · 双指缩放</span><span class="sr-only">聚焦地图后可用方向键平移，加号和减号缩放，Home 返回起始位置。</span></p>
+            <div class="story-camera-controls" role="group" aria-label="剧情地图视角">
+              <button type="button" class="button button-secondary story-map-gesture" data-story-camera="engage" aria-pressed="false">操作地图</button>
+              <button type="button" class="icon-button" data-story-camera="zoom-out" aria-label="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+              <button type="button" class="icon-button" data-story-camera="zoom-in" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-6-6v12" /></svg></button>
+              <button type="button" class="button button-secondary" data-story-camera="fit">总览</button>
+              <button type="button" class="button button-secondary" data-story-camera="initial" aria-label="初始视角">起点</button>
+            </div>
+          </div>
+    <div class="story-map-viewport story-map-viewport-subworld" id="story-map-finale" aria-describedby="story-map-help-finale" data-story-map-viewport data-story-subworld-viewport data-story-subworld-id="final-verdict" tabindex="0" aria-label="Final Verdict 剧情地图" data-world-width={finaleLayout.width} data-world-height={finaleLayout.height} data-story-initial-x={finaleLayout.initialCamera.x} data-story-initial-y={finaleLayout.initialCamera.y} data-story-initial-scale={finaleLayout.initialCamera.scale}>
+      <div class="story-map-wash" aria-hidden="true"></div>
       <div class="story-map-world story-map-world-subworld" data-story-map-world style={"width:" + finaleLayout.width + "px;height:" + finaleLayout.height + "px;"}>
-        <div class="story-map-wash" aria-hidden="true"></div>
-        <div class="story-map-grid" aria-hidden="true"></div>
         <svg class="story-map-links" viewBox={"0 0 " + finaleLayout.width + " " + finaleLayout.height} role="presentation" aria-hidden="true">
-          {finaleLayout.lines.map((line) => <line class:list={{ "story-map-link": true, "is-authored": true }} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke-width={line.thickness} data-story-link-from={line.from} data-story-link-to={line.to} data-story-link-path-ids={line.pathIds.join(",")} data-story-link-provenance={line.provenance} />)}
+          {finaleLayout.lines.map((line) => {
+            const texture = line.resourcePath ? storyUiAsset(line.resourcePath.split("/").at(-1)!.toLowerCase()) : undefined;
+            const length = Math.hypot(line.x2 - line.x1, line.y2 - line.y1);
+            const topIsFirst = line.y1 <= line.y2;
+            const topX = topIsFirst ? line.x1 : line.x2;
+            const topY = Math.min(line.y1, line.y2);
+            const angle = Math.atan2((topIsFirst ? -1 : 1) * (line.x2 - line.x1), Math.abs(line.y2 - line.y1)) * 180 / Math.PI;
+            return <>
+              <line class:list={{ "story-map-link": true, "is-authored": line.provenance === "authored-csb", "is-composed": line.provenance === "composite-generated" }} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke-width={line.thickness} data-story-link-from={line.from} data-story-link-to={line.to} data-story-link-path-ids={line.pathIds.join(",")} data-story-link-provenance={line.provenance} />
+              {texture ? <image data-href={texture.url} x={-line.thickness / 2} y={0} width={line.thickness} height={length} transform={`translate(${topX} ${topY}) rotate(${angle})`} preserveAspectRatio="none" /> : null}
+            </>;
+          })}
         </svg>
         <div class="story-map-subworld-title" style={"left:" + finaleLayout.title.x + "px;top:" + finaleLayout.title.y + "px;"}>Final Verdict</div>
         <div class="story-map-subworld-nodes">
@@ -351,7 +388,7 @@ function authoredLabelStyle(point: { x: number; y: number }, label: StoryAtlasNo
             const image = entry ? nodeImage(entry) : derivativeUi("finale-" + authoredNode.nodeKey.slice(2) + ".png");
             if (!point || !transform) return null;
             return <button class="story-map-node story-map-node-finale" type="button" data-story-map-entry data-story-subworld-node data-story-subworld-id="final-verdict" data-story-node-variant="finale" data-story-path-id="19" data-story-entry-key={authoredNode.nodeKey} data-story-x={point.x} data-story-y={point.y} style={"left:" + point.x + "px;top:" + point.y + "px;--story-node-width:" + transform.width + "px;--story-node-height:" + transform.height + "px;--story-node-scale-x:" + transform.scaleX + ";--story-node-scale-y:" + transform.scaleY + ";--story-node-rotation:" + transform.rotation + "deg;"} aria-label={"Final Verdict Entry " + authoredNode.nodeKey} aria-controls="story-story-dialog">
-              {image ? <img class="story-map-node-image" {...imageAttributes(image, true)} alt="" decoding="async" /> : <span class="story-map-node-fallback">?</span>}
+              {image ? <img class="story-map-node-image" {...imageAttributes(image, false)} alt="" decoding="async" /> : <span class="story-map-node-fallback">?</span>}
               {transform.labelMode === "overlay" ? <span class="story-map-node-label" style={transform.label ? authoredLabelStyle(point, transform.label) : undefined}>{authoredNode.nodeKey}</span> : null}
             </button>;
           })}
@@ -361,24 +398,24 @@ function authoredLabelStyle(point: { x: number; y: number }, label: StoryAtlasNo
             const entryKey = node.nodeId === "epilogue_a" ? "E-1" : "E-2";
             const image = continuationImage(node.nodeId);
             if (!point || !transform) return null;
-            return <button class="story-map-node story-map-node-ending" type="button" data-story-map-entry data-story-subworld-node data-story-subworld-id="final-verdict" data-story-node-variant="ending" data-story-path-id="19" data-story-entry-key={entryKey} data-story-x={point.x} data-story-y={point.y} style={"left:" + point.x + "px;top:" + point.y + "px;--story-node-width:" + transform.width + "px;--story-node-height:" + transform.height + "px;--story-node-scale-x:" + transform.scaleX + ";--story-node-scale-y:" + transform.scaleY + ";--story-node-rotation:" + transform.rotation + "deg;"} aria-label={"Final Verdict Entry " + entryKey + " " + (node.label ?? entryKey)} aria-controls="story-story-dialog">
-              {image ? <img class="story-map-node-image" {...imageAttributes(image, true)} alt="" decoding="async" /> : <span class="story-map-node-fallback">?</span>}
-              {transform.labelMode === "overlay" ? <span class="story-map-node-label" style={transform.label ? authoredLabelStyle(point, transform.label) : undefined}>{node.label ?? entryKey}</span> : null}
+            return <button class="story-map-node story-map-node-ending" type="button" data-story-map-entry data-story-subworld-node data-story-subworld-id="final-verdict" data-story-node-variant="ending" data-story-node-art={node.nodeId === "epilogue_a" ? "epilogue-a" : "epilogue-b"} data-story-path-id="19" data-story-entry-key={entryKey} data-story-x={point.x} data-story-y={point.y} style={"left:" + point.x + "px;top:" + point.y + "px;--story-node-width:" + transform.width + "px;--story-node-height:" + transform.height + "px;--story-node-scale-x:" + transform.scaleX + ";--story-node-scale-y:" + transform.scaleY + ";--story-node-rotation:" + transform.rotation + "deg;"} aria-label={"Final Verdict Entry " + entryKey + " " + (node.label ?? entryKey)} aria-controls="story-story-dialog">
+              {image ? <img class="story-map-node-image" {...imageAttributes(image, false)} alt="" decoding="async" /> : <span class="story-map-node-fallback">?</span>}
+              {transform.labelMode === "overlay" ? <span class="story-map-node-label" aria-hidden="true">{node.label ?? entryKey}</span> : null}
             </button>;
           })}
-          {finalUnassignedCg && finaleLayout.unassignedCg ? <button class="story-map-scene story-map-unassigned-cg story-map-subworld-unassigned-cg" type="button" data-story-scene={finalUnassignedCg.sceneId} data-story-path-id="19" data-story-section="2" data-story-x={finaleLayout.unassignedCg.point.x} data-story-y={finaleLayout.unassignedCg.point.y} style={"left:" + finaleLayout.unassignedCg.point.x + "px;top:" + finaleLayout.unassignedCg.point.y + "px;"} aria-label="Final Verdict 未归类 CG" aria-controls="story-story-dialog">
-             {finalUnassignedCg.resources[0] ? <img {...imageAttributes(resourceImage(finalUnassignedCg.resources[0]), true)} alt="" decoding="async" /> : null}
-             <strong>未归类 CG</strong><small>{finalUnassignedCg.resources.length} 张</small>
-           </button> : null}
         </div>
       </div>
     </div>
+    {finalUnassignedCg ? <details class="story-archive-extras">
+      <summary>档案补充资料</summary>
+      <div class="story-archive-links"><button type="button" data-story-scene={finalUnassignedCg.sceneId} aria-controls="story-story-dialog">Final Verdict · {finalUnassignedCg.resources.length} 张</button></div>
+    </details> : null}
   </section> : null}
 
   <aside class="story-detail-dialog" id="story-story-dialog" data-story-detail hidden aria-labelledby="story-detail-heading" aria-describedby="story-detail-summary" aria-modal="true" role="dialog">
     <div class="story-detail-backdrop" data-story-detail-close aria-hidden="true"></div>
     <div class="story-detail-sheet">
-      <button class="story-detail-close" type="button" data-story-detail-close aria-label="关闭剧情">×</button>
+      <div class="story-detail-top"><button class="story-detail-close" type="button" data-story-detail-close aria-label="关闭剧情">×</button></div>
       <div class="story-detail-content" data-story-detail-content>
         {firstEntry ? <>
           <div class="story-detail-eyebrow">{firstEntry.key}</div>

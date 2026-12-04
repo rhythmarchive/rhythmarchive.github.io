@@ -8,7 +8,7 @@ import VariantPanel from "../../../components/VariantPanel.astro";
 import ResourceCard from "../../../components/ResourceCard.astro";
 import ArtworkSwitcher from "../../../components/ArtworkSwitcher.astro";
 import { displayDifficultyLabel, GAME_CONFIG } from "../../../lib/game-config";
-import { formatBytes, formatImageDimensions, resourceImageAlt } from "../../../lib/format";
+import { formatBytes, formatImageDimensions, formatMetadataValue, resourceImageAlt } from "../../../lib/format";
 
 import { getSiteData } from "../../../lib/site-data";
 import { rankRelatedResources } from "../../../lib/related";
@@ -33,7 +33,6 @@ const compactVariants = resource.game === "dynamix" && resource.resourceType ===
 const firstVariant = variants.find((variant) => variant.preferred) ?? variants[0];
 const activeVariantIndex = Math.max(0, firstVariant ? variants.findIndex((variant) => variant.variantId === firstVariant.variantId) : 0);
 const related = rankRelatedResources(resource, data.resources);
-const hiddenDetailMetadata = new Set(["artist", "bpmSource", "charter", "gameVersion", "metadataStatus", "songId", "wikiBpm"]);
 const credits = [
   ...(resource.artist ? [{ label: resource.resourceType === "jacket" ? "曲师" : undefined, value: resource.artist }] : []),
   ...["illustrator", "jacketIllustrator"].flatMap((key) => {
@@ -44,16 +43,17 @@ const credits = [
 ];
 const metadata = Object.entries(resource.metadata).filter(([key, value]) => {
   if (typeof value === "string" && !value.trim()) return false;
-  if ((hiddenDetailMetadata.has(key) && !(resource.game === "infalsus" && key === "gameVersion")) || !GAME_CONFIG[resource.game].metadataLabels[key]) return false;
+  if (!GAME_CONFIG[resource.game].metadataLabels[key] || key === "artist" || key === "charter") return false;
+  if (key === "gameVersion" && /^Steam build \d+$/iu.test(String(value))) return false;
   if (key === "illustrator" || key === "jacketIllustrator") return !credits.some((credit) => credit.label === GAME_CONFIG[resource.game].metadataLabels[key] && credit.value === value);
   if (key === "composer" || key === "musicArtist") return value !== resource.artist;
-  if (key === "songName") return value !== resource.displayTitle;
+  if (key === "songName" || key === "layout") return value !== resource.displayTitle;
   return true;
 });
 const facetLabels: Record<string, string> = {
   path: "剧情路径",
   chapter: "章节",
-  entry: "剧情 Entry",
+  entry: "剧情节点",
   locale: "语言",
   kind: "类型",
 };
@@ -92,38 +92,33 @@ if (!formatImageDimensions(listedOriginal?.width, listedOriginal?.height)) {
 const sizeBytes = primaryDownload?.sizeBytes ?? resource.sizeBytes;
 if (listedOriginal?.sizeBytes === undefined && sizeBytes !== undefined) details.push(["文件大小", formatBytes(sizeBytes)]);
 const uniqueDetails = details.filter(([label, value], index) => details.findIndex(([otherLabel, otherValue]) => label === otherLabel && value === otherValue) === index);
-const wideFields = new Set(["曲包", "说明", "组成关系", "关联歌曲", "技能类别", "游戏内曲名", "特殊难度名称", "特殊难度曲师"]);
+const wideFields = new Set(["曲包", "说明", "关联歌曲", "技能类别", "游戏内曲名", "特殊难度名称", "特殊难度曲师"]);
 const hasFacts = uniqueDetails.length > 0 || Boolean(resource.badges?.length);
 const primaryFields = ["曲包", "剧情章节", "章节", "关联歌曲"];
 uniqueDetails.sort(([left], [right]) => (primaryFields.includes(left) ? primaryFields.indexOf(left) : primaryFields.length) - (primaryFields.includes(right) ? primaryFields.indexOf(right) : primaryFields.length));
 
-function formatMetadataValue(value: string | number | boolean): string {
-  if (typeof value === "boolean") return value ? "是" : "否";
-  if (value === "complete") return "完整";
-  if (value === "partial") return "部分";
-  if (value === "special") return "特殊谱面";
-  if (value === "unresolved") return "待核实";
-  return String(value);
-}
 function chartStatusLabel(status: NonNullable<PublicResource["charts"]>[number]["status"]): string | undefined {
   if (status === "legacy") return "历史谱面";
-  if (status === "error") return "异常变体";
-  if (status === "unavailable") return "暂不可用";
+  if (status === "error" || status === "unavailable") return "该谱面暂不可用";
   return undefined;
 }
 function chartDifficultyLabel(difficulty: string): string {
   return displayDifficultyLabel(difficulty, resource.game);
 }
 const resourceSubject = `${GAME_CONFIG[resource.game].displayName} ${resource.categoryLabel}`;
+const hasOriginal = variants.some((variant) => variant.original || variant.originals?.length);
+const hasUpscaled = variants.some((variant) => variant.upscaled);
+const canDownload = hasOriginal || hasUpscaled;
+const downloadSummary = hasOriginal ? (hasUpscaled ? "提供原图和超分版下载。" : "提供原图下载。") : (hasUpscaled ? "提供超分版下载。" : "");
 const description = resource.resourceType === "video"
   ? `在 Rhythm Archive 查看 ${resourceSubject}「${resource.displayTitle}」的演出封面、片段与视频内容，浏览相关资源；涉及剧情的内容可在确认后查看。`
-  : `在 Rhythm Archive 下载 ${resourceSubject}「${resource.displayTitle}」${resource.artist ? `（曲师：${resource.artist}）` : ""}。查看图片预览、尺寸与相关资源，支持原图下载${resource.upscaled || resource.variants.some((variant) => variant.upscaled) ? "，并提供超分版" : ""}。`;
+  : `在 Rhythm Archive 查看 ${resourceSubject}「${resource.displayTitle}」${resource.resourceType === "jacket" && resource.artist ? `（曲师：${resource.artist}）` : ""}。${downloadSummary}`;
 ---
 
-<BaseLayout title={`${resource.displayTitle} - ${resourceSubject}${resource.resourceType === "video" ? "" : "下载"} | Rhythm Archive`} description={description} canonicalPath={resource.route} ogImage={preview} bodyClass="detail-page">
+<BaseLayout title={`${resource.displayTitle} - ${resourceSubject}${resource.resourceType !== "video" && canDownload ? "下载" : ""} | Rhythm Archive`} description={description} canonicalPath={resource.route} ogImage={preview} bodyClass="detail-page">
   <div class="page-container detail-shell" data-detail-root data-resource-id={resource.resourceId} data-game={resource.game} data-category={resource.category} data-resource-title={resource.displayTitle}>
     <div class="detail-breadcrumb"><a href={urls.sitePath("/games/")}>游戏库</a><span>/</span><a href={urls.sitePath(`/${resource.game}/${resource.category}/`)}>{GAME_CONFIG[resource.game].displayName}</a><span>/</span><span>{resource.categoryLabel}</span>
-      {resource.resourceType !== "video" && variants.some(variant => variant.original || variant.originals?.length || variant.upscaled) && <button type="button" class="button button-secondary detail-download-entry" data-detail-download-entry>下载文件 <span aria-hidden="true">↓</span></button>}
+      {resource.resourceType !== "video" && canDownload && <button type="button" class="button button-secondary detail-download-entry" data-detail-download-entry>下载文件 <span aria-hidden="true">↓</span></button>}
     </div>
     {resource.resourceType === "video" ? <><h1 class="sr-only">{resource.displayTitle}</h1><VideoGallery resources={[resource]}>
       <div slot="resource-info">
@@ -211,7 +206,7 @@ const description = resource.resourceType === "video"
                   </tbody>;
                 })}
               </table>
-            ) : <p class="detail-note">暂无谱面难度数据。</p>}
+            ) : <p class="detail-note">暂无谱面难度信息。</p>}
             </div>)}
           </section>
         ) : null}

@@ -1,4 +1,5 @@
 import type { Resource } from "../../../../packages/domain/src/schema.js";
+import { gameCategoryLabel } from "./game-config";
 
 type PublicPrimitive = string | number | boolean;
 
@@ -28,13 +29,13 @@ type PublicDisplayResource = Pick<Resource, "game" | "resourceType" | "title" | 
 export function normalizePublicDisplay(resource: PublicDisplayResource, fallbackTitle = "未命名资源"): PublicDisplayMetadata {
   const isRotaeno = resource.game === "rotaeno";
   const rawTitle = firstNonEmpty(isRotaeno
-    ? [resource.title, "Rotaeno \u56fe\u7247\u8d44\u6e90\uff08\u540d\u79f0\u5f85\u6838\u5b9e\uff09"]
+    ? [resource.title, gameCategoryLabel(resource.game, resource.resourceType)]
     : [
         resource.title,
         ...resource.aliases.map((alias) => alias.value),
         ...resource.provenance.map((entry) => entry.sourceFilename),
         fallbackTitle,
-      ]) ?? (isRotaeno ? "Rotaeno \u56fe\u7247\u8d44\u6e90\uff08\u540d\u79f0\u5f85\u6838\u5b9e\uff09" : fallbackTitle);
+      ]) ?? fallbackTitle;
 
   if (resource.game === "arcaea" && resource.resourceType === "jacket") {
     const parsed = parseArcaeaJacketFilename(rawTitle);

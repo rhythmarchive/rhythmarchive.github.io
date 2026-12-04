@@ -1,5 +1,6 @@
 import type { ArcaeaStoryAtlasType, ArcaeaStorySceneType, ArcaeaStoryStructureType, ArcaeaStoryTextProjectionType } from "../../../../packages/domain/src/browse.js";
 import type { PublicResource } from "./types";
+import { auditedStoryResources } from "./arcaea-story-relations";
 import { arcaeaPackLabel } from "./arcaea-pack-names";
 
 export type ArcaeaStoryExplorerEntry = {
@@ -32,6 +33,7 @@ export type ArcaeaStoryExplorerPath = {
   act: number;
   sectionLabel: string;
   title: string;
+  mapTitle: string;
   type: string;
   typeLabel: string;
   characterIds: number[];
@@ -83,7 +85,7 @@ export function isArcaeaStoryCgResource(resource: PublicResource): boolean {
     && (resource.resourceType === "story-cg" || isArcaeaVnCgResource(resource));
 }
 
-export function buildArcaeaStoryExplorerModel(resources: PublicResource[], structure: ArcaeaStoryStructureType, storyAtlas?: ArcaeaStoryAtlasType): ArcaeaStoryExplorerModel {
+export function buildArcaeaStoryExplorerModel(resources: PublicResource[], structure: ArcaeaStoryStructureType, storyAtlas?: ArcaeaStoryAtlasType, songTitles?: ReadonlyMap<string, string>): ArcaeaStoryExplorerModel {
   const storyResources = resources.filter(isArcaeaStoryCgResource);
   const pathById = new Map(structure.paths.map((path) => [path.pathId, path]));
   const pathByNode = new Map(structure.paths.flatMap((path) => path.nodes.map((nodeKey) => [nodeKey, path] as const)));
@@ -94,13 +96,27 @@ export function buildArcaeaStoryExplorerModel(resources: PublicResource[], struc
   const pathSceneResources = new Map<string, PublicResource[]>();
   const unassignedResourcesByPath = new Map<number, PublicResource[]>();
   const assignedIds = new Set<string>();
+  const sceneAssignedIds = new Set<string>();
   const resourceById = new Map(storyResources.map((resource) => [resource.resourceId, resource] as const));
   const sceneById = new Map((storyAtlas?.scenes ?? []).map((scene) => [scene.sceneId, scene] as const));
+
+  for (const resource of storyResources) {
+    const relation = auditedStoryResources[resource.resourceId];
+    if (!relation?.nodeKey || !pathById.get(relation.pathId)?.nodes.includes(relation.nodeKey)) continue;
+    if (relation.sceneId && sceneById.has(relation.sceneId)) {
+      addUniqueResource(pathSceneResources, relation.sceneId, resource);
+      sceneAssignedIds.add(resource.resourceId);
+    } else {
+      addUniqueResource(nodeResources, `${relation.pathId}:${relation.nodeKey}`, resource);
+      assignedIds.add(resource.resourceId);
+    }
+  }
 
   for (const scene of storyAtlas?.scenes ?? []) {
     for (const resourceId of scene.resourceIds) {
       const resource = resourceById.get(resourceId);
       if (!resource || scene.pathId === undefined || !pathById.has(scene.pathId)) continue;
+      if (auditedStoryResources[resourceId]?.nodeKey && assignedIds.has(resourceId)) continue;
       if (scene.nodeKey && scene.kind !== "epilogue") {
         addUniqueResource(nodeResources, `${scene.pathId}:${scene.nodeKey}`, resource);
         assignedIds.add(resource.resourceId);
@@ -127,11 +143,11 @@ export function buildArcaeaStoryExplorerModel(resources: PublicResource[], struc
     const scene = sceneById.get(sceneId);
     if (scene?.pathId === undefined || !pathById.has(scene.pathId)) continue;
     for (const resource of resourcesForScene) {
-      if (!assignedIds.has(resource.resourceId)) addUniqueResource(unassignedResourcesByPath, scene.pathId, resource);
+      if (!assignedIds.has(resource.resourceId) && !sceneAssignedIds.has(resource.resourceId)) addUniqueResource(unassignedResourcesByPath, scene.pathId, resource);
     }
   }
   for (const resource of storyResources) {
-    if (assignedIds.has(resource.resourceId)) continue;
+    if (assignedIds.has(resource.resourceId) || sceneAssignedIds.has(resource.resourceId)) continue;
     const pathId = numericMetadata(resource.metadata.storyPathId);
     if (pathId !== undefined && pathById.has(pathId)) addUniqueResource(unassignedResourcesByPath, pathId, resource);
   }
@@ -149,12 +165,12 @@ export function buildArcaeaStoryExplorerModel(resources: PublicResource[], struc
       const visual = annotation?.visual ?? (resourcesForNode.length > 0 ? "illustration" : "story");
       const relatedSongs = uniqueStrings([
         ...resourcesForNode.map((resource) => stringMetadata(resource.metadata.relatedSongTitle) ?? ""),
-        annotation?.relatedSongId ?? "",
+        annotation?.relatedSongId ? songTitles?.get(annotation.relatedSongId) ?? "" : "",
       ]);
       const unlockLabel = annotation
         ? annotation.unlockKind === "pack"
           ? `解锁：${annotation.relatedPackTitle ?? "对应曲包"}`
-          : `解锁：${relatedSongs[0] ?? annotation.relatedSongId ?? "对应歌曲"}`
+          : `解锁：${relatedSongs[0] ?? "对应歌曲"}`
         : relatedSongs.length > 0
           ? `关联：${relatedSongs.join("、")}`
           : undefined;
@@ -210,12 +226,12 @@ export function buildArcaeaStoryExplorerModel(resources: PublicResource[], struc
     const unassignedCg: ArcaeaStoryExplorerScene | undefined = unassignedForPath.length > 0 ? {
       sceneId: `unassigned-cg:${storyPath.pathId}`,
       kind: "path-scene",
-      displayTitle: "未归类 CG",
+      displayTitle: "路径补充资料",
       pathId: storyPath.pathId,
       resourceIds: unassignedForPath.map((resource) => resource.resourceId),
       locales: {},
       resources: unassignedForPath,
-      mapVisible: true,
+      mapVisible: false,
       isUnassignedCg: true,
     } : undefined;
     const allPathScenes = [...pathScenes, ...fallbackScenes, ...(unassignedCg ? [unassignedCg] : [])];
@@ -226,6 +242,7 @@ export function buildArcaeaStoryExplorerModel(resources: PublicResource[], struc
       act: storyPath.act,
       sectionLabel: sectionByAct.get(storyPath.act) ?? `Act ${storyPath.act + 1}`,
       title: arcaeaPackLabel(storyPath.title),
+      mapTitle: storyPath.title,
       type: storyPath.type,
       typeLabel: storyTypeLabel(storyPath.type),
       characterIds: storyPath.characters,
@@ -251,7 +268,7 @@ export function buildArcaeaStoryExplorerModel(resources: PublicResource[], struc
       resourceCount: sectionPaths.reduce((total, path) => total + path.resourceCount, 0),
     } satisfies ArcaeaStoryExplorerSection;
   });
-  const unassignedResources = sortResources(storyResources.filter((resource) => !assignedIds.has(resource.resourceId)));
+  const unassignedResources = sortResources(storyResources.filter((resource) => !assignedIds.has(resource.resourceId) && !sceneAssignedIds.has(resource.resourceId)));
   return {
     source: structure.source,
     sections,
@@ -261,7 +278,7 @@ export function buildArcaeaStoryExplorerModel(resources: PublicResource[], struc
       total: storyResources.length,
       storyCg: storyResources.filter((resource) => resource.resourceType === "story-cg").length,
       vnCg: storyResources.filter(isArcaeaVnCgResource).length,
-      assigned: assignedIds.size,
+      assigned: storyResources.length - unassignedResources.length,
       unassigned: unassignedResources.length,
       pathScenes: paths.reduce((total, storyPath) => total + storyPath.pathScenes.length, 0),
       vnScenes: storyAtlas?.scenes.filter((scene) => scene.kind === "vn-scene" || scene.kind === "epilogue").length ?? 0,

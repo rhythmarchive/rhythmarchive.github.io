@@ -22,6 +22,7 @@ if (variant.upscaled) options.push({ download: variant.upscaled, kind: "upscaled
     <h2 tabindex="-1" data-detail-download-heading>下载{artworkLabel ? ` · ${artworkLabel}` : ""}</h2>
   </div>
   <div class="download-actions">
+    {originals.length === 0 && <p class="detail-note">原图暂不可下载。</p>}
     {options.map(({ download, kind, label }) => {
       const dimensions = formatImageDimensions(download.width, download.height);
       return <div class="download-file-row">

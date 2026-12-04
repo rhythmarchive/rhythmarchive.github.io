@@ -41,6 +41,13 @@ Content previews use `resourceImageAlt` for game, work and resource type; varian
 
 Write like a person who runs the site: short, concrete, polite without ceremony. State the result and the next possible action (“刷新失败，下面仍是上次的热榜，可以重试。”). Avoid marketing claims, “一站式/海量/极致”-style phrases, SaaS dashboard words and internal terms (manifest, object key, extractor, ROS). Status text that only confirms a visible change is announced to screen readers, not shown.
 
+This boundary applies to all public copy, including resource names and descriptions, galleries, search, detail pages, dialogs, tooltips, updates, downloads, stats, and announcements. Keep extraction notes, verification status, audit findings, evidence gaps, and implementation details in internal data, logs, tests, or developer documentation. Show confirmed facts that help visitors understand a resource. Omit optional details when the evidence is incomplete. Explain a failure or limit when it affects what visitors can do, and give an available next step.
+
+| Situation | Keep in internal records | Passes in the UI | Fails in the UI |
+| --- | --- | --- | --- |
+| Five images belong to the Divine Oblivion path. The node and in-game use are unknown. | Node and use await verification. | Show the images under Divine Oblivion. Leave the node and use fields out of the gallery, detail page, and dialog. | “剧情节点待确认”, a “未归类” badge, or an explanation in a tooltip. |
+| The original is temporarily unavailable and the preview works. | Download diagnostics and implementation details. | Show “原图暂不可下载”, keep the working preview, and offer retry if available. | “源对象校验失败”, or a download button that silently fails. |
+
 ## Selection
 
 Operational chrome (labels, toolbars, chips, segmented controls, tabs, badges, trays, kickers, stats) is `user-select: none` via the list in `experience.css`. Titles, artists, metadata values, update notes and body text stay selectable. Add new operational containers to that list rather than scattering rules.

@@ -28,6 +28,8 @@ Arcaea APK updater is independent: tools/arcaea-apk-updater package and tools/ar
 
 Read [site-design.md](docs/site-design.md) for the product contract and [ui-foundation.md](docs/ui-foundation.md) for shared implementation and behavior. This section governs the agent workflow. Start from the current local implementation, including unpushed work. Observe the affected routes and user flows before proposing design changes. Prototype and verify in the real Astro routes with the existing components and rendering paths. Standalone HTML cannot substitute for this evidence.
 
+Before editing anything visitors read, including Catalog fields shown on the site, follow the [site-wide copy rules and examples](docs/site-design.md#copy).
+
 ### Multi-game design and development
 
 Rhythm Archive is a multi-game archive. For shared components, UI/UX, information architecture and feature changes, start with the current Catalog and public projections across all supported games. Identify meaningful differences in resource categories, image proportions, chart and special difficulties, variants, metadata, naming and download options. Do not treat the richer Arcaea or Phigros records as a default contract for the rest of the site.

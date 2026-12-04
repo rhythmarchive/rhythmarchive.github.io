@@ -41,7 +41,7 @@ export type StoryAtlasLine = {
   lineId?: string;
   sourceName?: string;
   resourcePath?: string;
-  provenance: "authored-csb" | "sequential-fallback";
+  provenance: "authored-csb" | "sequential-fallback" | "composite-generated";
   pathIds: number[];
   from?: string;
   to?: string;
@@ -506,7 +506,7 @@ export function buildArcaeaStorySubworldLayout(subworld: ArcaeaStoryAuthoredSubw
     : undefined;
   const lines = [
     ...subworld.lines.map(authoredLine),
-    ...(subworld.composite?.forkLines ?? []).map(authoredLine),
+    ...(subworld.composite?.forkLines ?? []).map((line) => ({ ...authoredLine(line), provenance: "composite-generated" as const })),
     ...(continuation?.lines ?? []),
   ];
   const unassignedPoint = unassignedCg ? { x: (nodes["F-7"]?.x ?? subworld.bounds.width / 2) + 250, y: nodes["F-7"]?.y ?? subworld.bounds.height / 2 } : undefined;

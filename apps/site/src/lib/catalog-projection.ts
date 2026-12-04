@@ -39,7 +39,6 @@ const PUBLIC_METADATA_KEYS = new Set([
   "length",
   "updateVersion",
   "updateDate",
-  "metadataStatus",
   "characterName",
   "characterEnglishName",
   "characterChineseName",
@@ -80,7 +79,6 @@ const PUBLIC_METADATA_KEYS = new Set([
   "layoutId",
   "songId",
   "gameVersion",
-  "displayMetadataSource",
   "chapterCode",
   "chapterOrder",
   "chapterSongOrder",
@@ -309,7 +307,7 @@ function projectResource(resource: Resource, variants: Variant[], renditionsByVa
   const active = projectedVariants.find((variant) => variant.preferred) ?? projectedVariants[0];
   const original = active?.original;
   const upscaled = active?.upscaled;
-  const display = normalizePublicDisplay(resource, resource.game === "rotaeno" ? "Rotaeno \u56fe\u7247\u8d44\u6e90\uff08\u540d\u79f0\u5f85\u6838\u5b9e\uff09" : original?.downloadFilename);
+  const display = normalizePublicDisplay(resource, original?.downloadFilename);
   const metadata = formatPublicMetadata(resource.game, { ...pickPublicMetadata(resource), ...filterPublicMetadata(display.metadata), ...derivedPublicMetadata(resource, phigrosAprilFoolsYear) });
   const artist = display.artist ?? (typeof metadata.artist === "string" ? metadata.artist : undefined);
   const charts = publicChartsFromMetadata(resource);
@@ -360,7 +358,7 @@ function projectResource(resource: Resource, variants: Variant[], renditionsByVa
     ...((resource.game === "dynamix" || resource.game === "milthm" || resource.game === "berrymelody") && typeof resource.metadata.orderHint === "number" ? { sortOrder: resource.metadata.orderHint } : {}),
     ...(resource.game === "dynamix" && metadata.contentKind === "段位封面" ? { badges: ["段位封面"] } : {}),
     ...(resource.game === "dynamix" && resource.resourceType === "character-portrait" ? { badges: [`${projectedVariants.length} 张图片`] } : {}),
-    displayTitle: display.title || (resource.game === "rotaeno" ? "Rotaeno \u56fe\u7247\u8d44\u6e90\uff08\u540d\u79f0\u5f85\u6838\u5b9e\uff09" : original?.downloadFilename || "\u672a\u547d\u540d\u8d44\u6e90"),
+    displayTitle: display.title || gameCategoryLabel(resource.game, resource.resourceType),
     ...(artist ? { artist } : {}),
     ...(chartSearchTerms.length > 0 ? { searchTerms: [...chartSearchTerms, ...((resource.game === "milthm" || resource.game === "berrymelody") ? resource.aliases.map(alias => alias.value) : [])] } : {}),
     metadata,

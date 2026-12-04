@@ -36,6 +36,7 @@ test("image loading preserves responsive assignment order and settles cached/fal
     complete: false, naturalWidth: 0, alt: "测试曲绘",
     get src() { return src; }, set src(value: string) { writes.push("src"); src = value; },
     get srcset() { return srcset; }, set srcset(value: string) { writes.push("srcset"); srcset = value; },
+    hasAttribute: (key: string) => key === "data-detail-image",
     removeAttribute: (key: string) => { if (key === "srcset") srcset = ""; },
     closest: () => trigger,
   } as unknown as HTMLImageElement;

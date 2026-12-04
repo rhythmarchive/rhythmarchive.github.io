@@ -8,6 +8,19 @@ import type { PublicSearchEntry } from "../src/lib/types";
 const data = getSiteData();
 const suggestions = buildSearchSuggestions(data.searchIndex, data.generatedAt);
 
+test("search keeps the names of resources and leaves their source keys out of public keywords", () => {
+  const story = data.resources.find(resource => resource.game === "arcaea" && resource.metadata.storyNode === "0-3")!;
+  const storyEntry = data.searchIndex.find(entry => entry.resourceId === story.resourceId)!;
+  assert.ok(storyEntry.keywords.includes("Shades of Light in a Transcendent Realm"));
+  assert.ok(!storyEntry.keywords.includes("shadesoflight"));
+  assert.ok(!storyEntry.keywords.some(keyword => keyword.startsWith("assets/")));
+
+  const rizline = data.resources.find(resource => resource.game === "rizline" && resource.displayTitle === "BRAVE：ROAD")!;
+  const rizlineEntry = data.searchIndex.find(entry => entry.resourceId === rizline.resourceId)!;
+  assert.equal(rizline.metadata.description, "对应歌曲有动画回放卡。");
+  assert.ok(!rizlineEntry.keywords.some(keyword => keyword.includes("rizcard.Playback001")));
+});
+
 test("formal title and known aliases outrank weak related metadata", () => {
   const matches = rankSearchEntries(data.searchIndex, "worldvanquisher");
   assert.equal(matches[0]?.title, "World Vanquisher");

@@ -7,7 +7,7 @@ import type {
 import { categoryLabel, displayFilterDifficultyLabel, gameCategoryLabel, type GameId, type ResourceTypeId } from "./game-config";
 import { galleryKey } from "./catalog-projection";
 import { compareNaturalText, normalizeSearchText } from "./search";
-import { resourceSearchTerms } from "./search-terms";
+import { publicBrowseSearchTerms, resourceSearchTerms } from "./search-terms";
 import type { PublicResource, PublicSearchEntry, PublicSiteData } from "./types";
 import { buildRangeHistogram, numericIntervals, type RangeHistogram } from "./range-histogram";
 import { numericRange } from "./numeric-range";
@@ -96,15 +96,23 @@ export function applyCategoryBrowseSemantics(siteData: PublicSiteData, projectio
   const resources = siteData.resources.map((resource) => {
     const semantic = semanticById.get(resource.resourceId);
     if (!semantic) return localizeArcaeaPackNames(resource);
+    const metadata = { ...resource.metadata, ...semantic.metadata };
+    const searchTerms = publicBrowseSearchTerms(semantic.searchTerms, metadata);
+    if (resource.game === "rizline" && typeof metadata.componentRelations === "string" && metadata.componentRelations.startsWith("动画回放卡 · ")) {
+      metadata.description = "对应歌曲有动画回放卡。";
+    }
+    const subtitle = resource.game === "arcaea" && resource.category === "story-cg"
+      ? [metadata.storyType, metadata.storySection, typeof metadata.storyNode === "string" ? `剧情 ${metadata.storyNode}` : undefined].filter(Boolean).join(" · ")
+      : semantic.subtitle;
     return localizeArcaeaPackNames({
       ...resource,
       ...(semantic.displayTitle ? { displayTitle: semantic.displayTitle } : {}),
-      ...(semantic.subtitle ? { subtitle: semantic.subtitle } : {}),
+      ...(subtitle ? { subtitle } : {}),
       ...(semantic.badges.length > 0 ? { badges: semantic.badges } : {}),
-      ...(semantic.searchTerms.length > 0 ? { searchTerms: semantic.searchTerms } : {}),
+      ...(searchTerms.length > 0 ? { searchTerms } : {}),
       ...(semantic.sortOrder !== undefined ? { sortOrder: semantic.sortOrder } : {}),
       ...(Object.keys({ ...resource.facets, ...semantic.facets }).length > 0 ? { facets: { ...resource.facets, ...semantic.facets } } : {}),
-      metadata: { ...resource.metadata, ...semantic.metadata },
+      metadata,
     });
   });
   const resourcesById = new Map(resources.map((resource) => [resource.resourceId, resource]));
@@ -190,7 +198,7 @@ export function getCategoryBrowseConfig(game: GameId, category: string, resource
       : ({
         "special-art": "搜索特殊插画",
         "track-series": "搜索专辑名称、歌曲或合作方",
-        "rizcard": "搜索 Layout 名称或 ID",
+        "rizcard": "搜索版式名称或编号",
         "character-avatar": "搜索角色名",
       } as Record<string, string>)[category] ?? "搜索资源";
   const facetKeys = facetDefinitions(game, category);

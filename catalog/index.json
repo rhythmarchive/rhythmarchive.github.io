@@ -211725,10 +211725,10 @@
       "id": "7fe7102f-8299-733d-aa2b-546eb70cbad8",
       "game": "rotaeno",
       "resourceType": "character-portrait",
-      "title": "Rotaeno 驾驶员立绘（名称待核实）",
+      "title": "飙车酱 -独领风骚-（持旗站姿）",
       "aliases": [
         {
-          "value": "paid bolt car rabbit default",
+          "value": "飙车酱 -独领风骚-",
           "kind": "title"
         }
       ],
@@ -211742,10 +211742,10 @@
         }
       ],
       "metadata": {
-        "characterName": "Rotaeno 驾驶员立绘（名称待核实）",
         "gameVersion": "2.26.1",
-        "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "needs-human-review"
+        "displayMetadataSource": "https://www.taptap.cn/moment/743605124575791250",
+        "displayMetadataStatus": "verified",
+        "characterName": "飙车酱"
       },
       "relations": [],
       "provenance": [
@@ -211787,10 +211787,10 @@
       "id": "52028894-7457-7b4a-84b2-656c095c48df",
       "game": "rotaeno",
       "resourceType": "character-portrait",
-      "title": "Rotaeno 驾驶员立绘（名称待核实）",
+      "title": "飙车酱 -独领风骚-（跃起挥旗）",
       "aliases": [
         {
-          "value": "paid bolt car rabbit flag",
+          "value": "飙车酱 -独领风骚-",
           "kind": "title"
         }
       ],
@@ -211804,10 +211804,10 @@
         }
       ],
       "metadata": {
-        "characterName": "Rotaeno 驾驶员立绘（名称待核实）",
         "gameVersion": "2.26.1",
-        "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "needs-human-review"
+        "displayMetadataSource": "https://www.taptap.cn/moment/743605124575791250",
+        "displayMetadataStatus": "verified",
+        "characterName": "飙车酱"
       },
       "relations": [],
       "provenance": [
@@ -236551,13 +236551,8 @@
       "id": "556212f3-6d12-7e95-bb74-6b2cfc628d0f",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "Rotaeno 曲绘（曲目信息待核实）",
-      "aliases": [
-        {
-          "value": "hyun-jrpg",
-          "kind": "title"
-        }
-      ],
+      "title": "曲绘 · 竞技场中的三人",
+      "aliases": [],
       "externalIdentities": [
         {
           "namespace": "rotaeno",
@@ -240609,13 +240604,8 @@
       "id": "0c9e0f93-df39-744d-a5c6-0acbd309e095",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "Rotaeno 曲绘（曲目信息待核实）",
-      "aliases": [
-        {
-          "value": "kenka",
-          "kind": "title"
-        }
-      ],
+      "title": "曲绘 · 水边与黑猫",
+      "aliases": [],
       "externalIdentities": [
         {
           "namespace": "rotaeno",
@@ -241082,13 +241072,8 @@
       "id": "cc732918-6a69-7f86-8f36-f2b4ef4d1576",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "Rotaeno 曲绘（曲目信息待核实）",
-      "aliases": [
-        {
-          "value": "kouen",
-          "kind": "title"
-        }
-      ],
+      "title": "曲绘 · 红蝶与飘带",
+      "aliases": [],
       "externalIdentities": [
         {
           "namespace": "rotaeno",
@@ -262893,13 +262878,8 @@
       "id": "f4757443-a736-700b-8361-6d29d771f546",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "Rotaeno 曲绘（曲目信息待核实）",
-      "aliases": [
-        {
-          "value": "the-golden-heaven",
-          "kind": "title"
-        }
-      ],
+      "title": "曲绘 · 晚霞下的钢琴",
+      "aliases": [],
       "externalIdentities": [
         {
           "namespace": "rotaeno",
@@ -823295,7 +823275,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:b6574504f553bd0c4a20e9c0d360243c81f56f7036aa3def7aa7d349a1791561",
-      "downloadFilename": "Rotaeno - Driver - paid bolt car rabbit default.png",
+      "downloadFilename": "Rotaeno - 飙车酱 -独领风骚-（持旗站姿）.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
@@ -823350,7 +823330,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:3fd06fe36e8b0a3316a0beda2799cd518d9c17310edde8aad526b5423e5f2280",
-      "downloadFilename": "Rotaeno - Driver - paid bolt car rabbit flag.png",
+      "downloadFilename": "Rotaeno - 飙车酱 -独领风骚-（跃起挥旗）.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
@@ -833855,7 +833835,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:3a04e8ba1a6e9d5bfca304f278878b1d155e67de49451b15e97d2c4491d262eb",
-      "downloadFilename": "Rotaeno - hyun-jrpg -hyun-jrpg.png",
+      "downloadFilename": "Rotaeno - 曲绘 · 竞技场中的三人.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
@@ -835560,7 +835540,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:49423e39c44872dfeba0ea7fa2d28cb728261d018fda9f179d937ff0ca2fc2d7",
-      "downloadFilename": "Rotaeno - kenka -kenka.png",
+      "downloadFilename": "Rotaeno - 曲绘 · 水边与黑猫.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
@@ -835780,7 +835760,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:f919c82bac9945dc7472744fe27d3213875e883596da797f5b56960d307961a7",
-      "downloadFilename": "Rotaeno - kouen -kouen.png",
+      "downloadFilename": "Rotaeno - 曲绘 · 红蝶与飘带.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
@@ -844965,7 +844945,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:b331f6393ddb725a491257420550ec45250b8ce898424497ec68d53caddad7af",
-      "downloadFilename": "Rotaeno - the-golden-heaven -the-golden-heaven.png",
+      "downloadFilename": "Rotaeno - 曲绘 · 晚霞下的钢琴.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}

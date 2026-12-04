@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { projectCatalog } from "../src/lib/catalog-projection.js";
-import { loadFormalCatalog } from "../src/lib/site-data.js";
+import { getSiteData, loadFormalCatalog } from "../src/lib/site-data.js";
+import { rankSearchEntries } from "../src/lib/search.js";
 
 const catalog = loadFormalCatalog();
 const projection = projectCatalog(catalog, "https://rhythm-assets.cn-nb1.rains3.com");
@@ -29,13 +30,44 @@ test("Rotaeno resources use formal display metadata across image families", () =
   assert.equal(projectedFor("song-jacket:deus-ex-machina")?.displayTitle, "Lunàtixxx Gear");
   assert.equal(projectedFor("song-jacket:deus-ex-machina")?.artist, "Laur vs HyuN");
   assert.equal(projectedFor("song-jacket:deus-ex-machina")?.metadata.illustrator, "みしゃも");
-  assert.equal(projectedFor("song-jacket:hyun-jrpg")?.displayTitle, "Rotaeno 曲绘（曲目信息待核实）");
   assert.equal(projectedFor("song-jacket:stray-soul-around")?.artist, "みーに");
   assert.equal(projectedFor("pack-cover:main-ch3")?.displayTitle, "第三章：泾渭分明之地");
   assert.equal(projectedFor("character:_paid/cytus2_neko")?.displayTitle, "NEKO#ΦωΦ（Cytus II）");
   assert.equal(projectedFor("startup:animationprefabs/20250120-sc1")?.displayTitle, "第一章启动视觉");
   assert.equal(projectedFor("story-cg:017c56c96330a4e008b9f2a9a850c80d")?.displayTitle, "周年纪念 CG 3");
   assert.ok(rotaeno.every((resource) => !/(?:Assets\/|Scriptable Objects|source-identity|\.psd|\.asset)/iu.test(resource.displayTitle)));
+});
+
+test("Rotaeno pilots use the announced name and the four other jackets use artwork descriptions", () => {
+  const cases = [
+    ["song-jacket:hyun-jrpg:", "曲绘 · 竞技场中的三人", "hyun-jrpg"],
+    ["song-jacket:kenka:", "曲绘 · 水边与黑猫", "kenka"],
+    ["song-jacket:kouen:", "曲绘 · 红蝶与飘带", "kouen"],
+    ["song-jacket:the-golden-heaven:", "曲绘 · 晚霞下的钢琴", "the-golden-heaven"],
+    ["character:paid_bolt_car_rabbit/character_paid_bolt_car_rabbit_defaultportrait.asset", "飙车酱 -独领风骚-（持旗站姿）", "paid_bolt_car_rabbit"],
+    ["character:paid_bolt_car_rabbit/character_paid_bolt_car_rabbit_flagportrait.asset", "飙车酱 -独领风骚-（跃起挥旗）", "paid_bolt_car_rabbit"],
+  ] as const;
+  const { searchIndex } = getSiteData();
+  for (const [prefix, title, internalId] of cases) {
+    const resource = projectedFor(prefix);
+    assert.ok(resource, prefix);
+    assert.equal(resource.displayTitle, title);
+    assert.equal(resource.original?.downloadFilename, `Rotaeno - ${title}.png`);
+    assert.equal(resource.metadata.metadataStatus, undefined);
+    assert.equal(resource.metadata.displayMetadataSource, undefined);
+    const searchEntry = searchIndex.find((entry) => entry.resourceId === resource.resourceId);
+    assert.equal(searchEntry?.title, title);
+    assert.equal(rankSearchEntries(searchIndex, title, { game: "rotaeno" })[0]?.resourceId, resource.resourceId);
+    assert.ok(!rankSearchEntries(searchIndex, internalId, { game: "rotaeno" }).some((entry) => entry.resourceId === resource.resourceId));
+    if (resource.resourceType === "jacket") {
+      assert.equal(sourceResource(prefix)?.metadata.metadataStatus, "unresolved");
+      assert.equal(resource.chartDataStatus, "unavailable");
+      assert.equal(searchEntry?.song, undefined);
+    } else {
+      assert.equal(resource.metadata.characterName, "飙车酱");
+      assert.equal(sourceResource(prefix)?.metadata.displayMetadataStatus, "verified");
+    }
+  }
 });
 
 test("Rotaeno search keeps formal names but excludes internal IDs and source filenames", () => {
@@ -69,8 +101,8 @@ test("Rotaeno preserves all requested song metadata and nonnumeric levels", () =
     ["IV_Alpha", "Lv.4", 1920, undefined],
   ]);
   assert.deepEqual(
-    [stage?.metadata.length, stage?.metadata.bpm, stage?.metadata.pack, stage?.metadata.updateVersion, stage?.metadata.updateDate, stage?.metadata.metadataStatus],
-    ["2:20", "145", "Ψ：脳波オーバーロード", "ver.2.8.0", "2025/03/27", "complete"],
+    [stage?.metadata.length, stage?.metadata.bpm, stage?.metadata.pack, stage?.metadata.updateVersion, stage?.metadata.updateDate],
+    ["2:20", "145", "Ψ：脳波オーバーロード", "ver.2.8.0", "2025/03/27"],
   );
 
   const aleph = projectedFor("song-jacket:aleph-0");
@@ -79,12 +111,11 @@ test("Rotaeno preserves all requested song metadata and nonnumeric levels", () =
 
   const special = projectedFor("song-jacket:aoott");
   assert.deepEqual(special?.specialCharts?.map((chart) => [chart.difficulty, chart.level, chart.notes]), [["Meow", "Meow", 2397]]);
-  assert.equal(special?.metadata.metadataStatus, "special");
 
   const partial = projectedFor("song-jacket:adam");
   assert.equal(partial?.charts?.some((chart) => chart.notes !== undefined), false);
   assert.deepEqual(
-    [partial?.metadata.length, partial?.metadata.bpm, partial?.metadata.pack, partial?.metadata.updateVersion, partial?.metadata.updateDate, partial?.metadata.metadataStatus],
-    ["1:55", "200", "WACCA コラボⅡ", "ver.2.24.0", "2026/06/25", "partial"],
+    [partial?.metadata.length, partial?.metadata.bpm, partial?.metadata.pack, partial?.metadata.updateVersion, partial?.metadata.updateDate],
+    ["1:55", "200", "WACCA コラボⅡ", "ver.2.24.0", "2026/06/25"],
   );
 });
