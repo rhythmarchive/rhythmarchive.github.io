@@ -25,7 +25,7 @@ const latest = announcements[0];
       <a class="section-link announcement-version-link" href={`${GITHUB_REPOSITORY_URL}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener noreferrer">版本更新日志 <span aria-hidden="true">↗</span><span class="sr-only">（在 GitHub 新标签页中打开）</span></a>
       <details class="announcement-history" data-announcements-history data-url={urls.sitePath("/data/announcements.json")}>
         <summary>历史公告<span aria-hidden="true">⌄</span></summary>
-        <div data-announcements-history-content aria-live="polite"></div>
+        <div data-announcements-history-content tabindex="-1" aria-live="polite"></div>
       </details>
     </div>
   </div>

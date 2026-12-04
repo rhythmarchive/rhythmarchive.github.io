@@ -13,7 +13,7 @@ const size = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MiB`;
   <div class="media-main" data-download-panel>
     {items.length > 1 && <a class="text-link media-directory-link" href="#media-playlist">演出目录 <span aria-hidden="true">↓</span></a>}
     <div class="media-screen" data-media-screen>
-      <video data-player controls playsinline preload="none" hidden aria-label="视频演出播放器"></video>
+      <video data-player tabindex="0" controls playsinline preload="none" hidden aria-label="视频演出播放器"></video>
       <div class="media-cover" data-cover>
         <img data-poster src={first.spoiler ? undefined : clip.poster} hidden={first.spoiler} alt={`${first.title} 演出封面`} />
         <div class="media-cover-shade"></div>
@@ -36,7 +36,7 @@ const size = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MiB`;
     <slot name="resource-info" />
     <div class="media-resource-title media-video-title"><h2 data-title>{first.title}</h2><button type="button" class="button button-secondary media-download" data-download data-download-url={clip.original.url} data-backup-url={clip.original.fallbackUrl} data-download-filename={clip.original.downloadFilename} data-resource-id={first.id}>下载视频 <span data-original-size>{size(clip.original.sizeBytes)}</span></button></div>
     <p class="sr-only" data-status aria-live="polite"></p>
-    <p class="sr-only" data-download-status aria-live="polite"></p>
+    <p class="sr-only media-download-status" data-download-status data-visible-download-errors aria-live="polite"></p>
   </div>
   {items.length > 1 ? <aside class="media-playlist" id="media-playlist" tabindex="-1" aria-label="演出目录">
     <div class="media-playlist-heading"><h2>演出目录</h2><label class="sr-only" for="media-filter">筛选演出类型</label><select id="media-filter" data-filter><option value="all">全部演出</option><option value="unlock">曲目解锁</option><option value="story">剧情过场</option><option value="background">动态背景</option></select></div>

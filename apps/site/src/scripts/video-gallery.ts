@@ -27,6 +27,7 @@ function initialize(root: HTMLElement) {
   const spoiler = el("[data-spoiler]");
   const playButton = el<HTMLButtonElement>("[data-play]");
   const status = el("[data-status]");
+  const downloadStatus = el("[data-download-status]");
   const error = el("[data-player-error]");
   const retry = el<HTMLButtonElement>("[data-player-retry]");
   const stop = el<HTMLButtonElement>("[data-stop]");
@@ -76,6 +77,8 @@ function initialize(root: HTMLElement) {
 
   function renderSelection() {
     resetPlayer();
+    downloadStatus.textContent = "";
+    downloadStatus.classList.add("sr-only");
     const item = currentItem(), clip = currentClip();
     root.querySelectorAll<HTMLButtonElement>("[data-item]").forEach(button => {
       const selected = Number(button.dataset.item) === itemIndex;
@@ -162,12 +165,19 @@ function initialize(root: HTMLElement) {
     player.pause();
     player.removeAttribute("src");
     player.load();
+    const hadFocus = document.activeElement === player;
+    player.hidden = true;
     setAutoLabel();
     error.hidden = false;
+    if (hadFocus) retry.focus();
     status.textContent = "视频加载失败。";
   }
 
-  playButton.addEventListener("click", () => bindVideo(selectPlayback()));
+  playButton.addEventListener("click", () => {
+    const hadFocus = document.activeElement === playButton;
+    bindVideo(selectPlayback());
+    if (hadFocus) player.focus({ preventScroll: true });
+  });
   retry.addEventListener("click", () => {
     const hadFocus = document.activeElement === retry;
     bindVideo(selectPlayback(), pendingPosition);
@@ -181,11 +191,7 @@ function initialize(root: HTMLElement) {
       bindVideo(url, pendingPosition || player.currentTime, starting || !player.paused || !error.hidden);
     }
   });
-  download.addEventListener("click", async () => {
-    await downloadRendition(download);
-    const sizeLabel = download.querySelector<HTMLElement>("[data-original-size]");
-    if (sizeLabel) sizeLabel.textContent = size(currentClip().original.sizeBytes);
-  });
+  download.addEventListener("click", () => void downloadRendition(download));
   stop.addEventListener("click", () => {
     const hadFocus = document.activeElement === stop;
     resetPlayer();

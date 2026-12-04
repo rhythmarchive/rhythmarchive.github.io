@@ -122,3 +122,6 @@
 
 [data-video-gallery] { margin-top: 24px; }
 [data-video-gallery]:not(:has(.media-playlist)) { grid-template-columns: minmax(0, 1fr); }
+
+.media-download-status:not(.sr-only) { margin: 0 0 14px; color: var(--text); font-size: var(--type-meta); }
+.media-download[aria-busy="true"] { opacity: .65; cursor: wait; }

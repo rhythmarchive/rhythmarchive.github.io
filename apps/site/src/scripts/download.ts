@@ -1,3 +1,4 @@
+import { beginButtonTask } from "./button-task";
 import { pageSignal } from "./page-lifecycle";
 import { orderDownloadSources, readDownload } from "../lib/download-source";
 import { getBrowserStatsClient } from "../lib/stats-client";
@@ -11,19 +12,16 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
   if (!url || !filename || button.disabled || button.ariaBusy === "true") return;
   const resourceId = button.dataset.resourceId ?? button.closest<HTMLElement>("[data-detail-root]")?.dataset.resourceId;
 
-  const keepFocus = button.classList?.contains("detail-file-download");
-  const originalLabel = keepFocus ? "" : button.innerHTML;
-  if (keepFocus) button.ariaDisabled = "true";
-  else {
-    button.disabled = true;
-    button.innerHTML = "<span>下载中…</span>";
-  }
-  button.ariaBusy = "true";
+  const detailAction = button.classList?.contains("detail-file-download");
+  const finish = beginButtonTask(button);
+  if (!finish) return;
+  const showErrors = status?.hasAttribute?.("data-visible-download-errors");
+  if (showErrors) status?.classList.add("sr-only");
   if (status) status.textContent = "下载中…";
   const signal = pageSignal();
   const override = button.dataset.downloadLine;
   const [primary, fallback] = orderDownloadSources(url, button.dataset.backupUrl, override === "r2" || override === "ros" ? override : undefined);
-  const explicitBackup = keepFocus && button.dataset.downloadKind === "backup";
+  const explicitBackup = detailAction && button.dataset.downloadKind === "backup";
   const backup = explicitBackup ? undefined : fallback;
   const manual = button.dataset.downloadKind === "backup" || override === "ros";
   let fetched = false;
@@ -35,23 +33,19 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
     triggerDownload(objectUrl, filename);
     if (resourceId) void getBrowserStatsClient().trackResourceDownload(resourceId, { source, bytes: blob.size, automatic, manual: manual && !automatic });
     window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-    if (status) status.textContent = automatic && keepFocus ? "已通过备用线路开始下载" : "已开始下载";
+    if (status) status.textContent = automatic && detailAction ? "已通过备用线路开始下载" : "已开始下载";
   } catch (error) {
     if (signal.aborted) return;
     if (resourceId && !fetched) reportDownloadFailure(resourceId, error);
     console.error("Resource download failed", error);
     const canOpenDirectly = !explicitBackup && !backup && !(error instanceof DownloadHttpError);
     if (canOpenDirectly) triggerDirectDownload(url, filename);
+    if (showErrors) status?.classList.remove("sr-only");
     if (status) status.textContent = canOpenDirectly
       ? "下载失败，已尝试打开文件链接。如未开始下载，请重试。"
       : "下载失败，请稍后重试。";
   } finally {
-    button.ariaBusy = null;
-    if (keepFocus) button.ariaDisabled = null;
-    else {
-      button.disabled = false;
-      button.innerHTML = originalLabel;
-    }
+    finish();
   }
 }
 

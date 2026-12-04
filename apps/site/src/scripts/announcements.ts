@@ -1,3 +1,4 @@
+import { beginButtonTask } from "./button-task";
 import type { Announcement } from "../data/announcements";
 import { ANNOUNCEMENT_READ_KEY, createAnnouncementReadState } from "../lib/announcement-read-state";
 import { setSurfaceVisible, revealContent } from "./motion";
@@ -68,41 +69,50 @@ export function setupAnnouncements(beforeOpen: () => void) {
   const history = root.querySelector<HTMLDetailsElement>("[data-announcements-history]")!;
   const content = history.querySelector<HTMLElement>("[data-announcements-history-content]")!;
   let loading = false, loaded = false;
-  const loadHistory = async () => {
+  const loadHistory = async (retry?: HTMLButtonElement) => {
     if (loading || loaded) return;
+    const finish = retry && beginButtonTask(retry);
+    if (retry && !finish) return;
     loading = true;
-    content.textContent = "正在获取历史公告…";
+    if (!retry) content.textContent = "正在获取历史公告…";
     content.setAttribute("aria-busy", "true");
     try {
       const entries = await loadStaticData<Announcement[]>(history.dataset.url!);
-      content.replaceChildren();
-      for (const entry of entries) {
-        const article = document.createElement("article");
-        article.className = "announcement-entry";
-        const date = document.createElement("time");
-        date.dateTime = entry.date;
-        date.textContent = entry.date.replaceAll("-", ".");
-        const title = document.createElement("h3");
-        title.textContent = entry.title;
-        article.append(date, title);
-        for (const text of entry.paragraphs) {
-          const paragraph = document.createElement("p");
-          paragraph.textContent = text;
-          article.append(paragraph);
+      const render = () => {
+        content.replaceChildren();
+        for (const entry of entries) {
+          const article = document.createElement("article");
+          article.className = "announcement-entry";
+          const date = document.createElement("time");
+          date.dateTime = entry.date;
+          date.textContent = entry.date.replaceAll("-", ".");
+          const title = document.createElement("h3");
+          title.textContent = entry.title;
+          title.tabIndex = -1;
+          article.append(date, title);
+          for (const text of entry.paragraphs) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = text;
+            article.append(paragraph);
+          }
+          content.append(article);
         }
-        content.append(article);
-      }
-      if (!entries.length) content.textContent = "暂无更早的公告";
-      loaded = true;
-      revealContent(content);
+        if (!entries.length) content.textContent = "暂无更早的公告";
+        loaded = true;
+        revealContent(content);
+        return content.querySelector("h3") ?? content;
+      };
+      if (finish) finish(render); else render();
     } catch {
+      finish?.();
+      if (retry) return;
       content.textContent = "历史公告加载失败。";
-      const retry = document.createElement("button");
-      retry.type = "button";
-      retry.className = "text-link";
-      retry.textContent = "重试";
-      retry.addEventListener("click", () => void loadHistory());
-      content.append(retry);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "text-link";
+      button.textContent = "重试";
+      button.addEventListener("click", () => void loadHistory(button));
+      content.append(button);
     } finally {
       loading = false;
       content.removeAttribute("aria-busy");

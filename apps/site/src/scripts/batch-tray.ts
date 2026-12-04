@@ -2,7 +2,7 @@ import { observeImage } from "./viewport-images";
 import { reconcileList, setSurfaceVisible } from "./motion";
 import { zipSync } from "fflate";
 import { reportDownloadFailure } from "../lib/resource-reports-client";
-import { getDownloadLine, type DownloadLine } from "../lib/download-preference";
+import { downloadLineNames, getDownloadLine, type DownloadLine } from "../lib/download-preference";
 import { orderDownloadSources, readDownload } from "../lib/download-source";
 import { DownloadStreamError, DOWNLOAD_CONCURRENCY, MAX_BATCH_BYTES, MAX_BATCH_FILES, readResponseBytesWithinLimit, toggleBatchSelection, uniqueZipFilename, type BatchResource } from "../lib/batch";
 import { getBrowserStatsClient } from "../lib/stats-client";
@@ -10,7 +10,11 @@ import { sitePath } from "../lib/url";
 import type { PublicDownload, PublicSearchImage } from "../lib/types";
 import { pageSignal } from "./page-lifecycle";
 
-type BatchDownloadPreference = { preferUpscaled: boolean; line?: DownloadLine | undefined };
+type BatchDownloadPreference = {
+  preferUpscaled: boolean;
+  line?: DownloadLine | undefined;
+  chooseLine?: (dual: number, total: number, signal: AbortSignal) => Promise<DownloadLine | undefined>;
+};
 
 type BatchTrayOptions = {
   root: HTMLElement;
@@ -44,6 +48,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   const count = options.root.querySelector<HTMLElement>("[data-batch-count]");
   const status = options.root.querySelector<HTMLElement>("[data-batch-status]");
   const downloadActions = tray?.querySelector<HTMLElement>(".batch-tray-download-actions");
+  const lineDialog = options.root.querySelector<HTMLDialogElement>("[data-batch-line-dialog]");
   const versionControl = tray?.querySelector<HTMLLabelElement>("[data-batch-version-control]");
   const version = versionControl?.querySelector("select");
   const selected = new Set<string>();
@@ -126,7 +131,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       event.preventDefault();
       void startDownload({
         preferUpscaled: version?.value === "upscaled",
-        line: download.dataset.downloadLine === "ros" ? "ros" : undefined,
+        ...(lineDialog ? { chooseLine } : {}),
       });
     }
   });
@@ -334,11 +339,39 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     }
   }
 
+  function chooseLine(dual: number, total: number, signal: AbortSignal): Promise<DownloadLine | undefined> {
+    if (!lineDialog || signal.aborted) return Promise.resolve(undefined);
+    const dialog = lineDialog;
+    const preferred = getDownloadLine();
+    const alternate = preferred === "r2" ? "ros" : "r2";
+    const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("[data-batch-pick-line]")];
+    for (const [index, line] of ([preferred, alternate] as const).entries()) {
+      const button = buttons[index]!;
+      button.value = line;
+      button.textContent = index === 0 ? `${downloadLineNames[line]}（首选）` : downloadLineNames[line];
+    }
+    dialog.querySelector<HTMLElement>("[data-batch-line-note]")!.textContent = dual < total
+      ? `${dual} 项可选择线路，其余 ${total - dual} 项使用各自可用的线路。`
+      : "优先使用所选线路，失败时自动切换。";
+    dialog.returnValue = "";
+    dialog.showModal();
+    return new Promise((resolve) => {
+      const abort = () => dialog.close();
+      signal.addEventListener("abort", abort, { once: true });
+      dialog.addEventListener("close", () => {
+        signal.removeEventListener("abort", abort);
+        const line = dialog.returnValue;
+        resolve(!signal.aborted && (line === "r2" || line === "ros") ? line : undefined);
+      }, { once: true });
+    });
+  }
+
   function setBusy(value: boolean): void {
     busy = value;
     if (version) version.disabled = value;
     if (downloadActions) downloadActions.ariaBusy = value ? "true" : null;
-    for (const button of tray!.querySelectorAll<HTMLButtonElement>("[data-batch-download], [data-batch-clear], [data-batch-view], [data-batch-remove]")) button.disabled = value;
+    for (const button of tray!.querySelectorAll<HTMLButtonElement>("[data-batch-clear], [data-batch-view], [data-batch-remove]")) button.disabled = value;
+    tray!.querySelector<HTMLButtonElement>("[data-batch-download]")!.ariaDisabled = value ? "true" : null;
     syncCards();
     options.root.dispatchEvent(new Event("batch:busy-change"));
   }
@@ -432,7 +465,14 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
   const controller = new AbortController();
   const page = pageSignal();
   const signal = AbortSignal.any([controller.signal, page, ...(options.signal ? [options.signal] : [])]);
-  const line = options.line ?? getDownloadLine();
+  let line = options.line ?? getDownloadLine();
+  const dual = items.filter(({ download }) => download.fallbackUrl && download.fallbackUrl !== download.url).length;
+  if (dual > 0 && options.chooseLine) {
+    options.setStatus("");
+    const chosen = await options.chooseLine(dual, items.length, signal);
+    if (!chosen) { if (!page.aborted) options.setStatus("下载已取消"); return; }
+    line = chosen;
+  }
   const objects = new Map<string, ReturnType<typeof readDownload<Uint8Array>>>();
   options.setStatus("正在准备 0 / " + items.length);
   try {

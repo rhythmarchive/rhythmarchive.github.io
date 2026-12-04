@@ -1,3 +1,4 @@
+import { beginButtonTask } from "./button-task";
 import { getBrowserStatsClient } from "../lib/stats-client";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { revealContent } from "./motion";
@@ -11,26 +12,33 @@ onPageLoad(() => {
   if (card && state && manifestUrl) void loadManifest(card, state, manifestUrl);
 });
 
-async function loadManifest(cardElement: HTMLElement, stateElement: HTMLElement, url: string): Promise<void> {
+async function loadManifest(cardElement: HTMLElement, stateElement: HTMLElement, url: string, retry?: HTMLButtonElement): Promise<void> {
+  const finish = retry && beginButtonTask(retry);
+  if (retry && !finish) return;
+  stateElement.setAttribute("aria-busy", "true");
   const signal = pageSignal();
   try {
     const response = await fetch(url, { credentials: "omit", signal: AbortSignal.any([signal,AbortSignal.timeout(10000)]), headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("manifest unavailable");
     const manifest = parsePublicArcaeaApkManifest(await response.json(), { publicBaseUrl: import.meta.env.PUBLIC_ARCAEA_R2_BASE_URL });
     if (!manifest?.latest.downloads.r2) throw new Error("manifest invalid");
-    if (!signal.aborted) renderManifest(cardElement, stateElement, manifest.latest);
+    if (signal.aborted) return;
+    if (finish) finish(() => renderManifest(cardElement, stateElement, manifest.latest));
+    else renderManifest(cardElement, stateElement, manifest.latest);
   } catch {
     if (signal.aborted) return;
     stateElement.removeAttribute("aria-busy");
-    const retry = document.createElement("button");
-    retry.className = "button apk-download-button";
-    retry.textContent = "重新获取版本";
-    retry.onclick = () => { retry.disabled = true; void loadManifest(cardElement, stateElement, url); };
-    stateElement.replaceChildren("版本信息暂时无法获取。", retry);
+    finish?.();
+    if (retry) return;
+    const button = document.createElement("button");
+    button.className = "button apk-download-button";
+    button.textContent = "重新获取版本";
+    button.onclick = () => void loadManifest(cardElement, stateElement, url, button);
+    stateElement.replaceChildren("版本信息暂时无法获取。", button);
   }
 }
 
-function renderManifest(cardElement: HTMLElement, stateElement: HTMLElement, latest: PublicArcaeaApkEntry): void {
+function renderManifest(cardElement: HTMLElement, stateElement: HTMLElement, latest: PublicArcaeaApkEntry): HTMLAnchorElement | null {
   stateElement.removeAttribute("aria-busy");
   cardElement.classList.add("is-ready");
   stateElement.replaceChildren();
@@ -73,6 +81,7 @@ function renderManifest(cardElement: HTMLElement, stateElement: HTMLElement, lat
     entryVersion.textContent = latest.version;
     entryVersion.hidden = false;
   }
+  return actions.querySelector("a");
 }
 
 function createMetaItem(label: string, value: string): HTMLDivElement {

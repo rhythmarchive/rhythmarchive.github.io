@@ -24,7 +24,6 @@ const { originalLabel = "原图" } = Astro.props;
         </select>
       </label>
       <button class="button button-primary" type="button" data-batch-download><span>下载<span class="batch-original-label">{originalLabel}</span></span></button>
-      <button class="button button-secondary" type="button" data-batch-download data-download-line="ros"><span>备用下载<span class="batch-original-label">{originalLabel}</span></span></button>
     </div>
   </div>
   <div id="batch-selected-panel" class="batch-selected-panel" data-batch-selected-panel role="dialog" aria-modal="false" aria-labelledby="batch-selected-heading" hidden>
@@ -35,3 +34,12 @@ const { originalLabel = "原图" } = Astro.props;
     <div class="batch-selected-list" data-batch-selected-list></div>
   </div>
 </div>
+<dialog class="gallery-filter-dialog gallery-pack-dialog" data-batch-line-dialog aria-labelledby="batch-line-heading" aria-describedby="batch-line-note">
+  <header><h2 id="batch-line-heading">选择下载线路</h2></header>
+  <form method="dialog" class="gallery-filter-mount">
+    <p class="detail-note" id="batch-line-note" data-batch-line-note></p>
+    <button class="button button-primary" type="submit" data-batch-pick-line autofocus></button>
+    <button class="button button-secondary" type="submit" data-batch-pick-line></button>
+    <button class="button button-secondary" type="submit" value="cancel">取消</button>
+  </form>
+</dialog>
