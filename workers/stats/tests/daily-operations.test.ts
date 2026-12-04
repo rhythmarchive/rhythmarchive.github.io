@@ -421,14 +421,16 @@ test('verification payload retention uses the source date and expires abandoned 
 test('collector has a separate credential; schema bootstrap and snapshot replay never issue credit',async()=>{
  const db=new Database();
  const env={INFRASTRUCTURE_DB:db,UPDATE_REMINDER_ADMIN_TOKEN:'report',QUOTA_SNAPSHOT_TOKEN:'collector'} as OperationsEnv;
- const input={day:'2026-10-27',observedAt:new Date(now).toISOString(),ops:null,bucket:null,errors:{ops:'denied'},
+ // Snapshot retention compares the day with SQLite's current UTC date.
+ const observedAt=new Date().toISOString();
+ const input={day:observedAt.slice(0,10),observedAt,ops:null,bucket:null,errors:{ops:'denied'},
    gatewayDownlinkBytes:1234,gatewayRequests:{total:200,limited:2,clientErrors:5,serverErrors:0}};
  const req=(token:string)=>new Request('https://example.com/v1/admin/operations/quota-snapshot',{method:'POST',headers:{Authorization:'Bearer '+token},body:JSON.stringify(input)});
- assert.equal((await handleOperationsRequest(req('report'),env,now)).status,401);
- for(let i=0;i<2;i++)assert.equal((await handleOperationsRequest(req('collector'),env,now)).status,200);
+ assert.equal((await handleOperationsRequest(req('report'),env,Date.parse(observedAt))).status,401);
+ for(let i=0;i<2;i++)assert.equal((await handleOperationsRequest(req('collector'),env,Date.parse(observedAt))).status,200);
  assert.equal(db.row('SELECT count(*) AS n FROM infrastructure_samples').n,1);
  assert.deepEqual(JSON.parse(String(db.row('SELECT payload FROM infrastructure_samples').payload)).gatewayRequests,input.gatewayRequests);
  input.gatewayRequests.limited=201;
- assert.equal((await handleOperationsRequest(req('collector'),env,now)).status,400);
+ assert.equal((await handleOperationsRequest(req('collector'),env,Date.parse(observedAt))).status,400);
  assert.equal(db.row("SELECT count(*) AS n FROM sqlite_master WHERE name GLOB '*budget*' OR name='quota_grants'").n,0);
 });
