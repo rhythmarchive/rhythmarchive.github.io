@@ -25,16 +25,18 @@
 
 Catalog、Browse、Updates 与 `publishedAt` 在首次正式提交前一起准备。时间线规则见[更新记录模型](../update-timeline.md)。`publishedAt` 是内容更新时间，Pages 完成时间只用于验证；成功发布后不因时间戳、记录、审计字段或 Admin 副本再次提交。第二次推送用于真实部署失败、线上内容错误或明确要求。
 
-Pages 工作流按变更选择检查。公开 registry、Worker 代码/配置或共享 UUID 运行代码变化才触发必要的 Worker 部署；纯时间戳、Browse、Updates 或页面修改不触发 Worker 部署。部署后 `/health.registryHash` 与生成的 registry 哈希匹配，再发布 Pages。registry 与对应 Catalog 一起提交，生成器维护的 registry 和公共投影不手工编辑。
+常规文档推送仍会构建 Pages，并运行流量检查和 smoke。`workers/download/` 或 `catalog/r2-downloads.json` 变更时，先部署下载网关。公开 registry、Stats Worker 代码或配置、共享 UUID 或提醒运行代码变更时，先部署 Stats Worker 并核对 `/health.registryHash`，再发布 Pages。仅 registry 变更时执行数据检查。一般页面、Browse、Updates 或 Catalog 时间戳改动不会单独触发 Stats Worker 部署。具体条件见 [Pages 工作流](../../.github/workflows/pages.yml)。
+
+registry 与对应 Catalog 一起提交。registry 和公共投影由生成器维护。
 
 ## 更新提醒周期收尾
 
-现有 Pages 工作流在 build 与 deploy 均成功后运行 `resolve-reminders`。仅 `main` 的 push 参与：比较推送前后 `catalog/updates/index.json`，选择新增 ID、`kind=update`、`items` 非空且 `publishedAt` 晚于该游戏已有时间线的记录，按游戏去重。该记录与实际完成的 Catalog/Browse 更新一起提交。
+仅 `main` 的 push 在 Pages 构建和部署成功后执行 `resolve-reminders`。收尾脚本比较推送前后的 `catalog/updates/index.json`，按游戏处理新增 ID、`kind=update`、`items` 非空且 `publishedAt` 晚于该游戏已有时间线的记录。
 
-metadata-only、普通代码/样式提交、baseline、修改旧记录和历史补录不关闭周期。失败部署、首次没有比较基线的推送和 `workflow_dispatch` 不自动 resolve；失败发布应重跑原来的 push 工作流。
+当前自动收尾范围为 `arcaea`、`phigros`、`orzmic`、`rotaeno`、`rizline`、`infalsus` 和 `paradigm-reboot`。其他游戏新增 `items` 非空的 `update` 记录时，收尾任务会在关闭任何周期前报错。范围以[收尾脚本](../../scripts/resolve-published-reminders.mjs)为准。
 
-收尾调用现有 Worker 管理 resolve API，保留周期与邮件历史。`createdBefore` 使用该 Actions run 所有尝试中第一次成功的 Pages deploy job 完成时间，仅结束此时间之前已存在的周期；重跑不会关闭成功发布之后新建的周期。部分游戏失败时，重跑可完成其余游戏。
+仅修改元数据、代码、样式、baseline 或旧记录不会关闭周期。名单内游戏补录较早的记录也不会关闭周期。失败部署、没有比较基线的推送和 `workflow_dispatch` 不自动收尾。
 
-一次性配置：Stats Worker Secret 与 GitHub Actions 的 `stats-production` Environment Secret 设置相同的 `UPDATE_REMINDER_ADMIN_TOKEN`。沿用 `PUBLIC_STATS_API_URL`，无须新队列、D1 migration 或额外 Cloudflare API 权限。没有新正式更新时不需要此 Token；有更新而 Token 缺失、不一致或管理 API 失败时，收尾 job 失败，已成功的 Pages 发布不回滚，周期不会无鉴权关闭。修复后重跑该 push 工作流的失败 job。
+收尾以该次工作流所有尝试中首次成功部署 Pages 的完成时间为界，只关闭截至该时间已存在的周期。收尾失败会单独标记，已发布的 Pages 继续提供服务。修复发布或收尾失败后，重跑原来的 push 工作流。
 
 关闭周期后，下一次有效提醒建立新周期，周期计数从 1 开始，游戏累计有效提醒数保留。Worker 配置与迁移见[运维说明](stats-operations.md)。

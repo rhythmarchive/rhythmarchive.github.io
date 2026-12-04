@@ -16,41 +16,45 @@ Catalog 的 `metadata.charts` 是详情页和筛选的共同来源。继续使�
 - 内容检查将 `chartDataVersion` 与既有 Browse manifest 的 `sourceVersion` 对齐；没有正式 Browse 的游戏采用 Updates 的最新版本（含 baseline）。升级版本后，旧标记会使 `content:check` / `check:fast` 失败。完成上述复核或移除未确认定数后才能推进标记，不能只改版本字符串消除失败。
 - 定数变更写入 Catalog 后，详情、范围边界和直方图从同一快照生成。按现有流程刷新 Browse 的 Catalog 哈希绑定和公共投影；无需新增资源对象、ROS 上传或运行时请求。
 
-## 2026-11-20 Rizline 2.8.0 复核
+## 历史复核记录
+
+以下记录保留当时核对的版本、来源和结论。当前规则见[字段与更新规则](#字段与更新规则)。
+
+### 2026-11-20 Rizline 2.8.0 复核
 
 国服 2.8.0 对应资源版本 `v146_2_8_0_fda1c11c76P`。按 v146 原生 `Default.charts` 逐项核对 v145 的 453 条谱面记录，档位、定数与谱师原始字段一致。新增「篇章 - 边际线」六首曲目的 18 张谱面及《Daydream》SP，击打数沿用 Tap、Catch 各一次和 Hold 首尾各一次的计数规则。SP 采用原生难度文字「砖」，定数留空；原生谱师字段是本地化键，等待可核实署名。
 
-## 2026-11-20 Phigros 4.1.0 复核
+### 2026-11-20 Phigros 4.1.0 复核
 
 从本版 APK 的 `GameInformation.SongBase.difficultyRaw` 逐首比对 328 首既有曲目。唯一的定数变化是《Inverted World》新增 AT，定数 16.5。新增《OMG》和《STARGAZERS》的定数、谱师和画师来自同一原生对象，八张新增谱面的物量按原生谱面的 `notesAbove` 和 `notesBelow` 合计。vivid/stasis 精选集的曲目归属和顺序来自同版章节清单。
 
-## 2026-11-17 Arcaea 7.3.0c 复核
+### 2026-11-17 Arcaea 7.3.0c 复核
 
 按正式 Browse 的资源 ID 与 APK songId 关联，逐一复核 1,864 个已采用定数。当前中文维基完整定数数据中，felys PST 为 3.0、INTERNET YAMERO FTR 为 10.0，修正此前的 3.5、9.9；后者同时得到单曲改定数说明及本版原生显示等级 10 的支持。其余已采用定数一致。这是当前资料复核与纠正，不据此声称这两项在 7.3 才发生调整。
 
 新增九首曲目的 34 张谱面使用本版原生等级、曲师和谱师，并按 songId 及难度绑定当前中文维基 ChartNotes.json 的物量。同名 Renegade 分别以 renegade 与 renegadeark 保持独立，免费曲 renegadeark 属于 Arcaea 曲包。当前 ChartConstant.json 尚未列出九首新曲，时长与曲绘画师也未获得可核实字段，继续留空；逐曲缺项和本次来源快照保留于 Workspace input/source/20261117-arcaea73，供后续补齐。chartDataVersion 为 7.3.0c，旧曲加入版本保留。
 
-## 2026-11-14 Paradigm: Reboot 新曲资料补齐
+### 2026-11-14 Paradigm: Reboot 新曲资料补齐
 
 现行维护资料表已补入 4.13 五首新曲的曲风与时长：GRG REMIX 为 HARD RENAISSANCE／2:53，LucaProject Remix 为 ETHNIC WALTZ／2:55，ぴれんどらー Re：mix 为 FULLFLAVOR／3:16，REDALiCE & aran Remix 为 HARDCORE／2:26，Re：Beyond the End of a Dream 为 EUROBEAT／3:07。按标题与 Remix 曲师逐首匹配，来源快照及哈希保留于原 provenance 的 `20261114-source.xlsx`，公开字段记录来源。显示等级尚未获得可核实字段，继续留空；不从定数推导。此次只补元数据，沿用 4.13 更新 ID 与原时间，曲绘和既有谱面值不变。
 
-## 2026-11-13 Paradigm: Reboot 4.13 复核
+### 2026-11-13 Paradigm: Reboot 4.13 复核
 
 4.13（D176）新增《Re：Endless Dreams》五首曲目。按歌曲标题与曲师匹配当前维护资料表，逐一核对 436 首旧曲的 1,331 个已采用定数，均未变化；Indelible Scar MSV 的既有等级冲突尚未解决，定数继续留空。新增五首的 15 张谱面采用同表定数、物量与谱师，BPM 和 offset 来自本版原生谱面。显示等级、时长和曲风未获可靠来源确认，继续留空，逐曲缺项与待复查来源保存在私有 provenance。
 
 原图、经所有者确认的 Real-ESRGAN x4 候选、正式 JPEG、预览、原生谱面以及 D176 清单和维护表快照保存在私有 Workspace 的 `input/source/20261113-paradigm-413`，用于下一版比对及元数据补齐。`chartDataVersion` 为 `4.13`，旧曲加入版本保持原值。纯元数据补充沿用本次更新 ID 与时间。
 
-## 2026-10-31 Arcaea 时长补齐
+### 2026-10-31 Arcaea 时长补齐
 
 中文维基当前模板已补入七首 7.1 新曲时长：Voyage to the Future 02:49、Ran 02:46、Ether Drive 02:22、Schra Go (Uchina Time) 02:32、Fatality 02:32、Parallax 02:40、Tr!cK Ma?tEr 02:32。逐项补入现有 length 字段并保留来源链接。五首画师仍标为未显示，继续留空等待可核实署名，跟进清单仅保留这五处。定数、物量、原图、超分与更新记录均保持原值。
 
-## 2026-10-30 Arcaea 新曲资料补齐
+### 2026-10-30 Arcaea 新曲资料补齐
 
 采用 Arcaea 中文维基当前页面，补齐 7.1.0c 新增七首曲目的 28 个谱面定数及 28 个物量，并补入现已署名的 Parallax（PAN.D）、Tr!cK Ma?tEr（nonokuro）曲绘画师。当前 APK 的等级、曲师与谱师保持优先，逐谱核对 Wiki 等级后才合并；合并的定数和物量逐字段记录对应页面修订链接。此前暂缺的 undefined PST/PRS、~_+ PST、Château de cartes 四档共七个定数也已从可访问的中文单曲页恢复，同时补齐 Château de cartes 的四档物量。另补入上述旧曲页面已确认的画师与时长，曲包展示使用可读名称，原有资源和超分关联不变。
 
 Wiki 仍将七首新曲的时长标为空，五首的画师标为未显示；这些字段继续留空并记录具体缺项以供后续复查。更新时缺少新曲元信息须在发布后主动复查补齐，不能以初次留空或访问失败永久结案。元数据补充沿用已有更新记录与时间，不新增更新动态。
 
-## 2026-10-30 Rotaeno / Paradigm: Reboot 更新复核
+### 2026-10-30 Rotaeno / Paradigm: Reboot 更新复核
 
 Rotaeno 2.99.0 重新读取 12 个 Journey map bundle 及本版共享 bundle 的原生 SongDataSO / StandardChartDataSO。233 个已有曲绘绑定定数与本版数据一致；另有 737 个旧定数未得到本版原生数据或现行社区表确认，暂时留空，保留显示等级、已知物量、谱师与原有加入版本。九张尚未核实档位绑定的图片仍不附上整首歌曲的谱面。新增 Orb Theme、Silvano Theme、The Promised Land (New Era Remix) 的定数来自本版原生字段；OCCHOCO-REST-LESS、Terrasphere 已确认实装，尚缺可靠谱面字段的部分留空。仅有曲绘、未获得本版实装依据的 Doppelganger、-1、+ERABY+E CONNEC+10N 三项包内候选暂不发布。
 
@@ -58,7 +62,7 @@ Paradigm: Reboot 4.12.1（D174）按客户端 song_id 与歌曲、曲师身份�
 
 本次原图、Real-ESRGAN x4 候选、正式下载图、原生安全元数据及维护表快照保留于私有 Workspace 的 `input/source/20261030-rotaeno-paradigm`，供下次更新重新比对。当前维护资料表来源仍为 [Paradigm 曲目资料表](https://docs.google.com/spreadsheets/d/17cZ63khqX81K0bQ98qSJpwWH_0aTgy5hzjrvp-CRemM/edit)。
 
-## 2026-10-29 APK 更新复核
+### 2026-10-29 APK 更新复核
 
 Orzmic 3.18.0 逐首重读原生 MusicDatas，224 首的显示等级、档位、定数、谱师与物量采用本版数据；旧曲曲绘均未变化，新增《炳烛志·斩邪》。Berry Melody 3.4.1 采用单 APK 的原生 Info 与精确 Resources/AssetBundle 容器引用，当前 245 首、771 张谱面；新增六首 WeBeat 曲目，以及 CATACLYSM (feat. ricono)、c.s.q.n. 的 RUIN（均为 13.1）。已有在包曲目的定数未变。此前六首 Milthm 曲目未出现在本版原生清单，保留历史图片与已知字段，撤下无法确认本版适用性的 21 个定数。重新压缩的旧曲绘继续使用已发布原图。
 
@@ -66,7 +70,7 @@ Phigros 4.0.1.2 将旧 data.unity3d 内的序列化资源改为 APK 内独立文
 
 Arcaea 7.1.0c 将现行高低等级定数表与全部已有谱面重新比对，成功确认的数值均未变化；未被当前汇总表或可访问单曲来源确认的 undefined PST/PRS、~_+ PST、Château de cartes 四档共七个定数暂留空。新七首曲目的等级与谱师采用本版 songlist，未确认的精确定数留空。新旧 Story ordering、Entry 与 story2 CSB 均未变化，不重建剧情布局或派生图；Android 图标相关 426 个资源也与旧版一致。新增来源、原生清单及本批上传源保留在私有 Workspace 的 input/source/20261029-four-games，源 APK 保持只读。
 
-## 2026-10-23 Rizline CDN 版本复核
+### 2026-10-23 Rizline CDN 版本复核
 
 官方配置确认客户端仍为 **2.7.1**，资源版本为 **v145_2_7_1_3e1bee4b02P**。本批从官方 CDN 的 Addressables 目录定位 `Default` AssetList，逐一核对全部 148 首旧曲的曲名、曲师、画师，以及 444 张旧谱面的完整 `difficulty` 和 `designer`；已有值均未变化。定数与谱师的逐字段来源及 `chartDataVersion` 推进至 v145，原有加入版本、显示等级和社区物量来源保留。
 
@@ -74,7 +78,7 @@ Arcaea 7.1.0c 将现行高低等级定数表与全部已有谱面重新比对，
 
 当前公开曲库共 150 首、450 张常规谱面，每张都有显示等级、定数、谱师、击打数和最大连击。新曲物量来源标为客户端谱面计算，不采用尚未填写的 Wiki 占位值。AssetList 来源 bundle 的 SHA-256 为 `9378768f37cfc1f8edfa50f8c7edbcaaac9555fa053174e546433029be67404c`，Addressables 目录 SHA-256 为 `a40af8d2c1b2bdc5d634e3ea6ec95a988e9217c25d22914be750c223ebbc4540`；可复核原生清单、六张新谱面与高清曲绘保留在私有 Workspace 的本版 provenance，共享 bundle 缓存用于后续更新复用。
 
-## 2026-10-22 In Falsus 本地版本复核
+### 2026-10-22 In Falsus 本地版本复核
 
 游戏数字版本为 **1.0.7**。本机 Steam 的 `steamapps/appmanifest_3971950.acf` 记录 build `26126718`，与本批 Browse 来源一致；同一安装的 `infalsus_Data/globalgamemanagers` 中，`PlayerSettings`（path ID 1）对象内唯一的三段版本字符串为 `1.0.7`。游戏库和本批 Updates 使用这个数字版本，Browse 快照及 `chartDataVersion` 保留精确 build 标识。可执行文件的 `ProductVersion` 是 Unity 引擎版本，不能用作游戏版本；旧资源的 `gameVersion` 记录其加入版本，也不能代表当前客户端版本。后续导入应核对这两个本地来源，并通过现有 `--source-version` 参数传入已确认的游戏版本，不采用导入器的历史 `1.0.3` 默认值。
 
@@ -82,7 +86,7 @@ Arcaea 7.1.0c 将现行高低等级定数表与全部已有谱面重新比对，
 
 `chartDataVersion` 更新为 `Steam build 26126718`，已有资源的加入版本保持原值。原生 SongData 快照和完整歌曲语义清单留在私有 Workspace，供后续版本重新核对；公开字段记录本次原生定数来源。
 
-## 2026-10-21 定数类型复核
+### 2026-10-21 定数类型复核
 
 “游戏实际使用小数数值”和“官方公开了完整定数表”是两个判断。客户端原生字段可证明小数值存在；社区表中的逆算值不是官方发布的表。不能把资料缺失判断为游戏没有小数定数。
 
@@ -103,7 +107,7 @@ Arcaea 本次补入 1,049 个 Resource 谱面定数，562 项曲绘元数据受�
 
 本次读取高等级表 HTML 的 SHA-256 为 `3d25a5e4eb4bcb295a4baa9c841c8e58395fe2b7526a9a6ef8cfca52b1039078`，低等级表为 `addd80ce7793477fc4a2028fbc26e767f510252b14bb71d8d0c9c04ee3b56b25`。来源链接保存在各谱面的 `fieldSources.constant`；下载副本为可清理的任务临时数据。
 
-## 2026-10-19 采用来源
+### 2026-10-19 采用来源
 
 下面的版本是复核目标。社区资料是可变快照，不构成游戏官方对全部定数的保证。
 
@@ -120,7 +124,7 @@ Arcaea 本次补入 1,049 个 Resource 谱面定数，562 项曲绘元数据受�
 
 Rotaeno 对比发现的旧值修正包括 Beat Rise IV 12.8→12.9、Elyqiria III 10.4→10.5、LINK x LIN#S IV 12.7→12.9 等。悔_ I／II／III、Snapdragon IV、Uchronia III、Neural Rewind Protocol III 存在原生值/社区表或等级冲突，保留等级，定数留空。不得将“只补空值”当作以后版本更新的处理方式。
 
-### 曲绘对应范围
+#### 曲绘对应范围
 
 Arcaea、Phigros 和 Paradigm 沿用已有独立曲绘关联：共享图排除由独立图拥有的档位，切图同步谱面区块。Rotaeno 本批补查原生 `StandardChartDataSO.overrideResources._coverHdRef`，无覆盖时回落 `SongDataSO.resources._coverHdRef`：
 
@@ -128,7 +132,7 @@ Arcaea、Phigros 和 Paradigm 沿用已有独立曲绘关联：共享图排除�
 - Quadruplicity：四档均使用 `602048e0-917b-7754-9b38-5d058fa8dfa1`；fake 图 `67a818a8-6135-76f7-9541-ddab39e1e988` 未找到谱面引用，保留图片、清空谱面关联。依据 `side_sc1mapview` bundle（SHA-256 `9329dc50c7bc5189c8ca126c3c0fea6ce49c210f5371c2d235410634b845bc78`），Song path ID `6208461640678116070`。
 - めんどくさいモード、Re：End of a Dream、Rush E 的 9 张图片尚无已核实的原生档位绑定。本批保留图片，以 `chartArtworkStatus: unresolved` 记录，暂不显示或匹配整首歌的谱面。后续拿到明确引用后再恢复对应行，不能按名称、图片序号或猜测补齐。
 
-### 可复核的快照指纹
+#### 可复核的快照指纹
 
 这些指纹用于区分本批实际读取的数据与后来变化的上游页面，不需要在公共仓库保留下载副本：
 

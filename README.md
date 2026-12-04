@@ -1,64 +1,40 @@
-<p align="center">
-  <img src="./assets/readme-banner.svg" width="100%" alt="Rhythm Archive">
-</p>
-
-<div align="center">
-
 # Rhythm Archive
 
-**面向音游玩家的图片资源归档与下载站**
+**音游图片资源归档与下载站**
 
-本站整理并收录各类音游图片资源，方便搜索、浏览与下载。
+在这里可以查找 Arcaea、Phigros、Rizline、Rotaeno 等音游的曲绘、角色立绘、剧情 CG 和曲包封面。
 
-[🌐 访问网站](https://rhythmarchive.github.io) · [🔎 搜索资源](https://rhythmarchive.github.io/search/) · [💬 意见反馈](https://rhythmarchive.github.io/feedback/)
+**[访问网站](https://rhythmarchive.github.io/)** · [浏览游戏](https://rhythmarchive.github.io/games/) · [搜索资源](https://rhythmarchive.github.io/search/)
 
-</div>
+![Rhythm Archive 标记与 Arcaea、Phigros、Rotaeno 的三幅曲绘](assets/readme-cover.webp)
 
----
+封面曲绘 · Arcaea [Sayonara Hatsukoi](https://rhythmarchive.github.io/r/01a00091-fdc4-7d33-b490-580ccdd51042/) · Phigros [About The Universe](https://rhythmarchive.github.io/r/47f83115-c6e9-717a-b6b0-5609d938c34c/) · Rotaeno [灯紅酒緑オーバーナイト](https://rhythmarchive.github.io/r/77b94fd4-9397-7b47-a64a-675338d4599d/)
 
-## ✨ 关于
+## 浏览与下载
 
-Rhythm Archive 按游戏与资源类型整理图片内容，提供统一的浏览和搜索体验。
+可按曲名、曲师或资源名搜索，也可以从游戏库按游戏和分类浏览。下图是[Phigros 曲绘图库](https://rhythmarchive.github.io/phigros/jacket/)。
 
-| | |
-| --- | --- |
-| 🔎 **搜索** | 跨游戏检索图片资源 |
-| 🖼️ **浏览** | 按游戏、分类与元数据浏览 |
-| 📥 **下载** | 查看原图及可用的高清版本 |
-| 🌙 **体验** | 响应式页面，并支持亮色 / 暗色主题 |
+打开资源详情可下载原图，部分资源另有超分版。在支持批量下载的图库，也可以选图后打包成 ZIP。
 
-## 📚 收录内容
+[![Phigros 曲绘图库实拍，画面中有资源分类、搜索、筛选和曲绘卡片](assets/readme-gallery.webp)](https://rhythmarchive.github.io/phigros/jacket/)
 
-- 曲绘 / Jacket
-- 角色立绘
-- 剧情 CG
-- 曲包封面
-- 背景与其他视觉资源
+- [Arcaea 剧情图谱](https://rhythmarchive.github.io/arcaea/story-cg/)。沿剧情路线打开节点，阅读剧情并查看对应 CG。
+- [资源更新记录](https://rhythmarchive.github.io/updates/)。按游戏或图片类型查看各批新增内容。
+- [收藏与浏览历史](https://rhythmarchive.github.io/library/)。收藏和浏览记录保存在当前浏览器。
 
-> 收录内容会随项目整理持续更新。
+## 反馈与贡献
 
-## 🧭 从这里开始
+图片信息有误、下载遇到问题，或想提网站建议，可以到[意见反馈](https://rhythmarchive.github.io/feedback/)。代码问题和改进建议可以发到 [GitHub Issues](https://github.com/rhythmarchive/rhythmarchive.github.io/issues)。
 
-- [游戏库](https://rhythmarchive.github.io/games/) — 浏览当前收录内容
-- [资源搜索](https://rhythmarchive.github.io/search/) — 跨游戏查找图片
-- [意见反馈](https://rhythmarchive.github.io/feedback/) — 提交资源错误、下载问题或功能建议
-- [网站版本记录](CHANGELOG.md) — 查看网站正式版本的主要变化
+网站使用 Astro。克隆仓库后，在根目录用 **Node.js 22.12+** 启动开发站点：
 
-## 🛠️ 开发与贡献
-
-本仓库包含 Astro 静态网站、公开资源 Catalog、统计 Worker 和 Arcaea APK 自动更新器。图片由公开对象存储提供。
-
-需要 **Node.js 22.12+**；在仓库根目录运行：
-
-```bash
+```sh
 npm ci
 npm run site:dev
 ```
 
-[贡献指南](CONTRIBUTING.md)介绍本地运行、验证和 Pull Request；[开发文档](docs/README.md)介绍架构、数据模型与界面设计。资源错误和下载问题也欢迎通过[意见反馈](https://rhythmarchive.github.io/feedback/)报告。
+[贡献指南](CONTRIBUTING.md) · [开发文档](docs/README.md) · [网站版本记录](CHANGELOG.md)
 
-## 📌 说明
+## 权利说明
 
-Rhythm Archive 是非官方玩家项目。
-
-游戏名称、商标、图片及其他相关素材的权利归各自权利人所有；这些内容不因出现在本仓库或网站中而改变其原有权利归属。
+Rhythm Archive 是非官方玩家项目。游戏名称、商标、图片及其他游戏素材的权利归各自权利人所有。可浏览和下载的素材仍受其原有权利约束。权利相关问题可通过[意见反馈](https://rhythmarchive.github.io/feedback/)中的联系入口提交。
