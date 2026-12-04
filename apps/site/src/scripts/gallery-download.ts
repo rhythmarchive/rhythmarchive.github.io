@@ -53,20 +53,30 @@ export function setupGalleryDownload(root: HTMLElement, getResults: () => readon
   version.addEventListener("change", () => { root.querySelector<HTMLElement>("[data-result-upscale-note]")!.hidden = version.value !== "upscaled"; });
   dialog.addEventListener("cancel", (event) => { event.preventDefault(); void close(); });
   for (const button of dialog.querySelectorAll("[data-result-close]")) button.addEventListener("click", () => void close());
-  cancel.addEventListener("click", () => { task?.abort(); });
+  cancel.addEventListener("click", () => {
+    if (!task || task.signal.aborted) return;
+    cancel.ariaDisabled = "true";
+    task.abort();
+  });
   confirm.addEventListener("click", async () => {
     flush(); update();
     if (confirm.disabled) return;
     // Snapshot the entire matching set, including its selected artwork IDs.
     const ids = getResults().map((resource) => resource.resourceId);
     const controller = new AbortController(); task = controller;
-    progress.hidden = false; cancel.hidden = false;
+    progress.hidden = false; cancel.hidden = false; cancel.ariaDisabled = null;
     const setStatus = (value: string) => { if (!signal.aborted) status.textContent = `本次 ${ids.length} 项 · ${value}`; };
     const pending = tray.downloadIds(ids, version.value === "upscaled", setStatus, controller.signal);
     void close();
     try { await pending; } catch { setStatus(controller.signal.aborted ? "下载已取消" : "下载失败，请重试"); }
     finally {
-      if (!signal.aborted && task === controller) { task = undefined; cancel.hidden = true; update(); }
+      if (!signal.aborted && task === controller) {
+        const restoreFocus = document.activeElement === cancel;
+        task = undefined;
+        cancel.hidden = true;
+        update();
+        if (restoreFocus && !trigger.disabled) trigger.focus({ preventScroll: true });
+      }
     }
   });
   root.addEventListener("batch:busy-change", update, { signal });

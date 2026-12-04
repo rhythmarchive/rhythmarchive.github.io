@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { MAX_BATCH_FILES, MAX_BATCH_BYTES, readResponseBytesWithinLimit, toggleBatchSelection, uniqueZipFilename } from "../src/lib/batch.js";
-import { downloadSelectedBatchFromManifest } from "../src/scripts/batch-tray.js";
+import { MAX_BATCH_FILES, MAX_BATCH_BYTES, toggleBatchSelection, uniqueZipFilename } from "../src/lib/batch.js";
+import { downloadSelectedBatch, downloadSelectedBatchFromManifest } from "../src/scripts/batch-tray.js";
+import { packBatchZip } from "../src/lib/batch-zip.js";
 import { unzipSync } from "fflate";
 
 const siteRoot = path.resolve(process.cwd(), "apps", "site");
@@ -45,7 +46,7 @@ test("update selection downloads originals from multiple existing category manif
   });
   assert.deepEqual(requested, ["/batch/jacket.json", "/batch/cg.json", "https://assets.test/jacket", "https://assets.test/cg"]);
   assert.deepEqual(tracked, ["jacket", "cg"]);
-  assert.ok(statuses.includes("正在整理文件…"));
+  assert.ok(statuses.includes("正在打包 ZIP…"));
   assert.equal(statuses.at(-1), "已开始下载");
   const archive = unzipSync(new Uint8Array(await (await originalFetch(archiveUrl)).arrayBuffer()));
   assert.deepEqual(Object.keys(archive).sort(), ["cg.png", "jacket.png"]);
@@ -66,11 +67,7 @@ test("batch selection keeps the 30-file limit while allowing individual removal"
   assert.equal(removed.selected.length, MAX_BATCH_FILES - 1);
 });
 
-test("batch response reads enforce actual byte limits and safe ZIP names", async () => {
-  const bytes = await readResponseBytesWithinLimit(new Response(new Uint8Array([1, 2, 3])), 3);
-  assert.deepEqual([...bytes], [1, 2, 3]);
-  await assert.rejects(() => readResponseBytesWithinLimit(new Response(new Uint8Array([1, 2, 3, 4])), 3), /exceeds|larger/u);
-  await assert.rejects(() => readResponseBytesWithinLimit(new Response(new Uint8Array([1]), { headers: { "Content-Length": "4" } }), 3), /larger/u);
+test("batch archives use safe unique names", () => {
   const used = new Set<string>();
   assert.equal(uniqueZipFilename(used, ".."), "resource.bin");
   assert.equal(uniqueZipFilename(used, ".."), "resource (2).bin");
@@ -126,4 +123,53 @@ test("Gallery and BrowseGallery share the fixed batch tray and client module", (
   assert.match(styles, /\.batch-tray-download-actions \{ grid-column: 1 \/ -1/u);
   assert.match(styles, /\.resource-select \{[\s\S]*pointer-events: auto/u);
   assert.match(styles, /prefers-reduced-motion/u);
+});
+
+
+test("the stored ZIP preserves CRC, chunk boundaries, Unicode names and empty entries", async () => {
+  const bytes = new Uint8Array(1024 * 1024 + 7);
+  bytes.fill(5, 0, 1024 * 1024);
+  bytes.set([1, 2, 3], 1024 * 1024);
+  const zip = await packBatchZip([["曲绘.png", new Blob([bytes])], ["空.txt", new Blob([])]], new AbortController().signal);
+  const archive = new Uint8Array(await zip.arrayBuffer());
+  const entries = unzipSync(archive);
+  assert.deepEqual(entries["曲绘.png"], bytes);
+  assert.equal(entries["空.txt"]?.length, 0);
+  // The descriptor holds CRC32, independently calculated by zlib over the source bytes.
+  const { crc32 } = await import("node:zlib");
+  const descriptor = 30 + new TextEncoder().encode("曲绘.png").length + bytes.length;
+  const fields = new DataView(archive.buffer, descriptor, 16);
+  assert.equal(fields.getUint32(0, true), 0x08074b50);
+  assert.equal(fields.getUint32(4, true), crc32(bytes));
+});
+
+test("aborting during ZIP preparation rejects without producing an archive", async () => {
+  const controller = new AbortController();
+  const zip = packBatchZip([["large.png", new Blob([new Uint8Array(2 * 1024 * 1024)])]], controller.signal);
+  controller.abort();
+  await assert.rejects(zip, { name: "AbortError" });
+});
+
+test("declared and streamed batch size limits stop the request without mirror traffic", async t => {
+  let streamed = false;
+  const requests: string[] = [];
+  t.mock.method(console, "error", () => {});
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    requests.push(url);
+    return streamed
+      ? new Response(new ReadableStream({ start: controller => controller.enqueue({ byteLength: MAX_BATCH_BYTES + 1 }) }))
+      : new Response(null, { headers: { "Content-Length": String(MAX_BATCH_BYTES + 1) } });
+  });
+  const statuses: string[] = [];
+  const options = {
+    selectedIds: ["a"], getResource: () => ({ resourceId: "a", route: "/a/", displayTitle: "a",
+      preview: { small: null, medium: null, large: null }, original: { url: "https://dl.rhythmarchive.top/a",
+        fallbackUrl: "https://ros.example/a", downloadFilename: "a.png", sizeBytes: 1, mime: "image/png" } }),
+    preferUpscaled: false, line: "r2" as const, filename: "test.zip", setStatus: (status: string) => statuses.push(status),
+  };
+  await downloadSelectedBatch(options);
+  streamed = true;
+  await downloadSelectedBatch(options);
+  assert.deepEqual(requests, [options.getResource().original.url, options.getResource().original.url]);
+  assert.equal(statuses.filter(status => status.includes("300 MiB")).length, 2);
 });

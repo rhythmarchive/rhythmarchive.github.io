@@ -15,13 +15,14 @@ onPageLoad(() => {
       grid,
       onDetailLink: navigation.captureLink,
       getResource: (id) => resources.get(id),
-      onDownload: (preference, selectedIds, setStatus) => downloadSelectedBatchFromManifest({
+      onDownload: (preference, selectedIds, setStatus, taskSignal) => downloadSelectedBatchFromManifest({
         manifestUrl: [...new Set(selectedIds.map((id) => resources.get(id)!.manifestUrl))],
         selectedIds,
         getResource: (id) => resources.get(id),
         ...preference,
         filename: "rhythm-archive-update-" + root.dataset.updateId + ".zip",
         setStatus,
+        ...(taskSignal ? { signal: taskSignal } : {}),
       }),
     });
     const items = [...grid.querySelectorAll<HTMLElement>("[data-update-detail-item]")];

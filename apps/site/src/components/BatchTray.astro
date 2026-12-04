@@ -8,7 +8,7 @@ const { originalLabel = "原图" } = Astro.props;
       <div class="batch-tray-thumbs" data-batch-thumbs aria-hidden="true"></div>
       <div class="batch-tray-copy">
         <strong data-batch-count>已选择 0 / 30 项</strong>
-        <span data-batch-status aria-live="polite"></span>
+        <span data-batch-status role="status"></span>
       </div>
     </div>
     <div class="batch-tray-utility-actions">
@@ -24,6 +24,7 @@ const { originalLabel = "原图" } = Astro.props;
         </select>
       </label>
       <button class="button button-primary" type="button" data-batch-download><span>下载<span class="batch-original-label">{originalLabel}</span></span></button>
+      <button class="button button-secondary" type="button" data-batch-cancel hidden>取消下载</button>
     </div>
   </div>
   <div id="batch-selected-panel" class="batch-selected-panel" data-batch-selected-panel role="dialog" aria-modal="false" aria-labelledby="batch-selected-heading" hidden>

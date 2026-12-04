@@ -1,8 +1,9 @@
 import { beginButtonTask } from "./button-task";
+import { saveDownloadBlob } from "./save-download";
 import { pageSignal } from "./page-lifecycle";
-import { orderDownloadSources, readDownload } from "../lib/download-source";
+import { DownloadTimeoutError, orderDownloadSources, readDownload, readDownloadBlob } from "../lib/download-source";
 import { getBrowserStatsClient } from "../lib/stats-client";
-import { DownloadHttpError, reportDownloadFailure } from "../lib/resource-reports-client";
+import { reportDownloadFailure } from "../lib/resource-reports-client";
 
 export async function downloadRendition(button: HTMLButtonElement): Promise<void> {
   const url = button.dataset.downloadUrl;
@@ -26,37 +27,25 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
   const manual = button.dataset.downloadKind === "backup" || override === "ros";
   let fetched = false;
   try {
-    const { data: blob, source, automatic } = await readDownload(primary, backup, signal, response => response.blob());
+    const { data: blob, source, automatic } = await readDownload(primary, backup, signal, readDownloadBlob);
     signal.throwIfAborted();
     fetched = true;
-    const objectUrl = URL.createObjectURL(blob);
-    triggerDownload(objectUrl, filename);
+    saveDownloadBlob(blob, filename);
     if (resourceId) void getBrowserStatsClient().trackResourceDownload(resourceId, { source, bytes: blob.size, automatic, manual: manual && !automatic });
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     if (status) status.textContent = automatic && detailAction ? "已通过备用线路开始下载" : "已开始下载";
   } catch (error) {
     if (signal.aborted) return;
     if (resourceId && !fetched) reportDownloadFailure(resourceId, error);
     console.error("Resource download failed", error);
-    const canOpenDirectly = !explicitBackup && !backup && !(error instanceof DownloadHttpError);
+    const canOpenDirectly = !fetched && !explicitBackup && !backup && error instanceof TypeError && !(error instanceof DownloadTimeoutError);
     if (canOpenDirectly) triggerDirectDownload(url, filename);
     if (showErrors) status?.classList.remove("sr-only");
     if (status) status.textContent = canOpenDirectly
       ? "下载失败，已尝试打开文件链接。如未开始下载，请重试。"
-      : "下载失败，请稍后重试。";
+      : error instanceof DownloadTimeoutError ? "下载超时，请重试。" : "下载失败，请稍后重试。";
   } finally {
     finish();
   }
-}
-
-function triggerDownload(url: string, filename: string): void {
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.rel = "noopener";
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
 }
 
 function triggerDirectDownload(url: string, filename: string): void {

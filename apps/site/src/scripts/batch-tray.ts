@@ -1,10 +1,10 @@
 import { observeImage } from "./viewport-images";
 import { reconcileList, setSurfaceVisible } from "./motion";
-import { zipSync } from "fflate";
+import { saveDownloadBlob } from "./save-download";
 import { reportDownloadFailure } from "../lib/resource-reports-client";
 import { downloadLineNames, getDownloadLine, type DownloadLine } from "../lib/download-preference";
-import { orderDownloadSources, readDownload } from "../lib/download-source";
-import { DownloadStreamError, DOWNLOAD_CONCURRENCY, MAX_BATCH_BYTES, MAX_BATCH_FILES, readResponseBytesWithinLimit, toggleBatchSelection, uniqueZipFilename, type BatchResource } from "../lib/batch";
+import { DownloadTimeoutError, monitorDownloadBody, orderDownloadSources, readDownload, readDownloadBlob, readDownloadResponse } from "../lib/download-source";
+import { DOWNLOAD_CONCURRENCY, MAX_BATCH_BYTES, MAX_BATCH_FILES, toggleBatchSelection, uniqueZipFilename, type BatchResource } from "../lib/batch";
 import { getBrowserStatsClient } from "../lib/stats-client";
 import { sitePath } from "../lib/url";
 import type { PublicDownload, PublicSearchImage } from "../lib/types";
@@ -47,7 +47,9 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   const thumbs = options.root.querySelector<HTMLElement>("[data-batch-thumbs]");
   const count = options.root.querySelector<HTMLElement>("[data-batch-count]");
   const status = options.root.querySelector<HTMLElement>("[data-batch-status]");
-  const downloadActions = tray?.querySelector<HTMLElement>(".batch-tray-download-actions");
+  const downloadButton = tray?.querySelector<HTMLButtonElement>("[data-batch-download]");
+  const cancelButton = tray?.querySelector<HTMLButtonElement>("[data-batch-cancel]");
+  let selectionTask: AbortController | undefined;
   const lineDialog = options.root.querySelector<HTMLDialogElement>("[data-batch-line-dialog]");
   const versionControl = tray?.querySelector<HTMLLabelElement>("[data-batch-version-control]");
   const version = versionControl?.querySelector("select");
@@ -98,6 +100,12 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     toggle(resourceId);
   });
 
+  cancelButton?.addEventListener("click", () => {
+    if (!selectionTask || selectionTask.signal.aborted) return;
+    cancelButton.ariaDisabled = "true";
+    controller.setStatus("正在取消…");
+    selectionTask.abort();
+  });
   tray.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -129,10 +137,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     const download = target.closest<HTMLButtonElement>("[data-batch-download]");
     if (download && !busy) {
       event.preventDefault();
-      void startDownload({
-        preferUpscaled: version?.value === "upscaled",
-        ...(lineDialog ? { chooseLine } : {}),
-      });
+      void downloadSelection();
     }
   });
   list.addEventListener("click", (event) => {
@@ -369,11 +374,37 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   function setBusy(value: boolean): void {
     busy = value;
     if (version) version.disabled = value;
-    if (downloadActions) downloadActions.ariaBusy = value ? "true" : null;
+    if (downloadButton) downloadButton.ariaBusy = value ? "true" : null;
     for (const button of tray!.querySelectorAll<HTMLButtonElement>("[data-batch-clear], [data-batch-view], [data-batch-remove]")) button.disabled = value;
-    tray!.querySelector<HTMLButtonElement>("[data-batch-download]")!.ariaDisabled = value ? "true" : null;
+    if (downloadButton) downloadButton.ariaDisabled = value ? "true" : null;
     syncCards();
     options.root.dispatchEvent(new Event("batch:busy-change"));
+  }
+
+  async function downloadSelection(): Promise<void> {
+    const task = new AbortController();
+    selectionTask = task;
+    const moveFocus = document.activeElement === downloadButton;
+    if (downloadButton && cancelButton) {
+      cancelButton.hidden = false;
+      cancelButton.ariaDisabled = null;
+      if (moveFocus) cancelButton.focus({ preventScroll: true });
+      downloadButton.hidden = true;
+    }
+    try {
+      await startDownload({
+        preferUpscaled: version?.value === "upscaled",
+        ...(lineDialog ? { chooseLine } : {}),
+      }, [...selected], controller.setStatus, task.signal);
+    } finally {
+      selectionTask = undefined;
+      if (!signal.aborted && downloadButton && cancelButton) {
+        const restoreFocus = document.activeElement === cancelButton;
+        downloadButton.hidden = false;
+        if (restoreFocus) downloadButton.focus({ preventScroll: true });
+        cancelButton.hidden = true;
+      }
+    }
   }
 
   async function startDownload(preference: BatchDownloadPreference, ids: readonly string[] = [...selected], setStatus = controller.setStatus, taskSignal?: AbortSignal): Promise<void> {
@@ -387,6 +418,11 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     setStatus("正在读取下载信息…");
     try {
       await options.onDownload(preference, snapshot, setStatus, taskSignal);
+    } catch (error) {
+      if (signal.aborted) return;
+      if (taskSignal?.aborted) { setStatus("下载已取消"); return; }
+      console.error("Batch download failed", error);
+      setStatus("下载失败，请重试");
     } finally {
       if (!signal.aborted && options.root.isConnected) setBusy(false);
     }
@@ -407,14 +443,13 @@ export async function downloadSelectedBatchFromManifest(options: BatchDownloadPr
     options.setStatus(options.selectedIds.length ? `最多选择 ${MAX_BATCH_FILES} 项，请减少选择。` : "没有符合条件的资源。");
     return;
   }
+  const manifestsController = new AbortController();
   try {
     signal.throwIfAborted();
     const urls = typeof options.manifestUrl === "string" ? [options.manifestUrl] : options.manifestUrl;
-    const manifests = await Promise.all(urls.map(async (url) => {
-      const response = await fetch(url, { credentials: "omit", signal });
-      if (!response.ok) throw new Error(`batch manifest failed with ${response.status}`);
-      return await response.json() as Record<string, Pick<BatchResource, "original" | "upscaled">>;
-    }));
+    const manifestSignal = AbortSignal.any([signal, manifestsController.signal]);
+    const manifests = await Promise.all(urls.map(url => readDownloadResponse(url, manifestSignal,
+      (response, onActivity) => monitorDownloadBody(response, onActivity).json() as Promise<Record<string, Pick<BatchResource, "original" | "upscaled">>>)));
     signal.throwIfAborted();
     const downloads = Object.assign({}, ...manifests) as Record<string, Pick<BatchResource, "original" | "upscaled">>;
     await downloadSelectedBatch({
@@ -425,9 +460,10 @@ export async function downloadSelectedBatchFromManifest(options: BatchDownloadPr
       },
     });
   } catch (error) {
+    manifestsController.abort();
     if (signal.aborted) { if (!page.aborted) options.setStatus("下载已取消"); return; }
     console.error("Batch manifest failed", error);
-    options.setStatus("下载失败，请重试");
+    options.setStatus(downloadFailureMessage(error));
   }
 }
 
@@ -458,8 +494,8 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
     return;
   }
 
-  const entries: Record<string, Uint8Array> = {};
-  const usedNames = new Set<string>();
+  const multiplicity = new Map<string, number>();
+  for (const { download } of items) multiplicity.set(download.url, (multiplicity.get(download.url) ?? 0) + 1);
   let downloadedBytes = 0;
   let completed = 0;
   const controller = new AbortController();
@@ -467,62 +503,87 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
   const signal = AbortSignal.any([controller.signal, page, ...(options.signal ? [options.signal] : [])]);
   let line = options.line ?? getDownloadLine();
   const dual = items.filter(({ download }) => download.fallbackUrl && download.fallbackUrl !== download.url).length;
-  if (dual > 0 && options.chooseLine) {
-    options.setStatus("");
-    const chosen = await options.chooseLine(dual, items.length, signal);
-    if (!chosen) { if (!page.aborted) options.setStatus("下载已取消"); return; }
-    line = chosen;
-  }
-  const objects = new Map<string, ReturnType<typeof readDownload<Uint8Array>>>();
-  options.setStatus("正在准备 0 / " + items.length);
+  const objects = new Map<string, ReturnType<typeof readDownload<Blob>>>();
   try {
+    let chosenLine = options.line;
+    if (dual > 0 && options.chooseLine) {
+      options.setStatus("");
+      const chosen = await options.chooseLine(dual, items.length, signal);
+      if (!chosen) { if (!page.aborted) options.setStatus("下载已取消"); return; }
+      line = chosen;
+      chosenLine = chosen;
+    }
+    options.setStatus("正在下载 0 / " + items.length);
     await runWithConcurrency(items, DOWNLOAD_CONCURRENCY, async ({ download, resource }) => {
       signal.throwIfAborted();
       let delivery = objects.get(download.url);
       if (!delivery) {
         const [primary, backup] = orderDownloadSources(download.url, download.fallbackUrl, line);
-        delivery = readDownload(primary, backup, signal, async (response) => {
+        const copies = multiplicity.get(download.url)!;
+        delivery = readDownload(primary, backup, signal, async (url, attemptSignal) => {
           let received = 0;
           try {
-            return await readResponseBytesWithinLimit(response, MAX_BATCH_BYTES - downloadedBytes, (size) => {
-              signal.throwIfAborted();
-              if (downloadedBytes + size > MAX_BATCH_BYTES) throw new Error("batch download exceeds the maximum size");
-              downloadedBytes += size;
-              received += size;
+            return await readDownloadBlob(url, attemptSignal, size => {
+              const added = size * copies;
+              if (downloadedBytes + added > MAX_BATCH_BYTES) throw new BatchSizeError();
+              downloadedBytes += added;
+              received += added;
+            }, declaredLength => {
+              if (declaredLength * copies > MAX_BATCH_BYTES - downloadedBytes) throw new BatchSizeError();
             });
           } catch (error) {
             downloadedBytes -= received;
             throw error;
           }
-        }, error => error instanceof DownloadStreamError).catch((error) => {
-          if (!signal.aborted) reportDownloadFailure(resource.resourceId, error);
-          controller.abort(); throw error;
+        }).catch(error => {
+          if (!signal.aborted) {
+            reportDownloadFailure(resource.resourceId, error);
+            controller.abort(error);
+          }
+          throw error;
         });
         objects.set(download.url, delivery);
       }
-      entries[uniqueZipFilename(usedNames, download.downloadFilename)] = (await delivery).data;
-      completed += 1;
-      options.setStatus("正在准备 " + completed + " / " + items.length);
+      await delivery;
+      signal.throwIfAborted();
+      options.setStatus("正在下载 " + ++completed + " / " + items.length);
     });
     signal.throwIfAborted();
-    options.setStatus("正在整理文件…");
-    const archive = zipSync(entries, { level: 0 });
-    const objectUrl = URL.createObjectURL(new Blob([archive], { type: "application/zip" }));
-    triggerDownload(objectUrl, options.filename);
-    const statsClient = getBrowserStatsClient();
+    options.setStatus("正在打包 ZIP…");
+    const { packBatchZip } = await import("../lib/batch-zip");
+    const usedNames = new Set<string>();
+    const entries: [string, Blob][] = [];
+    const stats = [];
     for (const { resource, download } of items) {
       const { data, source, automatic } = await objects.get(download.url)!;
-      const manual = options.line === "ros" && Boolean(download.fallbackUrl) && !automatic;
-      void statsClient.trackResourceDownload(resource.resourceId, { source, automatic, bytes: data.byteLength, ...(manual ? { manual } : {}) });
+      entries.push([uniqueZipFilename(usedNames, download.downloadFilename), data]);
+      const manual = chosenLine === "ros" && Boolean(download.fallbackUrl) && !automatic;
+      stats.push({ resourceId: resource.resourceId, source, automatic, bytes: data.size, ...(manual ? { manual } : {}) });
     }
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    objects.clear();
+    const archive = await packBatchZip(entries, signal);
+    signal.throwIfAborted();
+    saveDownloadBlob(archive, options.filename);
     options.setStatus("已开始下载");
+    const statsClient = getBrowserStatsClient();
+    for (const { resourceId, ...delivery } of stats) void statsClient.trackResourceDownload(resourceId, delivery);
   } catch (error) {
     if (page.aborted) return;
     if (options.signal?.aborted) { options.setStatus("下载已取消"); return; }
-    console.error("Batch download failed", error);
-    options.setStatus("下载失败，请重试");
+    const failure = controller.signal.aborted ? controller.signal.reason : error;
+    console.error("Batch download failed", failure);
+    options.setStatus(downloadFailureMessage(failure));
+  } finally {
+    objects.clear();
   }
+}
+
+class BatchSizeError extends Error {}
+
+function downloadFailureMessage(error: unknown): string {
+  if (error instanceof BatchSizeError) return `文件总大小超过 ${MAX_BATCH_BYTES / (1024 * 1024)} MiB，请减少选择。`;
+  if (error instanceof DownloadTimeoutError) return "下载超时，请重试";
+  return "下载失败，请重试";
 }
 
 function chooseDownload(resource: BatchResource, preferUpscaled: boolean): PublicDownload | undefined {
@@ -580,14 +641,4 @@ async function runWithConcurrency<T>(items: T[], concurrency: number, worker: (i
   const results = await Promise.allSettled(workers);
   const failure = results.find((result) => result.status === "rejected");
   if (failure?.status === "rejected") throw failure.reason;
-}
-
-function triggerDownload(url: string, filename: string): void {
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.rel = "noopener";
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
 }
