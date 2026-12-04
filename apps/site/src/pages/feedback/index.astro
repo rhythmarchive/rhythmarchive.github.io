@@ -12,17 +12,17 @@ const description = "发现单项资源有误或下载失败，可以在资源�
     <p>{description}</p>
   </section>
   <div class="page-container feedback-body feedback-options">
+    <section class="feedback-channel feedback-discussion" aria-labelledby="feedback-discussion-title">
+      <h2 id="feedback-discussion-title">在本站留言</h2>
+      <p>公开留言需要 GitHub 账号。</p>
+      <Giscus />
+    </section>
     <section class="feedback-channel" aria-labelledby="feedback-links-title">
       <h2 id="feedback-links-title">其他联系方式</h2>
       <div class="feedback-links">
         <a class="button button-secondary" href={GITHUB_FEEDBACK_CATEGORY_URL} target="_blank" rel="noopener noreferrer">前往 GitHub 讨论区</a>
         <a class="button button-secondary" href={BILIBILI_URL} target="_blank" rel="noopener noreferrer">B站联系</a>
       </div>
-    </section>
-    <section class="feedback-channel feedback-discussion" aria-labelledby="feedback-discussion-title">
-      <h2 id="feedback-discussion-title">在本站留言</h2>
-      <p>公开留言需要 GitHub 账号。</p>
-      <Giscus />
     </section>
   </div>
 </BaseLayout>
@@ -38,7 +38,5 @@ const description = "发现单项资源有误或下载失败，可以在资源�
   .feedback-options .feedback-links .button { flex: 0 1 auto; }
   @media (min-width: 760px) {
     .feedback-options { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; }
-    .feedback-discussion { grid-column: 1; grid-row: 1; }
-    .feedback-options > section:first-child { grid-column: 2; }
   }
 </style>

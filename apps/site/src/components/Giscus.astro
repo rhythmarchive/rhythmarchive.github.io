@@ -34,6 +34,7 @@ import { GISCUS_CONFIG } from "../lib/site-config";
 <script src="../scripts/giscus.ts"></script>
 <style>
   .giscus-shell { position: relative; min-height: 23rem; }
+  [data-giscus-state="error"] { min-height: 0; }
   /* Keep the frame in a measurable viewport while it reports its first size. */
   [data-giscus-container][inert] { position: absolute; inset: 0 0 auto; opacity: 0; }
   .giscus-container :global(iframe.giscus-frame) { display: block; width: 100%; min-height: 150px; border: 0; }
