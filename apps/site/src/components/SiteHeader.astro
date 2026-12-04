@@ -1,5 +1,7 @@
 ---
 import BrandMark from "./BrandMark.astro";
+import { announcements } from "../data/announcements";
+import { ANNOUNCEMENT_READ_KEY } from "../lib/announcement-read-state";
 import SiteAnnouncements from "./SiteAnnouncements.astro";
 import { formatCount } from "../lib/format";
 import { getPublicNavigationGames } from "../lib/site-data";
@@ -8,6 +10,7 @@ import { urls } from "../lib/site-urls";
 import { ROS_BASE_URL } from "../lib/site-config";
 import { downloadLineNames } from "../lib/download-preference";
 
+const latestNotice = announcements[0];
 const games = getPublicNavigationGames();
 const normalizePath = (pathname: string): string => {
   const normalized = pathname.replace(/\/+$/u, "");
@@ -113,6 +116,32 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
   </div>
 </header>
 
+{latestNotice?.notify === true && (
+  <div id="site-announcement-notice" class="site-announcement-notice" data-announcements-notice data-nosnippet transition:persist="site-announcement-notice" hidden>
+    <div class="page-container announcement-notice-inner">
+      <span class="announcement-notice-title">{latestNotice.title}</span>
+      <button class="text-link announcement-notice-open" type="button" data-announcements-notice-open aria-controls="site-announcements-panel" aria-haspopup="dialog">查看公告</button>
+      <button class="header-icon-button announcement-notice-dismiss" type="button" data-announcements-notice-dismiss aria-label="关闭公告提示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+)}
+
+{latestNotice?.notify === true && (
+  <script define:vars={{ readKey: ANNOUNCEMENT_READ_KEY, noticeId: latestNotice.id }}>
+    // Set the in-flow reminder before the main content is parsed.
+    const reminder = document.getElementById("site-announcement-notice");
+    if (reminder) {
+      reminder.hidden = ["localStorage", "sessionStorage"].some((name) => {
+        try {
+          const storage = name === "localStorage" ? window.localStorage : window.sessionStorage;
+          const seen = JSON.parse(storage.getItem(readKey) ?? "[]");
+          return Array.isArray(seen) && seen.slice(-100).includes(noticeId);
+        } catch { return false; }
+      });
+    }
+  </script>
+)}
+
 <noscript>
   <nav class="site-noscript-nav" aria-label="导航链接">
     <a href={urls.sitePath("/")}>首页</a>
@@ -125,3 +154,11 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
 </noscript>
 
 <script src="../scripts/site-header.ts"></script>
+
+<style>
+  .site-announcement-notice { border-bottom: 1px solid var(--line); background: var(--surface-muted); }
+  .announcement-notice-inner { display: flex; min-height: 48px; align-items: center; gap: clamp(6px, 2vw, 14px); }
+  .announcement-notice-title { flex: 1; min-width: 0; padding-block: 6px; color: var(--text); font-size: var(--type-control); overflow-wrap: anywhere; }
+  .announcement-notice-open { flex: none; min-height: 44px; color: var(--accent-strong); font-size: var(--type-control); }
+  .announcement-notice-dismiss { flex: none; width: 44px; height: 44px; border-color: transparent; }
+</style>

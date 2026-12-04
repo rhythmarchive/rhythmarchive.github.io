@@ -43,7 +43,7 @@
 :where(label, legend, .gallery-toolbar, .gallery-results-bar, .filter-range-control, .active-filter-row, .segmented, .settings-panel,
   .batch-tray, .resource-badge, .resource-card-variant, .resource-card-views, .ranking-period-switch, .variant-tabs, .artwork-variant-tabs, .library-tabs,
   .detail-navigation, .download-actions, .detail-preview-hint, .update-detail-categories, .games-sort, .gallery-more, .updates-more, .section-kicker,
-  .archive-kicker, .home-stats, .detail-breadcrumb, .detail-resource-stats, .ranking-position, .ranking-stats, .back-to-top, .gallery-filter-heading, .search-identity, .search-suggestions h2) { -webkit-user-select: none; user-select: none; }
+  .archive-kicker, .detail-breadcrumb, .detail-resource-stats, .ranking-position, .ranking-stats, .back-to-top, .gallery-filter-heading, .search-identity, .search-suggestions h2) { -webkit-user-select: none; user-select: none; }
 
 /* Section kicker carries the brand's three-bar rhythm mark. */
 .section-kicker { display: inline-flex; align-items: center; gap: 7px; }
@@ -53,70 +53,6 @@
 .section-link:hover span { transform: translateX(3px); }
 
 /* Home hero ---------------------------------------------------------------- */
-.home-hero { grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr); align-items: center; justify-items: stretch; gap: clamp(28px, 5vw, 72px); padding-top: clamp(2.6rem, 6vw, 4.6rem); padding-bottom: clamp(2.6rem, 5vw, 4.2rem); text-align: left; }
-.home-hero-content { width: auto; }
-.home-hero h1 { margin: .9rem 0 .75rem; font-size: clamp(2.5rem, 5.2vw, 4.3rem); line-height: 1.12; letter-spacing: -.015em; background: linear-gradient(100deg, var(--text) 0 38%, var(--accent-strong) 72%, var(--accent-warm) 108%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.home-hero .home-hero-lead { max-width: 32em; font-size: 1.02rem; }
-.home-hero .home-stats { justify-content: flex-start; margin: 1.1rem 0 0 !important; }
-.home-hero .home-search-block { width: min(100%, 620px); margin: 1.5rem 0 0; }
-/* The homepage stays a compact index as the game library grows. */
-.home-games .game-card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.home-games .game-card { grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 108px; padding: 12px; }
-.home-games .game-card-media { width: 52px; height: 52px; min-height: 0; border-radius: var(--radius-sm); }
-.home-games .game-card-media .game-icon-image { object-fit: contain; }
-.home-games .game-card-body { gap: 5px; padding: 0; }
-.home-games .game-card-heading { flex-wrap: wrap; gap: 4px 6px; }
-.home-games .game-card-heading h3 { font-size: 1rem; line-height: 1.3; }
-.home-games .game-card-meta { gap: 2px; font-size: var(--type-caption); }
-@media (max-width: 1100px) {
-  .home-games .game-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 760px) {
-  .home-stats-runtime { flex-basis: 100%; }
-  .home-stats-runtime > .home-stat:first-child { margin-left: 0; padding-left: 0; border-left: 0; }
-  .home-games .game-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .home-games .game-card { grid-template-columns: 48px minmax(0, 1fr); gap: 9px; min-height: 90px; padding: 9px; }
-  .home-games .game-card-media { width: 48px; height: 48px; }
-  .home-games .game-card-heading h3 { font-size: .9rem; }
-}
-@media (max-width: 380px) {
-  .home-games .game-card { grid-template-columns: 36px minmax(0, 1fr); gap: 7px; padding: 8px; }
-  .home-games .game-card-media { width: 36px; height: 36px; }
-}
-/* The APK entry sits where a kicker would: visible on the first screen, never louder than search. */
-.home-apk-entry { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 34px; padding: 4px 12px 4px 6px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 999px; background: color-mix(in srgb, var(--surface) 82%, transparent); color: var(--text-muted); font-size: var(--type-meta); font-weight: var(--weight-control); transition: border-color var(--transition-ui), color var(--transition-ui), background-color var(--transition-ui); }
-.home-apk-entry svg { flex: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--action-bg); fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
-.home-apk-entry strong { color: var(--accent-strong); font-family: var(--display-font); font-variant-numeric: tabular-nums; }
-.home-apk-entry-arrow { color: var(--accent); transition: transform var(--motion-ui) var(--motion-spring); }
-.home-apk-entry:hover { border-color: var(--accent); background: var(--surface); color: var(--text); }
-.home-apk-entry:hover .home-apk-entry-arrow { transform: translateX(3px); }
-.home-apk-entry strong:not([hidden]) { animation: archive-rise-in var(--motion-surface) var(--motion-ease) backwards; }
-.home-apk { scroll-margin-top: 84px; }
-/* Note stage: no dark box. A tilted lane floor fades in from the distance on the
-   page background, notes fall to a judgement line that glows in the theme's accents. */
-.home-hero-stage { position: relative; height: clamp(340px, 34vw, 460px); overflow: hidden; background: radial-gradient(56% 34% at 50% 84%, var(--stage-glow-warm), transparent 72%), radial-gradient(46% 42% at 74% 36%, var(--stage-glow-cool), transparent 72%), radial-gradient(40% 36% at 24% 52%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 24%, #000 88%, transparent); isolation: isolate; }
-.hero-highway { position: absolute; inset: -62% 13% -3%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); transform: perspective(760px) rotateX(30deg); transform-origin: 50% 100%; }
-.hero-lane { position: relative; overflow: hidden; border-inline: 1px solid var(--stage-lane-line); background: linear-gradient(180deg, transparent 30%, var(--stage-floor)); }
-.hero-lane + .hero-lane { border-left: 0; }
-.hero-lane-track { display: flex; flex-direction: column; padding-inline: 17%; animation: hero-fall calc(44s + var(--lane) * 12s) linear infinite; animation-delay: calc(var(--lane) * -5.3s); will-change: transform; }
-.home-hero-stage[data-paused] .hero-lane-track, .home-hero-stage:hover .hero-lane-track { animation-play-state: paused; }
-@keyframes hero-fall { from { transform: translateY(-50%); } to { transform: translateY(0); } }
-.hero-note { display: block; padding-block: 10px; }
-.hero-note .game-icon { width: 100%; height: auto; aspect-ratio: 1; clip-path: none; transform: none; border-radius: 22%; overflow: hidden; background: var(--surface-muted); box-shadow: var(--stage-note-shadow); }
-.hero-note .game-icon::before, .hero-note .game-icon-fallback { display: none; }
-.hero-note .game-icon-image { inset: 0; width: 100%; height: 100%; border-radius: 0; }
-.hero-judge-line { position: absolute; right: 9%; bottom: 19%; left: 9%; z-index: 3; height: 3px; border-radius: 3px; background: var(--stage-judge); box-shadow: 0 0 18px var(--stage-judge-glow); pointer-events: none; }
-.hero-judge-line span { position: absolute; inset: -9px 20%; border-radius: 50%; background: radial-gradient(closest-side, var(--stage-judge-glow), transparent); animation: hero-beat 1.875s ease-in-out infinite; }
-@keyframes hero-beat { 0%, 100% { opacity: .35; transform: scaleX(.85); } 12% { opacity: 1; transform: scaleX(1.05); } }
-:root[data-motion-level="reduced"] :is(.hero-lane-track, .hero-judge-line span) { animation: none; }
-:root[data-motion-level="reduced"] .hero-lane-track { transform: translateY(-22%); }
-@media (prefers-reduced-motion: reduce) { :root:not([data-motion-level]) :is(.hero-lane-track, .hero-judge-line span) { animation: none; } }
-
-/* Home sections ------------------------------------------------------------ */
-.home-games { padding-bottom: 3.6rem; }
-.home-recent-updates .recent-update-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.home-apk { padding-bottom: 4.5rem; }
-
 /* Cards: hover elevation is a composited opacity change, never a shadow repaint. */
 :is(.resource-card, .game-card, .ranking-item, .update-card) { isolation: isolate; transition: transform var(--motion-ui) var(--motion-ease), border-color var(--transition-ui); }
 :is(.resource-card, .game-card, .ranking-item, .update-card)::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; box-shadow: var(--shadow-hover); opacity: 0; pointer-events: none; transition: opacity var(--motion-ui) var(--motion-ease); }
@@ -167,21 +103,7 @@
 body:has(.batch-tray:not([hidden])) .back-to-top { bottom: calc(96px + env(safe-area-inset-bottom)); }
 :root[data-motion-level="reduced"] .back-to-top { transform: none; }
 
-/* Responsive compositions --------------------------------------------------- */
-@media (max-width: 1080px) {
-  .home-recent-updates .recent-update-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 900px) {
-  .home-hero { grid-template-columns: minmax(0, 1fr); }
-  .home-hero-stage { display: none; }
-}
 @media (max-width: 760px) {
-  .home-games, .home-apk, .home-recent-updates { padding-bottom: 2.75rem; }
-  .home-hero { padding-top: 2.4rem; padding-bottom: 2.4rem; }
-  .home-hero h1 { font-size: clamp(2.2rem, 10vw, 2.8rem); }
-  .home-recent-updates .recent-update-list { display: flex; gap: 10px; margin-inline: -14px; padding: 2px 14px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .home-recent-updates .recent-update-list::-webkit-scrollbar { display: none; }
-  .home-recent-updates .recent-update-list > * { flex: 0 0 82%; scroll-snap-align: start; }
   .back-to-top { right: 14px; }
   body:has(.batch-tray:not([hidden])) .back-to-top { bottom: calc(138px + env(safe-area-inset-bottom)); }
 }

@@ -5,7 +5,7 @@
 ## 样式入口与复用
 
 - `apps/site/src/styles/global.css` 管理主题、字体与动效变量、页面容器、标题、通用字段、按钮、筛选、卡片和状态面板。
-- `motion.css` 管理交互与动效层（浮层进出、列表反馈、按压、加载占位）；`experience.css` 管理品牌标记、首页构图、卡片悬浮层、指针效果、区间分布图和不可选中控件列表。两者在 `BaseLayout` 中按 global → 专用样式 → motion → experience 的顺序加载。
+- `motion.css` 管理交互与动效层（浮层进出、列表反馈、按压、加载占位）；`experience.css` 管理品牌标记、舞台色彩、卡片悬浮层、指针效果、区间分布图和不可选中控件列表。两者在 `BaseLayout` 中按 global → 专用样式 → motion → experience 的顺序加载。`home.css` 由首页加载，管理首页构图和专用动效。
 - `local-library.css`、`media-gallery.css` 只管理收藏与媒体视图的专用布局；普通控件复用全局规格。
 - `browse-console.css` 由图片图库按路由加载，统一搜索、排序、已选条件、难度分段和桌面筛选布局。
 - 资源卡片继续使用现有 `CardShell.astro`、`card-view-model.ts` 和 `render-resource-card.ts`，分别覆盖静态与动态渲染，不另建卡片实现。卡片网格统一使用 `.gallery-grid` / `.resource-grid`，同一列表共用 `data-card-frame` 画框（由 `lib/card-frame.ts` 选择），规则见 [site-design.md](site-design.md#resource-card-grids)。

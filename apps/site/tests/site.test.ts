@@ -622,24 +622,26 @@ test("public update surfaces filter internal content versions consistently", () 
   assert.doesNotMatch(detail, /update\.contentVersion \?/u);
 });
 
-test("homepage uses the search-first entry architecture and a stable social image", () => {
+test("homepage keeps search, lists all games first, and has a stable social image", () => {
   const source = fs.readFileSync(path.join(siteRoot, "src", "pages", "index.astro"), "utf8");
   assert.doesNotMatch(source, /找到下一张|想保存的曲绘/u);
   assert.match(source, /<h1 id="home-heading">音游图片下载站<\/h1>/u);
   assert.match(source, /<p class="home-hero-lead">\s*\S[^<]*<\/p>/u);
-  assert.match(source, /<SearchBox label="搜索音游图片资源" \/>/u);
+  assert.match(source, /<SearchBox label="搜索音游图片资源" placeholder="[^"]+" \/>/u);
   assert.match(source, /class="home-hero-stage" aria-hidden="true"/u);
-  assert.match(source, /const visibleGames = games\.slice\(0, 10\)/u);
-  assert.match(source, /visibleGames\.map\(\(game\) => <GameCard game=\{game\} \/>\)/u);
+  assert.match(source, /const stageGames = games\.slice\(0, 10\)/u);
+  assert.match(source, /games\.map\(\(game\) => <GameCard game=\{game\} \/>\)/u);
   assert.doesNotMatch(source, /formatCount\((?:games\.length|resourceCount)\)/u);
   assert.match(source, /data-arcaea-apk-card/u);
   assert.match(source, /以本站已校验的安装包为准/u);
   assert.match(source, /game-card-grid/u);
   assert.doesNotMatch(source, /home-categories|featuredCategories|games\.map\(\(game\) => game\.displayName\)\.join/u);
-  // Games lead the page; the APK card follows them and the hero links to it.
+  // Games and recent activity lead the page; the shortcut reaches the APK card.
   assert.ok(source.indexOf("home-games") < source.indexOf("<RecentUpdates />"));
   assert.ok(source.indexOf("home-games") < source.indexOf("class=\"page-container home-apk\""));
-  assert.ok(source.indexOf("class=\"page-container home-apk\"") < source.indexOf("<RecentUpdates />"));
+  assert.ok(source.indexOf("<RecentUpdates />") < source.indexOf("<ResourceRanking compact"));
+  assert.ok(source.indexOf("<ResourceRanking compact") < source.indexOf("class=\"page-container home-apk\""));
+  assert.ok(source.indexOf("class=\"page-container home-apk\"") < source.indexOf("class=\"page-container home-stats\""));
   assert.match(source, /class="home-apk-entry" href="#arcaea-apk"/u);
   assert.match(source, /ogImage=\{homeOgImage\}/u);
   assert.match(source, /\/og\/home\.png/u);

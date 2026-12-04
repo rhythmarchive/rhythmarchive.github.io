@@ -150,7 +150,7 @@ announcements = setupAnnouncements(() => {
   setLibraryOpen(false);
   setSettingsOpen(false);
   if (mobile.matches) setOpen(false);
-}, () => !settingsOpen && !libraryOpen && toggle.getAttribute("aria-expanded") !== "true");
+});
 
 libraryTrigger.addEventListener("click", (event) => {
   event.preventDefault();

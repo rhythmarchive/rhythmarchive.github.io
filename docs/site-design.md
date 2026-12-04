@@ -12,7 +12,7 @@ Animation explains origin, destination and changed state. Expressive motion is w
 
 - Palette: blue `--accent` / `--accent-strong`, cyan `--cyan`, and a sparing warm pink `--accent-warm` (hero glow, rhythm mark). Light archive background, deep navy dark theme; both from tokens on `:root`.
 - Brand mark: the three-bar rhythm mark on `.section-kicker::before` (blue · cyan · pink, slanted end). Reuse it for new section kickers instead of new ornaments.
-- Home stage: a tilted note highway built from the local game icons (`public/game-icons/*.webp`, PNG fallback) falling toward a judgement line. It has no box of its own: the lane floor, lane lines, glows, judgement line and note shadows come from the `--stage-*` tokens in `experience.css` (light and dark sets), and a vertical mask fades it into the page. It is `aria-hidden`, paused offscreen and on hover, static under reduced motion, hidden at ≤900px.
+- Home stage: above 900px, local game icons fall along a tilted highway toward a judgement line. The floor, glows and note shadows use the light and dark `--stage-*` tokens. At 700–900px, a compact CSS lane sits beside the hero. Below 700px, CSS notes sit beside the title. The decoration is hidden from assistive technology. The desktop loop pauses offscreen and on hover, and reduced motion keeps all three variants static.
 - Cards: elevation on hover is a `::before` shadow layer whose opacity changes; a soft cursor spotlight (`--mx/--my`) appears on resource and game cards for fine pointers.
 
 ## Resource card grids
@@ -31,7 +31,7 @@ Scale: caption 12px, meta 13px, control 14px, body 16px, lead 18px, sections 24�
 
 Each indexable page describes its own game, resource category or work in Chinese. Home introduces Rhythm Archive as an 音游曲绘下载站; category and work titles include the actual resource type and download intent. `BaseLayout` reuses each description for search and Open Graph, normalizes whitespace and caps it at 160 Unicode characters. This is an editorial limit, not a guarantee about search snippet length or ranking. Do not pad descriptions or add keyword lists.
 
-Only the home page emits a `WebSite` JSON-LD node with the brand name Rhythm Archive, its canonical URL and description, consistent with `og:site_name` and the page title. The announcement panel and its live status span carry static `data-nosnippet` attributes so release notices, history and changelog links do not compete with the site introduction in Google snippets; the content stays visible and functional. Google selects names and snippets automatically, and changes require recrawling. See [site names](https://developers.google.com/search/docs/appearance/site-names) and [snippet controls](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag#data-nosnippet-attr).
+Only the home page emits a `WebSite` JSON-LD node with the brand name Rhythm Archive, its canonical URL and description, consistent with `og:site_name` and the page title. The announcement panel and inline reminder carry static `data-nosnippet` attributes so release notices, history and changelog links do not compete with the site introduction in Google snippets; the content stays visible and functional. Google selects names and snippets automatically, and changes require recrawling. See [site names](https://developers.google.com/search/docs/appearance/site-names) and [snippet controls](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag#data-nosnippet-attr).
 
 Content previews use `resourceImageAlt` for game, work and resource type; variant details add the variant label. SSR, noscript and client-rendered cards keep the same semantics. Repeated decorative game icons, the brand mark beside its wordmark and thumbnails already named by their controls retain empty `alt`; an empty attribute is intentional and differs from a missing attribute.
 
@@ -95,19 +95,19 @@ Chart constant and BPM filters keep the two numeric fields and the dual slider a
 
 ## Home information architecture
 
-    Header -> hero (APK entry, title, lead, visit stats, search | note stage) -> 收录游戏 -> Arcaea APK -> 最近更新 -> 热榜 -> Footer
+    Header -> hero (title, search, APK shortcut | notes) -> 收录游戏 -> 最近更新 -> 热榜 -> Arcaea APK -> 站点统计 -> Footer
 
-The hero keeps “音游图片下载站”, a one-line description and the shared SearchBox. The visit/download stats strip reads number-then-unit with thin separators and is filled by `renderSiteStats` from the existing site-visit response. Recent updates show three batches in a grid with swipe on phones. On phones the game cards are two compact columns.
+The hero keeps “音游图片下载站”, a one-line description and the shared SearchBox. The game directory comes first. Recent updates show three batches. On wider tablets their preview rows align across cards. On phones the latest batch keeps its full summary and previews, while the other two give each batch one preview and compact category counts.
 
 Home and the update timeline share a card renderer. The batch link identifies the game and collection version when one is known. Each preview links to its resource. Home shows up to two previews and the timeline shows up to four, with the fourth hidden on narrow screens. Mixed batches sample one preview per category before repeating a category. Filtered entries show the matching category count alongside the full batch total.
 
 The update list gives each batch its own row in publication order, grouped visually by day. Batches on the same day show their local times. Desktop uses aligned date, summary, and preview columns. On phones every preview strip follows the batch information, with the same bounded thumb size for a single preview and a group of previews. Appending results keeps the existing rows and applies the same date grouping across the page boundary.
 
-Arcaea APK is discoverable from the first screen: the hero's small `.home-apk-entry` link (in the kicker position, quieter than search) jumps to `#arcaea-apk`, which follows the game list. The card reads the existing public manifest through the existing parser once; the same response fills the hero entry's version. Failure falls back to the official entry. A 2 GB file is never offered from the hero directly — the card shows size and date next to the download.
+The hero's `Arcaea APK 下载` link jumps to the download card after the ranking. The card reads the public manifest once and uses the same response to fill the shortcut's version. The card shows the file size and date before download and offers a retry if the manifest fails.
 
 ## Site announcements
 
-The persistent header's bell opens a non-modal notice panel through `setSurfaceVisible`. Only an unread latest notice with explicit `notify: true` opens automatically, once and without moving focus. Read IDs persist in browser storage and sync across tabs. A blocked local store falls back to session storage, then in-memory state. Automatic opening defers while another header surface, modal or form control is in use. Announcement history is fetched through `loadStaticData` only when expanded.
+The persistent header's bell opens a non-modal notice panel through `setSurfaceVisible`. An unread latest notice with explicit `notify: true` appears inline below the header from first paint. It leaves focus and page controls available. Opening or dismissing the reminder marks that notice as read. The full panel opens only on request. Read IDs persist in browser storage and sync across tabs. A blocked local store falls back to session storage, then in-memory state. Announcement history is fetched through `loadStaticData` only when expanded.
 
 Maintain `apps/site/src/data/announcements.ts`, newest first, with an `id`, date, title and plain-text paragraphs. Only the latest entry is in page HTML; `/data/announcements.json` supplies older announcements on demand. Do not put images or private maintenance details in announcements.
 
@@ -118,15 +118,15 @@ Maintain `apps/site/src/data/announcements.ts`, newest first, with an `id`, date
 
 ## Stats and ranking
 
-Async visit counts reserve their number slots from first paint when Stats is configured. Loading uses quiet placeholders; success fades the values in and failure keeps dashes in the same slots. Card and detail counts reserve their line while pending. APK loading uses the final card structure. Never add a second statistics request just for presentation.
+With Stats configured, the home panel reserves four slots for total visits, today's visits, resource detail views and recorded downloads including Arcaea APK. Missing or invalid optional counts keep their dashes, and genuine zeroes display as zero. A small beat mark animates once on viewport entry in standard and rich motion. Card and detail counts reserve their line while pending. APK loading uses the final card structure.
 
-Site totals: one `site_visit` request per page load (existing), rendered into the hero strip. Ranking (`ResourceRanking.astro` on home with 6 rows, `/ranking/` with 30): one `/v1/resources/ranking` request per period (the stats client caches it for the session), then only the card shards those IDs need from `data/ranking/<xx>.json` (128 shards by the UUID's random tail, `rankingShardKey`; ~4 KB gzip each). The ranking never loads `search-cards.json`.
+Site totals use the existing `site_visit` response on direct entry. Coming to home through the router uses the existing totals read. Ranking (`ResourceRanking.astro` on home with 6 rows, `/ranking/` with 30) uses one `/v1/resources/ranking` request per period with the existing session cache, then loads the card shards needed for those IDs from `data/ranking/<xx>.json` (128 shards by the UUID's random tail, `rankingShardKey`; ~4 KB gzip each).
 
 Rows are server-rendered as placeholders and replaced through `reconcileList`. Rows that stay keep their node and thumbnail as they move to the new rank. The homepage uses compact cards with heat bars scaled to the leader's views. `/ranking/` aligns counts in a continuous list, with the top three distinguished by tinted badges. Both use the existing small previews and defer their requests until visible. The status and retry control are above the results. When a switch fails, the last rows retain their actual period label and the selected period is available to retry. When stats are not configured the home section hides.
 
 ## Shared game index and navigation
 
-The homepage shows at most ten recent games in compact icon-and-text cards (five columns on wide screens, three on medium screens, two on phones); the complete library remains under “全部游戏”. Icons retain their square geometry.
+The homepage lists the public games in compact icon-and-text cards. The grid uses two to five columns as the available width grows and adds rows for new games. “全部游戏” leads to the dedicated library. The decorative stage uses at most ten games.
 
 `PublicGameIndex` may expose `contentVersion` and `lastUpdatedAt` (max public `lifecycle.updatedAt`; `contentVersion` only from a unique `provenance.gameVersion` of that update, never the official latest version). Home and `/games/` share the game card and link to each game's primary category; default order is `lastUpdatedAt DESC`. The header has one “游戏库” popover; at narrow widths primary nav moves into a menu while search and settings stay visible.
 

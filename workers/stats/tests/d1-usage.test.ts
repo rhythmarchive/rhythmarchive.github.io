@@ -22,7 +22,7 @@ test('APK source switches share download dedupe, site totals, origin checks and 
     assert.equal((await response.json() as { counted: { download: boolean } }).counted.download, expected);
   }
   const store = new D1StatsStore(db);
-  assert.equal(await store.getTotalDownloads(), 2);
+  assert.deepEqual(await store.getResourceTotals(), { totalViews: 0, totalDownloads: 2 });
   assert.equal(db.sqlite.prepare('SELECT total_downloads FROM resource_stats WHERE resource_id = ?').get(ARCAEA_APK_STATS_ID)?.total_downloads, 2);
   assert.deepEqual(await store.getResourceRanking('all', '1970-01-01', 12), []);
   assert.deepEqual(await store.getResourceRanking('7d', '1970-01-01', 12), []);
@@ -128,38 +128,51 @@ test("reminder note migration preserves history and retries keep each notificati
   assert.equal(retry[0]?.note, 'first note');
 });
 
-test("download total is opt-in, historical, coalesced and cached without extra writes", async () => {
+test("resource totals are opt-in, historical, coalesced and cached without extra writes", async () => {
   // C1 must work on the existing schema without the C2 note migration.
   const db = new SqliteD1('0007');
-  db.sqlite.exec(`INSERT INTO resource_stats(resource_id,total_views,total_downloads,updated_at) VALUES ('retired-resource',0,7,1), ('${resourceId}',0,2,1)`);
+  db.sqlite.exec(`INSERT INTO resource_stats(resource_id,total_views,total_downloads,updated_at) VALUES ('retired-resource',12,7,1), ('${resourceId}',8,2,1)`);
   const cache = new TestCache();
   await api(db, req('/v1/site/stats'), now, cache);
   await api(db, req('/v1/events', { type: 'site_visit', visitorId }), now, cache);
   assert.equal(db.queries.filter(sql => sql.includes('SUM(total_downloads)')).length, 0);
   const responses = await Promise.all(Array.from({ length: 8 }, () => api(db, req('/v1/site/stats?downloads=1'), now, cache)));
-  for (const response of responses) assert.equal((await response.json() as { totalDownloads: number }).totalDownloads, 9);
+  for (const response of responses) {
+    const value = await response.json() as { totalViews: number; totalDownloads: number };
+    assert.equal(value.totalViews, 20);
+    assert.equal(value.totalDownloads, 9);
+  }
+  assert.equal(db.queries.filter(sql => sql.includes('SUM(total_views)')).length, 1);
   assert.equal(db.queries.filter(sql => sql.includes('SUM(total_downloads)')).length, 1);
-  db.sqlite.exec(`UPDATE resource_stats SET total_downloads=8 WHERE resource_id='retired-resource'`);
+  db.sqlite.exec(`UPDATE resource_stats SET total_views=14,total_downloads=8 WHERE resource_id='retired-resource'`);
   const warm = await api(db, req('/v1/events', { type: 'site_visit', visitorId, includeDownloads: true }), now + 1, cache);
-  assert.equal((await warm.json() as { site: { totalDownloads: number } }).site.totalDownloads, 9);
+  const { site } = await warm.json() as { site: { totalViews: number; totalDownloads: number } };
+  assert.equal(site.totalViews, 20);
+  assert.equal(site.totalDownloads, 9);
   assert.equal(db.queries.filter(sql => sql.includes('SUM(total_downloads)')).length, 1);
   const fresh = await api(db, req('/v1/site/stats?downloads=1'), now + RANKING_CACHE_TTL_MS + 1, cache);
-  assert.equal((await fresh.json() as { totalDownloads: number }).totalDownloads, 10);
+  const refreshed = await fresh.json() as { totalViews: number; totalDownloads: number };
+  assert.equal(refreshed.totalViews, 22);
+  assert.equal(refreshed.totalDownloads, 10);
+  assert.equal(db.queries.filter(sql => sql.includes('SUM(total_views)')).length, 2);
   assert.equal(db.queries.filter(sql => sql.includes('SUM(total_downloads)')).length, 2);
 });
 
-test("download aggregate failure keeps visits and does not cache unknown as zero", async () => {
+test("resource aggregate failure keeps visits and does not cache unknown as zero", async () => {
   const db = new SqliteD1('0007');
   const cache = new TestCache();
   db.failDownloads = true;
   const response = await api(db, req('/v1/events', { type: 'site_visit', visitorId, includeDownloads: true }), now, cache);
-  const value = await response.json() as { site: { totalVisits: number; totalDownloads?: number } };
+  const value = await response.json() as { site: { totalVisits: number; totalDownloads?: number; totalViews?: number } };
   assert.equal(value.site.totalVisits, 1);
   assert.equal(value.site.totalDownloads, undefined);
+  assert.equal(value.site.totalViews, undefined);
   assert.equal(cache.values.size, 0);
   db.failDownloads = false;
   const retry = await api(db, req('/v1/site/stats?downloads=1'), now + 1, cache);
-  assert.equal((await retry.json() as { totalDownloads: number }).totalDownloads, 0);
+  const empty = await retry.json() as { totalViews: number; totalDownloads: number };
+  assert.equal(empty.totalViews, 0);
+  assert.equal(empty.totalDownloads, 0);
   cache.failMatch = cache.failPut = true;
   assert.equal((await api(db, req('/v1/site/stats?downloads=1'), now + 2, cache)).status, 200);
 });

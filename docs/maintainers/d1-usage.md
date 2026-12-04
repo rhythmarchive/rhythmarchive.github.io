@@ -8,6 +8,8 @@
 
 事件用条件 UPSERT claim：只有已有键的 `expires_at <= now` 时才续建；重复事件不写入、不延长去重窗口。资源 view 为 30 分钟，download 为 10 秒，Cron 延迟不会延迟去重窗口恢复。Cron 负责物理清理；限流清理使用 `window_started_at <= now - 24h` 以利用已有索引。
 
+首页累计浏览与累计下载沿用原有 `includeDownloads` 选项和 `downloads=1` 查询参数，共享 60 秒缓存。命中时聚合增加 0 次 D1 读写。未命中时两列 `SUM` 合用一条查询，扫描 `resource_stats` 一次，读行数随该表的历史计数行数增长。浏览事件无需维护单独的全站计数行。
+
 有效 view/download 同时写入 `resource_stats` 和 `resource_daily_stats`。累计计数保留；日统计、event dedupe、限流桶和过期 reminder visitor 由 5 分钟 Cron 清理。
 
 ## 榜单缓存

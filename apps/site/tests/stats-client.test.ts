@@ -95,7 +95,7 @@ test("an existing UUIDv4 visitor in localStorage is reused without regeneration"
   assert.equal(factoryCalls, 0);
 });
 
-test("homepage download totals share the visit response or one cached follow-up read", async (t) => {
+test("homepage resource totals share the visit response or one cached follow-up read", async (t) => {
   let now = 1000;
   t.mock.method(Date, 'now', () => now);
   const calls: Array<{ url: string; body?: Record<string, unknown> }> = [];
@@ -103,7 +103,7 @@ test("homepage download totals share the visit response or one cached follow-up 
     fetchImpl: async (input, init) => {
       const body = init?.body ? JSON.parse(String(init.body)) as Record<string, unknown> : undefined;
       calls.push({ url: String(input), ...(body ? { body } : {}) });
-      const value = { totalVisits: 3, todayVisits: 1, ...(body?.includeDownloads || String(input).includes('downloads=1') ? { totalDownloads: 27 } : {}) };
+      const value = { totalVisits: 3, todayVisits: 1, ...(body?.includeDownloads || String(input).includes('downloads=1') ? { totalDownloads: 27, totalViews: 61 } : {}) };
       return Response.json(body ? { site: value } : value);
     },
   });
@@ -111,6 +111,7 @@ test("homepage download totals share the visit response or one cached follow-up 
   assert.equal(calls[0]?.body?.includeDownloads, undefined);
   const [one, two] = await Promise.all([client.getSiteStats(true), client.getSiteStats(true)]);
   assert.equal(one?.totalDownloads, 27);
+  assert.equal(one?.totalViews, 61);
   assert.deepEqual(one, two);
   await client.getSiteStats(true);
   assert.equal(calls.length, 2);
@@ -125,18 +126,21 @@ test("homepage download totals share the visit response or one cached follow-up 
   assert.ok(calls.at(-1)?.url.endsWith('/v1/site/stats?downloads=1'));
 });
 
-test("download rendering distinguishes a known zero from a missing or failed aggregate", () => {
+test("resource total rendering distinguishes a known zero from a missing or failed aggregate", () => {
   const node = () => ({ textContent: '', hidden: false, dataset: {} as Record<string, string>, removeAttribute() {}, setAttribute() {} });
-  const container = node(), total = node(), today = node(), downloads = node();
-  const nodes = new Map([['[data-site-stats]', container], ['[data-site-total-visits]', total], ['[data-site-today-visits]', today], ['[data-site-total-downloads]', downloads]]);
+  const container = node(), total = node(), today = node(), downloads = node(), views = node();
+  const nodes = new Map([['[data-site-stats]', container], ['[data-site-total-visits]', total], ['[data-site-today-visits]', today], ['[data-site-total-downloads]', downloads], ['[data-site-total-views]', views]]);
   const scope = { querySelector: (selector: string) => nodes.get(selector) } as unknown as ParentNode;
-  renderSiteStats({ totalVisits: 5, todayVisits: 1, totalDownloads: 0 }, scope);
+  renderSiteStats({ totalVisits: 5, todayVisits: 1, totalDownloads: 0, totalViews: 0 }, scope);
   assert.equal(downloads.textContent, '0');
+  assert.equal(views.textContent, '0');
   renderSiteStats({ totalVisits: 5, todayVisits: 1 }, scope);
   assert.equal(downloads.textContent, '—');
+  assert.equal(views.textContent, '—');
   assert.equal(total.textContent, '5');
   renderSiteStats(undefined, scope);
   assert.equal(downloads.textContent, '—');
+  assert.equal(views.textContent, '—');
   assert.equal(total.textContent, '—');
 });
 test("configured client persists one random visitor ID and reads resource stats in shared batches", async () => {

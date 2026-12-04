@@ -98,8 +98,11 @@ class MemoryStatsStore implements StatsStore {
     return { totalVisits: this.totalVisits, todayVisits: this.dailyVisits.get(date) ?? 0, date };
   }
 
-  async getTotalDownloads(): Promise<number> {
-    return [...this.resources.values()].reduce((sum, stats) => sum + stats.downloads, 0);
+  async getResourceTotals() {
+    return [...this.resources.values()].reduce((totals, stats) => ({
+      totalViews: totals.totalViews + stats.views,
+      totalDownloads: totals.totalDownloads + stats.downloads,
+    }), { totalViews: 0, totalDownloads: 0 });
   }
 
   async getResourceStats(ids: readonly string[]): Promise<Map<string, ResourceStats>> {
@@ -936,7 +939,7 @@ test("database failures become stable 503 responses", async () => {
     markUpdateReminderNotificationSent: async () => { throw new Error("database unavailable"); },
     markUpdateReminderNotificationFailed: async () => { throw new Error("database unavailable"); },
     getSiteStats: async () => { throw new Error("database unavailable"); },
-    getTotalDownloads: async () => { throw new Error("database unavailable"); },
+    getResourceTotals: async () => { throw new Error("database unavailable"); },
     getResourceStats: async () => { throw new Error("database unavailable"); },
     getResourceRanking: async () => { throw new Error("database unavailable"); },
   };

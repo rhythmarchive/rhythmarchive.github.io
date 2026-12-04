@@ -5,20 +5,19 @@ import GameIcon from "../components/GameIcon.astro";
 import SearchBox from "../components/SearchBox.astro";
 import RecentUpdates from "../components/RecentUpdates.astro";
 import ResourceRanking from "../components/ResourceRanking.astro";
-import { primaryCategorySlug } from "../lib/game-config";
 import { BASE_PATH, PUBLIC_STATS_API_URL } from "../lib/site-config";
 import { getPublicNavigationGames } from "../lib/site-data";
 import { urls } from "../lib/site-urls";
+import "../styles/home.css";
 
 const games = getPublicNavigationGames();
-const visibleGames = games.slice(0, 10);
+const stageGames = games.slice(0, 10);
 const homeOgImage = urls.absoluteUrl("/og/home.png");
 const description = "Rhythm Archive 是音游曲绘、角色立绘与剧情 CG 下载站，收录 Arcaea、Phigros、Rizline、In Falsus 等游戏的图片资源。按游戏或分类查找作品，预览图片并下载原图，部分资源提供超分版。";
-// Three falling lanes built from the local game icons. One loop holds six notes and
-// is doubled, so the track always covers the (tall, tilted) lane without gaps.
+// Two identical halves keep the loop continuous and the decoration stays bounded.
 const lanes = [0, 1, 2].map((lane) => {
-  const picks = games.filter((_, index) => index % 3 === lane);
-  const filled = picks.length >= 3 ? picks : [...picks, ...games.filter((game) => !picks.includes(game)).slice(lane, lane + 3 - picks.length)];
+  const picks = stageGames.filter((_, index) => index % 3 === lane);
+  const filled = picks.length >= 3 ? picks : [...picks, ...stageGames.filter((game) => !picks.includes(game)).slice(lane, lane + 3 - picks.length)];
   const loop = [...filled, ...filled];
   return [...loop, ...loop];
 });
@@ -30,37 +29,33 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
 
   <section class="page-container home-hero" aria-labelledby="home-heading">
     <div class="home-hero-content">
-      <a class="home-apk-entry" href="#arcaea-apk">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"></path></svg>
-        <span>Arcaea 安卓安装包</span>
-        <strong data-apk-entry-version hidden></strong>
-        <span class="home-apk-entry-arrow" aria-hidden="true">→</span>
-      </a>
-      <h1 id="home-heading">音游图片下载站</h1>
-      <p class="home-hero-lead">浏览与下载你所需要的图片资源</p>
-      <p class="home-stats" aria-label="访问与下载统计" hidden={!PUBLIC_STATS_API_URL}>
-        <span class="home-stats-runtime" data-site-stats data-stats-state="loading" hidden={!PUBLIC_STATS_API_URL} aria-live="polite" aria-busy="true" aria-label="访问统计加载中">
-          <span class="home-stat"><strong data-site-total-visits>—</strong>累计来访</span>
-          <span class="home-stat is-today"><strong data-site-today-visits>—</strong>今日来访</span>
-          <span class="home-stat is-downloads" title="已记录的站内资源下载次数，不含 APK"><strong data-site-total-downloads>—</strong>次下载<span class="sr-only">（已记录的站内资源下载次数）</span></span>
-        </span>
-      </p>
-      <div class="home-search-block">
-        <SearchBox label="搜索音游图片资源" />
-        <a class="text-link home-discovery-link" href={urls.sitePath("/search/")}>浏览资源库</a>
+      <div class="home-hero-intro">
+        <h1 id="home-heading">音游图片下载站</h1>
+        <p class="home-hero-lead">收录音游曲绘、立绘、剧情 CG 等资源</p>
+        <div class="home-title-notes" aria-hidden="true"><span></span><i></i><i></i><i></i></div>
       </div>
+      <div class="home-search-block">
+        <SearchBox label="搜索音游图片资源" placeholder="曲名、曲师、资源名" />
+        <div class="home-shortcuts">
+          <a class="text-link home-discovery-link" href={urls.sitePath("/search/")}>浏览资源库</a>
+          <a class="home-apk-entry" href="#arcaea-apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"></path></svg>
+            <span>Arcaea APK 下载</span>
+            <strong data-apk-entry-version hidden></strong>
+            <span class="home-apk-entry-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="home-hero-lanes" aria-hidden="true">
+      {[0, 1, 2].map(() => <span class="home-hero-track"><i></i><i></i><i></i></span>)}
     </div>
     <div class="home-hero-stage" aria-hidden="true">
       <div class="hero-highway">
         {lanes.map((lane, laneIndex) => (
           <div class="hero-lane" style={`--lane: ${laneIndex}`}>
             <div class="hero-lane-track">
-              {/* Repeated decorative shortcuts; keyboard navigation uses the game cards below. */}
-              {lane.map((game) => (
-                <a class="hero-note" href={urls.sitePath(`/${game.slug}/${primaryCategorySlug(game.slug)}/`)} tabindex="-1" title={game.displayName}>
-                  <GameIcon game={game.slug} eager />
-                </a>
-              ))}
+              {lane.map((game) => <span class="hero-note"><GameIcon game={game.slug} /></span>)}
             </div>
           </div>
         ))}
@@ -71,17 +66,21 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
 
   <section class="page-container home-games" aria-labelledby="games-heading">
     <div class="section-heading">
-      <div><span class="section-kicker">Games</span><h2 id="games-heading">收录游戏</h2></div>
-      <a class="section-link" href={urls.sitePath("/games/")}>全部游戏{games.length > visibleGames.length ? ` · ${games.length}` : ""} <span aria-hidden="true">→</span></a>
+      <h2 id="games-heading">收录游戏</h2>
+      <a class="section-link" href={urls.sitePath("/games/")}>全部游戏 <span aria-hidden="true">→</span></a>
     </div>
     <div class="game-card-grid">
-      {visibleGames.map((game) => <GameCard game={game} />)}
+      {games.map((game) => <GameCard game={game} />)}
     </div>
   </section>
 
-  <section class="page-container home-apk" id="arcaea-apk" aria-labelledby="apk-heading" data-arcaea-apk-card data-manifest-url={arcaeaApkManifestUrl}>
+  <RecentUpdates />
+
+  <ResourceRanking compact limit={6} headingId="home-ranking-heading" />
+
+  <section class="page-container home-apk" id="arcaea-apk" tabindex="-1" aria-labelledby="apk-heading" data-arcaea-apk-card data-manifest-url={arcaeaApkManifestUrl}>
     <div class="section-heading">
-      <div><span class="section-kicker">Download</span><h2 id="apk-heading">Arcaea APK 下载</h2></div>
+      <h2 id="apk-heading">Arcaea APK 下载</h2>
       <span class="section-heading-note">以本站已校验的安装包为准</span>
     </div>
     <div class="apk-card">
@@ -97,12 +96,19 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
     </div>
   </section>
 
-  <RecentUpdates />
-
-  <ResourceRanking compact limit={6} headingId="home-ranking-heading" />
+  {PUBLIC_STATS_API_URL && (
+    <section class="page-container home-stats" aria-labelledby="home-stats-heading">
+      <div class="home-stats-inner">
+        <h2 id="home-stats-heading">站点统计</h2>
+        <div class="home-stats-panel" data-site-stats data-stats-state="loading" aria-live="polite" aria-busy="true">
+          <p><span>累计来访</span><strong data-site-total-visits>—</strong></p>
+          <p><span>今日来访</span><strong data-site-today-visits>—</strong></p>
+          <p title="已记录的资源详情页浏览次数"><span>累计浏览</span><strong data-site-total-views>—</strong></p>
+          <p title="已记录的站内下载次数，含 Arcaea APK"><span>累计下载</span><strong data-site-total-downloads>—</strong></p>
+        </div>
+      </div>
+    </section>
+  )}
+  <script src="../scripts/home-stats.ts"></script>
   <script src="../scripts/apk-card.ts"></script>
 </BaseLayout>
-
-<style>
-  .home-discovery-link { display: inline-flex; align-items: center; min-height: 2.5rem; margin-top: .35rem; font-size: var(--type-control); }
-</style>

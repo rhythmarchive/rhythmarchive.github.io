@@ -7,6 +7,7 @@ export type SiteStats = {
   totalVisits: number;
   todayVisits: number;
   totalDownloads?: number;
+  totalViews?: number;
   date?: string;
 };
 
@@ -364,6 +365,7 @@ export function renderSiteStats(stats: SiteStats | undefined, scope: ParentNode 
   const total = scope.querySelector<HTMLElement>("[data-site-total-visits]");
   const today = scope.querySelector<HTMLElement>("[data-site-today-visits]");
   const downloads = scope.querySelector<HTMLElement>("[data-site-total-downloads]");
+  const views = scope.querySelector<HTMLElement>("[data-site-total-views]");
   if (!container || !total || !today) return;
   container.removeAttribute("aria-busy");
   if (!stats || !Number.isSafeInteger(stats.totalVisits) || !Number.isSafeInteger(stats.todayVisits) || stats.totalVisits < 0 || stats.todayVisits < 0) {
@@ -371,11 +373,13 @@ export function renderSiteStats(stats: SiteStats | undefined, scope: ParentNode 
     container.setAttribute("aria-label", "访问统计暂不可用");
     total.textContent = today.textContent = "—";
     if (downloads) downloads.textContent = "—";
+    if (views) views.textContent = "—";
     return;
   }
   total.textContent = formatStatsCount(stats.totalVisits);
   today.textContent = formatStatsCount(stats.todayVisits);
   if (downloads) downloads.textContent = stats.totalDownloads !== undefined && Number.isSafeInteger(stats.totalDownloads) && stats.totalDownloads >= 0 ? formatStatsCount(stats.totalDownloads) : "—";
+  if (views) views.textContent = stats.totalViews !== undefined && Number.isSafeInteger(stats.totalViews) && stats.totalViews >= 0 ? formatStatsCount(stats.totalViews) : "—";
   container.hidden = false;
   container.dataset.statsState = "ready";
   container.removeAttribute("aria-label");
@@ -386,7 +390,13 @@ function parseSiteStats(value: unknown): SiteStats | undefined {
   const totalVisits = value.totalVisits;
   const todayVisits = value.todayVisits;
   if (typeof totalVisits !== "number" || typeof todayVisits !== "number") return undefined;
-  return { totalVisits, todayVisits, ...(typeof value.totalDownloads === "number" && Number.isSafeInteger(value.totalDownloads) && value.totalDownloads >= 0 ? { totalDownloads: value.totalDownloads } : {}), ...(typeof value.date === "string" ? { date: value.date } : {}) };
+  return {
+    totalVisits,
+    todayVisits,
+    ...(typeof value.totalDownloads === "number" && Number.isSafeInteger(value.totalDownloads) && value.totalDownloads >= 0 ? { totalDownloads: value.totalDownloads } : {}),
+    ...(typeof value.totalViews === "number" && Number.isSafeInteger(value.totalViews) && value.totalViews >= 0 ? { totalViews: value.totalViews } : {}),
+    ...(typeof value.date === "string" ? { date: value.date } : {}),
+  };
 }
 
 function parseResourceStats(value: unknown): ResourceStats | undefined {

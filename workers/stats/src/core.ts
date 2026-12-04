@@ -1,7 +1,7 @@
 import { ARCAEA_APK_STATS_ID } from "../../../packages/domain/src/apk-download.js";
 import { isUuidV7, normalizeUuid } from "../../../packages/domain/src/identifiers.js";
 import { getResourceRankingWithCache, type RankingCache } from "./ranking-cache.js";
-import { getTotalDownloadsWithCache } from "./site-downloads-cache.js";
+import { getResourceTotalsWithCache } from "./site-resource-totals-cache.js";
 import { normalizeUpdateReminderNote } from "../../../packages/domain/src/update-reminder.js";
 import { acceptResourceReport } from "./resource-reports.js";
 import { PUBLIC_GAME_DISPLAY_NAMES, PUBLIC_GAME_SLUGS, PUBLIC_RESOURCE_CATALOG_GENERATED_AT, PUBLIC_RESOURCE_REGISTRY_SHA256, PUBLIC_RESOURCE_IDS, type PublicGameSlug } from "./public-resource-registry.js";
@@ -50,8 +50,11 @@ export type SiteStats = {
   totalVisits: number;
   todayVisits: number;
   totalDownloads?: number;
+  totalViews?: number;
   date: string;
 };
+
+export type ResourceTotals = { totalViews: number; totalDownloads: number };
 
 export type UpdateReminderNotificationStatus = "none" | "pending" | "sent" | "failed";
 
@@ -111,7 +114,7 @@ export interface StatsStore {
   markUpdateReminderNotificationSent(claim: UpdateReminderNotificationClaim, nowMs: number): Promise<void>;
   markUpdateReminderNotificationFailed(claim: UpdateReminderNotificationClaim, nowMs: number, nextNotificationAt: number | null, errorCode: string): Promise<void>;
   getSiteStats(date: string): Promise<SiteStats>;
-  getTotalDownloads(): Promise<number>;
+  getResourceTotals(): Promise<ResourceTotals>;
   getResourceStats(resourceIds: readonly string[]): Promise<Map<string, ResourceStats>>;
   getResourceRanking(period: ResourceRankingPeriod, date: string, limit: number): Promise<ResourceRankingEntry[]>;
 }
@@ -296,10 +299,15 @@ export class D1StatsStore implements StatsStore {
     };
   }
 
-  async getTotalDownloads(): Promise<number> {
-    const row = await this.db.prepare("SELECT COALESCE(SUM(total_downloads), 0) AS total_downloads FROM resource_stats").first<{ total_downloads: number }>();
-    if (!row || !Number.isSafeInteger(row.total_downloads) || row.total_downloads < 0) throw new Error("invalid_download_total");
-    return row.total_downloads;
+  async getResourceTotals(): Promise<ResourceTotals> {
+    const row = await this.db.prepare(`
+      SELECT COALESCE(SUM(total_views), 0) AS totalViews,
+             COALESCE(SUM(total_downloads), 0) AS totalDownloads
+      FROM resource_stats
+    `).first<ResourceTotals>();
+    if (!row || !Number.isSafeInteger(row.totalViews) || row.totalViews < 0
+      || !Number.isSafeInteger(row.totalDownloads) || row.totalDownloads < 0) throw new Error("invalid_resource_totals");
+    return { totalViews: row.totalViews, totalDownloads: row.totalDownloads };
   }
 
   async getResourceStats(resourceIds: readonly string[]): Promise<Map<string, ResourceStats>> {
@@ -764,8 +772,8 @@ export async function handleRequest(request: Request, env: Env, options: Handler
   if (!store) return json({ error: "stats_unavailable" }, 503, corsHeaders);
   const nowMs = options.now?.() ?? Date.now();
   const date = siteDateKey(nowMs, env.SITE_TIME_ZONE || "Asia/Shanghai");
-  const withDownloads = async (site: SiteStats): Promise<SiteStats> => {
-    try { return { ...site, totalDownloads: await getTotalDownloadsWithCache(store, options.rankingCache, url.origin, nowMs) }; }
+  const withResourceTotals = async (site: SiteStats): Promise<SiteStats> => {
+    try { return { ...site, ...await getResourceTotalsWithCache(store, options.rankingCache, url.origin, nowMs) }; }
     catch { return site; } // Keep visit counts when only the optional aggregate fails.
   };
   try {
@@ -818,7 +826,7 @@ export async function handleRequest(request: Request, env: Env, options: Handler
     }
     if (path === "/v1/site/stats" && request.method === "GET") {
       const site = await store.getSiteStats(date);
-      return json(url.searchParams.get("downloads") === "1" ? await withDownloads(site) : site, 200, corsHeaders);
+      return json(url.searchParams.get("downloads") === "1" ? await withResourceTotals(site) : site, 200, corsHeaders);
     }
     if (path === "/v1/resources/ranking" && request.method === "GET") {
       const validation = validateResourceRankingQuery(url.searchParams);
@@ -878,7 +886,7 @@ export async function handleRequest(request: Request, env: Env, options: Handler
           view: recorded.viewCounted,
           download: recorded.downloadCounted,
         },
-        ...(recorded.site ? { site: event.type === "site_visit" && event.includeDownloads ? await withDownloads(recorded.site) : recorded.site } : {}),
+        ...(recorded.site ? { site: event.type === "site_visit" && event.includeDownloads ? await withResourceTotals(recorded.site) : recorded.site } : {}),
         ...(recorded.resource && event.type !== "site_visit" ? { resource: { resourceId: event.resourceId, ...recorded.resource } } : {}),
       }, 200, corsHeaders);
     }

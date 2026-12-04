@@ -4,25 +4,32 @@ import { setSurfaceVisible, revealContent } from "./motion";
 import { loadStaticData } from "./static-data";
 
 // Owned by the persistent header, just like settings and the game menu.
-export function setupAnnouncements(beforeOpen: () => void, canAutoOpen: () => boolean) {
+export function setupAnnouncements(beforeOpen: () => void) {
   const root = document.querySelector<HTMLDetailsElement>("[data-announcements]")!;
   const trigger = root.querySelector<HTMLElement>("summary")!;
   const panel = root.querySelector<HTMLElement>("[data-announcements-panel]")!;
   const closeButton = root.querySelector<HTMLButtonElement>("[data-announcements-close]")!;
   const dot = root.querySelector<HTMLElement>(".announcement-unread")!;
   const latest = root.dataset.latestId;
-  const notice = latest ? { id: latest, notify: root.dataset.notifyLatest === "true" } : undefined;
+  const reminder = document.querySelector<HTMLElement>("[data-announcements-notice]");
+  const reminderOpen = reminder?.querySelector<HTMLButtonElement>("[data-announcements-notice-open]");
+  const reminderDismiss = reminder?.querySelector<HTMLButtonElement>("[data-announcements-notice-dismiss]");
   const stores: Storage[] = [];
   for (const name of ["localStorage", "sessionStorage"] as const) {
     try { stores.push(window[name]); } catch { /* Storage can be disabled. */ }
   }
   const read = createAnnouncementReadState(stores);
   let opened = false;
-  let autoTimer: number | undefined;
   panel.hidden = true;
   panel.inert = true;
   trigger.setAttribute("aria-expanded", "false");
-  const syncUnread = () => { dot.hidden = !latest || read.has(latest); };
+  const syncUnread = () => {
+    dot.hidden = !latest || read.has(latest);
+    if (dot.hidden && reminder && !reminder.hidden) {
+      if (reminder.contains(document.activeElement)) trigger.focus({ preventScroll: true });
+      reminder.hidden = true;
+    }
+  };
   const close = (returnFocus = false) => {
     if (!opened) return;
     opened = false;
@@ -30,7 +37,7 @@ export function setupAnnouncements(beforeOpen: () => void, canAutoOpen: () => bo
     void setSurfaceVisible(panel, false).then((settled) => { if (settled) root.open = false; });
     if (returnFocus) trigger.focus({ preventScroll: true });
   };
-  const open = (automatic = false) => {
+  const open = () => {
     if (opened) return;
     beforeOpen();
     opened = true;
@@ -38,22 +45,15 @@ export function setupAnnouncements(beforeOpen: () => void, canAutoOpen: () => bo
     trigger.setAttribute("aria-expanded", "true");
     void setSurfaceVisible(panel, true);
     if (latest) read.mark(latest);
+    closeButton.focus({ preventScroll: true });
     syncUnread();
-    // An automatic notice never steals keyboard focus or blocks the page.
-    if (!automatic) closeButton.focus({ preventScroll: true });
-    else root.querySelector<HTMLElement>("[data-announcements-status]")!.textContent = `新公告：${panel.querySelector("h2")?.textContent ?? "站内公告"}`;
-  };
-  const schedule = () => {
-    window.clearTimeout(autoTimer);
-    if (!read.shouldNotify(notice)) return;
-    autoTimer = window.setTimeout(() => {
-      if (document.hidden || !read.shouldNotify(notice) || !canAutoOpen() || document.querySelector("dialog[open]")) return;
-      const active = document.activeElement;
-      if (active instanceof HTMLElement && (active.isContentEditable || active.matches("input, textarea, select, button"))) return;
-      open(true);
-    }, 900);
   };
   trigger.addEventListener("click", (event) => { event.preventDefault(); if (opened) close(); else open(); });
+  reminderOpen?.addEventListener("click", open);
+  reminderDismiss?.addEventListener("click", () => {
+    if (latest) read.mark(latest);
+    syncUnread();
+  });
   closeButton.addEventListener("click", () => close(true));
   document.addEventListener("pointerdown", (event) => {
     if (event.target instanceof Node && !root.contains(event.target)) close();
@@ -64,10 +64,6 @@ export function setupAnnouncements(beforeOpen: () => void, canAutoOpen: () => bo
   window.addEventListener("storage", (event) => {
     if (event.key === ANNOUNCEMENT_READ_KEY || event.key === null) syncUnread();
   });
-  document.addEventListener("astro:page-load", schedule);
-  document.addEventListener("astro:before-preparation", () => window.clearTimeout(autoTimer));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
-  document.addEventListener("focusout", schedule);
 
   const history = root.querySelector<HTMLDetailsElement>("[data-announcements-history]")!;
   const content = history.querySelector<HTMLElement>("[data-announcements-history-content]")!;
