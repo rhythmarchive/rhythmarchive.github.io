@@ -7,7 +7,7 @@ import { setupListNavigation } from "./list-navigation";
 import { sitePath } from "../lib/url";
 import { GAME_CONFIG } from "../lib/game-config";
 import { updateResourceStatsInDom } from "../lib/stats-client";
-import { createCardReconciler } from "./render-resource-card";
+import { createCardReconciler, focusAppendedCard } from "./render-resource-card";
 import type { CardViewModel } from "../lib/card-view-model";
 import { cardFrameFor } from "../lib/card-frame";
 import type { PublicSearchCard, PublicSearchEntry } from "../lib/types";
@@ -353,7 +353,12 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   sort.addEventListener("change", () => void run());
   clearCategory?.addEventListener("click", () => { category.value = ""; void run(); });
   clearFilters?.addEventListener("click", () => { game.value = category.value = ""; sort.value = "relevance"; void run(); });
-  more.addEventListener("click", () => { visibleCount += 48; render(); });
+  more.addEventListener("click", (event) => {
+    const firstNew = event.detail === 0 ? results.childElementCount : undefined;
+    visibleCount += 48;
+    render();
+    if (firstNew !== undefined) focusAppendedCard(results, firstNew, more);
+  });
   retry?.addEventListener("click", () => void run());
   const navigateToView = (view: string, control: HTMLElement, keyboard: boolean): void => {
     const target = readQueryUrl(input.value, true);

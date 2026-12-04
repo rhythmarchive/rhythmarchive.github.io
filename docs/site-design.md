@@ -12,7 +12,7 @@ Animation explains origin, destination and changed state. Expressive motion is w
 
 - Palette: blue `--accent` / `--accent-strong`, cyan `--cyan`, and a sparing warm pink `--accent-warm` (hero glow, rhythm mark). Light archive background, deep navy dark theme; both from tokens on `:root`.
 - Brand mark: the three-bar rhythm mark on `.section-kicker::before` (blue · cyan · pink, slanted end). Reuse it for new section kickers instead of new ornaments.
-- Home stage: above 900px, local game icons fall along a tilted highway toward a judgement line. The floor, glows and note shadows use the light and dark `--stage-*` tokens. At 700–900px, a compact CSS lane sits beside the hero. Below 700px, CSS notes sit beside the title. The decoration is hidden from assistive technology. The desktop loop pauses offscreen and on hover, and reduced motion keeps all three variants static.
+- Home stage: above 900px, local game icons fall along a tilted highway toward a judgement line. The floor, glows and note shadows use the light and dark `--stage-*` tokens. At 600–900px, the title, search and shortcuts form a centered group. On narrower screens the group is left-aligned. The stage is hidden from assistive technology. The desktop loop pauses offscreen and on hover, and reduced motion keeps it static.
 - Cards: elevation on hover is a `::before` shadow layer whose opacity changes; a soft cursor spotlight (`--mx/--my`) appears on resource and game cards for fine pointers.
 
 ## Resource card grids
@@ -87,6 +87,10 @@ One owner per transition: ClientRouter owns page changes, the reconciler owns ch
 - No backdrop blur on scrolling or fixed chrome (header, batch tray, card badges); no animated `box-shadow`, `filter` or layout properties; no permanent `will-change` except on running loops; no scroll-driven animation work beyond one rAF-throttled check.
 - No image request is added for an effect. Effects reuse already loaded images or local static assets.
 
+### Focus during updates
+
+When a retry needs to remain in place, keep the trigger focusable during the request and guard against repeat activation. After success, move focus to the result only if the retry still has focus. On failure, keep the same retry control. When keyboard activation appends results, focus the first new result, including when the last batch removes the load-more button.
+
 ## Range filters
 
 Histogram axes and inclusive bins use the full gallery’s observed range. Other filters update the bucket counts while preserving the selected interval. Each resource or song contributes once per matching bucket. The server-rendered bars keep their identity and hit regions. Their visible height transitions through a bottom-anchored scale using the site’s motion settings. Reduced motion applies the new heights immediately. Draft cancellation, clear and URL restoration follow the same filter flow. Sorting and edits to the histogram’s own range keep its distribution and use the already loaded data.
@@ -95,7 +99,7 @@ Chart constant and BPM filters keep the two numeric fields and the dual slider a
 
 ## Home information architecture
 
-    Header -> hero (title, search, APK shortcut | notes) -> 收录游戏 -> 最近更新 -> 热榜 -> Arcaea APK -> 站点统计 -> Footer
+    Header -> hero (title, search, APK shortcut | wide-screen game icons) -> 收录游戏 -> 最近更新 -> 热榜 -> Arcaea APK -> 站点统计 -> Footer
 
 The hero keeps “音游图片下载站”, a one-line description and the shared SearchBox. The game directory comes first. Recent updates show three batches. On wider tablets their preview rows align across cards. On phones the latest batch keeps its full summary and previews, while the other two give each batch one preview and compact category counts.
 
@@ -141,6 +145,8 @@ The search box carries an optional game/category preset when browsing. The prese
 `/library/` holds favorites (cap 500, no eviction) and history (dedup, cap 200, 90 days), browser-only. Records store identity, category, title and time, not URLs. The page reads category card indices for its visible slice and reuses the viewport image loader, card renderer, list navigation and batch tray.
 
 Favorites retain the image grid. History groups entries by local date and reads newest first. Within each date, the visual sequence, keyboard sequence, and detail sequence agree. On a wide screen the date sits beside two columns of records. On a phone the date sits above one column. Removing a record restores focus to its neighbor or the selected tab when the list becomes empty.
+
+Returning from a detail restores the list position and link focus. History also keeps the displayed day groups and ordering for that visit. Activity timestamps are still recorded immediately, and a fresh visit shows the latest order.
 
 ## What may evolve
 

@@ -1,11 +1,12 @@
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { reconcileList } from "./motion";
+import { setupListNavigation } from "./list-navigation";
 import { observeImages } from "./viewport-images";
 import { GAME_CONFIG } from "../lib/game-config";
 import { resourceImageAlt } from "../lib/format";
 import { sitePath } from "../lib/url";
 import { mapResourceRankingEntries, rankingShardKey, type ResourceRankingRow } from "../lib/ranking";
-import { formatStatsCount, getBrowserStatsClient, isValidResourceId, type ResourceRanking, type ResourceRankingPeriod } from "../lib/stats-client";
+import { formatCompactStatsCount, formatStatsCount, getBrowserStatsClient, isValidResourceId, type ResourceRanking, type ResourceRankingPeriod } from "../lib/stats-client";
 import type { PublicRankingCard } from "../lib/types";
 
 // Shards are small immutable public projections; keep them for the session so a
@@ -34,8 +35,27 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
 
   let period = readInitialPeriod();
   let displayedRange = "";
+  let displayedRanking: ResourceRanking | undefined;
   let runToken = 0;
+  let observer: IntersectionObserver | undefined;
   const rows = new Map<string, HTMLAnchorElement>();
+  const navigation = setupListNavigation(list, compact ? "ranking-home" : "ranking", (id) => {
+    const row = rows.get(id);
+    return row?.parentElement === list ? row : null;
+  }, undefined, () => displayedRanking);
+  const captureRanking = (event: MouseEvent) => {
+    if (event.defaultPrevented || (event.button !== 0 && event.button !== 1)) return;
+    const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("[data-ranking-resource-id]") : null;
+    if (!anchor) return;
+    const items = [...list.querySelectorAll<HTMLAnchorElement>("[data-ranking-resource-id]")].map((link) => {
+      const href = new URL(link.href);
+      href.searchParams.delete("list");
+      return { id: link.dataset.rankingResourceId!, href: href.pathname + href.search + href.hash };
+    });
+    navigation.capturePosition(anchor, anchor.dataset.rankingResourceId, items);
+  };
+  list.addEventListener("click", captureRanking);
+  list.addEventListener("auxclick", captureRanking);
 
   for (const button of periodButtons) {
     button.addEventListener("click", () => {
@@ -64,9 +84,20 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
     }
     return;
   }
-  await run();
+  if (compact && !navigation.returnPosition && "IntersectionObserver" in window) {
+    observer = new IntersectionObserver((entries) => {
+      if (observer && !signal.aborted && entries.some((entry) => entry.isIntersecting)) void run();
+    });
+    observer.observe(root);
+    signal.addEventListener("abort", () => observer?.disconnect(), { once: true });
+  } else {
+    const snapshot = navigation.returnPosition?.snapshot as ResourceRanking | undefined;
+    await run(snapshot);
+  }
 
-  async function run(): Promise<void> {
+  async function run(snapshot?: ResourceRanking): Promise<void> {
+    observer?.disconnect();
+    observer = undefined;
     const token = ++runToken;
     root.hidden = false;
     list!.setAttribute("aria-busy", "true");
@@ -74,7 +105,7 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
     if (retry) retry.hidden = true;
     updatePeriodButtons();
     try {
-      const ranking = await client.getResourceRanking(period, limit);
+      const ranking = snapshot ?? await client.getResourceRanking(period, limit);
       if (!ranking) throw new Error("ranking request unavailable");
       const cards = await loadCards(ranking.entries.map((entry) => entry.resourceId));
       if (signal.aborted || token !== runToken) return;
@@ -83,8 +114,14 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
       reconcileList(list!, mapped.map((row, index) => syncRow(row, index + 1, top)), (node) => node.dataset.rankingResourceId ?? "placeholder:" + node.dataset.rank);
       observeImages(list!);
       list!.removeAttribute("aria-busy");
+      displayedRanking = ranking;
       displayedRange = mapped.length > 0 ? describeRange(ranking) : "";
       status!.textContent = displayedRange || (period === "7d" ? "近 7 天还没有浏览记录。" : "还没有浏览记录。");
+      if (ranking.period !== period) {
+        status!.textContent = `仍显示${displayedRange}，可重试获取${period === "7d" ? "近 7 天" : "累计"}热榜。`;
+        if (retry) retry.hidden = false;
+      }
+      navigation.restore();
     } catch (error) {
       if (signal.aborted || token !== runToken) return;
       console.error("Ranking data failed", error);
@@ -110,9 +147,9 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
     link.dataset.rank = String(rank);
     link.style.setProperty("--share", String(top > 0 ? Math.max(.04, row.views / top) : 0));
     link.querySelector<HTMLElement>(".ranking-position")!.textContent = String(rank);
-    link.querySelector<HTMLElement>("[data-ranking-views]")!.textContent = formatStatsCount(row.views);
+    link.querySelector<HTMLElement>("[data-ranking-views]")!.textContent = formatCompactStatsCount(row.views);
     const downloads = link.querySelector<HTMLElement>("[data-ranking-downloads]")!;
-    downloads.textContent = row.downloads > 0 ? "下载 " + formatStatsCount(row.downloads) : "";
+    downloads.textContent = row.downloads > 0 ? "下载 " + formatCompactStatsCount(row.downloads) : "";
     downloads.hidden = row.downloads <= 0;
     const context = link.querySelector<HTMLElement>(".ranking-context")!.textContent;
     const downloadLabel = row.downloads > 0 ? `，下载 ${formatStatsCount(row.downloads)} 次` : "";

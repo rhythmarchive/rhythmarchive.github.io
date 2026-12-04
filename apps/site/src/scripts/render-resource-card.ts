@@ -152,6 +152,13 @@ export function createCardReconciler(grid: HTMLElement) {
   };
 }
 
+export function focusAppendedCard(grid: HTMLElement, index: number, trigger: HTMLButtonElement, cards?: string): void {
+  const focus = document.activeElement;
+  if (focus !== trigger && !(trigger.hidden && focus === document.body)) return;
+  const items = cards ? grid.querySelectorAll(cards) : grid.children;
+  items.item(index)?.querySelector<HTMLAnchorElement>(".resource-card-link")?.focus();
+}
+
 function matchesServerCard(card: HTMLElement, view: CardViewModel, base: string): boolean {
   const image = card.querySelector<HTMLImageElement>(".resource-card-media > img");
   const link = card.querySelector<HTMLAnchorElement>(".resource-card-link");

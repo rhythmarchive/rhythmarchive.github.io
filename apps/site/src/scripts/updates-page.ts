@@ -20,8 +20,10 @@ onPageLoad(() => {
   if (!dataElement || !list || !gameSelect || !typeSelect || !clearButton || !emptyClearButton || !noResults || !status || !moreButton) return;
 
   const updates = JSON.parse(dataElement.textContent || "[]") as PublicUpdate[];
-  const navigation = setupListNavigation(list, "updates", (id) =>
-    list.querySelector<HTMLAnchorElement>(`[data-update-id="${CSS.escape(id)}"] [data-update-batch-link]`));
+  const navigation = setupListNavigation(list, "updates", (id) => {
+    const key = CSS.escape(id);
+    return list.querySelector<HTMLAnchorElement>(`[data-update-preview="${key}"], [data-update-id="${key}"] [data-update-batch-link]`);
+  });
   let visibleLimit = navigation.visibleCount(updatePageSize);
   const basePath = document.documentElement.dataset.basePath || "/";
   const sitePath = (pathname: string): string => withBasePath(pathname, basePath);
@@ -71,14 +73,21 @@ onPageLoad(() => {
   setTypeOptions(gameSelect.value, initialType);
   gameSelect.addEventListener("change", () => { visibleLimit = updatePageSize; const currentType = typeSelect.value; setTypeOptions(gameSelect.value, currentType); render(); });
   typeSelect.addEventListener("change", () => { visibleLimit = updatePageSize; render(); });
-  const clearFilters = (): void => { visibleLimit = updatePageSize; gameSelect.value = ""; setTypeOptions("", ""); render(); };
+  const clearFilters = (event: MouseEvent): void => {
+    const restoreFocus = document.activeElement === event.currentTarget;
+    visibleLimit = updatePageSize;
+    gameSelect.value = "";
+    setTypeOptions("", "");
+    render();
+    if (restoreFocus) gameSelect.focus({ preventScroll: true });
+  };
   clearButton.addEventListener("click", clearFilters);
   emptyClearButton.addEventListener("click", clearFilters);
   moreButton.addEventListener("click", () => { visibleLimit += updatePageSize; render({ syncUrl: false, append: true }); });
   const capture = (event: MouseEvent): void => {
     if (event.defaultPrevented || (event.button !== 0 && event.button !== 1)) return;
-    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("[data-update-batch-link]") : null;
-    if (link) navigation.capturePosition(link, link.closest<HTMLElement>("[data-update-id]")?.dataset.updateId);
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("[data-update-batch-link], [data-update-preview]") : null;
+    if (link) navigation.capturePosition(link, link.dataset.updatePreview ?? link.closest<HTMLElement>("[data-update-id]")?.dataset.updateId);
   };
   list.addEventListener("click", capture);
   list.addEventListener("auxclick", capture);

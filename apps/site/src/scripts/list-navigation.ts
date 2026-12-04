@@ -5,7 +5,7 @@ const CONTEXT_KEY = "rhythm-archive-list-contexts";
 const CONTEXT_PARAM = "list";
 const RETURN_PARAM = "list-return";
 
-type ListPosition = { url: string; key: string; count: number; scrollY: number; focusId?: string };
+type ListPosition = { url: string; key: string; count: number; scrollY: number; focusId?: string; snapshot?: unknown };
 type ListContext = { position: ListPosition; items: Array<{ id: string; href: string }> };
 
 function readContexts(): Record<string, ListContext> {
@@ -41,6 +41,7 @@ export function setupListNavigation(
   key: string,
   focusLink?: (id: string) => HTMLAnchorElement | null | undefined,
   itemCount = () => grid.childElementCount,
+  captureSnapshot?: () => unknown,
 ) {
   const signal = pageSignal();
   const url = new URL(location.href);
@@ -52,7 +53,7 @@ export function setupListNavigation(
     history.replaceState({ ...history.state, resourceListPosition: position }, "", url);
   }
   const capturePosition = (link: HTMLAnchorElement, focusId?: string, items: ListContext["items"] = []): void => {
-    const position: ListPosition = { url: currentUrl(), key, count: itemCount(), scrollY: window.scrollY, ...(focusId ? { focusId } : {}) };
+    const position: ListPosition = { url: currentUrl(), key, count: itemCount(), scrollY: window.scrollY, ...(focusId ? { focusId } : {}), snapshot: captureSnapshot?.() };
     history.replaceState({ ...history.state, resourceListPosition: position }, "");
     try {
       const contexts = readContexts();
@@ -96,6 +97,7 @@ export function setupListNavigation(
   let restored = false;
   return {
     captureLink,
+    returnPosition: position,
     capturePosition,
     currentPosition,
     visibleCount: (fallback: number) => Math.max(fallback, position?.count ?? 0),
@@ -110,10 +112,11 @@ export function setupListNavigation(
     },
     restore: () => {
       if (!position || restored) return;
+      const focus = document.activeElement;
       restored = true;
       const scrollY = position.scrollY;
       requestAnimationFrame(() => {
-        if (signal.aborted || !grid.isConnected || currentUrl() !== position.url) return;
+        if (signal.aborted || !grid.isConnected || currentUrl() !== position.url || document.activeElement !== focus) return;
         window.scrollTo({ top: scrollY, behavior: "instant" });
         if (position.focusId) {
           const link = focusLink ? focusLink(position.focusId) :

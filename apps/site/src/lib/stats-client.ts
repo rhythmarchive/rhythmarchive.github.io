@@ -323,7 +323,7 @@ export async function updateResourceStatsInDom(scope: ParentNode, resourceIds?: 
     const count = stats.get(id)?.views;
     if (count === undefined && (!views.hasAttribute("data-stats-pending") || resourceIds && !ids.includes(id))) continue;
     const exact = count === undefined ? "" : formatStatsCount(count);
-    value.textContent = count === undefined ? "—" : formatCardViews(count, exact);
+    value.textContent = count === undefined ? "—" : formatCompactStatsCount(count, exact);
     const label = exact ? `浏览量 ${exact}` : "浏览量暂不可用";
     description.textContent = label;
     views.title = label;
@@ -333,7 +333,7 @@ export async function updateResourceStatsInDom(scope: ParentNode, resourceIds?: 
 }
 
 let compactCardViews: Intl.NumberFormat | undefined;
-function formatCardViews(views: number, exact: string): string {
+export function formatCompactStatsCount(views: number, exact = formatStatsCount(views)): string {
   if (views < 10_000) return exact;
   // Keep the largest supported counts within the same visual slot.
   if (views >= 1e12) return `${Math.round(views / 1e12)}万亿`;

@@ -5,7 +5,7 @@ import { galleryCardView } from "../lib/card-view-model";
 import type { GalleryCard } from "../lib/gallery-projection";
 import { GAME_CONFIG, CATEGORY_LABELS, type GameId, type ResourceTypeId } from "../lib/game-config";
 import { sitePath } from "../lib/url";
-import { renderResourceCard } from "./render-resource-card";
+import { focusAppendedCard, renderResourceCard } from "./render-resource-card";
 import { createBatchTray, downloadSelectedBatchFromManifest } from "./batch-tray";
 import { setupListNavigation } from "./list-navigation";
 import { revealContent, setSurfaceVisible } from "./motion";
@@ -39,8 +39,13 @@ function initialize(root: HTMLElement): void {
   const categories = new Set<string>(JSON.parse(root.dataset.categories ?? "[]"));
   const library = createLocalLibrary();
   const base = document.documentElement.dataset.basePath ?? "/";
-  const navigation = setupListNavigation(grid, "local-library", undefined, () => grid.querySelectorAll(".library-entry").length);
   let tab: LibraryTab = new URL(location.href).searchParams.get("tab") === "history" ? "history" : "favorites";
+  let historyOrder = new Map<string, number>();
+  const navigation = setupListNavigation(grid, "local-library", undefined,
+    () => grid.querySelectorAll(".library-entry").length,
+    () => tab === "history" ? [...historyOrder] : undefined);
+  const snapshot = navigation.returnPosition?.snapshot;
+  if (tab === "history" && Array.isArray(snapshot)) historyOrder = new Map(snapshot);
   let visibleCount = Math.min(500, navigation.visibleCount(48));
   let data = library.read().data;
   let cards = new Map<string, GalleryCard>();
@@ -57,7 +62,7 @@ function initialize(root: HTMLElement): void {
     root, grid,
     onDetailLink: navigation.captureLink,
     getResource: (id) => cards.get(id),
-    onDownload: async (preference, selectedIds, setStatus) => {
+    onDownload: async (preference, selectedIds, setStatus, taskSignal) => {
       busy = true;
       setControls();
       try {
@@ -65,7 +70,7 @@ function initialize(root: HTMLElement): void {
           const entry = [...data.favorites, ...data.history].find((item) => item.id === id)!;
           return sitePath(`/data/batch/${categoryKey(entry)}.json`, base);
         }))];
-        await downloadSelectedBatchFromManifest({ selectedIds, manifestUrl, getResource: (id) => cards.get(id), ...preference, filename: "rhythm-archive-collection.zip", setStatus });
+        await downloadSelectedBatchFromManifest({ selectedIds, manifestUrl, getResource: (id) => cards.get(id), ...preference, filename: "rhythm-archive-collection.zip", setStatus, ...(taskSignal ? { signal: taskSignal } : {}) });
       } finally {
         busy = false;
         if (reloadPending) reload(); else void refresh();
@@ -95,7 +100,7 @@ function initialize(root: HTMLElement): void {
     await request;
   }
 
-  async function refresh(message = "", focusAfterRemove?: { origin: HTMLButtonElement; id?: string }): Promise<void> {
+  async function refresh(message = "", focusAfterRemove?: { origin: HTMLButtonElement; id?: string }, firstAdded?: number): Promise<void> {
     if (signal.aborted) return;
     const token = ++runToken;
     const state = library.read();
@@ -104,7 +109,21 @@ function initialize(root: HTMLElement): void {
     const retained = new Set([...data.favorites, ...data.history].map((entry) => entry.id));
     if (!busy && tray.selectedIds().some((id) => !retained.has(id))) tray.clearSelection();
     warning.textContent = message || state.warning;
-    const entries = data[tab];
+    let entries = data[tab];
+    if (tab === "history") {
+      const byId = new Map(entries.map((entry) => [entry.id, entry]));
+      const previous: LibraryEntry[] = [];
+      for (const [id, at] of historyOrder) {
+        const entry = byId.get(id);
+        if (!entry) continue;
+        previous.push({ ...entry, at });
+        byId.delete(id);
+      }
+      // Keep day groups and cards stable for this visit. The library itself
+      // still records the latest timestamps, including new items from other tabs.
+      entries = [...previous, ...byId.values()];
+      historyOrder = new Map(entries.map(({ id, at }) => [id, at]));
+    }
     for (const button of tabs) {
       const active = button.dataset.libraryTab === tab;
       const key = button.dataset.libraryTab as LibraryTab;
@@ -135,7 +154,6 @@ function initialize(root: HTMLElement): void {
     root.querySelector<HTMLElement>("[data-library-empty-copy]")!.textContent = tab === "favorites"
       ? hasRecent ? "暂无收藏。可以从最近浏览中打开资源详情并收藏。" : "暂无收藏。在资源详情页点击“收藏”即可添加。"
       : "暂无最近浏览。打开资源详情后会自动记录。";
-    more.hidden = true;
     retry.hidden = true;
     count.textContent = entries.length ? "加载中…" : "0 项资源";
     const visible = entries.slice(0, visibleCount);
@@ -169,6 +187,7 @@ function initialize(root: HTMLElement): void {
     tray.syncCards();
     setControls();
     navigation.restore();
+    if (firstAdded !== undefined) focusAppendedCard(grid, firstAdded, more, ".library-entry");
   }
 
   function renderEntries(entries: LibraryEntry[], failed: ReadonlySet<string>): void {
@@ -273,6 +292,7 @@ function initialize(root: HTMLElement): void {
   function switchTab(next: LibraryTab): void {
     if (busy || next === tab) return;
     tab = next;
+    historyOrder.clear();
     tray.clearSelection();
     visibleCount = 48;
     const url = new URL(location.href);
@@ -334,7 +354,12 @@ function initialize(root: HTMLElement): void {
     switchTab("history");
     tabs.find((button) => button.dataset.libraryTab === "history")?.focus();
   });
-  more.addEventListener("click", () => { if (!busy) { visibleCount += 48; void refresh(); } });
+  more.addEventListener("click", (event) => {
+    if (busy || grid.getAttribute("aria-busy") === "true") return;
+    const firstAdded = event.detail === 0 ? grid.querySelectorAll(".library-entry").length : undefined;
+    visibleCount += 48;
+    void refresh("", undefined, firstAdded);
+  });
   retry.addEventListener("click", () => { if (!busy) void refresh(); });
   const reload = () => {
     if (busy) { reloadPending = true; return; }

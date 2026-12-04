@@ -4,13 +4,13 @@ import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { createBatchTray, downloadSelectedBatchFromManifest } from "./batch-tray";
 import { setupListNavigation } from "./list-navigation";
-import { setupGalleryFilterControls, setupGalleryFilters } from "./gallery-filters";
+import { moveFocusFromFilterButton, setupGalleryFilterControls, setupGalleryFilters } from "./gallery-filters";
 import { galleryInputUpdates } from "./gallery-input";
 import { observeImages } from "./viewport-images";
 import { setupGalleryDownload } from "./gallery-download";
 import { setupSearchableFilters } from "./searchable-filters";
 import { showGalleryLoadError } from "./gallery-load-error";
-import { createCardReconciler } from "./render-resource-card";
+import { createCardReconciler, focusAppendedCard } from "./render-resource-card";
 import { galleryCardView } from "../lib/card-view-model";
 import type { GalleryCard } from "../lib/gallery-projection";
 import { GALLERY_IMAGE_SIZES, SIDEBAR_IMAGE_SIZES } from "../lib/card-preview";
@@ -154,15 +154,17 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
   enhanceRangeHistograms(root);
   reset?.addEventListener("click", (event) => {
     event.preventDefault();
+    moveFocusFromFilterButton(reset, root, search);
     if (search) search.value = "";
     if (sort) sort.value = sort.options[0]?.value ?? "default";
     for (const facet of facets) facet.value = "";
     for (const range of ranges) setRange(range, range.min, range.max);
     applyFilter("push");
   });
-  loadMore.addEventListener("click", () => {
+  loadMore.addEventListener("click", (event) => {
+    const firstNew = event.detail === 0 ? grid.childElementCount : undefined;
     visibleCount += PAGE_SIZE;
-    render();
+    void render(firstNew);
   });
 
 
@@ -172,6 +174,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     if (!(target instanceof Element)) return;
     const button = target.closest<HTMLButtonElement>("[data-remove-filter]");
     if (!button) return;
+    moveFocusFromFilterButton(button, root, search);
     const key = button.dataset.removeFilter ?? "";
     if (key === "q") {
       if (search) search.value = "";
@@ -326,7 +329,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     render();
   }
 
-  async function render(): Promise<void> {
+  async function render(focusIndex?: number): Promise<void> {
     const token = ++renderToken;
     syncDifficultyHistograms();
     let filtered = currentResources();
@@ -348,6 +351,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     root.querySelector<HTMLElement>("[data-gallery-result-count]")!.textContent = count!.textContent;
     resultDownload?.update();
     loadMore!.hidden = visible.length >= filtered.length;
+    if (focusIndex !== undefined) focusAppendedCard(grid!, focusIndex, loadMore!);
     updateActiveFilters();
     searchable.sync();
     syncFilterControls();

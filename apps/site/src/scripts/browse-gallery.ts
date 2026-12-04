@@ -3,14 +3,14 @@ import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { createBatchTray, downloadSelectedBatchFromManifest } from "./batch-tray";
 import { setupListNavigation } from "./list-navigation";
-import { setupGalleryFilterControls, setupGalleryFilters } from "./gallery-filters";
+import { moveFocusFromFilterButton, setupGalleryFilterControls, setupGalleryFilters } from "./gallery-filters";
 import { galleryInputUpdates } from "./gallery-input";
 import { observeImages } from "./viewport-images";
 import { setupGalleryDownload } from "./gallery-download";
 import { setupSearchableFilters } from "./searchable-filters";
 import { MAX_BATCH_FILES } from "../lib/batch";
 import { showGalleryLoadError } from "./gallery-load-error";
-import { createCardReconciler } from "./render-resource-card";
+import { createCardReconciler, focusAppendedCard } from "./render-resource-card";
 import { browseCardView } from "../lib/card-view-model";
 import type { BatchResource } from "../lib/batch";
 import { SIDEBAR_IMAGE_SIZES } from "../lib/card-preview";
@@ -167,6 +167,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     const name = button.dataset.removeFilter;
     const value = button.dataset.removeValue;
     if (!name) return;
+    moveFocusFromFilterButton(button, root, search);
     if (name === "q") {
       search.value = "";
     } else if (name === "difficulty") {
@@ -178,12 +179,14 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   });
   reset?.addEventListener("click", (event) => {
     event.preventDefault();
+    moveFocusFromFilterButton(reset, root, search);
     resetState();
   });
-  emptyReset?.addEventListener("click", () => resetState());
-  loadMore.addEventListener("click", () => {
+  emptyReset?.addEventListener("click", () => { moveFocusFromFilterButton(emptyReset, root, search); resetState(); });
+  loadMore.addEventListener("click", (event) => {
+    const firstNew = event.detail === 0 ? grid.childElementCount : undefined;
     visibleCount += BROWSE_PAGE_SIZE;
-    render();
+    void render(firstNew);
   });
   // Filter entries use the native History API to avoid fetching the same HTML
   // on each edit. Astro can treat a return to its last route URL as an in-page
@@ -328,7 +331,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     updateRangeHistogram(difficultyRange.root, browseDifficultyHistogram({ items: candidates }, difficultyRange, nextState.chart));
   }
 
-  async function render(): Promise<void> {
+  async function render(focusIndex?: number): Promise<void> {
     const token = ++renderToken;
     syncDifficultyHistogram(state);
     let filtered = filterBrowseItems(items, state);
@@ -351,6 +354,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     root.querySelector<HTMLElement>("[data-gallery-result-count]")!.textContent = count!.textContent;
     resultDownload?.update();
     loadMore!.hidden = visible.length >= filtered.length;
+    if (focusIndex !== undefined) focusAppendedCard(grid!, focusIndex, loadMore!);
     if (empty) empty.hidden = filtered.length !== 0;
     updateActiveFilters(root, state);
     searchable.sync();

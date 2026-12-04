@@ -44,7 +44,7 @@ function pickPreviews(items: readonly PublicUpdateItem[], limit: number): Public
   return [...representatives, ...items.filter((item) => !selected.has(item))].slice(0, limit);
 }
 
-function renderPreview(item: PublicUpdateItem, sitePath: (path: string) => string, showCategory: boolean): string {
+function renderPreview(item: PublicUpdateItem, updateId: string, sitePath: (path: string) => string, showCategory: boolean): string {
   const title = escapeHtml(item.displayTitle);
   const category = escapeHtml(item.categoryLabel);
   const fallback = item.fallback ? ` data-fallback-src="${escapeHtml(item.fallback.url)}"` : "";
@@ -53,7 +53,7 @@ function renderPreview(item: PublicUpdateItem, sitePath: (path: string) => strin
     ? `<img data-viewport-src="${escapeHtml(item.image.url)}"${fallback}${dimensions} alt="" loading="lazy" decoding="async"><noscript><img src="${escapeHtml(item.image.url)}"${dimensions} alt="" loading="lazy"></noscript>`
     : "";
 
-  return `<a class="update-preview" href="${escapeHtml(sitePath(item.route))}" aria-label="${title} · ${category}">
+  return `<a class="update-preview" href="${escapeHtml(sitePath(item.route))}" data-update-preview="${escapeHtml(`${updateId}/${item.resourceId}`)}" aria-label="${title} · ${category}">
     <span class="update-preview-media">${image}<span class="update-preview-placeholder" aria-hidden="true">暂无预览</span></span>
     <span class="update-preview-caption">${title}</span>
     ${showCategory ? `<span class="update-preview-type">${category}</span>` : ""}
@@ -104,6 +104,6 @@ export function renderUpdateCard(
       <p class="update-card-meta">${batchSummary}</p>
       <ul class="update-card-types" id="update-types-${id}">${categorySummary}</ul>
     </div>
-    ${previews.length ? `<div class="update-card-previews">${previews.map((item) => renderPreview(item, sitePath, categories.length > 1)).join("")}</div>` : ""}
+    ${previews.length ? `<div class="update-card-previews">${previews.map((item) => renderPreview(item, update.id, sitePath, categories.length > 1)).join("")}</div>` : ""}
   </article>`;
 }

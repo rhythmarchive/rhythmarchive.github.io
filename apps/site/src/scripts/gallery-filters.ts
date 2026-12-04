@@ -1,6 +1,16 @@
 import { onPageCleanup, pageSignal } from "./page-lifecycle";
 import { setSurfaceVisible } from "./motion";
 
+export function moveFocusFromFilterButton(button: HTMLButtonElement, root: HTMLElement, search: HTMLInputElement | null): void {
+  if (document.activeElement !== button) return;
+  const filterToggle = root.querySelector<HTMLButtonElement>("[data-filter-open]");
+  const fallback = filterToggle?.getClientRects().length ? filterToggle : search;
+  const target = button.hasAttribute("data-remove-filter")
+    ? button.nextElementSibling ?? button.previousElementSibling ?? fallback
+    : fallback;
+  if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+}
+
 export function setupGalleryFilterControls(root: HTMLElement, facets: HTMLSelectElement[], sort: HTMLSelectElement | null) {
   const clear = root.querySelector<HTMLButtonElement>("[data-filter-clear]");
   const draftClear = root.querySelector<HTMLButtonElement>("[data-filter-draft-clear]");
