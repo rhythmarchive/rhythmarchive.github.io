@@ -1,15 +1,24 @@
 export type Announcement = {
   id: string;
-  date: string;
+  date?: string;
   title: string;
   paragraphs: string[];
   notify?: boolean;
+  changelogAnchor?: string;
 };
 
 // Announcements are editorial decisions, not a feed of commits or features.
 // Newest first. Opt in with notify: true only for an important notice.
 // Keep the id for wording corrections; version history lives in CHANGELOG.md.
 export const announcements: Announcement[] = [
+  {
+    id: "website-v5-0-0",
+    date: "2026-12-04",
+    title: "Rhythm Archive v5.0.0 更新",
+    notify: true,
+    paragraphs: ["一轮站内体验优化~"],
+    changelogAnchor: "v500",
+  },
   {
     id: "website-v4-2-0",
     date: "2026-11-28",

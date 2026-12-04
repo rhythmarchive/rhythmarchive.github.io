@@ -83,16 +83,32 @@ export function setupAnnouncements(beforeOpen: () => void) {
         for (const entry of entries) {
           const article = document.createElement("article");
           article.className = "announcement-entry";
-          const date = document.createElement("time");
-          date.dateTime = entry.date;
-          date.textContent = entry.date.replaceAll("-", ".");
+          if (entry.date) {
+            const date = document.createElement("time");
+            date.dateTime = entry.date;
+            date.textContent = entry.date.replaceAll("-", ".");
+            article.append(date);
+          }
           const title = document.createElement("h3");
           title.textContent = entry.title;
           title.tabIndex = -1;
-          article.append(date, title);
+          article.append(title);
           for (const text of entry.paragraphs) {
             const paragraph = document.createElement("p");
             paragraph.textContent = text;
+            article.append(paragraph);
+          }
+          if (entry.changelogAnchor) {
+            const paragraph = document.createElement("p");
+            const strong = document.createElement("strong");
+            const link = document.createElement("a");
+            link.className = "section-link announcement-changelog-link";
+            link.href = `${history.dataset.changelogUrl}#${entry.changelogAnchor}`;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "「版本更新日志」";
+            strong.append(link);
+            paragraph.append("完整改动见", strong, "。");
             article.append(paragraph);
           }
           content.append(article);

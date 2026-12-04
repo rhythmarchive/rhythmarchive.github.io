@@ -4,6 +4,7 @@ import { urls } from "../lib/site-urls";
 import { GITHUB_REPOSITORY_URL } from "../lib/site-config";
 
 const latest = announcements[0];
+const changelogUrl = `${GITHUB_REPOSITORY_URL}/blob/main/CHANGELOG.md`;
 ---
 
 <details class="site-announcements" data-announcements data-latest-id={latest?.id}>
@@ -18,12 +19,13 @@ const latest = announcements[0];
     </div>
     <div class="announcements-scroll">
       {latest ? <article class="announcement-entry">
-        <time datetime={latest.date}>{latest.date.replaceAll("-", ".")}</time>
+        {latest.date && <time datetime={latest.date}>{latest.date.replaceAll("-", ".")}</time>}
         <h2>{latest.title}</h2>
         {latest.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {latest.changelogAnchor && <p>完整改动见<strong><a class="section-link announcement-changelog-link" href={`${changelogUrl}#${latest.changelogAnchor}`} target="_blank" rel="noopener noreferrer">「版本更新日志」</a></strong>。</p>}
       </article> : <p class="announcement-empty">暂无公告</p>}
-      <a class="section-link announcement-version-link" href={`${GITHUB_REPOSITORY_URL}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener noreferrer">版本更新日志 <span aria-hidden="true">↗</span><span class="sr-only">（在 GitHub 新标签页中打开）</span></a>
-      <details class="announcement-history" data-announcements-history data-url={urls.sitePath("/data/announcements.json")}>
+      {!latest?.changelogAnchor && <a class="section-link announcement-version-link" href={changelogUrl} target="_blank" rel="noopener noreferrer">版本更新日志 <span aria-hidden="true">↗</span><span class="sr-only">（在 GitHub 新标签页中打开）</span></a>}
+      <details class="announcement-history" data-announcements-history data-changelog-url={changelogUrl} data-url={urls.sitePath("/data/announcements.json")}>
         <summary>历史公告<span aria-hidden="true">⌄</span></summary>
         <div data-announcements-history-content tabindex="-1" aria-live="polite"></div>
       </details>
@@ -47,6 +49,7 @@ const latest = announcements[0];
   .announcement-entry, [data-announcements-history-content] { user-select: text; }
   .announcement-entry h2 { margin: 6px 0 12px; color: var(--text); font-size: var(--type-lead, 18px); line-height: 1.5; }
   .announcement-entry p { margin: 8px 0 0; color: var(--text-muted); font-size: var(--type-control); line-height: 1.8; }
+  .announcements-scroll :global(.announcement-changelog-link) { font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .announcement-version-link { margin-top: 16px; font-size: var(--type-meta); }
   .announcement-history { margin-top: 18px; border-top: 1px solid var(--line); }
   .announcement-history > summary { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0 0; color: var(--accent-strong); font-size: var(--type-meta); font-weight: var(--weight-control); cursor: pointer; list-style: none; user-select: none; }

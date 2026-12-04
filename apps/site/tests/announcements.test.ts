@@ -67,10 +67,25 @@ test("the canonical changelog preserves sourced history separately from the form
 
 test("published announcement ids are unique and dates are newest first", () => {
   assert.equal(new Set(announcements.map((entry) => entry.id)).size, announcements.length);
-  assert.deepEqual(announcements.map((entry) => entry.date), announcements.map((entry) => entry.date).sort().reverse());
+  const dated = announcements.flatMap(({ date }) => date ? [date] : []);
+  assert.deepEqual(dated, [...dated].sort().reverse());
   for (const entry of announcements) {
     assert.match(entry.id, /^[a-z0-9-]+$/);
-    assert.match(entry.date, /^\d{4}-\d{2}-\d{2}$/);
+    if (entry.date !== undefined) assert.match(entry.date, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(entry.title.trim() && entry.paragraphs.length && entry.paragraphs.every((paragraph) => paragraph.trim()));
   }
+});
+
+
+test("the v5 release notice points to the exact changelog heading", () => {
+  const release = announcements.find((entry) => entry.id === "website-v5-0-0");
+  assert.ok(release);
+  assert.equal(release.title, "Rhythm Archive v5.0.0 更新");
+  assert.equal(release.notify, true);
+  assert.deepEqual(release.paragraphs, ["一轮站内体验优化~"]);
+  const changelog = fs.readFileSync("CHANGELOG.md", "utf8");
+  const heading = changelog.match(/^## (v5\.0\.0)$/mu)?.[1];
+  assert.ok(heading, "the changelog needs a stable v5.0.0 heading");
+  assert.equal(release.changelogAnchor, heading.replaceAll(".", ""));
+  assert.equal(changelog.match(/^## v5\.0\.0\r?\n\r?\n发布日期：([\d-]+)$/mu)?.[1], release.date);
 });
