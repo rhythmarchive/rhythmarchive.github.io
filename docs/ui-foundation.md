@@ -16,7 +16,7 @@
 | 用途 | 现有入口与规格 |
 | --- | --- |
 | 页面宽度 | `.page-container`，最大 1320px，桌面两侧 24px，600px 以下两侧 14px |
-| 列表页标题 | `.page-heading`，共用 `--page-title` 与 `--page-head-space`；搜索居中、反馈页装饰和更新详情宽度由页面保留 |
+| 列表页标题 | `.page-heading`，共用 `--page-title` 与 `--page-head-space`；搜索居中、反馈页和更新详情的宽度由页面保留 |
 | 正文与辅助信息 | `--text`、`--text-muted`、`--text-soft`，使用主题变量，不另写局部灰色 |
 | 圆角 | `--radius-sm: 9px` 用于控件与缩略图；`--radius-md: 14px` 用于卡片与媒体画布；`--radius-lg: 20px` 用于浮层 |
 | 原生输入与选择框 | `--control-height: 40px`，600px 以下 44px；同一背景、边框、内边距与焦点规格 |

@@ -3,20 +3,42 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Giscus from "../../components/Giscus.astro";
 import { BILIBILI_URL, GITHUB_FEEDBACK_CATEGORY_URL } from "../../lib/site-config";
 
-const description = "发现资源错误、下载问题，或者有其他建议，都可以在这里反馈。";
+const description = "发现单项资源有误或下载失败，可以在资源详情页点「反馈问题」。网站问题和建议可在这里提交。";
 ---
 
 <BaseLayout title="意见反馈 | Rhythm Archive" description="向 Rhythm Archive 反馈音游曲绘、图片资源与下载中遇到的问题，或提出网站使用建议。发现资源名称、图片内容或下载链接有误时，可通过这里的反馈入口提供具体信息。" canonicalPath="/feedback/" bodyClass="feedback-page">
   <section class="page-container feedback-head page-heading">
-    <span class="archive-kicker">Rhythm Archive</span>
     <h1>意见反馈</h1>
     <p>{description}</p>
-    <div class="feedback-links">
-      <a class="button button-secondary" href={GITHUB_FEEDBACK_CATEGORY_URL} target="_blank" rel="noopener noreferrer">GitHub 反馈</a>
-      <a class="button button-secondary" href={BILIBILI_URL} target="_blank" rel="noopener noreferrer">B站联系</a>
-    </div>
   </section>
-  <section class="page-container feedback-body" aria-label="反馈区">
-    <Giscus />
-  </section>
+  <div class="page-container feedback-body feedback-options">
+    <section class="feedback-channel" aria-labelledby="feedback-links-title">
+      <h2 id="feedback-links-title">其他联系方式</h2>
+      <div class="feedback-links">
+        <a class="button button-secondary" href={GITHUB_FEEDBACK_CATEGORY_URL} target="_blank" rel="noopener noreferrer">前往 GitHub 讨论区</a>
+        <a class="button button-secondary" href={BILIBILI_URL} target="_blank" rel="noopener noreferrer">B站联系</a>
+      </div>
+    </section>
+    <section class="feedback-channel feedback-discussion" aria-labelledby="feedback-discussion-title">
+      <h2 id="feedback-discussion-title">在本站留言</h2>
+      <p>公开留言需要 GitHub 账号。</p>
+      <Giscus />
+    </section>
+  </div>
 </BaseLayout>
+<style>
+  .feedback-head::before { content: none; }
+  .feedback-head :is(h1, p) { margin-inline-start: 0; }
+  .feedback-head, .feedback-options { max-width: 66rem; }
+  .feedback-options { display: grid; gap: 14px; padding-top: 0; }
+  .feedback-channel { padding: clamp(16px, 4vw, 24px); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+  .feedback-channel h2 { margin: 0; font-size: var(--type-lead); }
+  .feedback-channel p { margin: 8px 0 16px; color: var(--text-muted); }
+  .feedback-options .feedback-links { margin: 12px 0 0; }
+  .feedback-options .feedback-links .button { flex: 0 1 auto; }
+  @media (min-width: 760px) {
+    .feedback-options { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; }
+    .feedback-discussion { grid-column: 1; grid-row: 1; }
+    .feedback-options > section:first-child { grid-column: 2; }
+  }
+</style>

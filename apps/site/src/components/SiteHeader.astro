@@ -95,8 +95,8 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
             <div class="segmented" style="--segments: 3">
               <span class="segmented-thumb" aria-hidden="true"></span>
               <label><input type="radio" name="download-line" value="auto" data-download-line-option checked /><span>自动</span></label>
-              <label><input type="radio" name="download-line" value="r2" data-download-line-option aria-label={downloadLineNames.r2} /><span>R2</span></label>
-              <label><input type="radio" name="download-line" value="ros" data-download-line-option aria-label={downloadLineNames.ros} /><span>ROS</span></label>
+              <label><input type="radio" name="download-line" value="r2" data-download-line-option /><span>{downloadLineNames.r2}</span></label>
+              <label><input type="radio" name="download-line" value="ros" data-download-line-option /><span>{downloadLineNames.ros}</span></label>
             </div>
             <div class="settings-line-actions">
               <span data-download-line-current>当前首选 {downloadLineNames.r2}</span>

@@ -1,16 +1,11 @@
 ---
-import { GITHUB_DISCUSSIONS_URL, GISCUS_CONFIG } from "../lib/site-config";
-
-interface Props {
-  fallbackLabel?: string;
-}
-
-const { fallbackLabel = "反馈区加载失败，你也可以前往 GitHub Discussions 提交反馈。" } = Astro.props;
+import { GISCUS_CONFIG } from "../lib/site-config";
 ---
 
 <div
   class="giscus-shell"
   data-giscus-shell
+  data-giscus-state="loading"
   data-giscus-repo={GISCUS_CONFIG.repo}
   data-giscus-repo-id={GISCUS_CONFIG.repoId}
   data-giscus-category={GISCUS_CONFIG.category}
@@ -23,11 +18,27 @@ const { fallbackLabel = "反馈区加载失败，你也可以前往 GitHub Discu
   data-giscus-lang={GISCUS_CONFIG.lang}
   data-giscus-theme={GISCUS_CONFIG.theme}
 >
-  <div class="giscus-container" data-giscus-container></div>
-  <p class="giscus-fallback" data-giscus-fallback hidden>
-    {fallbackLabel}
-    <a href={GITHUB_DISCUSSIONS_URL} target="_blank" rel="noopener noreferrer">前往 GitHub Discussions</a>
-  </p>
+  <div class="giscus-status-panel" data-giscus-status-panel>
+    <p class="detail-note" role="status" data-giscus-status>正在加载留言区…</p>
+    <button class="button button-secondary" type="button" data-giscus-retry hidden>重试</button>
+  </div>
+  <div class="giscus giscus-container" data-giscus-container tabindex="-1" role="region" aria-label="留言区" inert></div>
+  <noscript>
+    <style>
+      [data-giscus-status-panel] { display: none; }
+    </style>
+    <p class="detail-note">启用 JavaScript 后可在这里留言，也可前往 GitHub 讨论区。</p>
+  </noscript>
 </div>
 
 <script src="../scripts/giscus.ts"></script>
+<style>
+  .giscus-shell { position: relative; min-height: 23rem; }
+  /* Keep the frame in a measurable viewport while it reports its first size. */
+  [data-giscus-container][inert] { position: absolute; inset: 0 0 auto; opacity: 0; }
+  .giscus-container :global(iframe.giscus-frame) { display: block; width: 100%; min-height: 150px; border: 0; }
+  [data-giscus-status] { margin: 0; }
+  .giscus-status-panel { padding: 14px; border-radius: var(--radius-sm); background: var(--surface-muted); }
+  [data-giscus-state="loading"] .giscus-status-panel { min-height: 8rem; }
+  .giscus-status-panel button { margin-top: 12px; }
+</style>

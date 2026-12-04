@@ -1,71 +1,93 @@
-import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
+import { onPageCleanup, onPageLoad, pageSignal } from "./page-lifecycle";
+
 onPageLoad(() => {
-  (() => {
-      const root = document.querySelector("[data-giscus-shell]");
-      if (!(root instanceof HTMLElement)) return;
-      const container = root.querySelector("[data-giscus-container]");
-      const fallback = root.querySelector("[data-giscus-fallback]");
-      if (!(container instanceof HTMLElement) || !(fallback instanceof HTMLElement)) return;
+  const root = document.querySelector<HTMLElement>("[data-giscus-shell]");
+  if (!root) return;
+  const { dataset } = root;
+  const button = root.querySelector<HTMLButtonElement>("[data-giscus-retry]")!;
+  const container = root.querySelector<HTMLElement>("[data-giscus-container]")!;
+  const status = root.querySelector<HTMLElement>("[data-giscus-status]")!;
+  const statusPanel = root.querySelector<HTMLElement>("[data-giscus-status-panel]")!;
+  const signal = pageSignal();
+  let script: HTMLScriptElement | undefined;
+  let timeout: number | undefined;
+  let frame: HTMLIFrameElement | undefined;
+  let loading = false;
+  let widgetTheme = theme();
 
-      const currentTheme = () => {
-        const theme = document.documentElement.dataset.theme || "system";
-        return theme === "light" || theme === "dark" ? theme : "preferred_color_scheme";
-      };
+  function theme() {
+    const preference = document.documentElement.dataset.theme;
+    return preference === "dark" || preference === "light" ? preference : "preferred_color_scheme";
+  }
 
-      const config = {
-        repo: root.dataset.giscusRepo,
-        repoId: root.dataset.giscusRepoId,
-        category: root.dataset.giscusCategory,
-        categoryId: root.dataset.giscusCategoryId,
-        mapping: root.dataset.giscusMapping,
-        strict: root.dataset.giscusStrict,
-        reactionsEnabled: root.dataset.giscusReactionsEnabled,
-        emitMetadata: root.dataset.giscusEmitMetadata,
-        inputPosition: root.dataset.giscusInputPosition,
-        lang: root.dataset.giscusLang,
-        theme: currentTheme(),
-      };
+  function syncTheme() {
+    const next = theme();
+    const target = frame?.contentWindow;
+    if (loading || !target || widgetTheme === next) return;
+    target.postMessage({ giscus: { setConfig: { theme: next } } }, "https://giscus.app");
+    widgetTheme = next;
+  }
 
-      const syncTheme = () => {
-        const iframe = root.querySelector("iframe.giscus-frame");
-        if (!(iframe instanceof HTMLIFrameElement) || !iframe.contentWindow) return;
-        if (!iframe.dataset.themeSyncBound) {
-          iframe.dataset.themeSyncBound = "true";
-          iframe.addEventListener("load", syncTheme, { once: true });
-        }
-        iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: currentTheme() } } }, "https://giscus.app");
-      };
+  function fail() {
+    window.clearTimeout(timeout);
+    loading = false;
+    frame = undefined;
+    script?.remove();
+    container.replaceChildren();
+    dataset.giscusState = "error";
+    button.removeAttribute("aria-disabled");
+    status.textContent = "留言区加载失败。可以重试，或前往 GitHub 讨论区。";
+    button.hidden = false;
+  }
 
-      const showFallback = () => {
-        fallback.hidden = false;
-        root.dataset.giscusState = "error";
-      };
+  const observer = new MutationObserver(() => {
+    const next = container.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
+    if (!loading || !next || next === frame) return;
+    frame = next;
+    frame.title = "留言区";
+  });
+  observer.observe(container, { childList: true, subtree: true });
 
-      const script = document.createElement("script");
-      script.src = "https://giscus.app/client.js";
-      script.async = true;
-      script.crossOrigin = "anonymous";
-      for (const [key, value] of Object.entries(config)) {
-        if (value !== undefined) script.setAttribute(`data-${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`, value);
-      }
-      script.addEventListener("error", showFallback, { once: true });
-      container.append(script);
+  // An iframe load also fires on a blocked widget. Wait for the widget to render.
+  window.addEventListener("message", (event) => {
+    if (!loading || !frame || event.origin !== "https://giscus.app" || event.source !== frame.contentWindow) return;
+    if (!(event.data?.giscus?.resizeHeight > 0)) return;
+    window.clearTimeout(timeout);
+    loading = false;
+    dataset.giscusState = "ready";
+    status.textContent = "";
+    container.inert = false;
+    if (document.activeElement === button) container.focus({ preventScroll: true });
+    statusPanel.hidden = true;
+    syncTheme();
+  }, { signal });
 
-      const observer = new MutationObserver(syncTheme);
-      observer.observe(root, { childList: true, subtree: true });
-    const timers = new Set<number>();
-    const scheduleTheme = (delay: number) => {
-      const timer = window.setTimeout(() => { timers.delete(timer); syncTheme(); }, delay);
-      timers.add(timer);
-    };
-      const syncThemeAfterChange = () => {
-        syncTheme();
-      scheduleTheme(80);
-      scheduleTheme(500);
-      };
-      window.addEventListener("rhythm-theme-change", syncThemeAfterChange, { signal: pageSignal() });
-    onPageCleanup(() => { observer.disconnect(); for (const timer of timers) window.clearTimeout(timer); });
-    scheduleTheme(0);
-    scheduleTheme(1200);
-    })();
+  function load() {
+    if (loading) return;
+    loading = true;
+    dataset.giscusState = "loading";
+    container.inert = true;
+    status.textContent = "正在加载留言区…";
+    button.setAttribute("aria-disabled", "true");
+    script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    widgetTheme = theme();
+    for (const [key, value] of Object.entries(dataset)) {
+      if (!key.startsWith("giscus") || key === "giscusShell" || key === "giscusState" || value === undefined) continue;
+      const attribute = key.slice(6).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+      script.setAttribute(`data${attribute}`, key === "giscusTheme" ? widgetTheme : value);
+    }
+    script.addEventListener("error", fail, { once: true, signal });
+    timeout = window.setTimeout(fail, 12_000);
+    container.append(script);
+  }
+  button.addEventListener("click", load, { signal });
+  load();
+  window.addEventListener("rhythm-theme-change", syncTheme, { signal });
+  onPageCleanup(() => {
+    observer.disconnect();
+    window.clearTimeout(timeout);
+  });
 });

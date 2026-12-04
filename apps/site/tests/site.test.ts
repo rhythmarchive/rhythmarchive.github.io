@@ -712,7 +712,9 @@ test("footer keeps first-level links and accessible external social/copyright re
   assert.match(footer, /Made with[\s\S]*for rhythm games\./u);
   assert.doesNotMatch(footer, /getPublicNavigationGames|primaryCategorySlug|B站主页/u);
   assert.match(styles, /\.site-footer-inner \{ display: grid; grid-template-columns: minmax\(0, 1fr\) auto minmax\(0, 1fr\);/u);
-  assert.match(styles, /@media \(max-width: 760px\) \{[\s\S]*\.site-footer-links \{ justify-content: center;/u);
+  assert.match(styles, /@media \(max-width: 760px\) \{[\s\S]*\.site-footer-links \{ justify-content: flex-start;/u);
+  assert.match(styles, /\.site-footer-links a \{[^}]*min-width: 44px; min-height: 44px;/u);
+  assert.match(styles, /\.site-footer-social-link \{ width: 44px; height: 44px; \}/u);
   assert.match(styles, /\.site-footer-meta/u);
 });
 

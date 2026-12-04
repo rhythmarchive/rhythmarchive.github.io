@@ -3,7 +3,7 @@ export type DownloadLineMode = "auto" | DownloadLine;
 
 export const downloadLineStorageKey = "rhythm-archive-download-line";
 export const downloadLineChange = "rhythm-download-line-change";
-export const downloadLineNames = { r2: "Cloudflare R2", ros: "RainYun ROS" } as const;
+export const downloadLineNames = { r2: "Cloudflare", ros: "雨云" } as const;
 
 function normalizeMode(value: unknown): DownloadLineMode {
   return value === "r2" || value === "ros" ? value : "auto";

@@ -1,7 +1,7 @@
 import { onPageLoad, onPageCleanup, pageSignal } from "./page-lifecycle";
 import type { MediaItem } from "../lib/media";
 import { downloadRendition } from "./download";
-import { downloadLineChange, getDownloadLine } from "../lib/download-preference";
+import { downloadLineChange, downloadLineNames, getDownloadLine } from "../lib/download-preference";
 import { downloadLineOf, orderDownloadSources } from "../lib/download-source";
 
 onPageLoad(() => {
@@ -41,7 +41,7 @@ function initialize(root: HTMLElement) {
   const currentClip = () => currentItem().clips[clipIndex]!;
   const size = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MiB`;
   const time = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
-  const setAutoLabel = (line = getDownloadLine()) => { autoOption.textContent = `自动（${line.toUpperCase()}）`; };
+  const setAutoLabel = (line = getDownloadLine()) => { autoOption.textContent = `自动（${downloadLineNames[line]}）`; };
 
   function resetPlayer() {
     load?.abort();
@@ -124,7 +124,7 @@ function initialize(root: HTMLElement) {
     error.hidden = true;
     const line = downloadLineOf(url);
     if (source.value === "auto") setAutoLabel(line);
-    status.textContent = switched ? `已切换到 ${line.toUpperCase()} 线路。` : "正在加载视频。";
+    status.textContent = switched ? `已切换到 ${downloadLineNames[line]} 线路。` : "正在加载视频。";
     if (position > 0) {
       player.addEventListener("loadedmetadata", () => {
         player.currentTime = Math.min(position, Number.isFinite(player.duration) ? player.duration : position);

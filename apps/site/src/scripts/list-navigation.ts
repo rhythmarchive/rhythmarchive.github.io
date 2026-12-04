@@ -36,7 +36,12 @@ export function renderedListItems(grid: HTMLElement): ListContext["items"] {
     });
 }
 
-export function setupListNavigation(grid: HTMLElement, key: string, focusLink?: (id: string) => HTMLAnchorElement | null | undefined) {
+export function setupListNavigation(
+  grid: HTMLElement,
+  key: string,
+  focusLink?: (id: string) => HTMLAnchorElement | null | undefined,
+  itemCount = () => grid.childElementCount,
+) {
   const signal = pageSignal();
   const url = new URL(location.href);
   const returnToken = url.searchParams.get(RETURN_PARAM);
@@ -47,7 +52,7 @@ export function setupListNavigation(grid: HTMLElement, key: string, focusLink?: 
     history.replaceState({ ...history.state, resourceListPosition: position }, "", url);
   }
   const capturePosition = (link: HTMLAnchorElement, focusId?: string, items: ListContext["items"] = []): void => {
-    const position: ListPosition = { url: currentUrl(), key, count: grid.childElementCount, scrollY: window.scrollY, ...(focusId ? { focusId } : {}) };
+    const position: ListPosition = { url: currentUrl(), key, count: itemCount(), scrollY: window.scrollY, ...(focusId ? { focusId } : {}) };
     history.replaceState({ ...history.state, resourceListPosition: position }, "");
     try {
       const contexts = readContexts();

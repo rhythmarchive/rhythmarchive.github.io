@@ -1,6 +1,7 @@
 ---
 import type { PublicResource } from "../lib/types";
 import { buildMediaItems } from "../lib/media";
+import { downloadLineNames } from "../lib/download-preference";
 import "../styles/media-gallery.css";
 interface Props { resources: PublicResource[] }
 const items = buildMediaItems(Astro.props.resources);
@@ -28,7 +29,7 @@ const size = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MiB`;
     <div class="media-player-toolbar">
       <label data-clip-label hidden>片段 <select data-clip aria-label="演出片段"></select></label>
       <label data-source-label hidden={!clip.original.fallbackUrl}>线路
-        <select data-source aria-label="视频线路"><option value="auto">自动（R2）</option><option value="r2">R2</option><option value="ros">ROS</option></select>
+        <select data-source aria-label="视频线路"><option value="auto">自动（{downloadLineNames.r2}）</option><option value="r2">{downloadLineNames.r2}</option><option value="ros">{downloadLineNames.ros}</option></select>
       </label>
       <button type="button" class="media-stop" data-stop hidden>停止播放</button>
     </div>

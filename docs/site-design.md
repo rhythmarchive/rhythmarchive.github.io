@@ -140,6 +140,8 @@ The search box carries an optional game/category preset when browsing. The prese
 
 `/library/` holds favorites (cap 500, no eviction) and history (dedup, cap 200, 90 days), browser-only. Records store identity, category, title and time, not URLs. The page reads category card indices for its visible slice and reuses the viewport image loader, card renderer, list navigation and batch tray.
 
+Favorites retain the image grid. History groups entries by local date and reads newest first. Within each date, the visual sequence, keyboard sequence, and detail sequence agree. On a wide screen the date sits beside two columns of records. On a phone the date sits above one column. Removing a record restores focus to its neighbor or the selected tab when the list becomes empty.
+
 ## What may evolve
 
 The current site is the baseline. Preserve the visual, interaction and motion choices that serve the user well. A proposal can rethink hierarchy, layout or how a task is performed to make discovery, reading, preview or download easier. Section compositions, the hero stage, card ornament, copy wording, breakpoints, color balance and motion amplitudes may evolve within that scope. Changes to the brand, logo, global theme or unrelated modules require explicit authorization.

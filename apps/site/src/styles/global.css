@@ -855,8 +855,10 @@ body.detail-lightbox-open .site-main { z-index: 100; }
   .related-section { padding-top: 3.5rem; }
   .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer-inner { display: block; padding: 22px 0 26px; }
-  .site-footer-links { justify-content: center; margin-top: 14px; padding-top: 0; }
-  .site-footer-meta { justify-items: start; margin-top: 17px; text-align: left; }
+  .site-footer-links { justify-content: flex-start; gap: 4px 8px; margin-top: 8px; padding-top: 0; }
+  .site-footer-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0; }
+  .site-footer-meta { justify-items: start; margin-top: 10px; text-align: left; }
+  .site-footer-social-link { width: 44px; height: 44px; }
   .site-footer-copy { justify-items: start; text-align: left; }
 }
 

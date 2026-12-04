@@ -32,13 +32,14 @@ function initialize(root: HTMLElement): void {
   const match = root.querySelector<HTMLElement>("[data-history-match]")!;
   const deleteHistory = root.querySelector<HTMLButtonElement>("[data-history-delete]")!;
   const panel = root.querySelector<HTMLElement>('[role="tabpanel"]')!;
+  const retention = root.querySelector<HTMLElement>("[data-history-retention]")!;
   const viewHistory = root.querySelector<HTMLButtonElement>("[data-library-view-history]")!;
   const emptyGames = root.querySelector<HTMLAnchorElement>("[data-library-empty-games]")!;
   const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-library-tab]")];
   const categories = new Set<string>(JSON.parse(root.dataset.categories ?? "[]"));
   const library = createLocalLibrary();
   const base = document.documentElement.dataset.basePath ?? "/";
-  const navigation = setupListNavigation(grid, "local-library");
+  const navigation = setupListNavigation(grid, "local-library", undefined, () => grid.querySelectorAll(".library-entry").length);
   let tab: LibraryTab = new URL(location.href).searchParams.get("tab") === "history" ? "history" : "favorites";
   let visibleCount = Math.min(500, navigation.visibleCount(48));
   let data = library.read().data;
@@ -50,6 +51,8 @@ function initialize(root: HTMLElement): void {
   let writable = true;
   let reloadPending = false;
   const categoryKey = (entry: LibraryEntry) => `${entry.game}/${entry.category}`;
+  const activityDate = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long" });
+  const activityTime = new Intl.DateTimeFormat("zh-CN", { timeStyle: "short", hourCycle: "h23" });
   const tray = createBatchTray({
     root, grid,
     onDetailLink: navigation.captureLink,
@@ -115,6 +118,8 @@ function initialize(root: HTMLElement): void {
     if (tab === "history" && !entries.length && (active === clear || active === toolsToggle || tools.contains(active))) {
       tabs.find((button) => button.dataset.libraryTab === tab)?.focus();
     }
+    retention.hidden = tab !== "history";
+    panel.dataset.libraryView = tab;
     clear.hidden = tab !== "history" || !entries.length;
     toolsToggle.hidden = clear.hidden;
     if (clear.hidden) toggleHistoryTools(false, false);
@@ -149,7 +154,7 @@ function initialize(root: HTMLElement): void {
     if (loading) loading.hidden = true;
     grid.removeAttribute("aria-busy");
     const restoreRemoveFocus = focusAfterRemove && document.activeElement === focusAfterRemove.origin;
-    grid.replaceChildren(...visible.map((entry, index) => renderEntry(entry, index, failed.has(categoryKey(entry)))));
+    renderEntries(visible, failed);
     if (restoreRemoveFocus) {
       const next = [...grid.querySelectorAll<HTMLButtonElement>("[data-library-remove]")]
         .find((button) => button.dataset.libraryRemove === focusAfterRemove.id);
@@ -166,15 +171,49 @@ function initialize(root: HTMLElement): void {
     navigation.restore();
   }
 
+  function renderEntries(entries: LibraryEntry[], failed: ReadonlySet<string>): void {
+    const fragment = document.createDocumentFragment();
+    const render = (entry: LibraryEntry, index: number) => renderEntry(entry, index, failed.has(categoryKey(entry)));
+    grid.classList.toggle("gallery-grid", tab === "favorites");
+    if (tab === "favorites") {
+      grid.dataset.cardFrame = "square";
+      fragment.append(...entries.map(render));
+    } else {
+      delete grid.dataset.cardFrame;
+      let previousDate = "";
+      let dayGrid: HTMLElement;
+      entries.forEach((entry, index) => {
+        const date = activityDate.format(entry.at);
+        if (date !== previousDate) {
+          previousDate = date;
+          const section = document.createElement("section");
+          section.className = "library-day";
+          const heading = document.createElement("h2");
+          heading.textContent = date;
+          dayGrid = document.createElement("div");
+          dayGrid.className = "resource-grid library-day-grid";
+          dayGrid.dataset.cardFrame = "square";
+          section.append(heading, dayGrid);
+          fragment.append(section);
+        }
+        dayGrid.append(render(entry, index));
+      });
+    }
+    grid.replaceChildren(fragment);
+  }
+
   function renderEntry(entry: LibraryEntry, index: number, failed: boolean): HTMLElement {
-    const wrapper = document.createElement("div");
-    wrapper.className = "library-entry";
+    const row = document.createElement("div");
+    row.className = "library-entry";
     const resource = cards.get(entry.id);
     if (resource) {
       const view = galleryCardView(resource);
       delete view.subtitle;
       view.context = `${GAME_CONFIG[entry.game as GameId]?.displayName ?? entry.game} · ${CATEGORY_LABELS[entry.category as ResourceTypeId] ?? entry.category}`;
-      wrapper.append(renderResourceCard(view, { basePath: base, index, isSelected: tray.isSelected(entry.id), showViews: false }));
+      row.append(renderResourceCard(view, {
+        basePath: base, index, isSelected: tray.isSelected(entry.id), showViews: false,
+        ...(tab === "history" ? { sizes: "(min-width: 1060px) 96px, (min-width: 900px) 80px, (min-width: 760px) 64px, 52px" } : {}),
+      }));
     } else {
       const placeholder = document.createElement("div");
       placeholder.className = "library-unavailable";
@@ -183,13 +222,16 @@ function initialize(root: HTMLElement): void {
       const note = document.createElement("p");
       note.textContent = failed ? "加载失败，请重试" : "资源已下架或暂不可用";
       placeholder.append(title, note);
-      wrapper.append(placeholder);
+      row.append(placeholder);
     }
     const footer = document.createElement("div");
     footer.className = "library-entry-footer";
     const time = document.createElement("time");
     time.dateTime = new Date(entry.at).toISOString();
-    time.textContent = new Date(entry.at).toLocaleDateString("zh-CN");
+    if (tab === "history") {
+      time.className = "library-entry-time";
+      time.textContent = activityTime.format(entry.at);
+    } else time.textContent = new Date(entry.at).toLocaleDateString("zh-CN");
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "text-link";
@@ -197,8 +239,8 @@ function initialize(root: HTMLElement): void {
     remove.textContent = tab === "favorites" ? "取消收藏" : "删除记录";
     remove.setAttribute("aria-label", `${remove.textContent} ${entry.title}`);
     footer.append(time, remove);
-    wrapper.append(footer);
-    return wrapper;
+    row.append(footer);
+    return row;
   }
   function setControls(): void {
     for (const button of root.querySelectorAll<HTMLButtonElement>("[data-library-tab], [data-library-remove], [data-clear-history], [data-history-tools-toggle], [data-library-more], [data-library-retry], [data-select-resource]")) button.disabled = busy;
@@ -253,9 +295,9 @@ function initialize(root: HTMLElement): void {
     if (!button || busy) return;
     const id = button.dataset.libraryRemove!;
     if (tray.isSelected(id)) { warning.textContent = "请先取消选择，再移除此资源。"; return; }
-    const entry = button.closest(".library-entry");
-    const neighbor = entry?.nextElementSibling ?? entry?.previousElementSibling;
-    const nextId = neighbor?.querySelector<HTMLElement>("[data-library-remove]")?.dataset.libraryRemove;
+    const controls = [...grid.querySelectorAll<HTMLButtonElement>("[data-library-remove]")];
+    const index = controls.indexOf(button);
+    const nextId = (controls[index + 1] ?? controls[index - 1])?.dataset.libraryRemove;
     const message = library.remove(tab, id);
     const focusId = message ? id : nextId;
     void refresh(message, { origin: button, ...(focusId ? { id: focusId } : {}) });

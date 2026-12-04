@@ -68,7 +68,7 @@ const lineOptions = settingsPanel.querySelectorAll<HTMLInputElement>("[data-down
 const currentLine = settingsPanel.querySelector<HTMLElement>("[data-download-line-current]")!;
 const checkLines = settingsPanel.querySelector<HTMLButtonElement>("[data-check-download-lines]")!;
 const lineResults = settingsPanel.querySelector<HTMLElement>("[data-download-line-results]")!;
-const lineStatus = { reachable: "可连通", unavailable: "不可用", unknown: "无法确认", timeout: "超时" };
+const lineStatus = { reachable: "可连接", unavailable: "不可用", unknown: "无法确认", timeout: "超时" };
 
 function renderDownloadLine() {
   const line = getDownloadLine();
@@ -87,7 +87,7 @@ checkLines.addEventListener("click", async () => {
   try {
     const { r2, ros, preferred } = await checkDownloadLines(checkLines.dataset.checkDownloadLines!);
     if (preferred) setAutomaticDownloadLine(preferred);
-    lineResults.textContent = `R2 ${lineStatus[r2]} · ROS ${lineStatus[ros]}`;
+    lineResults.textContent = `${downloadLineNames.r2} ${lineStatus[r2]} · ${downloadLineNames.ros} ${lineStatus[ros]}`;
   } finally {
     checkLines.removeAttribute("aria-disabled");
     checkLines.textContent = "检测线路";
