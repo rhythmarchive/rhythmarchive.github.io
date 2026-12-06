@@ -1,4 +1,5 @@
 ---
+import HomeSiteGuide from "../components/HomeSiteGuide.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCard from "../components/GameCard.astro";
 import GameIcon from "../components/GameIcon.astro";
@@ -72,6 +73,7 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
 
   <ResourceRanking compact limit={6} headingId="home-ranking-heading" />
 
+  <HomeSiteGuide />
   <section class="page-container home-apk" id="arcaea-apk" tabindex="-1" aria-labelledby="apk-heading" data-arcaea-apk-card data-manifest-url={arcaeaApkManifestUrl}>
     <div class="section-heading">
       <h2 id="apk-heading">Arcaea APK 下载</h2>

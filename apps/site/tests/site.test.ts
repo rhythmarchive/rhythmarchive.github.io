@@ -704,9 +704,10 @@ test("footer keeps first-level links and accessible external social/copyright re
   assert.match(footer, />反馈<\/a>/u);
   assert.match(footer, /GITHUB_REPOSITORY_URL/u);
   assert.match(footer, /BILIBILI_URL/u);
-  assert.match(footer, /social-icon-github/u);
+  assert.match(footer, /<summary>收藏本站<\/summary>/u);
+  assert.equal((footer.match(/href=\{GITHUB_REPOSITORY_URL\}/gu) ?? []).length, 1);
   assert.match(footer, /social-icon-bilibili/u);
-  assert.match(footer, /aria-label="GitHub 项目仓库"/u);
+  assert.match(footer, /aria-label="GitHub Star（新标签页）"/u);
   assert.match(footer, /aria-label="Bilibili 主页"/u);
   assert.equal((footer.match(/target="_blank" rel="noopener noreferrer"/gu) ?? []).length, 2);
   assert.match(footer, /new Date\(\)\.getFullYear\(\)/u);

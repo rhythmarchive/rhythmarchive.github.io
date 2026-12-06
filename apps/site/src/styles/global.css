@@ -709,7 +709,6 @@ body.detail-lightbox-open .site-main { z-index: 100; }
 .site-footer-social-link { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in srgb, var(--surface) 34%, transparent); color: var(--text-muted); transition: background-color var(--transition-ui), border-color var(--transition-ui), color var(--transition-ui), transform var(--transition-ui); }
 .site-footer-social-link:hover { border-color: var(--accent); background: var(--surface); color: var(--accent-strong); transform: translateY(-1px); }
 .social-icon { width: 17px; height: 17px; }
-.social-icon-github { fill: currentColor; }
 .social-icon-bilibili { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
 .site-footer-copy { display: grid; gap: 2px; color: var(--text-soft); font-size: 0.7rem; }
 

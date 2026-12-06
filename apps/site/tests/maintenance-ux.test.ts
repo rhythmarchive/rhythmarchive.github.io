@@ -61,7 +61,7 @@ test("all game cards expose adopted game versions, including baseline-only games
     phigros: "4.1.0.1",
     rizline: "2.8.0",
     infalsus: "1.0.7",
-    "paradigm-reboot": "4.13",
+    "paradigm-reboot": "5.0",
     rotaeno: "2.99.0",
     orzmic: "3.18.0",
     dynamix: "3.20.01",

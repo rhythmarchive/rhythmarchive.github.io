@@ -1,0 +1,22 @@
+---
+import BookmarkHelp from "./BookmarkHelp.astro";
+import { GITHUB_REPOSITORY_URL } from "../lib/site-config";
+---
+
+<div class="guide-slot page-container" data-guide-slot>
+  <section class="guide-invitation" data-guide-invitation aria-labelledby="guide-home-title" hidden>
+    <div class="guide-copy">
+      <svg class="guide-symbol" data-guide-symbol="bookmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" /></svg>
+      <svg class="guide-symbol" data-guide-symbol="star" viewBox="0 0 24 24" aria-hidden="true" data-guide-symbol-hidden><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3L2.8 9.7l6.4-.9z" /></svg>
+      <div class="guide-heading">
+        <h2 id="guide-home-title" data-guide-title>收藏本站</h2>
+        <BookmarkHelp local />
+      </div>
+    </div>
+    <a class="button button-secondary guide-go" href={GITHUB_REPOSITORY_URL} target="_blank" rel="noopener noreferrer" data-guide-star hidden aria-label="前往 GitHub（新标签页）">前往 GitHub <span aria-hidden="true">↗</span></a>
+    <div class="guide-dismiss">
+      <button class="text-link" type="button" data-guide-dismiss="later">稍后</button>
+      <button class="text-link" type="button" data-guide-dismiss="mute">不再提醒</button>
+    </div>
+  </section>
+</div>

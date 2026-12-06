@@ -148,6 +148,14 @@ Favorites retain the image grid. History groups entries by local date and reads 
 
 Returning from a detail restores the list position and link focus. History also keeps the displayed day groups and ordering for that visit. Activity timestamps are still recorded immediately, and a fresh visit shows the latest order.
 
+## Browser bookmarks and GitHub Star
+
+The footer exposes browser bookmark help and the project repository on every route. Resource 收藏 remains a separate action in the local library. Bookmark help uses the browser’s public platform and user-agent hints, including touch-capable iPad desktop mode and known embedded browsers, and falls back to general menu steps. It links to the configured canonical homepage when the active address is a subpage or has a query or fragment. The site observes neither bookmark creation nor GitHub Stars.
+
+Only the homepage can insert the inline invitation, below the ranking and above the APK section. Eligibility requires a previous browsing visit with two distinct non-video resource details. Star requires two such prior visits. A new browsing visit starts after eight hours without a page visit. Each kind has a two-exposure limit. Both share one exposure per browsing visit and a 14-day cooldown. Later defers both for 28 days, permanent dismissal mutes both, and the footer can re-enable reminders. When both are eligible, a recorded exposure or explicit dismissal gives the other kind the next chance. Opening bookmark help or the GitHub project link suppresses future reminders of that type locally.
+
+The homepage only inserts during a quiet start, below the viewport, after the ranking has settled or before a short wait expires. It skips history traversal and initial fragment links. It confirms an exposure only after at least half the row stays visible for 700 ms in the focused foreground document while priority UI is clear. The controller rechecks eligibility using the same-origin Web Lock at confirmation. Page lifecycle cleanup cancels pending work, and storage events synchronize tabs. Without writable shared storage, Web Locks or IntersectionObserver the footer still works. These interactions do not emit Stats events or contact GitHub until the visitor follows the link.
+
 ## What may evolve
 
 The current site is the baseline. Preserve the visual, interaction and motion choices that serve the user well. A proposal can rethink hierarchy, layout or how a task is performed to make discovery, reading, preview or download easier. Section compositions, the hero stage, card ornament, copy wording, breakpoints, color balance and motion amplitudes may evolve within that scope. Changes to the brand, logo, global theme or unrelated modules require explicit authorization.

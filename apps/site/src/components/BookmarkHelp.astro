@@ -1,0 +1,17 @@
+---
+import { SITE_ORIGIN } from "../lib/site-config";
+import { urls } from "../lib/site-urls";
+import { generalBookmarkMethod } from "../lib/bookmark-guide";
+
+const { local = false } = Astro.props as { local?: boolean };
+const homePath = urls.sitePath("/");
+const canonicalHome = new URL(homePath, SITE_ORIGIN).href;
+const onHome = local || (Astro.url.pathname === homePath && !Astro.url.search);
+---
+
+<p class="guide-method" data-bookmark-help>
+  <span data-guide-home-step hidden={onHome}>先<a href={canonicalHome} class="text-link">打开首页</a>。 </span>
+  <span data-guide-method-text>{generalBookmarkMethod.text}</span><span class="guide-keys" data-guide-keys hidden>
+    <kbd data-guide-modifier></kbd><span aria-hidden="true">+</span><kbd>D</kbd>
+  </span><span data-guide-key-action hidden>添加书签。</span>
+</p>
