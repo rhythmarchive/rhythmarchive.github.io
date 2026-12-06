@@ -1,7 +1,7 @@
 {
   "catalogSchemaVersion": "1.0",
   "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-  "generatedAt": "2026-12-06T12:55:34+08:00",
+  "generatedAt": "2026-12-06T05:43:47.371Z",
   "resources": [
     {
       "catalogSchemaVersion": "1.0",
@@ -535116,8 +535116,10 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (129.003906 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (129.003906 s)",
+          "artist": "D188 jacket credit: axion_cover.png (SHA-256 961d20edecb733f79b4eb96a6d51d26122b623f3b6f12a82aa9906555b37fe80)"
+        },
+        "artist": "Sakuzyo"
       },
       "relations": [],
       "provenance": [
@@ -535200,7 +535202,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T05:43:47.371Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -535286,8 +535288,12 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (142.672699 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (142.672699 s)",
+          "artist": "https://x.com/Paradigm_JP/status/2126526503030796696",
+          "pack": "https://x.com/Paradigm_JP/status/2126526503030796696"
+        },
+        "artist": "NOMA",
+        "pack": "カオス信号(粒子)"
       },
       "relations": [],
       "provenance": [
@@ -535385,7 +535391,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T05:43:47.371Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -535629,8 +535635,10 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (182.079758 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (182.079758 s)",
+          "artist": "D188 jacket credit: glitcheduniverse_cover.png (SHA-256 05db6dab5a794ba855f5870a0f2f0bfbe09e5300bebf8ffe284d07852c44836e)"
+        },
+        "artist": "Sakuzyo"
       },
       "relations": [],
       "provenance": [
@@ -535728,7 +535736,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T05:43:47.371Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -535960,8 +535968,10 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (136.620178 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (136.620178 s)",
+          "artist": "D188 jacket credit: imtheonlyone_cover.png (SHA-256 21254b1d0eeeca2acba3be1cb415622fda56ffde65ed185705eee42b833fcad3)"
+        },
+        "artist": "Sakuzyo"
       },
       "relations": [],
       "provenance": [
@@ -536044,7 +536054,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T05:43:47.371Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -536276,8 +536286,10 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (158.67392 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (158.67392 s)",
+          "artist": "D188 jacket credit: microcosmicevolution_cover.png (SHA-256 b859c98530d030302fcdf01ca7f95c8a248ebd790845196f71ccc5656c090433)"
+        },
+        "artist": "polysha & daph"
       },
       "relations": [],
       "provenance": [
@@ -536360,7 +536372,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T05:43:47.371Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -536434,8 +536446,10 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (193.511719 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (193.511719 s)",
+          "artist": "D188 jacket credit: reincarnate_cover.png (SHA-256 109edec704f7317fb93b89f70334e4879e49d6fe93cfb4441bbe0a887e384299)"
+        },
+        "artist": "rejection"
       },
       "relations": [],
       "provenance": [
@@ -536518,7 +536532,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T05:43:47.371Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -536592,8 +536606,10 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (94.670135 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (94.670135 s)",
+          "artist": "D188 jacket credit: scatteredrose_cover.png (SHA-256 e9e74876685702af30f180037a2e8317c858d935d981276cfd8e2e624485d4d2)"
+        },
+        "artist": "Sakuzyo"
       },
       "relations": [],
       "provenance": [
@@ -536676,7 +536692,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T05:43:47.371Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -536750,8 +536766,10 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (170.406265 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (170.406265 s)",
+          "artist": "D188 jacket credit: shadyshadysunset_cover.png (SHA-256 f3fc1a91e7a7ba9f306579a9ac8e5ee01d47b3e91aaa502a304af66f38e4d6b0)"
+        },
+        "artist": "Sakuzyo"
       },
       "relations": [],
       "provenance": [
@@ -536834,7 +536852,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T05:43:47.371Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     }
