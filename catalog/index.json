@@ -1,7 +1,7 @@
 {
   "catalogSchemaVersion": "1.0",
   "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-  "generatedAt": "2026-12-06T05:43:47.371Z",
+  "generatedAt": "2026-12-06T16:14:43.541Z",
   "resources": [
     {
       "catalogSchemaVersion": "1.0",
@@ -403369,13 +403369,14 @@
             "difficulty": "CTC",
             "available": true,
             "status": "available",
-            "source": "client",
+            "source": "merged",
             "client": {
               "bpm": "187",
               "offset": "0.64171",
               "eventLines": 3366,
               "chartName": "D-Birth_CTC"
-            }
+            },
+            "level": "全"
           }
         ],
         "bpm": 187,
@@ -403391,7 +403392,8 @@
           "length": "miraheze-zh",
           "level": "miraheze-zh",
           "constant": "miraheze-zh",
-          "chartEvents": "chart"
+          "chartEvents": "chart",
+          "charts.CTC.level": "https://x.com/Paradigm_JP/status/2126179212927148418"
         },
         "missingFields": [
           "genre",
@@ -403460,7 +403462,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-09-19T16:16:57.127Z",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-09-19T16:16:57.127Z"
       }
     },
@@ -535117,9 +535119,11 @@
         ],
         "metadataProvenance": {
           "length": "D188 full-track AudioClip.m_Length (129.003906 s)",
-          "artist": "D188 jacket credit: axion_cover.png (SHA-256 961d20edecb733f79b4eb96a6d51d26122b623f3b6f12a82aa9906555b37fe80)"
+          "artist": "D188 jacket credit: axion_cover.png (SHA-256 961d20edecb733f79b4eb96a6d51d26122b623f3b6f12a82aa9906555b37fe80)",
+          "pack": "https://x.com/Paradigm_JP/status/2126171658301952147"
         },
-        "artist": "Sakuzyo"
+        "artist": "Sakuzyo",
+        "pack": "Erased Ego"
       },
       "relations": [],
       "provenance": [
@@ -535202,7 +535206,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T05:43:47.371Z",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -535278,19 +535282,21 @@
             "difficulty": "CTC",
             "available": true,
             "status": "available",
-            "source": "client",
+            "source": "merged",
             "client": {
               "bpm": "180",
               "offset": "0",
               "eventLines": 1217,
               "chartName": "Brain_Power_2k25_REMIX_CTC"
-            }
+            },
+            "level": "ooooo -O ooooo"
           }
         ],
         "metadataProvenance": {
           "length": "D188 full-track AudioClip.m_Length (142.672699 s)",
           "artist": "https://x.com/Paradigm_JP/status/2126526503030796696",
-          "pack": "https://x.com/Paradigm_JP/status/2126526503030796696"
+          "pack": "https://x.com/Paradigm_JP/status/2126526503030796696",
+          "charts.CTC.level": "https://wikiwiki.jp/paradigm_/%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88%E5%B1%A5%E6%AD%B4/Ver.5.0"
         },
         "artist": "NOMA",
         "pack": "カオス信号(粒子)"
@@ -535391,7 +535397,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T05:43:47.371Z",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -535465,8 +535471,12 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (165.530182 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (165.530182 s)",
+          "artist": "https://teapawt.org/lv4",
+          "pack": "https://teapawt.org/lv4"
+        },
+        "artist": "LV.4",
+        "pack": "カオス信号(結晶)"
       },
       "relations": [],
       "provenance": [
@@ -535549,7 +535559,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -535636,9 +535646,11 @@
         ],
         "metadataProvenance": {
           "length": "D188 full-track AudioClip.m_Length (182.079758 s)",
-          "artist": "D188 jacket credit: glitcheduniverse_cover.png (SHA-256 05db6dab5a794ba855f5870a0f2f0bfbe09e5300bebf8ffe284d07852c44836e)"
+          "artist": "D188 jacket credit: glitcheduniverse_cover.png (SHA-256 05db6dab5a794ba855f5870a0f2f0bfbe09e5300bebf8ffe284d07852c44836e)",
+          "pack": "https://x.com/Paradigm_JP/status/2126171658301952147"
         },
-        "artist": "Sakuzyo"
+        "artist": "Sakuzyo",
+        "pack": "Erased Ego"
       },
       "relations": [],
       "provenance": [
@@ -535736,7 +535748,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T05:43:47.371Z",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -535810,8 +535822,12 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (145.846161 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (145.846161 s)",
+          "artist": "https://wikiwiki.jp/paradigm_/%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88%E5%B1%A5%E6%AD%B4/Ver.5.0",
+          "pack": "https://wikiwiki.jp/paradigm_/%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88%E5%B1%A5%E6%AD%B4/Ver.5.0"
+        },
+        "artist": "litmus*",
+        "pack": "迷いの旅"
       },
       "relations": [],
       "provenance": [
@@ -535894,7 +535910,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -535969,9 +535985,11 @@
         ],
         "metadataProvenance": {
           "length": "D188 full-track AudioClip.m_Length (136.620178 s)",
-          "artist": "D188 jacket credit: imtheonlyone_cover.png (SHA-256 21254b1d0eeeca2acba3be1cb415622fda56ffde65ed185705eee42b833fcad3)"
+          "artist": "D188 jacket credit: imtheonlyone_cover.png (SHA-256 21254b1d0eeeca2acba3be1cb415622fda56ffde65ed185705eee42b833fcad3)",
+          "pack": "https://x.com/Paradigm_JP/status/2126171658301952147"
         },
-        "artist": "Sakuzyo"
+        "artist": "Sakuzyo",
+        "pack": "Erased Ego"
       },
       "relations": [],
       "provenance": [
@@ -536054,7 +536072,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T05:43:47.371Z",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -536128,8 +536146,12 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (161.056732 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (161.056732 s)",
+          "artist": "https://wikiwiki.jp/paradigm_/%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88%E5%B1%A5%E6%AD%B4/Ver.5.0",
+          "pack": "https://wikiwiki.jp/paradigm_/%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88%E5%B1%A5%E6%AD%B4/Ver.5.0"
+        },
+        "artist": "Juka_Box feat. 綜花",
+        "pack": "迷いの旅"
       },
       "relations": [],
       "provenance": [
@@ -536212,7 +536234,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T12:55:34+08:00",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -536607,9 +536629,11 @@
         ],
         "metadataProvenance": {
           "length": "D188 full-track AudioClip.m_Length (94.670135 s)",
-          "artist": "D188 jacket credit: scatteredrose_cover.png (SHA-256 e9e74876685702af30f180037a2e8317c858d935d981276cfd8e2e624485d4d2)"
+          "artist": "D188 jacket credit: scatteredrose_cover.png (SHA-256 e9e74876685702af30f180037a2e8317c858d935d981276cfd8e2e624485d4d2)",
+          "pack": "https://x.com/Paradigm_JP/status/2126171658301952147"
         },
-        "artist": "Sakuzyo"
+        "artist": "Sakuzyo",
+        "pack": "Erased Ego"
       },
       "relations": [],
       "provenance": [
@@ -536692,7 +536716,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T05:43:47.371Z",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     },
@@ -536767,9 +536791,11 @@
         ],
         "metadataProvenance": {
           "length": "D188 full-track AudioClip.m_Length (170.406265 s)",
-          "artist": "D188 jacket credit: shadyshadysunset_cover.png (SHA-256 f3fc1a91e7a7ba9f306579a9ac8e5ee01d47b3e91aaa502a304af66f38e4d6b0)"
+          "artist": "D188 jacket credit: shadyshadysunset_cover.png (SHA-256 f3fc1a91e7a7ba9f306579a9ac8e5ee01d47b3e91aaa502a304af66f38e4d6b0)",
+          "pack": "https://x.com/Paradigm_JP/status/2126171658301952147"
         },
-        "artist": "Sakuzyo"
+        "artist": "Sakuzyo",
+        "pack": "Erased Ego"
       },
       "relations": [],
       "provenance": [
@@ -536852,7 +536878,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-06T12:55:34+08:00",
-        "updatedAt": "2026-12-06T05:43:47.371Z",
+        "updatedAt": "2026-12-06T16:14:43.541Z",
         "publishedAt": "2026-12-06T12:55:34+08:00"
       }
     }
