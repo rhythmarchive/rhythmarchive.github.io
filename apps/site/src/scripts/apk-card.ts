@@ -1,8 +1,16 @@
+import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
 import { beginButtonTask } from "./button-task";
 import { getBrowserStatsClient } from "../lib/stats-client";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { revealContent } from "./motion";
 import { apkDownloadLinks, formatPublicApkBytes, parsePublicArcaeaApkManifest, type PublicArcaeaApkEntry } from "../lib/apk";
+
+let restoringAnchor = performance.getEntriesByType("navigation").some(entry =>
+  (entry as PerformanceNavigationTiming).type === "back_forward"
+);
+document.addEventListener("astro:before-swap", event => {
+  restoringAnchor = (event as TransitionBeforeSwapEvent).navigationType === "traverse";
+});
 
 onPageLoad(() => {
   const card = document.querySelector<HTMLElement>("[data-arcaea-apk-card]");
@@ -10,7 +18,42 @@ onPageLoad(() => {
   const manifestUrl = card?.dataset.manifestUrl;
 
   if (card && state && manifestUrl) void loadManifest(card, state, manifestUrl);
+  if (!card) return;
+  const ranking = document.querySelector("[data-ranking-list]");
+  if (!ranking || ranking.closest("[hidden]")) return;
+  const signal = pageSignal();
+  if (!restoringAnchor && location.hash === "#arcaea-apk") keepApkHeadingReachable(card, ranking, signal, true);
+  document.querySelector<HTMLAnchorElement>(".home-apk-entry")?.addEventListener("click", event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    keepApkHeadingReachable(card, ranking, signal);
+  }, { signal });
 });
+
+function keepApkHeadingReachable(target: HTMLElement, ranking: Element, signal: AbortSignal, initialFragment = false): void {
+  const input = new AbortController();
+  const stop = () => {
+    observer.disconnect();
+    input.abort();
+  };
+  const observer = new MutationObserver(() => {
+    if (ranking.getAttribute("aria-busy") === "true" || location.hash !== "#arcaea-apk") return;
+    // Lazy ranking can shrink above the completed anchor jump on a phone.
+    const active = document.activeElement;
+    if ((active === target || (initialFragment && active === document.body)) &&
+        target.getBoundingClientRect().top < 0) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    stop();
+  });
+  observer.observe(ranking, { attributes: true, attributeFilter: ["aria-busy"] });
+  for (const name of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+    window.addEventListener(name, stop, { passive: true, once: true, signal: input.signal });
+  }
+  window.addEventListener("hashchange", () => {
+    if (location.hash !== "#arcaea-apk") stop();
+  }, { signal: input.signal });
+  signal.addEventListener("abort", stop, { once: true, signal: input.signal });
+}
 
 async function loadManifest(cardElement: HTMLElement, stateElement: HTMLElement, url: string, retry?: HTMLButtonElement): Promise<void> {
   const finish = retry && beginButtonTask(retry);

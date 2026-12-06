@@ -146,9 +146,7 @@ export function setupHomeGuide(
     if (!(event.target instanceof Element) || event.button !== 0 || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey) return;
     const anchor = event.target.closest<HTMLAnchorElement>("a[href^='#']");
-    if (!anchor?.hash || anchor.target === "_blank" || invitation.hidden) return;
-    hide(false);
-    if (anchor.hash === "#arcaea-apk" && ranking) keepApkHeadingReachable(ranking, signal);
+    if (anchor?.hash && anchor.target !== "_blank") hide(false);
   }, { capture: true, signal });
   signal.addEventListener("abort", () => { stopWaiting(); stopDwell?.(); }, { once: true });
   window.addEventListener("pagehide", () => {
@@ -158,31 +156,6 @@ export function setupHomeGuide(
     if (!presentation?.confirmed) hide(false);
   }, { signal });
   window.addEventListener("pageshow", event => { if (event.persisted) syncPresentation(); }, { signal });
-}
-
-function keepApkHeadingReachable(ranking: Element, signal: AbortSignal): void {
-  const target = document.querySelector<HTMLElement>("#arcaea-apk");
-  if (!target) return;
-  const input = new AbortController();
-  const stop = () => {
-    observer.disconnect();
-    clearTimeout(timeout);
-    input.abort();
-  };
-  const observer = new MutationObserver(() => {
-    if (ranking.getAttribute("aria-busy") === "true" || location.hash !== "#arcaea-apk") return;
-    // Lazy ranking can shrink above the completed anchor jump on a phone.
-    if (document.activeElement === target && target.getBoundingClientRect().top < 0) {
-      target.scrollIntoView({ block: "start", behavior: "instant" });
-    }
-    stop();
-  });
-  const timeout = window.setTimeout(stop, 2500);
-  observer.observe(ranking, { attributes: true, attributeFilter: ["aria-busy"] });
-  for (const name of ["wheel", "touchstart", "keydown", "pointerdown"]) {
-    window.addEventListener(name, stop, { passive: true, once: true, signal: input.signal });
-  }
-  signal.addEventListener("abort", stop, { once: true, signal: input.signal });
 }
 
 function observeExposure(
