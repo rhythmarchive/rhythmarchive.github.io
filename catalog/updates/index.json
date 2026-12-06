@@ -3638,6 +3638,66 @@
           "change": "added"
         }
       ]
+    },
+    {
+      "id": "cacf8a2f-e630-7f8f-97ae-a161b00e5982",
+      "kind": "update",
+      "releaseIds": [
+        "6fa0546b-5f43-7f3c-80cf-e2cd717de5fa"
+      ],
+      "publishedAt": "2026-12-06T12:55:34+08:00",
+      "contentVersion": "5.0",
+      "game": "paradigm-reboot",
+      "items": [
+        {
+          "resourceId": "30472f15-b8ef-7a9a-91a6-a332f1a6bcf7",
+          "change": "added"
+        },
+        {
+          "resourceId": "ed328f67-ef6f-770b-aedd-dc9f16e43ce8",
+          "change": "added"
+        },
+        {
+          "resourceId": "7ab28aed-add2-7e84-a10e-4e5441ac2a92",
+          "change": "added"
+        },
+        {
+          "resourceId": "8c987412-1378-7a2c-803b-5461c313d9f2",
+          "change": "added"
+        },
+        {
+          "resourceId": "f647a0a2-e5a8-7ddb-8b71-983977bb6963",
+          "change": "added"
+        },
+        {
+          "resourceId": "561e713e-8b9d-7db0-8a8f-9436572671eb",
+          "change": "added"
+        },
+        {
+          "resourceId": "f9d14f4c-76ed-72d3-8bfc-fd1ba48e3985",
+          "change": "added"
+        },
+        {
+          "resourceId": "83d14218-9d85-7c62-9c88-58c96ffd82b3",
+          "change": "added"
+        },
+        {
+          "resourceId": "aebf3beb-c77c-722e-926c-fb85c6d5cc3c",
+          "change": "added"
+        },
+        {
+          "resourceId": "875a7b62-d76a-7e56-8eb8-845fffdb2920",
+          "change": "added"
+        },
+        {
+          "resourceId": "4f00fc30-ab1b-7a36-a916-1e2d9c6a628e",
+          "change": "added"
+        },
+        {
+          "resourceId": "35e5b912-9aee-7b46-98c4-b818a78797b5",
+          "change": "added"
+        }
+      ]
     }
   ]
 }

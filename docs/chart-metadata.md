@@ -34,6 +34,12 @@ Catalog 的 `metadata.charts` 是详情页和筛选的共同来源。继续使�
 
 新增九首曲目的 34 张谱面使用本版原生等级、曲师和谱师，并按 songId 及难度绑定当前中文维基 ChartNotes.json 的物量。同名 Renegade 分别以 renegade 与 renegadeark 保持独立，免费曲 renegadeark 属于 Arcaea 曲包。当前 ChartConstant.json 尚未列出九首新曲，时长与曲绘画师也未获得可核实字段，继续留空；逐曲缺项和本次来源快照保留于 Workspace input/source/20261117-arcaea73，供后续补齐。chartDataVersion 为 7.3.0c，旧曲加入版本保留。
 
+### 2026-12-06 Paradigm: Reboot 5.0
+
+D188 清单中的 3,296 个下载包均存在。相较 D176，2,697 个既有曲目资源包的 SHA-256 一致，新增 12 首并有 5 首旧曲的谱面新增或变更。曲名来自 D188 的 LFS 路径，BPM、偏移及档位存在性来自原生谱面，新曲时长来自完整音轨 `AudioClip.m_Length`，显示值四舍五入到秒。`SFAKE`、`SQFAKE` 和 `EFAKE` 已按原始结构核验，不从这些事件推算物量。
+
+未变化谱面沿用已采用的历史字段。GIGANTO MACHINA RBT 更换了谱面，原有等级、定数、物量和谱师等待新版本资料核验。APK 中查到 `SongMeta` 脚本类型和部分曲目的本地文本，未找到对应的逐曲署名、曲包归属或谱面定数记录。曲绘与谱面来源、审核通过的四倍图及候补资料清单保留在私有 Workspace 的 `input/source/20261206-paradigm-50`。
+
 ### 2026-11-14 Paradigm: Reboot 新曲资料补齐
 
 现行维护资料表已补入 4.13 五首新曲的曲风与时长：GRG REMIX 为 HARD RENAISSANCE／2:53，LucaProject Remix 为 ETHNIC WALTZ／2:55，ぴれんどらー Re：mix 为 FULLFLAVOR／3:16，REDALiCE & aran Remix 为 HARDCORE／2:26，Re：Beyond the End of a Dream 为 EUROBEAT／3:07。按标题与 Remix 曲师逐首匹配，来源快照及哈希保留于原 provenance 的 `20261114-source.xlsx`，公开字段记录来源。显示等级尚未获得可核实字段，继续留空；不从定数推导。此次只补元数据，沿用 4.13 更新 ID 与原时间，曲绘和既有谱面值不变。
