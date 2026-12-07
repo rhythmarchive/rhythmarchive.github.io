@@ -39,4 +39,4 @@ npm run site:dev
 
 Rhythm Archive 有权授权的项目源码采用 GNU Affero General Public License 第 3 版（`AGPL-3.0-only`）。源码可按该许可证再分发和修改，且不附带担保。[许可证原文](LICENSE) · [适用范围与第三方许可](docs/licensing.md)
 
-Rhythm Archive 是非官方玩家项目。资源数据库、游戏素材和品牌标识各有独立的权利边界。可浏览和下载的素材仍受其原有权利约束。权利相关问题可通过[意见反馈](https://rhythmarchive.github.io/feedback/)中的联系入口提交。
+Rhythm Archive 是非官方玩家项目，与所收录游戏的开发、发行和运营方无官方关联。游戏及素材版权归各自权利人所有。资源数据库、游戏素材和品牌标识各有独立的权利边界。权利相关问题可通过[意见反馈](https://rhythmarchive.github.io/feedback/)中的联系入口提交。

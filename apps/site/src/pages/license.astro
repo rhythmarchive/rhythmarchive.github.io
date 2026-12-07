@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { GITHUB_REPOSITORY_URL } from "../lib/site-config";
+import { getPublicNavigationGames } from "../lib/site-data";
 import agpl from "../../../../LICENSE?raw";
 import outfit from "../assets/fonts/OFL.txt?raw";
 
@@ -20,6 +21,7 @@ const notices = await Promise.all(dependencies.map(async ({ label, manifest, fil
   license: await readFile(join(dirname(manifest), file), "utf8"),
 })));
 const sourceUrl = process.env.SOURCE_URL || GITHUB_REPOSITORY_URL;
+const gameNames = getPublicNavigationGames().map((game) => game.displayName).join("、");
 ---
 
 <BaseLayout title="源代码与许可 | Rhythm Archive" description="查看 Rhythm Archive 的源码、许可证和素材权利说明。" canonicalPath="/license/">
@@ -28,7 +30,10 @@ const sourceUrl = process.env.SOURCE_URL || GITHUB_REPOSITORY_URL;
     <p>Copyright © 2026 Rhythm Archive contributors</p>
     <p>项目源码可按 GNU AGPL 第 3 版（AGPL-3.0-only）再分发和修改，且不附带担保。</p>
     <p><a class="text-link" href={sourceUrl}>获取站点源代码</a></p>
-    <p>游戏素材的权利归各自权利人。资源数据库、品牌标识和线上服务的授权范围见<a class="text-link" href={`${sourceUrl}#权利说明`}>权利说明</a>。</p>
+    <p>资源数据库、品牌标识和线上服务的授权范围见<a class="text-link" href={`${sourceUrl}#权利说明`}>权利说明</a>。</p>
+
+    <h2>游戏来源与版权</h2>
+    <p>本站收录 {gameNames} 的游戏资料与素材。Rhythm Archive 是独立的非官方玩家项目，与这些游戏的开发、发行和运营方无官方关联。各游戏及本站收录相关素材的版权归各自权利人所有。</p>
 
     <h2>许可证原文</h2>
     <details><summary>GNU AGPL 第 3 版</summary><pre>{agpl}</pre></details>
