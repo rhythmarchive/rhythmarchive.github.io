@@ -37,6 +37,8 @@
 
 元数据纠错尽量保留资源、变体及文件身份。新增资源需要可核对的出处和完整引用，避免为清理名称重新生成 UUID 或移动不可变对象键。现有检查覆盖 schema、稳定详情路由、Object/Rendition 引用、公共 URL、下载文件名与 Browse 投影。
 
+只修改 Resource 的 `metadata.updateDate` 时，从仓库根运行 `npm run browse:check -- --refresh-catalog-dates`。此命令核对与 HEAD 的差异并验证现有 Browse，只有日期字段发生变化时才同步关联的 Catalog 摘要。提交这两份文件的差异。涉及标题、曲师、分类、资源增删等字段时，先核对对应 Browse 来源和投影，摘要同步不能替代这些更新。
+
 Phigros 曲绘的正式标题使用已核实的原生 `GameInformation.SongBase.songName`，曲师保存在独立的 `composer` 字段。历史文件名可作为来源或搜索别名。
 
 常见数据类贡献可以从已有资源的标题、别名、出处纠错或 Browse 分类与排序问题开始：先定位对应 `resourceId`，附上游戏版本和可核对证据，再提交 Issue 或聚焦的 PR。正式新增游戏由维护者协调契约适配、来源整理与发布；第三方可以提出建议和证据，无须执行私有提取、ROS 上传或生产凭据操作。

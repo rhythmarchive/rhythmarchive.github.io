@@ -27,6 +27,8 @@ npm run site:dev
 
 [开发文档](docs/README.md)按主题提供入口。纠正资源数据时，请尽量保留既有 ID，附上可核对的来源。`apps/site/public/data/` 和 `apps/site/dist/` 可重建，请改对应源数据或代码。提交前检查 diff，排除游戏安装包、个人存档、凭据、本机路径和临时报告。
 
+例如，纠正曲目在游戏中的上线日期时，按游戏、版本或资源 ID 找到 `catalog/index.json` 中的记录。若只改 `metadata.updateDate`，在 `npm run update:fast` 前运行 `npm run browse:check -- --refresh-catalog-dates` 同步 Browse 摘要。`catalog/updates/index.json` 的 `publishedAt` 记录本站收录时间，纯元数据纠错无需新建收录批次。其他字段按 [Catalog 数据说明](docs/catalog.md#数据变更)处理。
+
 ## 验证改动
 
 | 改动 | 检查 |
