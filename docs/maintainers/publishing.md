@@ -29,6 +29,8 @@ Catalog、Browse、Updates 与 `publishedAt` 在首次正式提交前一起准�
 
 registry 与对应 Catalog 一起提交。registry 和公共投影由生成器维护。
 
+大批次精确暂存后、首次提交前，用 `git cat-file -s :catalog/index.json` 检查实际 Git blob 字节数。GitHub 拒绝超过 104,857,600 字节的单文件，待推历史中较早的超限 blob 也会阻塞推送。容量不足时先停在本地，并核对 Tooling 的文本写入器、历史提交读取和 Admin 的字节摘要，再决定是否切换 Catalog 格式。 [GitHub 文件大小限制](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
 ## 更新提醒周期收尾
 
 仅 `main` 的 push 在 Pages 构建和部署成功后执行 `resolve-reminders`。收尾脚本比较推送前后的 `catalog/updates/index.json`，按游戏处理新增 ID、`kind=update`、`items` 非空且 `publishedAt` 晚于该游戏已有时间线的记录。

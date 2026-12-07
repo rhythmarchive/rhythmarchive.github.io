@@ -165,3 +165,7 @@ Routes, URL/filter state, search core, card semantics, download/original/upscale
 ## Change review
 
 The [Public UI review workflow](../AGENTS.md#frontend-ui-changes) sets the browser coverage, use of professional Skills and acceptance evidence for each scope of change.
+
+- For redesigned flows, exercise relevant phone and desktop widths, light and dark themes, keyboard and touch, and affected motion settings. When changing breakpoints, include a width near the change. Distinguish viewport emulation from actual touch input. For shared changes, choose affected routes with different resource types and include overflow, focus and return-state checks.
+- For async views such as details, home totals and ranking, exercise values and transitions that can affect the layout or next action. Include delay, failure and recovery when relevant. Use [the local Stats mock](development.md#本地模拟统计) or isolated browser interception with the real response shape and public resource IDs. Block production calls for the simulated flow, including retries. A hidden or indefinitely loading section leaves the populated state unverified.
+- For independent design review, start on the original route and identify useful behavior before repeating the same task on the candidate. Use comparable data and browser settings. Include the original as an option when it meets the task.
