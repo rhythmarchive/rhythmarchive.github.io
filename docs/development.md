@@ -38,7 +38,7 @@ Rhythm Archive 以 Astro 生成静态页面。浏览器执行搜索、筛选、�
 在仓库根目录开两个终端。第一个启动仅监听本机的模拟服务。
 
 ```sh
-node apps/site/scripts/mock-stats.mjs
+node --import tsx apps/site/scripts/mock-stats.mjs
 ```
 
 在第二个终端指定模拟地址，再打开 `http://127.0.0.1:4321`。以下分别为 PowerShell 和 Bash 命令。
@@ -53,13 +53,14 @@ PUBLIC_STATS_API_URL=http://127.0.0.1:4322 npm run site:dev -- --host 127.0.0.1 
 ```
 
 - 默认 `--scenario mixed` 按资源 ID 返回稳定的普通值、零值、极大值或缺失记录。`--scenario normal` 只返回普通值。
-- `--scenario failure` 让批量请求持续返回 503。`--scenario fail-once` 只让第一次有效批量请求失败，可重新进入列表检查。`--delay-ms 2000` 可检查统计延迟到达时的排版。
+- `--scenario failure` 让资源统计批量查询和热榜持续返回 503。`--scenario fail-once` 让两类查询各自第一次有效请求失败，后续可验证重试。`--delay-ms 2000` 可观察数据延迟到达时的排版。
+- 热榜使用当前公开资源 ID，支持近 7 天和总榜。首页汇总请求包含资源浏览和下载数。需要验证旧 Worker 缺少浏览总数时，加 `--legacy-site-stats`。
 - 如需换端口，同步调整模拟服务的 `--port` 和 `--site-port`、Astro 端口与 `PUBLIC_STATS_API_URL`。模拟服务只接受指定的本地页面来源，事件使用固定响应。
 
 检查结束后停止两个进程。在同一个 PowerShell 窗口继续开发时，可用 `Remove-Item Env:PUBLIC_STATS_API_URL` 清除本次设置。
 
 ## 验证与测试
 
-页面交互和数据投影的测试在 [`apps/site/tests/`](../apps/site/tests/)。单文件可用 `node --import tsx --test apps/site/tests/<文件名>` 运行。Worker 测试在 [`workers/stats/tests/`](../workers/stats/tests/)，完整 Worker 检查使用 `npm run worker:check`。
+页面交互和数据投影的测试在 [`apps/site/tests/`](../apps/site/tests/)。单文件可用 `node --import tsx --test apps/site/tests/<文件名>` 运行。Worker 测试在 [`workers/stats/tests/`](../workers/stats/tests/)。首次运行 `npm run worker:check` 或 `npm run ci:check` 前，从仓库根运行 `npm ci --prefix workers/stats` 安装 Worker 自己的锁定依赖。下载网关可单独运行 `node --test workers/download/gateway.test.mjs`。
 
 [贡献指南](../CONTRIBUTING.md#验证改动)按改动列出检查。已发布内容和生产环境相关操作见[维护者文档](maintainers/README.md)。
