@@ -210,16 +210,18 @@ export function validateCatalog(value: unknown): ValidationResult<CatalogType> {
   if (!parsed.success) return parsed;
   const catalog = parsed.data;
   const issues: ValidationIssue[] = [];
+  const declaredResourceIds = new Set(catalog.resources.map((resource) => resource.id));
+  const declaredObjectIds = new Set(catalog.objects.map((object) => object.id));
   const resourceIds = new Set<string>();
   const variantIds = new Set<string>();
-  const renditionIds = new Set<string>();
+  const firstRenditionById = new Map<string, (typeof catalog.renditions)[number]>();
   const objectIds = new Set<string>();
 
   for (const resource of catalog.resources) {
     if (resourceIds.has(resource.id)) issues.push(issue("resources", `duplicate Resource id ${resource.id}`));
     resourceIds.add(resource.id);
     for (const relation of resource.relations) {
-      if (!catalog.resources.some((candidate) => candidate.id === relation.targetResourceId)) {
+      if (!declaredResourceIds.has(relation.targetResourceId)) {
         issues.push(issue(`resources.${resource.id}.relations`, `unknown relation target ${relation.targetResourceId}`));
       }
     }
@@ -234,10 +236,10 @@ export function validateCatalog(value: unknown): ValidationResult<CatalogType> {
     }
   }
   for (const rendition of catalog.renditions) {
-    if (renditionIds.has(rendition.id)) issues.push(issue("renditions", `duplicate Rendition id ${rendition.id}`));
-    renditionIds.add(rendition.id);
+    if (firstRenditionById.has(rendition.id)) issues.push(issue("renditions", `duplicate Rendition id ${rendition.id}`));
+    else firstRenditionById.set(rendition.id, rendition);
     if (!variantIds.has(rendition.variantId)) issues.push(issue(`renditions.${rendition.id}.variantId`, "must reference an existing Variant"));
-    if (!objectIds.has(rendition.objectId) && !catalog.objects.some((object) => object.id === rendition.objectId)) {
+    if (!declaredObjectIds.has(rendition.objectId)) {
       issues.push(issue(`renditions.${rendition.id}.objectId`, "must reference an existing Object"));
     }
     const expectedDerived = rendition.renditionType.startsWith("thumbnail") || rendition.renditionType === "other-derived" || rendition.renditionType === "upscaled";
@@ -259,12 +261,15 @@ export function validateCatalog(value: unknown): ValidationResult<CatalogType> {
     if (object.mime === "video/mp4" && (object.extension !== "mp4" || !object.media || !object.width || !object.height)) issues.push(issue(`objects.${object.id}`, "MP4 Object requires mp4 extension, media metadata and dimensions"));
   }
   for (const rendition of catalog.renditions) {
-    if (!objectIds.has(rendition.objectId)) issues.push(issue(`renditions.${rendition.id}.objectId`, "must reference an Object declared in the catalog"));
-    if (rendition.sourceRenditionId && !renditionIds.has(rendition.sourceRenditionId)) issues.push(issue(`renditions.${rendition.id}.sourceRenditionId`, "must reference an existing Rendition"));
+    if (!declaredObjectIds.has(rendition.objectId)) issues.push(issue(`renditions.${rendition.id}.objectId`, "must reference an Object declared in the catalog"));
     if (rendition.sourceRenditionId) {
-      const source = catalog.renditions.find((candidate) => candidate.id === rendition.sourceRenditionId);
-      if (source && source.variantId !== rendition.variantId) issues.push(issue(`renditions.${rendition.id}.sourceRenditionId`, "derived rendition source must be in the same Variant"));
-      if (source && rendition.renditionType === "upscaled" && source.renditionType !== "original") {
+      const source = firstRenditionById.get(rendition.sourceRenditionId);
+      if (!source) {
+        issues.push(issue(`renditions.${rendition.id}.sourceRenditionId`, "must reference an existing Rendition"));
+        continue;
+      }
+      if (source.variantId !== rendition.variantId) issues.push(issue(`renditions.${rendition.id}.sourceRenditionId`, "derived rendition source must be in the same Variant"));
+      if (rendition.renditionType === "upscaled" && source.renditionType !== "original") {
         issues.push(issue(`renditions.${rendition.id}.sourceRenditionId`, "upscaled rendition source must be an original rendition"));
       }
     }

@@ -10,18 +10,24 @@ export function classifyChanges(files) {
   const worker = files.some(f => f.startsWith('workers/stats/') && f !== registryPath && !f.endsWith('.md'));
   const content = files.some(f => f.startsWith('catalog/') || f === registryPath || f === 'apps/site/src/lib/site-data.ts');
   const site = files.some(f => f.startsWith('apps/site/') && !f.endsWith('.md'));
-  return { mode: full.length ? 'FULL' : 'FAST', reasons: full, worker, content, site, registry: content || files.includes('apps/site/src/lib/game-config.ts'),
+  const gateway = files.some(f => f.startsWith('workers/download/') && !f.endsWith('.md') || f === 'catalog/r2-downloads.json');
+  const docsOnly = files.length > 0 && files.every(f => /^(?:[^/]+|docs\/.+|workers\/stats\/[^/]+|\.agents\/skills\/.+)\.md$/u.test(f));
+  return { mode: full.length ? 'FULL' : 'FAST', reasons: full, worker, content, site, gateway, docsOnly, registry: content || files.includes('apps/site/src/lib/game-config.ts'),
     deployWorker: files.some(f => f.startsWith('workers/stats/') && !f.endsWith('.md') && !f.startsWith('workers/stats/tests/')) || files.some(f => ['packages/domain/src/identifiers.ts', 'packages/domain/src/update-reminder.ts'].includes(f)) };
 }
 function git(args) {
   const r = spawnSync('git', args, { encoding: 'utf8', windowsHide: true });
-  if (r.status !== 0) throw new Error(r.stderr.trim() || 'Git failed');
-  return r.stdout.trim();
+  if (r.error || r.status !== 0) {
+    const detail = (r.stderr || r.stdout || r.error?.message || '').trim().slice(-6000);
+    throw new Error(`git ${args[0]} failed${detail ? `\n${detail}` : ''}`);
+  }
+  return r.stdout;
 }
 export function changedFiles(base) {
   git(['rev-parse', '--show-toplevel']);
-  if (base) return [...new Set([...git(['diff', '--name-only', base]).split('\n'), ...git(['ls-files', '--others', '--exclude-standard']).split('\n')].filter(Boolean))];
-  return [...new Set([...git(['diff', '--name-only', 'HEAD']).split('\n'), ...git(['ls-files', '--others', '--exclude-standard']).split('\n')].filter(Boolean))];
+  const tracked = git(['diff', '--name-only', '-z', '--no-renames', base ?? 'HEAD', '--']);
+  const untracked = git(['ls-files', '-z', '--others', '--exclude-standard']);
+  return [...new Set([...tracked.split('\0'), ...untracked.split('\0')].filter(Boolean))];
 }
 export function runQuiet(command) {
   const executable = process.platform === 'win32' ? (process.env.ComSpec || 'cmd.exe') : 'sh';
@@ -31,42 +37,47 @@ export function runQuiet(command) {
   for (const line of (r.stdout || '').split('\n').filter(line => /^(FAST CONTENT PASS|ROS DELTA|Public stats resource registry)/u.test(line))) console.log(line);
   console.log(`PASS: ${command}`);
 }
-export function commandsFor(plan, ci = false) {
-  if (plan.mode === 'FULL') return ['npm run ci:check'];
+export function commandsFor(plan, target = 'local', updateRegistry = false) {
   const commands = [];
-  if (plan.content) commands.push('node --import tsx apps/site/scripts/check-content-fast.ts');
+  if (plan.gateway && target !== 'pages') commands.push('node --test workers/download/gateway.test.mjs');
+  if (updateRegistry || (plan.mode !== 'FULL' && plan.content)) {
+    commands.push('node --import tsx apps/site/scripts/check-content-fast.ts' + (updateRegistry ? ' --update-registry' : ''));
+  }
+  if (plan.mode === 'FULL') return [...commands, 'npm run ci:check'];
   if (plan.registry && !plan.content) commands.push('npm run stats:registry:check');
   if (plan.worker) commands.push('npm run worker:check');
-  if (plan.site && !ci) commands.push('npm run typecheck', 'npm run site:check');
-  if (ci) commands.push('npm run site:build', 'npm run traffic:check', 'npm run site:smoke');
+  if (plan.site && target === 'local') commands.push('npm run typecheck', 'npm run site:check');
+  if (target === 'pages' || (target === 'pr' && !plan.docsOnly)) commands.push('npm run site:build', 'npm run traffic:check', 'npm run site:smoke');
   return commands;
 }
 function main(args) {
   const baseIndex = args.indexOf('--base');
   if (baseIndex >= 0 && !args[baseIndex + 1]) throw new Error('--base requires a Git revision');
+  if (args.includes('--ci') && args.includes('--pr')) throw new Error('Choose either --ci for a Pages build or --pr for PR quality checks.');
+  const target = args.includes('--ci') ? 'pages' : args.includes('--pr') ? 'pr' : 'local';
   const files = changedFiles(baseIndex >= 0 ? args[baseIndex + 1] : undefined);
   if (baseIndex >= 0) process.env.RHYTHM_COMPARE_BASE = args[baseIndex + 1];
   const plan = classifyChanges(files);
   if (args.includes('--full')) plan.mode = 'FULL';
   console.log(`${plan.mode}: ${files.length} changed paths; content=${plan.content}; worker=${plan.worker}; deployWorker=${plan.deployWorker}`);
   if (args.includes('--plan')) {
-    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${plan.mode}\nworker=${plan.worker}\ndeploy_worker=${plan.deployWorker}\n`);
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${plan.mode}\nworker=${plan.worker}\ndeploy_worker=${plan.deployWorker}\ndocs_only=${plan.docsOnly}\n`);
     return;
   }
   if (files.length === 0 && !args.includes('--update') && !args.includes('--full')) {
     throw new Error('No changed paths to check; a clean tree proves nothing. Change files first, or pass --base <revision> to check committed work.');
   }
   if (plan.mode === 'FULL' && !args.includes('--allow-full') && !args.includes('--full')) throw new Error(`FULL MAINTENANCE required by explicit paths: ${plan.reasons.join(', ')}. Use npm run ci:check once.`);
-  if (args.includes('--update')) runQuiet('npm run stats:registry');
-  if (args.includes('--update')) plan.content = true;
-  const commands = commandsFor(plan, args.includes('--ci'));
+  const updateRegistry = args.includes('--update');
+  if (updateRegistry) plan.content = true;
+  const commands = commandsFor(plan, target, updateRegistry);
   for (const command of commands) runQuiet(command);
-  git(['diff', '--check']);
+  git(['diff', '--check', ...(baseIndex >= 0 ? [args[baseIndex + 1], '--'] : [])]);
   if (commands.length === 0) {
     console.log('No affected checks: content / registry / Pages NOT_RUN; diff check passed.');
     return;
   }
-  console.log(`${plan.mode} CHECK PASS: content=${plan.content} / Stats registry ${plan.content ? 'valid' : 'unchanged'} / ${args.includes('--ci') ? 'Pages build valid' : 'target checks valid'}`);
+  console.log(`${plan.mode} CHECK PASS: content=${plan.content} / Stats registry ${plan.content ? 'valid' : 'unchanged'} / ${target !== 'local' ? 'Pages build valid' : 'target checks valid'}`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try { main(process.argv.slice(2)); } catch (error) { console.error(error.message); process.exitCode = 1; }

@@ -6,7 +6,7 @@ import { projectCatalog } from "../src/lib/catalog-projection.js";
 import { ROS_BASE_URL } from "../src/lib/site-config.js";
 import { fileURLToPath } from "node:url";
 
-export async function generateStatsResourceRegistry(checkOnly = false): Promise<void> {
+export async function generateStatsResourceRegistry(checkOnly = false, expectedResourceIds?: ReadonlySet<string>): Promise<void> {
 const workspaceRoot = path.resolve(process.cwd());
 const outputPath = path.join(workspaceRoot, "workers", "stats", "src", "public-resource-registry.ts");
 
@@ -14,6 +14,9 @@ const catalog = loadFormalCatalog();
 // Membership needs only the canonical public projection, never Browse/Updates timestamps.
 const siteData = projectCatalog(catalog, ROS_BASE_URL);
 const resourceIds = [...new Set(siteData.resources.map((resource) => resource.resourceId))].sort((left, right) => left.localeCompare(right, "en"));
+if (expectedResourceIds && (resourceIds.length !== expectedResourceIds.size || resourceIds.some(id => !expectedResourceIds.has(id)))) {
+  throw new Error("Stats registry must match the actual public Resource collection");
+}
 const games = [...siteData.games].sort((left, right) => left.slug.localeCompare(right.slug, "en"));
 const registryHash = createHash("sha256").update(JSON.stringify([resourceIds, games.map(game => [game.slug, game.displayName])])).digest("hex");
 const current = await readFile(outputPath, "utf8").then(text => text.replaceAll("\r\n", "\n")).catch(() => "");

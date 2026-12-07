@@ -29,3 +29,33 @@ test('shared reminder normalization changes deploy both runtime consumers', () =
   assert.equal(p.mode, 'FULL');
   assert.equal(p.deployWorker, true);
 });
+
+test('PR documentation checks skip the build while Pages still produces an artifact', () => {
+  const docs = classifyChanges(['README.md', 'docs/开发说明.md', 'workers/stats/RESOURCE_REPORTS.md', '.agents/skills/update-timeline/SKILL.md']);
+  assert.equal(docs.docsOnly, true);
+  assert.deepEqual(commandsFor(docs, 'pr'), []);
+  assert.deepEqual(commandsFor(docs, 'pages'), ['npm run site:build', 'npm run traffic:check', 'npm run site:smoke']);
+  assert.equal(classifyChanges(['docs/development.md', 'apps/site/src/index.md']).docsOnly, false);
+  assert.equal(classifyChanges(['docs/development.md', 'apps/site/src/pages/index.astro']).docsOnly, false);
+});
+
+test('PR validation covers gateway code and mirror data without a deploy command', () => {
+  const gatewayTest = 'node --test workers/download/gateway.test.mjs';
+  for (const file of ['workers/download/gateway.mjs', 'catalog/r2-downloads.json']) {
+    const plan = classifyChanges([file]);
+    assert.equal(plan.gateway, true);
+    assert.ok(commandsFor(plan).includes(gatewayTest));
+    assert.ok(commandsFor(plan, 'pr').includes(gatewayTest));
+    assert.ok(!commandsFor(plan, 'pages').includes(gatewayTest));
+  }
+  const full = classifyChanges(['workers/download/gateway.mjs', 'packages/domain/src/schema.ts']);
+  assert.deepEqual(commandsFor(full, 'pr'), [gatewayTest, 'npm run ci:check']);
+  assert.ok(commandsFor(classifyChanges(['workers/stats/src/core.ts']), 'pr').includes('npm run worker:check'));
+});
+
+test('content updates generate the registry inside content validation', () => {
+  const plan = classifyChanges(['catalog/index.json']);
+  assert.deepEqual(commandsFor(plan, 'local', true), [
+    'node --import tsx apps/site/scripts/check-content-fast.ts --update-registry',
+  ]);
+});

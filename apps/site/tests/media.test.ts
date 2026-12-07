@@ -48,6 +48,44 @@ test("publishing an MP4 without playback metadata is rejected", () => {
   assert.equal(validateCatalog(catalog).success, false);
 });
 
+test("Catalog reference diagnostics preserve order and the first source for a duplicate ID", () => {
+  const catalog = fixture();
+  const [resource] = catalog.resources;
+  const [variant] = catalog.variants;
+  const [original, thumbnail] = catalog.renditions;
+  const [movie] = catalog.objects;
+  const otherVariant = "00000000-0000-7000-8000-000000000005";
+  const unknownId = "00000000-0000-7000-8000-000000000006";
+  const unknownObject = `sha256:${"c".repeat(64)}`;
+
+  resource!.relations = [{ type: "related-resource", targetResourceId: resource!.id }];
+  thumbnail!.sourceRenditionId = original!.id;
+  assert.equal(validateCatalog(catalog).success, true);
+
+  resource!.relations.push({ type: "related-resource", targetResourceId: unknownId });
+  resource!.metadata.sourcePath = "folder/.runtime/private";
+  catalog.resources.push({ ...resource!, relations: [], metadata: {} });
+  catalog.variants.push({ ...variant! }, { ...variant!, id: otherVariant });
+  catalog.objects.push({ ...movie! });
+  catalog.renditions.push({ ...original!, variantId: otherVariant });
+  catalog.renditions.push({ ...thumbnail!, id: unknownId, variantId: unknownId, objectId: unknownObject, sourceRenditionId: unknownId.replace(/6$/u, "7") });
+
+  const result = validateCatalog(catalog);
+  assert.equal(result.success, false);
+  assert.deepEqual(result.issues, [
+    { path: `resources.${resource!.id}.relations`, message: `unknown relation target ${unknownId}` },
+    { path: "resources", message: `duplicate Resource id ${resource!.id}` },
+    { path: "variants", message: `duplicate Variant id ${variant!.id}` },
+    { path: "renditions", message: `duplicate Rendition id ${original!.id}` },
+    { path: `renditions.${unknownId}.variantId`, message: "must reference an existing Variant" },
+    { path: `renditions.${unknownId}.objectId`, message: "must reference an existing Object" },
+    { path: "objects", message: `duplicate Object id ${movie!.id}` },
+    { path: `renditions.${unknownId}.objectId`, message: "must reference an Object declared in the catalog" },
+    { path: `renditions.${unknownId}.sourceRenditionId`, message: "must reference an existing Rendition" },
+    { path: "$.resources.0.metadata.sourcePath", message: "published data must not contain a local absolute/drive-relative path or .runtime path" },
+  ]);
+});
+
 test("exact client chart credits do not exempt filesystem paths or other metadata", () => {
   const catalog = fixture();
   for (const noter of ["/ERROR/ 絶滅", "//TAP to StaRt//", "R:kko (IMD)"]) {
