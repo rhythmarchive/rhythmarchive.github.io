@@ -65,6 +65,22 @@ test('client bursts are limited per object, with no change to cache hits', async
   assert.equal(reads, 1);
 });
 
+test('cache hits link to the current source revision without changing the download', async t => {
+  const key = Object.keys(copies).find(key => key.endsWith('/jpg'));
+  const sourceUrl = `https://github.com/rhythmarchive/rhythmarchive.github.io/tree/${'b'.repeat(40)}`;
+  Object.defineProperty(globalThis, 'caches', {
+    value: { default: { match: async () => new Response(new Uint8Array([1]), { headers: { ETag: '"abc"' } }) } },
+    configurable: true,
+  });
+  t.after(() => { delete globalThis.caches; });
+
+  const response = await send(key, { SOURCE_URL: sourceUrl });
+  assert.equal(response.headers.get('X-Archive-Cache'), 'HIT');
+  assert.equal(response.headers.get('Link'), `<${sourceUrl}>; rel="related"; title="Corresponding Source (AGPL-3.0-only)"`);
+  assert.equal(response.headers.get('ETag'), '"abc"');
+  assert.deepEqual(new Uint8Array(await response.arrayBuffer()), new Uint8Array([1]));
+});
+
 test('a cache failure falls through to R2 and distinguishes storage errors', async t => {
   const key = Object.keys(copies).find(key => key.endsWith('/jpg'));
   Object.defineProperty(globalThis, 'caches', { value: { default: {

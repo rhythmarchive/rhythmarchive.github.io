@@ -26,6 +26,7 @@ jobs:
     environment:
       name: stats-production
     env:
+      SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}
       PUBLIC_SITE_ORIGIN: https://rhythmarchive.github.io
       PUBLIC_BASE_PATH: /
       PUBLIC_R2_DOWNLOADS_ENABLED: ${{ vars.PUBLIC_R2_DOWNLOADS_ENABLED }}
@@ -83,7 +84,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           node --test workers/download/gateway.test.mjs
-          workers/stats/node_modules/.bin/wrangler deploy --config workers/download/wrangler.toml
+          workers/stats/node_modules/.bin/wrangler deploy --config workers/download/wrangler.toml --var "SOURCE_URL:$SOURCE_URL"
       - name: Deploy Stats Worker and verify its Catalog registry
         if: github.ref == 'refs/heads/main' && (steps.scope.outputs.deploy_worker == 'true' || inputs.deploy_stats_worker == true)
         env:
@@ -95,7 +96,7 @@ jobs:
           : "${CLOUDFLARE_ACCOUNT_ID:?Configure the CLOUDFLARE_ACCOUNT_ID Actions variable}"
           : "${PUBLIC_STATS_API_URL:?Configure the PUBLIC_STATS_API_URL Actions variable}"
 
-          npm --prefix workers/stats run deploy
+          npm --prefix workers/stats run deploy -- --var "SOURCE_URL:$SOURCE_URL"
 
           node --input-type=module <<'NODE'
           import { readFile } from "node:fs/promises";

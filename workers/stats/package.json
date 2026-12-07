@@ -1,6 +1,7 @@
 {
   "name": "rhythm-archive-stats-worker",
   "private": true,
+  "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
     "test": "tsx --test tests/*.test.ts",

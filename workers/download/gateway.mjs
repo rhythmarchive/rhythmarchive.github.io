@@ -16,7 +16,7 @@ function byteRange(raw,size) {
   const offset=m[1]?a:Math.max(0,size-b), end=m[1]&&m[2]?Math.min(b,size-1):size-1;
   return offset<=end?{offset,length:end-offset+1}:null;
 }
-export default {async fetch(req,env,ctx) {
+async function handleDownload(req,env,ctx) {
   const url=new URL(req.url), key=url.pathname.slice(1);
   // Older Pages clients still call this before falling back. It validates the caller and key without reserving bytes.
   if (url.origin === origin && key.startsWith('fallback/') && !url.search) {
@@ -80,4 +80,12 @@ export default {async fetch(req,env,ctx) {
     stage = 'gateway_internal';
     return new Response(data.body,{status:range?206:200,headers});
   } catch { return failure(stage); }
-}};
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const response = await handleDownload(req, env, ctx);
+    if (env.SOURCE_URL) response.headers.append("Link", `<${env.SOURCE_URL}>; rel="related"; title="Corresponding Source (AGPL-3.0-only)"`);
+    return response;
+  },
+};

@@ -1,0 +1,48 @@
+---
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { GITHUB_REPOSITORY_URL } from "../lib/site-config";
+import agpl from "../../../../LICENSE?raw";
+import outfit from "../assets/fonts/OFL.txt?raw";
+
+const require = createRequire(import.meta.url);
+const astroRequire = createRequire(require.resolve("astro/package.json"));
+const dependencies = [
+  { label: "Astro · MIT", manifest: require.resolve("astro/package.json"), file: "LICENSE", tagUrl: "https://github.com/withastro/astro/tree/astro@" },
+  { label: "Vite · MIT", manifest: astroRequire.resolve("vite/package.json"), file: "LICENSE.md", tagUrl: "https://github.com/vitejs/vite/tree/v" },
+  { label: "fflate · MIT", manifest: require.resolve("fflate/package.json"), file: "LICENSE", tagUrl: "https://github.com/101arrowz/fflate/tree/v" },
+];
+const notices = await Promise.all(dependencies.map(async ({ label, manifest, file, tagUrl }) => ({
+  label,
+  source: `${tagUrl}${require(manifest).version}`,
+  license: await readFile(join(dirname(manifest), file), "utf8"),
+})));
+const sourceUrl = process.env.SOURCE_URL || GITHUB_REPOSITORY_URL;
+---
+
+<BaseLayout title="源代码与许可 | Rhythm Archive" description="查看 Rhythm Archive 的源码、许可证和素材权利说明。" canonicalPath="/license/">
+  <section class="page-container license-page">
+    <h1>源代码与许可</h1>
+    <p>Copyright © 2026 Rhythm Archive contributors</p>
+    <p>项目源码可按 GNU AGPL 第 3 版（AGPL-3.0-only）再分发和修改，且不附带担保。</p>
+    <p><a class="text-link" href={sourceUrl}>获取站点源代码</a></p>
+    <p>游戏素材的权利归各自权利人。资源数据库、品牌标识和线上服务的授权范围见<a class="text-link" href={`${sourceUrl}#权利说明`}>权利说明</a>。</p>
+
+    <h2>许可证原文</h2>
+    <details><summary>GNU AGPL 第 3 版</summary><pre>{agpl}</pre></details>
+    {notices.map(({ label, source, license }) => (
+      <details><summary>{label}</summary><p><a class="text-link" href={source}>获取源码</a></p><pre>{license}</pre></details>
+    ))}
+    <details><summary>Outfit · SIL Open Font License 1.1</summary><pre>{outfit}</pre></details>
+  </section>
+</BaseLayout>
+
+<style>
+  .license-page { max-width: 52rem; }
+  .license-page h2 { margin-block: 2rem 0.5rem; }
+  details { padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

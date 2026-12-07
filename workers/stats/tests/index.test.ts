@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import worker from "../src/index.js";
 import { PUBLIC_RESOURCE_REGISTRY_SHA256 } from "../src/public-resource-registry.js";
 import {
   DOWNLOAD_DEDUPE_WINDOW_MS,
@@ -952,6 +953,16 @@ test("database failures become stable 503 responses", async () => {
   assert.equal(response.status, 503);
   assert.deepEqual(await responseJson(response), { error: "stats_unavailable" });
 });
+test("the Worker offers its deployed source revision with the health response", async () => {
+  const sourceUrl = `https://github.com/rhythmarchive/rhythmarchive.github.io/tree/${"a".repeat(40)}`;
+  const env = { ...makeEnv(new MemoryStatsStore()), SOURCE_URL: sourceUrl };
+  const response = await worker.fetch(request("/health", "GET"), env, { waitUntil() {} });
+
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Link"), `<${sourceUrl}>; rel="related"; title="Corresponding Source (AGPL-3.0-only)"`);
+  assert.equal((await responseJson(response)).registryHash, PUBLIC_RESOURCE_REGISTRY_SHA256);
+});
+
 test("CORS only exposes configured origins", async () => {
   const store = new MemoryStatsStore();
   const allowed = await handleRequest(request("/health", "GET"), makeEnv(store));

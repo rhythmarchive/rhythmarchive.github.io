@@ -31,6 +31,12 @@ registry 与对应 Catalog 一起提交。registry 和公共投影由生成器�
 
 大批次精确暂存后、首次提交前，用 `git cat-file -s :catalog/index.json` 检查实际 Git blob 字节数。GitHub 拒绝超过 104,857,600 字节的单文件，待推历史中较早的超限 blob 也会阻塞推送。容量不足时先停在本地，并核对 Tooling 的文本写入器、历史提交读取和 Admin 的字节摘要，再决定是否切换 Catalog 格式。 [GitHub 文件大小限制](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
 
+## 对应源码
+
+Pages 工作流把本次检出的公开提交 URL 作为 `SOURCE_URL` 传给站点构建和实际部署的 Worker。Pages 许可页和各 Worker 响应的 `Link` 标头公布各自的源码版本。新增链接不查询 D1、R2 或外部服务。浏览器仅在访问许可页时读取完整许可证。
+
+自行部署时，使用能够免费取得当前构建完整对应源码的 URL。Pages 构建从环境读取 `SOURCE_URL`，Worker 发布通过 Wrangler 的 `--var "SOURCE_URL:$SOURCE_URL"` 传入该值。分开发布时分别设置对应版本，部署后检查许可页的源代码链接与 Worker 响应标头。
+
 ## 更新提醒周期收尾
 
 仅 `main` 的 push 在 Pages 构建和部署成功后执行 `resolve-reminders`。收尾脚本比较推送前后的 `catalog/updates/index.json`，按游戏处理新增 ID、`kind=update`、`items` 非空且 `publishedAt` 晚于该游戏已有时间线的记录。

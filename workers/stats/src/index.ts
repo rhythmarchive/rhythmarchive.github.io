@@ -8,12 +8,18 @@ type WorkerExecutionContext = {
 };
 
 export default {
-  fetch(request: Request, env: OperationsEnv, ctx: WorkerExecutionContext): Promise<Response> {
-    if (new URL(request.url).pathname.startsWith('/v1/admin/operations')) return handleOperationsRequest(request, env);
-    let rankingCache: RankingCache | undefined;
-    try { rankingCache = (globalThis.caches as (CacheStorage & { default?: RankingCache }) | undefined)?.default; }
-    catch { /* Cache API availability must not affect statistics or limiting. */ }
-    return handleRequest(request, env, { ...(rankingCache ? { rankingCache } : {}), waitUntil: (promise) => ctx.waitUntil(promise) });
+  async fetch(request: Request, env: OperationsEnv & { SOURCE_URL?: string }, ctx: WorkerExecutionContext): Promise<Response> {
+    let response: Response;
+    if (new URL(request.url).pathname.startsWith('/v1/admin/operations')) {
+      response = await handleOperationsRequest(request, env);
+    } else {
+      let rankingCache: RankingCache | undefined;
+      try { rankingCache = (globalThis.caches as (CacheStorage & { default?: RankingCache }) | undefined)?.default; }
+      catch { /* Cache API availability must not affect statistics or limiting. */ }
+      response = await handleRequest(request, env, { ...(rankingCache ? { rankingCache } : {}), waitUntil: (promise) => ctx.waitUntil(promise) });
+    }
+    if (env.SOURCE_URL) response.headers.append("Link", `<${env.SOURCE_URL}>; rel="related"; title="Corresponding Source (AGPL-3.0-only)"`);
+    return response;
   },
   scheduled(controller: { scheduledTime?: number }, env: OperationsEnv, ctx: WorkerExecutionContext): void {
     const nowMs = controller.scheduledTime ?? Date.now();

@@ -1,6 +1,7 @@
 {
   "name": "rhythm-assets-gallery-v2",
   "private": true,
+  "license": "AGPL-3.0-only",
   "type": "module",
   "version": "0.2.0",
   "engines": {

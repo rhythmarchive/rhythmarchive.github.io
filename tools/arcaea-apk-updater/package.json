@@ -1,6 +1,7 @@
 {
   "name": "rhythm-archive-arcaea-apk-updater",
   "private": true,
+  "license": "AGPL-3.0-only",
   "type": "module",
   "version": "0.1.0",
   "engines": {
