@@ -3698,6 +3698,162 @@
           "change": "added"
         }
       ]
+    },
+    {
+      "id": "6d670702-03f1-7ae9-af15-a4c30b42b9b0",
+      "game": "rotaeno",
+      "releaseIds": [
+        "b19b7416-26e3-7b2a-a059-65e8527fa272"
+      ],
+      "kind": "update",
+      "publishedAt": "2026-12-11T15:30:00+08:00",
+      "contentVersion": "3.0.0",
+      "items": [
+        {
+          "resourceId": "30d30481-4b8b-7ae9-b90a-1edbdf79a5e1",
+          "change": "added"
+        },
+        {
+          "resourceId": "d8459713-56db-7d88-8220-5ce6e1f4199f",
+          "change": "added"
+        },
+        {
+          "resourceId": "df61685e-e835-7908-8b66-3c26551464b4",
+          "change": "added"
+        },
+        {
+          "resourceId": "2df01e34-3d00-7215-b57c-d69ced657796",
+          "change": "added"
+        },
+        {
+          "resourceId": "59b02d1d-7662-7071-8bb3-f395d5bf1e5b",
+          "change": "added"
+        },
+        {
+          "resourceId": "8d68329e-2be1-79e6-a946-7af4bc404a27",
+          "change": "added"
+        },
+        {
+          "resourceId": "09981334-b3cd-7d11-87b2-516a8df55aee",
+          "change": "added"
+        },
+        {
+          "resourceId": "873a9815-8de4-7380-b429-cd70716984ca",
+          "change": "added"
+        },
+        {
+          "resourceId": "a158373c-faff-73a3-8121-0ea78cb9454a",
+          "change": "added"
+        },
+        {
+          "resourceId": "e5d06f47-c4ab-74e4-b9de-fb2efe56a326",
+          "change": "added"
+        },
+        {
+          "resourceId": "66e31c7b-b189-7ea8-8873-e7a9f56edefe",
+          "change": "added"
+        },
+        {
+          "resourceId": "ab3295c3-6ec6-79b3-b5da-4d5cefe0ecfa",
+          "change": "added"
+        },
+        {
+          "resourceId": "3a067dc4-5d7c-7539-bd6e-031f7546292e",
+          "change": "added"
+        },
+        {
+          "resourceId": "e4c11ddf-767f-7c12-913d-f93ce90cfe02",
+          "change": "added"
+        },
+        {
+          "resourceId": "8cbaf77a-1e09-78e9-aba2-9200104f9a22",
+          "change": "added"
+        },
+        {
+          "resourceId": "991de455-bee0-79d7-9666-53b7309f947b",
+          "change": "added"
+        },
+        {
+          "resourceId": "43cbca5c-de99-7cbe-a335-89dc74e301da",
+          "change": "added"
+        },
+        {
+          "resourceId": "498ff9a4-24a4-7688-8621-34c1a492dc7a",
+          "change": "added"
+        },
+        {
+          "resourceId": "2274478d-8ce8-702a-8d95-156504c834ab",
+          "change": "added"
+        },
+        {
+          "resourceId": "d8173295-9103-74f8-9460-f79825fea5a1",
+          "change": "added"
+        },
+        {
+          "resourceId": "a4e68378-ccfb-742b-b34a-c936a039a14e",
+          "change": "added"
+        },
+        {
+          "resourceId": "1d5dd41c-bde9-74fc-9bfb-62039ef67f92",
+          "change": "added"
+        },
+        {
+          "resourceId": "c79c3853-53da-71a3-851d-fb70df45707a",
+          "change": "added"
+        },
+        {
+          "resourceId": "a5c90c95-a379-774b-973f-ef812a3e3050",
+          "change": "added"
+        },
+        {
+          "resourceId": "694aab27-7398-78b2-8486-04315c38aec2",
+          "change": "added"
+        },
+        {
+          "resourceId": "90437c88-77d8-7a1a-b55c-19d38ec3e0d9",
+          "change": "added"
+        },
+        {
+          "resourceId": "363ea837-9e45-7353-8255-8b9aea64279c",
+          "change": "added"
+        },
+        {
+          "resourceId": "906c739c-107d-7a6b-9665-7e502d16aa58",
+          "change": "added"
+        },
+        {
+          "resourceId": "1ed91420-ba90-7dd0-b64a-d6692a0808c9",
+          "change": "added"
+        },
+        {
+          "resourceId": "fb4b6d94-b4d4-74cc-a14b-d1cdf49ae95c",
+          "change": "added"
+        },
+        {
+          "resourceId": "7c81b418-27f9-7aa6-bba1-ccc5199b1391",
+          "change": "added"
+        },
+        {
+          "resourceId": "700b5bc3-95f0-70b8-9a71-fd47b8d032bd",
+          "change": "added"
+        },
+        {
+          "resourceId": "d406dddb-496f-738f-a6e6-f0c13134c872",
+          "change": "added"
+        },
+        {
+          "resourceId": "982d5ed5-4c09-73fe-af09-71a9a24816cc",
+          "change": "added"
+        },
+        {
+          "resourceId": "1af7658c-49ca-765a-a166-f5aa890ce661",
+          "change": "added"
+        },
+        {
+          "resourceId": "1b27c5cc-2937-7286-b1e0-a2a7fa0d1e44",
+          "change": "added"
+        }
+      ]
     }
   ]
 }

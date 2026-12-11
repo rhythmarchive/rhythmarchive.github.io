@@ -60,6 +60,14 @@ D188 清单中的 3,296 个下载包均存在。相较 D176，2,697 个既有曲
 
 Wiki 仍将七首新曲的时长标为空，五首的画师标为未显示；这些字段继续留空并记录具体缺项以供后续复查。更新时缺少新曲元信息须在发布后主动复查补齐，不能以初次留空或访问失败永久结案。元数据补充沿用已有更新记录与时间，不新增更新动态。
 
+### 2026-12-11 Rotaeno 3.0.0 更新复核
+
+Rotaeno 3.0.0 重新读取 Journey map 原生 SongDataSO / StandardChartDataSO，覆盖 62 首（2.99.0 为 48 首）。与 2.99.0 相比，已有曲目仅三处定数变化：Oldschool Tentacles IV 13.6→13.7、SEQ Unleash Knockout IV 13.9→13.7、Silver Linings IV 12.5→12.9；其余已采用定数不变。Silver Linings IV 的显示等级仍为社区表的 12，等现行定数表确认后再调整。
+
+新增 14 首的定数与谱师来自本版原生字段，显示等级来自 [Wiki 楽曲一覧](https://wikiwiki.jp/rotaeno/楽曲一覧)（ver.3.0.0），两者四档全部吻合；其中 cotton-rose-dream 与 sketchpad11 也借此对应到《芙蓉之夢》《sketchpad!! ♬˚.★》。AIR 不在本地地图数据中，显示等级仅来自 Wiki。花たちに希望を、Synthesis.、Karashidane 只有曲名与曲包得到确认；aubade、creature 的曲名、曲师未得到任何来源确认，保持“曲目信息待核实”。新曲画师除 AIR 外 Wiki 均未列出，继续留空。
+
+本次视觉小说（Naninovel）内容的大部分 CG、背景与立绘不在 APK 本地包中，只收录了本地可读的 Far away 主视觉 CG。Hoppe 湖畔默认款立绘同样只存在于远程包，暂缺；黑色款已收录。原图、预览、原生谱面清单保留于私有 Workspace 的 `input/source/20261211-rotaeno-300`。
+
 ### 2026-10-30 Rotaeno / Paradigm: Reboot 更新复核
 
 Rotaeno 2.99.0 重新读取 12 个 Journey map bundle 及本版共享 bundle 的原生 SongDataSO / StandardChartDataSO。233 个已有曲绘绑定定数与本版数据一致；另有 737 个旧定数未得到本版原生数据或现行社区表确认，暂时留空，保留显示等级、已知物量、谱师与原有加入版本。九张尚未核实档位绑定的图片仍不附上整首歌曲的谱面。新增 Orb Theme、Silvano Theme、The Promised Land (New Era Remix) 的定数来自本版原生字段；OCCHOCO-REST-LESS、Terrasphere 已确认实装，尚缺可靠谱面字段的部分留空。仅有曲绘、未获得本版实装依据的 Doppelganger、-1、+ERABY+E CONNEC+10N 三项包内候选暂不发布。
