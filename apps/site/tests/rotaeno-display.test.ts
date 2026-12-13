@@ -38,12 +38,12 @@ test("Rotaeno resources use formal display metadata across image families", () =
   assert.ok(rotaeno.every((resource) => !/(?:Assets\/|Scriptable Objects|source-identity|\.psd|\.asset)/iu.test(resource.displayTitle)));
 });
 
-test("Rotaeno pilots use the announced name and the four other jackets use artwork descriptions", () => {
+test("Rotaeno pilots and the four identified jackets use verified names in search and downloads", () => {
   const cases = [
-    ["song-jacket:hyun-jrpg:", "曲绘 · 竞技场中的三人", "hyun-jrpg"],
-    ["song-jacket:kenka:", "曲绘 · 水边与黑猫", "kenka"],
-    ["song-jacket:kouen:", "曲绘 · 红蝶与飘带", "kouen"],
-    ["song-jacket:the-golden-heaven:", "曲绘 · 晚霞下的钢琴", "the-golden-heaven"],
+    ["song-jacket:hyun-jrpg:", "Eclipse", "hyun-jrpg"],
+    ["song-jacket:kenka:", "献花", "kenka"],
+    ["song-jacket:kouen:", "紅煙", "kouen"],
+    ["song-jacket:the-golden-heaven:", "至高天海 ペル・オケアノス", "the-golden-heaven"],
     ["character:paid_bolt_car_rabbit/character_paid_bolt_car_rabbit_defaultportrait.asset", "飙车酱 -独领风骚-（持旗站姿）", "paid_bolt_car_rabbit"],
     ["character:paid_bolt_car_rabbit/character_paid_bolt_car_rabbit_flagportrait.asset", "飙车酱 -独领风骚-（跃起挥旗）", "paid_bolt_car_rabbit"],
   ] as const;
@@ -60,9 +60,10 @@ test("Rotaeno pilots use the announced name and the four other jackets use artwo
     assert.equal(rankSearchEntries(searchIndex, title, { game: "rotaeno" })[0]?.resourceId, resource.resourceId);
     assert.ok(!rankSearchEntries(searchIndex, internalId, { game: "rotaeno" }).some((entry) => entry.resourceId === resource.resourceId));
     if (resource.resourceType === "jacket") {
-      assert.equal(sourceResource(prefix)?.metadata.metadataStatus, "unresolved");
-      assert.equal(resource.chartDataStatus, "unavailable");
-      assert.equal(searchEntry?.song, undefined);
+      assert.ok(resource.artist);
+      assert.ok(resource.metadata.pack);
+      assert.equal(resource.chartDataStatus, "available");
+      assert.deepEqual(resource.charts?.map(chart => chart.difficulty), ["I", "II", "III", "IV"]);
     } else {
       assert.equal(resource.metadata.characterName, "飙车酱");
       assert.equal(sourceResource(prefix)?.metadata.displayMetadataStatus, "verified");

@@ -236831,7 +236831,7 @@
       "id": "556212f3-6d12-7e95-bb74-6b2cfc628d0f",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "曲绘 · 竞技场中的三人",
+      "title": "Eclipse",
       "aliases": [],
       "externalIdentities": [
         {
@@ -236853,12 +236853,68 @@
         "gameVersion": "2.26.1",
         "songId": "hyun-jrpg",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "needs-human-review",
-        "charts": [],
-        "metadataStatus": "unresolved",
-        "chartDataSource": "Rotaeno 3.0.0 APK; unconfirmed constants omitted",
+        "displayMetadataStatus": "wiki",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "2",
+            "notes": 336,
+            "noter": "Jakasy",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/Eclipse"
+          },
+          {
+            "difficulty": "II",
+            "level": "7",
+            "notes": 614,
+            "noter": "Jakasy",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/Eclipse"
+          },
+          {
+            "difficulty": "III",
+            "level": "12",
+            "notes": 1402,
+            "noter": "PhantoM",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/Eclipse",
+            "constant": "12.4",
+            "fieldSources": {
+              "constant": "https://wikiwiki.jp/rotaeno/譜面定数表"
+            }
+          },
+          {
+            "difficulty": "IV",
+            "level": "14",
+            "notes": 2093,
+            "noter": "魘凕 & 幻影",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/Eclipse",
+            "constant": "14.2",
+            "fieldSources": {
+              "constant": "https://wikiwiki.jp/rotaeno/譜面定数表"
+            }
+          }
+        ],
+        "metadataStatus": "partial",
+        "chartDataSource": "https://wikiwiki.jp/rotaeno/Eclipse",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11"
+        "chartDataUpdatedAt": "2026-12-13",
+        "artist": "INFX & MIIM",
+        "illustrator": "Derder",
+        "pack": "異世界物語：追憶",
+        "length": "2:34",
+        "bpm": "165-200",
+        "updateVersion": "ver.2.7.0",
+        "updateDate": "2025/02/27"
       },
       "relations": [],
       "provenance": [
@@ -240884,7 +240940,7 @@
       "id": "0c9e0f93-df39-744d-a5c6-0acbd309e095",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "曲绘 · 水边与黑猫",
+      "title": "献花",
       "aliases": [],
       "externalIdentities": [
         {
@@ -240906,12 +240962,68 @@
         "gameVersion": "2.26.1",
         "songId": "kenka",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "needs-human-review",
-        "charts": [],
-        "metadataStatus": "unresolved",
-        "chartDataSource": "Rotaeno 3.0.0 APK; unconfirmed constants omitted",
+        "displayMetadataStatus": "wiki",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "1",
+            "notes": 86,
+            "noter": "热带尾号",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E7%8C%AE%E8%8A%B1"
+          },
+          {
+            "difficulty": "II",
+            "level": "5",
+            "notes": 450,
+            "noter": "热带尾号",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E7%8C%AE%E8%8A%B1"
+          },
+          {
+            "difficulty": "III",
+            "level": "8",
+            "notes": 911,
+            "noter": "热带尾号",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E7%8C%AE%E8%8A%B1",
+            "constant": "8.5",
+            "fieldSources": {
+              "constant": "https://wikiwiki.jp/rotaeno/譜面定数表"
+            }
+          },
+          {
+            "difficulty": "IV",
+            "level": "12+",
+            "notes": 1217,
+            "noter": "热带尾号",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E7%8C%AE%E8%8A%B1",
+            "constant": "12.6",
+            "fieldSources": {
+              "constant": "https://wikiwiki.jp/rotaeno/譜面定数表"
+            }
+          }
+        ],
+        "metadataStatus": "partial",
+        "chartDataSource": "https://wikiwiki.jp/rotaeno/%E7%8C%AE%E8%8A%B1",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11"
+        "chartDataUpdatedAt": "2026-12-13",
+        "artist": "瀬名水紀",
+        "illustrator": "C86",
+        "pack": "基本曲",
+        "length": "2:21",
+        "bpm": "74",
+        "updateVersion": "ver.2.20.0",
+        "updateDate": "2026/03/19"
       },
       "relations": [],
       "provenance": [
@@ -241352,7 +241464,7 @@
       "id": "cc732918-6a69-7f86-8f36-f2b4ef4d1576",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "曲绘 · 红蝶与飘带",
+      "title": "紅煙",
       "aliases": [],
       "externalIdentities": [
         {
@@ -241374,12 +241486,68 @@
         "gameVersion": "2.26.1",
         "songId": "kouen",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "needs-human-review",
-        "charts": [],
-        "metadataStatus": "unresolved",
-        "chartDataSource": "Rotaeno 3.0.0 APK; unconfirmed constants omitted",
+        "displayMetadataStatus": "wiki",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "2",
+            "notes": 301,
+            "noter": "lino",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E7%B4%85%E7%85%99"
+          },
+          {
+            "difficulty": "II",
+            "level": "6",
+            "notes": 473,
+            "noter": "lino",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E7%B4%85%E7%85%99"
+          },
+          {
+            "difficulty": "III",
+            "level": "8",
+            "notes": 1112,
+            "noter": "lino",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E7%B4%85%E7%85%99",
+            "constant": "8.9",
+            "fieldSources": {
+              "constant": "https://wikiwiki.jp/rotaeno/譜面定数表"
+            }
+          },
+          {
+            "difficulty": "IV",
+            "level": "13",
+            "notes": 1428,
+            "noter": "lino vs. Jakasy",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E7%B4%85%E7%85%99",
+            "constant": "13.2",
+            "fieldSources": {
+              "constant": "https://wikiwiki.jp/rotaeno/譜面定数表"
+            }
+          }
+        ],
+        "metadataStatus": "partial",
+        "chartDataSource": "https://wikiwiki.jp/rotaeno/%E7%B4%85%E7%85%99",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11"
+        "chartDataUpdatedAt": "2026-12-13",
+        "artist": "Pica vs. MutecoiN",
+        "illustrator": "阿九anine",
+        "pack": "Cosmic Radio 2025",
+        "length": "2:40",
+        "bpm": "150",
+        "updateVersion": "ver.2.19.0",
+        "updateDate": "2026/02/12"
       },
       "relations": [],
       "provenance": [
@@ -263158,7 +263326,7 @@
       "id": "f4757443-a736-700b-8361-6d29d771f546",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "曲绘 · 晚霞下的钢琴",
+      "title": "至高天海 ペル・オケアノス",
       "aliases": [],
       "externalIdentities": [
         {
@@ -263180,12 +263348,68 @@
         "gameVersion": "2.26.1",
         "songId": "the-golden-heaven",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "needs-human-review",
-        "charts": [],
-        "metadataStatus": "unresolved",
-        "chartDataSource": "Rotaeno 3.0.0 APK; unconfirmed constants omitted",
+        "displayMetadataStatus": "wiki",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "3",
+            "notes": 342,
+            "noter": "lino",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E8%87%B3%E9%AB%98%E5%A4%A9%E6%B5%B7%20%E3%83%9A%E3%83%AB%E3%83%BB%E3%82%AA%E3%82%B1%E3%82%A2%E3%83%8E%E3%82%B9"
+          },
+          {
+            "difficulty": "II",
+            "level": "5",
+            "notes": 541,
+            "noter": "lino",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E8%87%B3%E9%AB%98%E5%A4%A9%E6%B5%B7%20%E3%83%9A%E3%83%AB%E3%83%BB%E3%82%AA%E3%82%B1%E3%82%A2%E3%83%8E%E3%82%B9"
+          },
+          {
+            "difficulty": "III",
+            "level": "9",
+            "notes": 1116,
+            "noter": "lino",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E8%87%B3%E9%AB%98%E5%A4%A9%E6%B5%B7%20%E3%83%9A%E3%83%AB%E3%83%BB%E3%82%AA%E3%82%B1%E3%82%A2%E3%83%8E%E3%82%B9",
+            "constant": "9.0",
+            "fieldSources": {
+              "constant": "https://wikiwiki.jp/rotaeno/譜面定数表"
+            }
+          },
+          {
+            "difficulty": "IV",
+            "level": "13",
+            "notes": 1237,
+            "noter": "lino",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/%E8%87%B3%E9%AB%98%E5%A4%A9%E6%B5%B7%20%E3%83%9A%E3%83%AB%E3%83%BB%E3%82%AA%E3%82%B1%E3%82%A2%E3%83%8E%E3%82%B9",
+            "constant": "13.4",
+            "fieldSources": {
+              "constant": "https://wikiwiki.jp/rotaeno/譜面定数表"
+            }
+          }
+        ],
+        "metadataStatus": "partial",
+        "chartDataSource": "https://wikiwiki.jp/rotaeno/%E8%87%B3%E9%AB%98%E5%A4%A9%E6%B5%B7%20%E3%83%9A%E3%83%AB%E3%83%BB%E3%82%AA%E3%82%B1%E3%82%A2%E3%83%8E%E3%82%B9",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11"
+        "chartDataUpdatedAt": "2026-12-13",
+        "artist": "Ayatsugu_Otowa",
+        "illustrator": "琉Ryuh",
+        "pack": "迷いのルミナリウム",
+        "length": "2:08",
+        "bpm": "300",
+        "updateVersion": "ver.2.25.0",
+        "updateDate": "2026/07/23"
       },
       "relations": [],
       "provenance": [
@@ -840626,7 +840850,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:3a04e8ba1a6e9d5bfca304f278878b1d155e67de49451b15e97d2c4491d262eb",
-      "downloadFilename": "Rotaeno - 曲绘 · 竞技场中的三人.png",
+      "downloadFilename": "Rotaeno - Eclipse.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
@@ -842331,7 +842555,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:49423e39c44872dfeba0ea7fa2d28cb728261d018fda9f179d937ff0ca2fc2d7",
-      "downloadFilename": "Rotaeno - 曲绘 · 水边与黑猫.png",
+      "downloadFilename": "Rotaeno - 献花.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
@@ -842551,7 +842775,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:f919c82bac9945dc7472744fe27d3213875e883596da797f5b56960d307961a7",
-      "downloadFilename": "Rotaeno - 曲绘 · 红蝶与飘带.png",
+      "downloadFilename": "Rotaeno - 紅煙.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
@@ -851736,7 +851960,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:b331f6393ddb725a491257420550ec45250b8ce898424497ec68d53caddad7af",
-      "downloadFilename": "Rotaeno - 曲绘 · 晚霞下的钢琴.png",
+      "downloadFilename": "Rotaeno - 至高天海 ペル・オケアノス.png",
       "generatedBy": "extractor",
       "createdAt": "2026-08-25T15:58:52.351Z",
       "metadata": {}
