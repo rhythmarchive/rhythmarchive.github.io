@@ -94,14 +94,27 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
 
   {PUBLIC_STATS_API_URL && (
     <section class="page-container home-stats" aria-labelledby="home-stats-heading">
-      <div class="home-stats-inner">
-        <h2 id="home-stats-heading">站点统计</h2>
-        <div class="home-stats-panel" data-site-stats data-stats-state="loading" aria-live="polite" aria-busy="true">
-          <p><span>累计来访</span><strong data-site-total-visits>—</strong></p>
-          <p><span>今日来访</span><strong data-site-today-visits>—</strong></p>
-          <p title="已记录的资源详情页浏览次数"><span>累计浏览</span><strong data-site-total-views>—</strong></p>
-          <p title="已记录的站内下载次数，含 Arcaea APK"><span>累计下载</span><strong data-site-total-downloads>—</strong></p>
-        </div>
+      <div class="home-stats-heading">
+        <h2 id="home-stats-heading"><button type="button">站点统计</button></h2>
+        <span role="status"></span>
+      </div>
+      <div class="home-stats-panel" data-site-stats data-stats-state="loading" aria-live="polite" aria-busy="true">
+        <p>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M16 3.5a4 4 0 0 1 0 7.2 M18 14a5 5 0 0 1 4 5v2"></path></svg>累计来访</span>
+          <strong data-site-total-visits>—</strong>
+        </p>
+        <p>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4 M17 3v4 M3 10h18 M9 15l2 2 4-4"></path></svg>今日来访</span>
+          <strong data-site-today-visits>—</strong>
+        </p>
+        <p title="已记录的资源详情页浏览次数">
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"></path></svg>累计浏览</span>
+          <strong data-site-total-views>—</strong>
+        </p>
+        <p title="已记录的站内下载次数，含 Arcaea APK">
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M3 15v4q0 2 2 2h14q2 0 2-2v-4"></path></svg>累计下载</span>
+          <strong data-site-total-downloads>—</strong>
+        </p>
       </div>
     </section>
   )}
