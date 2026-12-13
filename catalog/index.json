@@ -7167,7 +7167,77 @@
       "externalIdentities": [],
       "metadata": {
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13",
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "3",
+            "available": true,
+            "status": "available",
+            "noter": "antymis",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 308,
+            "constant": "3.5"
+          },
+          {
+            "difficulty": "PRS",
+            "level": "6",
+            "available": true,
+            "status": "available",
+            "noter": "antymis",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 452,
+            "constant": "6.5"
+          },
+          {
+            "difficulty": "FTR",
+            "level": "8",
+            "available": true,
+            "status": "available",
+            "noter": "antymis",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "8.6",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 607
+          },
+          {
+            "difficulty": "ETR",
+            "level": "9+",
+            "available": true,
+            "status": "available",
+            "noter": "antymis",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "9.9",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 761
+          }
+        ]
       },
       "relations": [],
       "provenance": [
@@ -50892,7 +50962,7 @@
       "id": "01a00091-e535-7dc8-80e8-52cd781dd017",
       "game": "arcaea",
       "resourceType": "jacket",
-      "title": "random",
+      "title": "随机选曲",
       "aliases": [
         {
           "value": "random.jpg",
@@ -61209,7 +61279,7 @@
       "id": "01a00092-3eb3-73d1-9122-bed92921408b",
       "game": "arcaea",
       "resourceType": "jacket",
-      "title": "tutorial",
+      "title": "新手教程",
       "aliases": [
         {
           "value": "tutorial.jpg",
@@ -67161,7 +67231,77 @@
       "externalIdentities": [],
       "metadata": {
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13",
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "4",
+            "available": true,
+            "status": "available",
+            "noter": "Nitro",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 797,
+            "constant": "4.5"
+          },
+          {
+            "difficulty": "PRS",
+            "level": "7",
+            "available": true,
+            "status": "available",
+            "noter": "Souplex",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 1044,
+            "constant": "7.5"
+          },
+          {
+            "difficulty": "FTR",
+            "level": "8+",
+            "available": true,
+            "status": "available",
+            "noter": "Souplex + Nitro",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "8.8",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 1006
+          },
+          {
+            "difficulty": "ETR",
+            "level": "10",
+            "available": true,
+            "status": "available",
+            "noter": "sidewaves -Bergentrückung-",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "10.2",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 1255
+          }
+        ]
       },
       "relations": [],
       "provenance": [
@@ -68373,7 +68513,77 @@
       "externalIdentities": [],
       "metadata": {
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13",
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "2",
+            "available": true,
+            "status": "available",
+            "noter": "24 KARAT GOLD",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 525,
+            "constant": "2.5"
+          },
+          {
+            "difficulty": "PRS",
+            "level": "5",
+            "available": true,
+            "status": "available",
+            "noter": "24 KARAT GOLD",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 526,
+            "constant": "5.5"
+          },
+          {
+            "difficulty": "FTR",
+            "level": "7+",
+            "available": true,
+            "status": "available",
+            "noter": "24 KARAT GOLD",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 553,
+            "constant": "7.8"
+          },
+          {
+            "difficulty": "ETR",
+            "level": "9",
+            "available": true,
+            "status": "available",
+            "noter": "24 KARAT GOLD",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "9.5",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 666
+          }
+        ]
       },
       "relations": [],
       "provenance": [

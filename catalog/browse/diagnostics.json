@@ -10,12 +10,12 @@
     "warnings": [],
     "counts": {
       "regularSongs": 569,
-      "currentArtworkSlots": 628,
-      "currentArtworkResourceReferences": 628,
+      "currentArtworkSlots": 631,
+      "currentArtworkResourceReferences": 631,
       "missingCurrentArtwork": 0,
       "specialRecords": 9,
-      "archiveExtras": 3,
-      "unresolvedExtras": 2
+      "archiveExtras": 2,
+      "unresolvedExtras": 0
     },
     "missingCurrentArtwork": []
   },

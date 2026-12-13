@@ -33561,10 +33561,17 @@
       "artworks": [
         {
           "role": "default",
-          "resourceId": "01a00092-79c3-705b-9800-fbcd03699e36",
+          "resourceId": "01a00092-7a41-7f43-9096-fce409e69d45",
           "currentApkPresence": true,
           "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_spiderdance/1080_base.jpg"
+        },
+        {
+          "role": "night/special",
+          "resourceId": "01a00092-79c3-705b-9800-fbcd03699e36",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_spiderdance/1080_base_256.jpg"
         }
       ],
       "relatedSongs": [],
@@ -33627,10 +33634,17 @@
       "artworks": [
         {
           "role": "default",
-          "resourceId": "01a00090-68b3-7ebe-810c-b448a3ed8900",
+          "resourceId": "01a00090-6930-7a89-9152-0a4945385143",
           "currentApkPresence": true,
           "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_spearofjustice/1080_base.jpg"
+        },
+        {
+          "role": "night/special",
+          "resourceId": "01a00090-68b3-7ebe-810c-b448a3ed8900",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_spearofjustice/1080_base_256.jpg"
         }
       ],
       "relatedSongs": [],
@@ -33694,10 +33708,17 @@
       "artworks": [
         {
           "role": "default",
-          "resourceId": "01a00092-70de-7625-b782-96f51385999f",
+          "resourceId": "01a00092-7159-7bbd-947f-a6f3e808fa03",
           "currentApkPresence": true,
           "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_asgore/1080_base.jpg"
+        },
+        {
+          "role": "night/special",
+          "resourceId": "01a00092-70de-7625-b782-96f51385999f",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_asgore/1080_base_256.jpg"
         }
       ],
       "relatedSongs": [],
@@ -36703,66 +36724,32 @@
   ],
   "archiveExtras": [
     {
-      "resourceId": "01a00090-6930-7a89-9152-0a4945385143",
-      "reason": "legacy-duplicate-candidate",
-      "currentApkPresence": false,
-      "relatedSongId": "spearofjustice",
-      "searchTerms": [
-        "01a00090-6930-7a89-9152-0a4945385143",
-        "legacy-duplicate-candidate",
-        "spearofjustice"
-      ]
-    },
-    {
-      "resourceId": "01a00092-7159-7bbd-947f-a6f3e808fa03",
-      "reason": "legacy-duplicate-candidate",
-      "currentApkPresence": false,
-      "relatedSongId": "asgore",
-      "searchTerms": [
-        "01a00092-7159-7bbd-947f-a6f3e808fa03",
-        "asgore",
-        "legacy-duplicate-candidate"
-      ]
-    },
-    {
-      "resourceId": "01a00092-7a41-7f43-9096-fce409e69d45",
-      "reason": "legacy-duplicate-candidate",
-      "currentApkPresence": false,
-      "relatedSongId": "spiderdance",
-      "searchTerms": [
-        "01a00092-7a41-7f43-9096-fce409e69d45",
-        "legacy-duplicate-candidate",
-        "spiderdance"
-      ]
-    }
-  ],
-  "unresolvedExtras": [
-    {
       "resourceId": "01a00091-e535-7dc8-80e8-52cd781dd017",
-      "reason": "unresolved",
+      "reason": "random-selection",
       "currentApkPresence": false,
       "searchTerms": [
-        "01a00091-e535-7dc8-80e8-52cd781dd017",
-        "unresolved"
+        "random",
+        "随机选曲"
       ]
     },
     {
       "resourceId": "01a00092-3eb3-73d1-9122-bed92921408b",
-      "reason": "unresolved",
+      "reason": "tutorial",
       "currentApkPresence": false,
       "searchTerms": [
-        "01a00092-3eb3-73d1-9122-bed92921408b",
-        "unresolved"
+        "tutorial",
+        "新手教程"
       ]
     }
   ],
+  "unresolvedExtras": [],
   "recordCounts": {
     "regularSongs": 569,
-    "currentArtworkSlots": 628,
-    "currentArtworkResourceReferences": 628,
+    "currentArtworkSlots": 631,
+    "currentArtworkResourceReferences": 631,
     "missingCurrentArtwork": 0,
     "specialRecords": 9,
-    "archiveExtras": 3,
-    "unresolvedExtras": 2
+    "archiveExtras": 2,
+    "unresolvedExtras": 0
   }
 }

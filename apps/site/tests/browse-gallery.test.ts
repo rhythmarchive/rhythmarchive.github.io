@@ -262,9 +262,22 @@ test("Arcaea rating-plus and component version comparisons are semantic", () => 
   assert.ok(compareVersionStrings("6.13.10", "6.3.3") > 0);
 });
 
+test("UNDERTALE append keeps both layouts and selects the full cover by default", () => {
+  for (const id of ["spiderdance", "spearofjustice", "asgore"]) {
+    const item = formalBrowse.arcaea.items.find(entry => entry.songId === id);
+    assert.ok(item);
+    const source = sourceBrowse.arcaea.songs.find(song => song.songId === id)!;
+    assert.deepEqual(source.artworks.map(art => art.sourcePath?.split("/").pop()), ["1080_base.jpg", "1080_base_256.jpg"]);
+    assert.equal(item.resourceId, source.artworks[0]?.resourceId);
+    assert.equal(new Set(item.artworks.map(art => art.resourceId)).size, 2);
+  }
+});
+
 test("Arcaea specials, extras, aliases, and same-title families remain discoverable", () => {
   const arcaeaKinds = countKinds(formalBrowse.arcaea.items);
-  assert.deepEqual(new Set(Object.keys(arcaeaKinds)), new Set(["song", "special", "archive-extra", "unresolved-extra"]));
+  assert.deepEqual(new Set(Object.keys(arcaeaKinds)), new Set(["song", "special", "archive-extra"]));
+  const extras = formalBrowse.arcaea.items.filter(item => item.recordKind === "archive-extra");
+  assert.deepEqual(extras.map(item => item.displayTitle).sort(), ["新手教程", "随机选曲"]);
   const special = formalBrowse.arcaea.items.find((item) => item.displayTitle === "Ignotus Afterburn");
   assert.ok(special);
   assert.equal(special.version, "1.6.1");
