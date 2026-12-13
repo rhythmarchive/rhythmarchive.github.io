@@ -535265,7 +535265,7 @@
         "updateVersion": "ver.5.0(2026/12/6)",
         "chartDataVersion": "5.0",
         "chartDataUpdatedAt": "2026-12-06",
-        "metadataStatus": "client",
+        "metadataStatus": "official+client-partial",
         "bpm": 145,
         "bpmSource": "chart",
         "length": "2:42",
@@ -535308,8 +535308,12 @@
           }
         ],
         "metadataProvenance": {
-          "length": "D188 full-track AudioClip.m_Length (162.211197 s)"
-        }
+          "length": "D188 full-track AudioClip.m_Length (162.211197 s)",
+          "pack": "Paradigm_JP v5.0 event announcement (Campfire Sandbox) · https://wikiwiki.jp/paradigm_/",
+          "artist": "Paradigm_JP v5.0 event announcement (Campfire Sandbox)"
+        },
+        "pack": "焚き火の箱庭",
+        "artist": "ZxNX"
       },
       "relations": [],
       "provenance": [
@@ -536613,7 +536617,7 @@
         "updateVersion": "ver.5.0(2026/12/6)",
         "chartDataVersion": "5.0",
         "chartDataUpdatedAt": "2026-12-06",
-        "metadataStatus": "client",
+        "metadataStatus": "official+client-partial",
         "bpm": 180,
         "bpmSource": "chart",
         "length": "2:39",
@@ -536657,9 +536661,11 @@
         ],
         "metadataProvenance": {
           "length": "D188 full-track AudioClip.m_Length (158.67392 s)",
-          "artist": "D188 jacket credit: microcosmicevolution_cover.png (SHA-256 b859c98530d030302fcdf01ca7f95c8a248ebd790845196f71ccc5656c090433)"
+          "artist": "D188 jacket credit: microcosmicevolution_cover.png (SHA-256 b859c98530d030302fcdf01ca7f95c8a248ebd790845196f71ccc5656c090433)",
+          "pack": "Paradigm_JP v5.0 event announcement (Campfire Sandbox) · https://wikiwiki.jp/paradigm_/"
         },
-        "artist": "polysha & daph"
+        "artist": "polysha & daph",
+        "pack": "焚き火の箱庭"
       },
       "relations": [],
       "provenance": [
@@ -536773,7 +536779,7 @@
         "updateVersion": "ver.5.0(2026/12/6)",
         "chartDataVersion": "5.0",
         "chartDataUpdatedAt": "2026-12-06",
-        "metadataStatus": "client",
+        "metadataStatus": "official+client-partial",
         "bpm": 160,
         "bpmSource": "chart",
         "length": "3:14",
@@ -536817,9 +536823,11 @@
         ],
         "metadataProvenance": {
           "length": "D188 full-track AudioClip.m_Length (193.511719 s)",
-          "artist": "D188 jacket credit: reincarnate_cover.png (SHA-256 109edec704f7317fb93b89f70334e4879e49d6fe93cfb4441bbe0a887e384299)"
+          "artist": "D188 jacket credit: reincarnate_cover.png (SHA-256 109edec704f7317fb93b89f70334e4879e49d6fe93cfb4441bbe0a887e384299)",
+          "pack": "Paradigm_JP v5.0 event announcement (Campfire Sandbox) · https://wikiwiki.jp/paradigm_/"
         },
-        "artist": "rejection"
+        "artist": "rejection",
+        "pack": "焚き火の箱庭"
       },
       "relations": [],
       "provenance": [
@@ -537941,7 +537949,7 @@
       "id": "66e31c7b-b189-7ea8-8873-e7a9f56edefe",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "Rotaeno 曲绘（曲目信息待核实）",
+      "title": "晨風",
       "aliases": [
         {
           "value": "song-jacket:aubade:e1fbaebb4b92a43c68ce5b5da4191aa4",
@@ -537969,14 +537977,50 @@
         "semanticType": "song_jacket",
         "sourceLogicalKey": "Assets/!Rotaeno/_Scriptable Objects/Songs/aubade/Cover Hd - aubade.png",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "needs-human-review",
+        "displayMetadataStatus": "wiki",
         "updateVersion": "ver.3.0.0",
         "updateDate": "2026/12/10",
         "songId": "aubade",
-        "metadataStatus": "incomplete",
+        "metadataStatus": "partial",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11",
-        "chartDataSource": "Rotaeno 3.0.0 APK; no APK-local chart data for this song"
+        "chartDataUpdatedAt": "2026-12-13",
+        "chartDataSource": "Rotaeno Wiki 楽曲一覧 (ver.3.0.0)",
+        "pack": "漣の残響",
+        "artist": "qfeileadh",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "2",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "II",
+            "level": "6",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "III",
+            "level": "10",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "IV",
+            "level": "12+",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          }
+        ]
       },
       "relations": [],
       "provenance": [
@@ -538246,7 +538290,8 @@
         ],
         "chartDataSource": "Rotaeno 3.0.0 APK + Rotaeno Wiki 楽曲一覧",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11"
+        "chartDataUpdatedAt": "2026-12-11",
+        "pack": "第4章 - 枯れた花"
       },
       "relations": [],
       "provenance": [
@@ -538369,7 +538414,8 @@
         ],
         "chartDataSource": "Rotaeno 3.0.0 APK + Rotaeno Wiki 楽曲一覧",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11"
+        "chartDataUpdatedAt": "2026-12-11",
+        "pack": "第4章 - 枯れた花"
       },
       "relations": [],
       "provenance": [
@@ -538406,7 +538452,7 @@
       "id": "8cbaf77a-1e09-78e9-aba2-9200104f9a22",
       "game": "rotaeno",
       "resourceType": "jacket",
-      "title": "Rotaeno 曲绘（曲目信息待核实）",
+      "title": "Creature",
       "aliases": [
         {
           "value": "song-jacket:creature:9ebe1a79e1af15941bd53e2387ef2233",
@@ -538434,14 +538480,50 @@
         "semanticType": "song_jacket",
         "sourceLogicalKey": "Assets/!Rotaeno/_Scriptable Objects/Songs/creature/Cover Hd - creature.png",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "needs-human-review",
+        "displayMetadataStatus": "wiki",
         "updateVersion": "ver.3.0.0",
         "updateDate": "2026/12/10",
         "songId": "creature",
-        "metadataStatus": "incomplete",
+        "metadataStatus": "partial",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11",
-        "chartDataSource": "Rotaeno 3.0.0 APK; no APK-local chart data for this song"
+        "chartDataUpdatedAt": "2026-12-13",
+        "chartDataSource": "Rotaeno Wiki 楽曲一覧 (ver.3.0.0)",
+        "pack": "漣の残響",
+        "artist": "Popbot",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "3",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "II",
+            "level": "6",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "III",
+            "level": "8",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "IV",
+            "level": "12",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          }
+        ]
       },
       "relations": [],
       "provenance": [
@@ -539172,15 +539254,50 @@
         "semanticType": "song_jacket",
         "sourceLogicalKey": "Assets/!Rotaeno/_Scriptable Objects/Songs/hanatachi-ni-kibou-wo/Cover Hd - hanatachi-ni-kibou-wo.png",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "changelog",
+        "displayMetadataStatus": "wiki",
         "updateVersion": "ver.3.0.0",
         "updateDate": "2026/12/10",
         "songId": "hanatachi-ni-kibou-wo",
         "pack": "星々の声",
-        "metadataStatus": "incomplete",
+        "metadataStatus": "partial",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11",
-        "chartDataSource": "Rotaeno 3.0.0 APK; no APK-local chart data for this song"
+        "chartDataUpdatedAt": "2026-12-13",
+        "chartDataSource": "Rotaeno Wiki 楽曲一覧 (ver.3.0.0)",
+        "artist": "Sound piercer feat. DAZBEE",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "3",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "II",
+            "level": "6",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "III",
+            "level": "9",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "IV",
+            "level": "13",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          }
+        ]
       },
       "relations": [],
       "provenance": [
@@ -539245,15 +539362,50 @@
         "semanticType": "song_jacket",
         "sourceLogicalKey": "Assets/!Rotaeno/_Scriptable Objects/Songs/karashidane/Cover Hd - karashidane.png",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "changelog",
+        "displayMetadataStatus": "wiki",
         "updateVersion": "ver.3.0.0",
         "updateDate": "2026/12/10",
         "songId": "karashidane",
         "pack": "星明りの秘蔵",
-        "metadataStatus": "incomplete",
+        "metadataStatus": "partial",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11",
-        "chartDataSource": "Rotaeno 3.0.0 APK; no APK-local chart data for this song"
+        "chartDataUpdatedAt": "2026-12-13",
+        "chartDataSource": "Rotaeno Wiki 楽曲一覧 (ver.3.0.0)",
+        "artist": "Iris",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "3",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "II",
+            "level": "5",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "III",
+            "level": "9",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "IV",
+            "level": "13",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          }
+        ]
       },
       "relations": [],
       "provenance": [
@@ -540230,15 +540382,50 @@
         "semanticType": "song_jacket",
         "sourceLogicalKey": "Assets/!Rotaeno/_Scriptable Objects/Songs/synthesis/Cover Hd - synthesis.png",
         "displayMetadataSource": "rotaeno-curation",
-        "displayMetadataStatus": "changelog",
+        "displayMetadataStatus": "wiki",
         "updateVersion": "ver.3.0.0",
         "updateDate": "2026/12/10",
         "songId": "synthesis",
         "pack": "星々の声",
-        "metadataStatus": "incomplete",
+        "metadataStatus": "partial",
         "chartDataVersion": "3.0.0",
-        "chartDataUpdatedAt": "2026-12-11",
-        "chartDataSource": "Rotaeno 3.0.0 APK; no APK-local chart data for this song"
+        "chartDataUpdatedAt": "2026-12-13",
+        "chartDataSource": "Rotaeno Wiki 楽曲一覧 (ver.3.0.0)",
+        "artist": "tn-shi",
+        "charts": [
+          {
+            "difficulty": "I",
+            "level": "3",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "II",
+            "level": "7",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "III",
+            "level": "10",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          },
+          {
+            "difficulty": "IV",
+            "level": "13+",
+            "source": "wiki",
+            "available": true,
+            "status": "available",
+            "sourceUrl": "https://wikiwiki.jp/rotaeno/楽曲一覧"
+          }
+        ]
       },
       "relations": [],
       "provenance": [

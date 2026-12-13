@@ -20,6 +20,13 @@ Catalog 的 `metadata.charts` 是详情页和筛选的共同来源。继续使�
 
 以下记录保留当时核对的版本、来源和结论。当前规则见[字段与更新规则](#字段与更新规则)。
 
+### 2026-12-13 曲绘关联与谱面资料复核
+
+- Arcaea 7.3.1c 按 songId 和难度档位补入[定数表](https://wiki.arcaea.cn/Template:ChartConstant.json)已收录的 9 首歌、34 张谱面，跳过空档和旧值。UNDERTALE 追加包的 Spider Dance、Spear of Justice 和 ASGORE 各有两种排版，按 APK 文件哈希对应到现有资源。默认图使用 1080_base.jpg，另一版保留 1080_base_256.jpg。随机选曲与新手教程是功能图，不计入普通歌曲。Phigros 的 Random 有多种谱面，共用曲绘，六条来源记录不代表缺六张图。
+- 旋转音律 3.0.0 按[星际航行 S1 公告](https://www.taptap.cn/moment/878054904671764573)和[曲目表](https://wikiwiki.jp/rotaeno/楽曲一覧)核对《晨風》和《Creature》。同批两首中，creature 对应同名曲，aubade 据此对应《晨風》。另补《芙蓉之夢》两版的第四章归属。上述航行曲和《花たちに希望を》《Karashidane》《Synthesis.》的显示等级取自曲目表，不据此推算定数。
+- 范式：起源 5.0 的 Reincarnate、Akhirah、Microcosmic Evolution 属于[焚き火の箱庭](https://wikiwiki.jp/paradigm_/)活动。沿用站内日文分类，按[活动曲公告转载](https://xitter.gq/owothetomato/reposts)核对署名，Akhirah 的曲师为 ZxNX。
+- Dynamix 3.20.01 的 124 条曲绘按资源计数，同曲不同难度图可分别计入。54 条对应[未收入活动包的歌曲](https://w.atwiki.jp/dynamix2ch/pages/486.html)，57 条按基础曲名对应[Rank 或分享解锁表](https://w.atwiki.jp/dynamix2ch/pages/25.html)，11 条对应 Wave Test，RE:IGNITE-Republic of Gamers 属于[特别联动](https://w.atwiki.jp/dynamix2ch/pages/37.html)。解锁方式不写入曲包字段。剩余《星の王子様と「僕」》的独立 MEGA 资源为 _song_StarPrince_2，[Fantasy 曲包表](https://w.atwiki.jp/dynamix2ch/pages/36.html)仅列基础三档，暂不继承原曲归属。
+
 ### 2026-11-20 Rizline 2.8.0 复核
 
 国服 2.8.0 对应资源版本 `v146_2_8_0_fda1c11c76P`。按 v146 原生 `Default.charts` 逐项核对 v145 的 453 条谱面记录，档位、定数与谱师原始字段一致。新增「篇章 - 边际线」六首曲目的 18 张谱面及《Daydream》SP，击打数沿用 Tap、Catch 各一次和 Hold 首尾各一次的计数规则。SP 采用原生难度文字「砖」，定数留空；原生谱师字段是本地化键，等待可核实署名。
