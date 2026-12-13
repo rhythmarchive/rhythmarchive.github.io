@@ -171,6 +171,42 @@ test("manual batch backup prefers the mirror for the requested rendition and inc
   assert.deepEqual(Object.keys(zip).sort(), ["original.png", "upscaled.png"]);
 });
 
+test("detail download shows first bytes once per line and permits retry after disconnection", async (t) => {
+  const ui = browser(t), messages: string[] = [], requests: string[] = [];
+  const status = { set textContent(value: string) { messages.push(value); } };
+  const primary = "https://dl.rhythmarchive.top/file", backup = "https://assets.test/file";
+  const button = {
+    dataset: { downloadUrl: primary, backupUrl: backup, downloadFilename: "file.png", resourceId: "a" },
+    classList: { contains: () => true }, closest: () => ({ querySelector: () => status }),
+  } as unknown as HTMLButtonElement;
+  t.mock.method(console, "error", () => undefined);
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    requests.push(url);
+    if (requests.length <= 2) throw new TypeError("connection closed");
+    return new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array([1]));
+        controller.enqueue(new Uint8Array([2]));
+        controller.close();
+      },
+    }));
+  });
+
+  const pending = downloadRendition(button);
+  assert.deepEqual(messages, ["正在连接…"]);
+  await pending;
+  assert.deepEqual(messages, ["正在连接…", "正在切换线路…", "下载失败，请稍后重试。"]);
+  assert.equal(button.ariaBusy, null);
+  assert.equal(button.ariaDisabled, null);
+  assert.equal(ui.anchors.length, 0);
+
+  messages.length = 0;
+  await downloadRendition(button);
+  assert.deepEqual(requests, [primary, backup, primary]);
+  assert.deepEqual(messages, ["正在连接…", "正在下载…", "已开始下载"]);
+  assert.equal(ui.anchors.length, 1);
+});
+
 test("download HTTP failures are not retried as direct links; network fallback preserves Referer", async (t) => {
   const ui = browser(t), status = { textContent: "" };
   const button = { dataset: { downloadUrl: "https://assets.test/file", downloadFilename: "file.png", resourceId: "a" }, innerHTML: "下载", disabled: false,

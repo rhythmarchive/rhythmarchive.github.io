@@ -18,7 +18,7 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
   if (!finish) return;
   const showErrors = status?.hasAttribute?.("data-visible-download-errors");
   if (showErrors) status?.classList.add("sr-only");
-  if (status) status.textContent = "下载中…";
+  if (status) status.textContent = "正在连接…";
   const signal = pageSignal();
   const override = button.dataset.downloadLine;
   const [primary, fallback] = orderDownloadSources(url, button.dataset.backupUrl, override === "r2" || override === "ros" ? override : undefined);
@@ -27,7 +27,14 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
   const manual = button.dataset.downloadKind === "backup" || override === "ros";
   let fetched = false;
   try {
-    const { data: blob, source, automatic } = await readDownload(primary, backup, signal, readDownloadBlob);
+    const { data: blob, source, automatic } = await readDownload(primary, backup, signal, (attemptUrl, attemptSignal) => {
+      if (status && attemptUrl !== primary) status.textContent = "正在切换线路…";
+      let transferring = false;
+      return readDownloadBlob(attemptUrl, attemptSignal, () => {
+        if (status && !transferring) status.textContent = "正在下载…";
+        transferring = true;
+      });
+    });
     signal.throwIfAborted();
     fetched = true;
     saveDownloadBlob(blob, filename);
