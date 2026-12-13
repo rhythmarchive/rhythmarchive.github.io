@@ -527492,9 +527492,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 552
+            "notes": 552,
+            "constant": "4.5"
           },
           {
             "difficulty": "PRS",
@@ -527506,9 +527508,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 705
+            "notes": 705,
+            "constant": "7.8"
           },
           {
             "difficulty": "FTR",
@@ -527520,13 +527524,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 1124
+            "notes": 1124,
+            "constant": "10.2"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
@@ -527612,9 +527618,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 688
+            "notes": 688,
+            "constant": "3.5"
           },
           {
             "difficulty": "PRS",
@@ -527626,9 +527634,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 826
+            "notes": 826,
+            "constant": "6.5"
           },
           {
             "difficulty": "FTR",
@@ -527640,9 +527650,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 987
+            "notes": 987,
+            "constant": "8.5"
           },
           {
             "difficulty": "ETR",
@@ -527654,13 +527666,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 1013
+            "notes": 1013,
+            "constant": "9.8"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
@@ -527746,9 +527760,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 491
+            "notes": 491,
+            "constant": "4.0"
           },
           {
             "difficulty": "PRS",
@@ -527760,9 +527776,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 555
+            "notes": 555,
+            "constant": "7.5"
           },
           {
             "difficulty": "FTR",
@@ -527774,9 +527792,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 783
+            "notes": 783,
+            "constant": "9.2"
           },
           {
             "difficulty": "ETR",
@@ -527788,13 +527808,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 932
+            "notes": 932,
+            "constant": "10.1"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
@@ -527880,9 +527902,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 402
+            "notes": 402,
+            "constant": "2.0"
           },
           {
             "difficulty": "PRS",
@@ -527894,9 +527918,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 606
+            "notes": 606,
+            "constant": "5.5"
           },
           {
             "difficulty": "FTR",
@@ -527908,13 +527934,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 653
+            "notes": 653,
+            "constant": "8.4"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
@@ -528000,9 +528028,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 554
+            "notes": 554,
+            "constant": "4.0"
           },
           {
             "difficulty": "PRS",
@@ -528014,9 +528044,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 808
+            "notes": 808,
+            "constant": "7.0"
           },
           {
             "difficulty": "FTR",
@@ -528028,9 +528060,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 941
+            "notes": 941,
+            "constant": "9.6"
           },
           {
             "difficulty": "ETR",
@@ -528042,13 +528076,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 1252
+            "notes": 1252,
+            "constant": "10.8"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
@@ -528134,9 +528170,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 706
+            "notes": 706,
+            "constant": "3.5"
           },
           {
             "difficulty": "PRS",
@@ -528148,9 +528186,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 887
+            "notes": 887,
+            "constant": "6.5"
           },
           {
             "difficulty": "FTR",
@@ -528162,9 +528202,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 1091
+            "notes": 1091,
+            "constant": "8.8"
           },
           {
             "difficulty": "ETR",
@@ -528176,13 +528218,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 1325
+            "notes": 1325,
+            "constant": "10.0"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
@@ -528268,9 +528312,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 351
+            "notes": 351,
+            "constant": "2.5"
           },
           {
             "difficulty": "PRS",
@@ -528282,9 +528328,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 490
+            "notes": 490,
+            "constant": "5.0"
           },
           {
             "difficulty": "FTR",
@@ -528296,9 +528344,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 611
+            "notes": 611,
+            "constant": "7.8"
           },
           {
             "difficulty": "ETR",
@@ -528310,13 +528360,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 846
+            "notes": 846,
+            "constant": "9.0"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
@@ -528402,9 +528454,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 869
+            "notes": 869,
+            "constant": "5.0"
           },
           {
             "difficulty": "PRS",
@@ -528416,9 +528470,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 875
+            "notes": 875,
+            "constant": "8.2"
           },
           {
             "difficulty": "FTR",
@@ -528430,9 +528486,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 984
+            "notes": 984,
+            "constant": "9.9"
           },
           {
             "difficulty": "ETR",
@@ -528444,13 +528502,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 1221
+            "notes": 1221,
+            "constant": "10.9"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
@@ -528536,9 +528596,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 348
+            "notes": 348,
+            "constant": "2.5"
           },
           {
             "difficulty": "PRS",
@@ -528550,9 +528612,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 393
+            "notes": 393,
+            "constant": "5.0"
           },
           {
             "difficulty": "FTR",
@@ -528564,9 +528628,11 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 533
+            "notes": 533,
+            "constant": "7.8"
           },
           {
             "difficulty": "ETR",
@@ -528578,13 +528644,15 @@
             "fieldSources": {
               "level": "apk:7.3.0c/assets/songs/songlist",
               "noter": "apk:7.3.0c/assets/songs/songlist/difficulties.chartDesigner",
-              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
             },
-            "notes": 636
+            "notes": 636,
+            "constant": "9.3"
           }
         ],
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13"
       },
       "relations": [],
       "provenance": [
