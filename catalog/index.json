@@ -61785,7 +61785,77 @@
       "externalIdentities": [],
       "metadata": {
         "chartDataVersion": "7.3.1c",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataUpdatedAt": "2026-12-13",
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "5",
+            "available": true,
+            "status": "available",
+            "noter": "PHOTONSPHERE",
+            "fieldSources": {
+              "noter": "https://arcaea.fandom.com/wiki/Undying_Macula",
+              "notes": "https://arcaea.fandom.com/wiki/Undying_Macula",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.1c/assets/songs/songlist"
+            },
+            "constant": "5.5",
+            "source": "merged",
+            "sourceUrl": "https://arcaea.fandom.com/wiki/Undying_Macula",
+            "notes": 883
+          },
+          {
+            "difficulty": "PRS",
+            "level": "8+",
+            "available": true,
+            "status": "available",
+            "noter": "ERGOSPHERE",
+            "fieldSources": {
+              "noter": "https://arcaea.fandom.com/wiki/Undying_Macula",
+              "notes": "https://arcaea.fandom.com/wiki/Undying_Macula",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.1c/assets/songs/songlist"
+            },
+            "constant": "8.7",
+            "source": "merged",
+            "sourceUrl": "https://arcaea.fandom.com/wiki/Undying_Macula",
+            "notes": 904
+          },
+          {
+            "difficulty": "FTR",
+            "level": "10",
+            "available": true,
+            "status": "available",
+            "noter": "EVENTHORIZON",
+            "fieldSources": {
+              "noter": "https://arcaea.fandom.com/wiki/Undying_Macula",
+              "notes": "https://arcaea.fandom.com/wiki/Undying_Macula",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.1c/assets/songs/songlist"
+            },
+            "constant": "10.1",
+            "source": "merged",
+            "sourceUrl": "https://arcaea.fandom.com/wiki/Undying_Macula",
+            "notes": 1250
+          },
+          {
+            "difficulty": "ETR",
+            "level": "11",
+            "available": true,
+            "status": "available",
+            "noter": "M/V_BRIDGE",
+            "fieldSources": {
+              "noter": "https://arcaea.fandom.com/wiki/Undying_Macula",
+              "notes": "https://arcaea.fandom.com/wiki/Undying_Macula",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.1c/assets/songs/songlist"
+            },
+            "constant": "11.0",
+            "source": "merged",
+            "sourceUrl": "https://arcaea.fandom.com/wiki/Undying_Macula",
+            "notes": 1461
+          }
+        ]
       },
       "relations": [],
       "provenance": [

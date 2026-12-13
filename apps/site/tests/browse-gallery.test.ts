@@ -109,7 +109,7 @@ test("Browse card model keeps selected artwork identity and Phigros pack labels"
   assert.equal(browseCardView(rizline).subtitle, undefined);
 });
 
-test("Arcaea regular Songs are one card each and the unresolved artwork stays diagnostic-only", () => {
+test("Arcaea regular Songs are one card each and Undying Macula belongs to Liminal Eclipse", () => {
   const songs = formalBrowse.arcaea.items.filter((item) => item.recordKind === "song");
   const expectedSongIds = sourceBrowse.arcaea.songs.filter(song => song.artworks.some(art => art.resourceId && publicIds.has(art.resourceId))).map(song => song.songId);
   assert.deepEqual(new Set(songs.map(item => item.songId)), new Set(expectedSongIds));
@@ -117,7 +117,10 @@ test("Arcaea regular Songs are one card each and the unresolved artwork stays di
   assert.equal(songs.filter((item) => item.songId === "ignotus").length, 1);
   assert.ok(formalBrowse.diagnostics.arcaea.skipped.every(item => item.reason.length > 0));
   assert.ok(formalBrowse.diagnostics.arcaea.skipped.every((item) => item.recordKind === "song" && item.reason === "no-resolved-artwork-resource"));
-  assert.ok(!formalBrowse.arcaea.items.some((item) => item.songId === "undyingmacula"));
+  const macula = formalBrowse.arcaea.items.filter(item => item.resourceId === "01a00092-4360-705a-93ce-7b846e671fd1");
+  assert.equal(macula.length, 1);
+  assert.equal(macula[0]?.songId, "undyingmacula");
+  assert.equal(macula[0]?.pack, "Liminal Eclipse");
   const sacrosanct = songs.find((item) => item.songId === "sacrosanct");
   assert.equal(sacrosanct?.displayTitle, "⊥⊬");
   assert.deepEqual(sacrosanct?.charts.filter((chart) => "displayLevel" in chart).map((chart) => [chart.difficultyClass, chart.displayLevel]), [["FTR", "10+"], ["PRS", "9"], ["PST", "6"]]);

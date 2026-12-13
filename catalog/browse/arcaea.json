@@ -31274,9 +31274,9 @@
       "artworks": [
         {
           "role": "default",
-          "resourceId": null,
+          "resourceId": "01a00092-4360-705a-93ce-7b846e671fd1",
           "currentApkPresence": true,
-          "matchStatus": "missing",
+          "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_undyingmacula/1080_base.jpg"
         }
       ],
@@ -36754,24 +36754,15 @@
         "01a00092-3eb3-73d1-9122-bed92921408b",
         "unresolved"
       ]
-    },
-    {
-      "resourceId": "01a00092-4360-705a-93ce-7b846e671fd1",
-      "reason": "unresolved",
-      "currentApkPresence": false,
-      "searchTerms": [
-        "01a00092-4360-705a-93ce-7b846e671fd1",
-        "unresolved"
-      ]
     }
   ],
   "recordCounts": {
     "regularSongs": 569,
     "currentArtworkSlots": 628,
-    "currentArtworkResourceReferences": 627,
-    "missingCurrentArtwork": 1,
+    "currentArtworkResourceReferences": 628,
+    "missingCurrentArtwork": 0,
     "specialRecords": 9,
     "archiveExtras": 3,
-    "unresolvedExtras": 3
+    "unresolvedExtras": 2
   }
 }

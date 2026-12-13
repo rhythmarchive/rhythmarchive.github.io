@@ -11,18 +11,13 @@
     "counts": {
       "regularSongs": 569,
       "currentArtworkSlots": 628,
-      "currentArtworkResourceReferences": 627,
-      "missingCurrentArtwork": 1,
+      "currentArtworkResourceReferences": 628,
+      "missingCurrentArtwork": 0,
       "specialRecords": 9,
       "archiveExtras": 3,
-      "unresolvedExtras": 3
+      "unresolvedExtras": 2
     },
-    "missingCurrentArtwork": [
-      {
-        "songId": "undyingmacula",
-        "sourcePath": "assets/songs/dl_undyingmacula/1080_base.jpg"
-      }
-    ]
+    "missingCurrentArtwork": []
   },
   "phigros": {
     "ok": true,
