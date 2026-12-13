@@ -28306,6 +28306,13 @@
           "currentApkPresence": true,
           "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_heartache/1080_base.jpg"
+        },
+        {
+          "role": "night/special",
+          "resourceId": "901f0476-f7fd-71fc-944e-0cd67dfd7eb9",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_heartache/1080_base_256.jpg"
         }
       ],
       "relatedSongs": [],
@@ -28364,6 +28371,13 @@
           "currentApkPresence": true,
           "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_deathbyglamour/1080_base.jpg"
+        },
+        {
+          "role": "night/special",
+          "resourceId": "32b0c0fa-256f-72a6-9f2b-ef591125d5b9",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_deathbyglamour/1080_base_256.jpg"
         }
       ],
       "relatedSongs": [],
@@ -28424,6 +28438,13 @@
           "currentApkPresence": true,
           "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_yourbestnightmare/1080_base.jpg"
+        },
+        {
+          "role": "night/special",
+          "resourceId": "1dbf3898-8aaa-7ad4-b2ad-a5d9e774162f",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_yourbestnightmare/1080_base_256.jpg"
         }
       ],
       "relatedSongs": [],
@@ -28490,6 +28511,13 @@
           "currentApkPresence": true,
           "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_lastgoodbye/1080_base.jpg"
+        },
+        {
+          "role": "night/special",
+          "resourceId": "4c385ded-3f85-7b9d-b3fb-03eea99b25d9",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_lastgoodbye/1080_base_256.jpg"
         }
       ],
       "relatedSongs": [],
@@ -28556,6 +28584,13 @@
           "currentApkPresence": true,
           "matchStatus": "confirmed",
           "sourcePath": "assets/songs/dl_megalovania/1080_base.jpg"
+        },
+        {
+          "role": "night/special",
+          "resourceId": "3db4c37a-6f3d-7a3f-97db-db84510aadf7",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_megalovania/1080_base_256.jpg"
         }
       ],
       "relatedSongs": [],
@@ -36745,8 +36780,8 @@
   "unresolvedExtras": [],
   "recordCounts": {
     "regularSongs": 569,
-    "currentArtworkSlots": 631,
-    "currentArtworkResourceReferences": 631,
+    "currentArtworkSlots": 636,
+    "currentArtworkResourceReferences": 636,
     "missingCurrentArtwork": 0,
     "specialRecords": 9,
     "archiveExtras": 2,

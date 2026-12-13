@@ -5,11 +5,11 @@
     "arcaea": {
       "sourceVersion": "7.3.1c",
       "sourceSha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
-      "fileSha256": "473906c1e6bd77b1b03f707c64c7ef1d0b9e522917da603a4826be805cf197a7",
+      "fileSha256": "ee7c4fb535f990c958f5376ae584c347f2d37cf14e4092f83cb68bd42899d0e7",
       "recordCounts": {
         "regularSongs": 569,
-        "currentArtworkSlots": 631,
-        "currentArtworkResourceReferences": 631,
+        "currentArtworkSlots": 636,
+        "currentArtworkResourceReferences": 636,
         "missingCurrentArtwork": 0,
         "specialRecords": 9,
         "archiveExtras": 2,
@@ -58,8 +58,8 @@
   },
   "catalog": {
     "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-    "catalogSha256": "0392beda1ecc7920de98a7a70a6bd97e903be90d5facc88949046d9c3a011032",
-    "catalogGeneratedAt": "2026-12-11T15:30:00+08:00"
+    "catalogSha256": "51ce5dc91cca23c03b262a1f82ce7d5318c3b17201dfe3168accf7428e878943",
+    "catalogGeneratedAt": "2026-12-13T15:25:30+08:00"
   },
   "files": {
     "arcaea": "arcaea.json",

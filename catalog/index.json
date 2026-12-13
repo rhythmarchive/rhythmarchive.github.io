@@ -1,7 +1,7 @@
 {
   "catalogSchemaVersion": "1.0",
   "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-  "generatedAt": "2026-12-11T15:30:00+08:00",
+  "generatedAt": "2026-12-13T15:25:30+08:00",
   "resources": [
     {
       "catalogSchemaVersion": "1.0",
@@ -541206,6 +541206,666 @@
         "updatedAt": "2026-12-11T15:30:00+08:00",
         "publishedAt": "2026-12-11T15:30:00+08:00"
       }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "901f0476-f7fd-71fc-944e-0cd67dfd7eb9",
+      "game": "arcaea",
+      "resourceType": "jacket",
+      "title": "Heartache",
+      "aliases": [
+        {
+          "value": "heartache-256.jpg",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "arcaea",
+          "key": "songId",
+          "value": "heartache",
+          "source": "apk-metadata",
+          "confidence": "high"
+        },
+        {
+          "namespace": "arcaea",
+          "key": "artworkPath",
+          "value": "assets/songs/dl_heartache/1080_base_256.jpg",
+          "source": "apk-metadata",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "1",
+            "available": true,
+            "status": "available",
+            "noter": "sidewaves",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 425,
+            "constant": "1.5"
+          },
+          {
+            "difficulty": "PRS",
+            "level": "4",
+            "available": true,
+            "status": "available",
+            "noter": "sidewaves",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 687,
+            "constant": "4.5"
+          },
+          {
+            "difficulty": "FTR",
+            "level": "7",
+            "available": true,
+            "status": "available",
+            "noter": "sidewaves",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 803,
+            "constant": "7.5"
+          },
+          {
+            "difficulty": "ETR",
+            "level": "8+",
+            "available": true,
+            "status": "available",
+            "noter": "sidewaves",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "8.7",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 851
+          }
+        ],
+        "chartDataVersion": "7.3.1c",
+        "chartDataUpdatedAt": "2026-11-28"
+      },
+      "relations": [
+        {
+          "type": "related-resource",
+          "targetResourceId": "01a00090-5c5d-7233-adc4-efb9932362a4"
+        }
+      ],
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "Arcaea/current-apk/songs/dl_heartache/1080_base_256.jpg",
+          "sourceFilename": "Arcaea_7.3.1c.apk",
+          "sourceSha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_heartache/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-13T15:25:30+08:00",
+        "updatedAt": "2026-12-13T15:25:30+08:00",
+        "publishedAt": "2026-12-13T15:25:30+08:00"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "32b0c0fa-256f-72a6-9f2b-ef591125d5b9",
+      "game": "arcaea",
+      "resourceType": "jacket",
+      "title": "Death By Glamour",
+      "aliases": [
+        {
+          "value": "deathbyglamour-256.jpg",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "arcaea",
+          "key": "songId",
+          "value": "deathbyglamour",
+          "source": "apk-metadata",
+          "confidence": "high"
+        },
+        {
+          "namespace": "arcaea",
+          "key": "artworkPath",
+          "value": "assets/songs/dl_deathbyglamour/1080_base_256.jpg",
+          "source": "apk-metadata",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "2",
+            "available": true,
+            "status": "available",
+            "noter": "RYCT QUIZ SHOW",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 460,
+            "constant": "2.5"
+          },
+          {
+            "difficulty": "PRS",
+            "level": "5",
+            "available": true,
+            "status": "available",
+            "noter": "RYCT COOKING",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 470,
+            "constant": "5.0"
+          },
+          {
+            "difficulty": "FTR",
+            "level": "7+",
+            "available": true,
+            "status": "available",
+            "noter": "RYCT NEWS",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 610,
+            "constant": "7.8"
+          },
+          {
+            "difficulty": "ETR",
+            "level": "9",
+            "available": true,
+            "status": "available",
+            "noter": "RYCT THE MUSICAL",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "9.4",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 912
+          }
+        ],
+        "chartDataVersion": "7.3.1c",
+        "chartDataUpdatedAt": "2026-11-28"
+      },
+      "relations": [
+        {
+          "type": "related-resource",
+          "targetResourceId": "01a00090-4429-7a4d-b4a3-2ecedee0f640"
+        }
+      ],
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "Arcaea/current-apk/songs/dl_deathbyglamour/1080_base_256.jpg",
+          "sourceFilename": "Arcaea_7.3.1c.apk",
+          "sourceSha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_deathbyglamour/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-13T15:25:30+08:00",
+        "updatedAt": "2026-12-13T15:25:30+08:00",
+        "publishedAt": "2026-12-13T15:25:30+08:00"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "1dbf3898-8aaa-7ad4-b2ad-a5d9e774162f",
+      "game": "arcaea",
+      "resourceType": "jacket",
+      "title": "Your Best Nightmare",
+      "aliases": [
+        {
+          "value": "yourbestnightmare-256.jpg",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "arcaea",
+          "key": "songId",
+          "value": "yourbestnightmare",
+          "source": "apk-metadata",
+          "confidence": "high"
+        },
+        {
+          "namespace": "arcaea",
+          "key": "artworkPath",
+          "value": "assets/songs/dl_yourbestnightmare/1080_base_256.jpg",
+          "source": "apk-metadata",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "3",
+            "available": true,
+            "status": "available",
+            "noter": "Nitro",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 760,
+            "constant": "3.5"
+          },
+          {
+            "difficulty": "PRS",
+            "level": "6",
+            "available": true,
+            "status": "available",
+            "noter": "Nitro",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 925,
+            "constant": "6.5"
+          },
+          {
+            "difficulty": "FTR",
+            "level": "8+",
+            "available": true,
+            "status": "available",
+            "noter": "Arcaea Charting Team【The Six Souls】",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "8.9",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 1086
+          },
+          {
+            "difficulty": "BYD",
+            "level": "10",
+            "available": true,
+            "status": "available",
+            "noter": "Arcaea Charting Team【The Six Souls】",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "10.2",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 1451
+          }
+        ],
+        "chartDataVersion": "7.3.1c",
+        "chartDataUpdatedAt": "2026-11-28"
+      },
+      "relations": [
+        {
+          "type": "related-resource",
+          "targetResourceId": "01a00090-6cf3-7aad-af20-ac353713062b"
+        }
+      ],
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "Arcaea/current-apk/songs/dl_yourbestnightmare/1080_base_256.jpg",
+          "sourceFilename": "Arcaea_7.3.1c.apk",
+          "sourceSha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_yourbestnightmare/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-13T15:25:30+08:00",
+        "updatedAt": "2026-12-13T15:25:30+08:00",
+        "publishedAt": "2026-12-13T15:25:30+08:00"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "4c385ded-3f85-7b9d-b3fb-03eea99b25d9",
+      "game": "arcaea",
+      "resourceType": "jacket",
+      "title": "Last Goodbye",
+      "aliases": [
+        {
+          "value": "lastgoodbye-256.jpg",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "arcaea",
+          "key": "songId",
+          "value": "lastgoodbye",
+          "source": "apk-metadata",
+          "confidence": "high"
+        },
+        {
+          "namespace": "arcaea",
+          "key": "artworkPath",
+          "value": "assets/songs/dl_lastgoodbye/1080_base_256.jpg",
+          "source": "apk-metadata",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "2",
+            "available": true,
+            "status": "available",
+            "noter": "Luxance",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 497,
+            "constant": "2.5"
+          },
+          {
+            "difficulty": "PRS",
+            "level": "6",
+            "available": true,
+            "status": "available",
+            "noter": "Luxance",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 605,
+            "constant": "6.5"
+          },
+          {
+            "difficulty": "FTR",
+            "level": "8",
+            "available": true,
+            "status": "available",
+            "noter": "Luxance",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "8.2",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 727
+          },
+          {
+            "difficulty": "ETR",
+            "level": "9+",
+            "available": true,
+            "status": "available",
+            "noter": "Good night.",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "9.7",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 911
+          }
+        ],
+        "chartDataVersion": "7.3.1c",
+        "chartDataUpdatedAt": "2026-11-28"
+      },
+      "relations": [
+        {
+          "type": "related-resource",
+          "targetResourceId": "01a00092-7935-7979-862e-a92e9034f54c"
+        }
+      ],
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "Arcaea/current-apk/songs/dl_lastgoodbye/1080_base_256.jpg",
+          "sourceFilename": "Arcaea_7.3.1c.apk",
+          "sourceSha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_lastgoodbye/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-13T15:25:30+08:00",
+        "updatedAt": "2026-12-13T15:25:30+08:00",
+        "publishedAt": "2026-12-13T15:25:30+08:00"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "3db4c37a-6f3d-7a3f-97db-db84510aadf7",
+      "game": "arcaea",
+      "resourceType": "jacket",
+      "title": "MEGALOVANIA",
+      "aliases": [
+        {
+          "value": "megalovania-256.jpg",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "arcaea",
+          "key": "songId",
+          "value": "megalovania",
+          "source": "apk-metadata",
+          "confidence": "high"
+        },
+        {
+          "namespace": "arcaea",
+          "key": "artworkPath",
+          "value": "assets/songs/dl_megalovania/1080_base_256.jpg",
+          "source": "apk-metadata",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "charts": [
+          {
+            "difficulty": "PST",
+            "level": "4",
+            "available": true,
+            "status": "available",
+            "noter": "瑞獣 ＬＶ３",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 906,
+            "constant": "4.5"
+          },
+          {
+            "difficulty": "PRS",
+            "level": "7",
+            "available": true,
+            "status": "available",
+            "noter": "瑞獣 ＬＶ８",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8/%E8%AD%9C%E9%9D%A2%E5%AE%9A%E6%95%B0%E8%A1%A8%20(Level%207%E4%BB%A5%E4%B8%8B)",
+            "notes": 969,
+            "constant": "7.5"
+          },
+          {
+            "difficulty": "FTR",
+            "level": "9",
+            "available": true,
+            "status": "available",
+            "noter": "瑞獣 ＬＶ１５",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "9.5",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 1064
+          },
+          {
+            "difficulty": "ETR",
+            "level": "10",
+            "available": true,
+            "status": "available",
+            "noter": "瑞獣 ＬＶ１９",
+            "fieldSources": {
+              "noter": "apk:7.0.260c/assets/songs/songlist/difficulties.chartDesigner",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json",
+              "notes": "https://wikiwiki.jp/arcaea/ノーツ数順",
+              "level": "apk:7.3.0c/assets/songs/songlist"
+            },
+            "constant": "10.5",
+            "source": "merged",
+            "sourceUrl": "https://wikiwiki.jp/arcaea/譜面定数表",
+            "notes": 1202
+          }
+        ],
+        "chartDataVersion": "7.3.1c",
+        "chartDataUpdatedAt": "2026-11-28"
+      },
+      "relations": [
+        {
+          "type": "related-resource",
+          "targetResourceId": "01a00091-970e-7ff0-b10d-77b1925eab2f"
+        }
+      ],
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "Arcaea/current-apk/songs/dl_megalovania/1080_base_256.jpg",
+          "sourceFilename": "Arcaea_7.3.1c.apk",
+          "sourceSha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_megalovania/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-13T15:25:30+08:00",
+        "updatedAt": "2026-12-13T15:25:30+08:00",
+        "publishedAt": "2026-12-13T15:25:30+08:00"
+      }
     }
   ],
   "variants": [
@@ -663578,6 +664238,66 @@
       "catalogSchemaVersion": "1.0",
       "id": "a6d50a5d-280d-7a7d-b2ba-5edb2e41e599",
       "resourceId": "1b27c5cc-2937-7286-b1e0-a2a7fa0d1e44",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8c371324-1fa8-7fa1-80f7-a24013ccf7f7",
+      "resourceId": "901f0476-f7fd-71fc-944e-0cd67dfd7eb9",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "bcdb97aa-0740-764f-b2c6-f939d8525aad",
+      "resourceId": "32b0c0fa-256f-72a6-9f2b-ef591125d5b9",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "724b433b-fb04-7962-b9ed-34493ae58d73",
+      "resourceId": "1dbf3898-8aaa-7ad4-b2ad-a5d9e774162f",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8f30eae4-6605-7793-8950-241ffe607746",
+      "resourceId": "4c385ded-3f85-7b9d-b3fb-03eea99b25d9",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "55b44c2d-beaa-7b10-8762-a1087ada1054",
+      "resourceId": "3db4c37a-6f3d-7a3f-97db-db84510aadf7",
       "variantKey": "default",
       "kind": "default",
       "semanticStatus": "confirmed",
@@ -1236351,6 +1237071,281 @@
       "sourceRenditionId": "c3cedf96-6d44-7f4f-b1e2-4852e0e1f86f",
       "generatedBy": "thumbnailer",
       "createdAt": "2026-12-11T15:30:00+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "113f2f15-c2be-7a8f-889e-e2cbaacbb81f",
+      "variantId": "8c371324-1fa8-7fa1-80f7-a24013ccf7f7",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:02122e2c3f2162e7b74dbd27a7d270c5508b2a13c97119f82c35e25c577ee247",
+      "downloadFilename": "heartache-256.jpg",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "b158bbae-5e50-7e66-8818-cb676b70c864",
+      "variantId": "8c371324-1fa8-7fa1-80f7-a24013ccf7f7",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:817fe3ccae2e39016edde6e90f8df91d3a18edbcd60794c96d8aecfa0dbd768c",
+      "downloadFilename": "arcaea-02122e2c3f2162e7_320.webp",
+      "sourceRenditionId": "113f2f15-c2be-7a8f-889e-e2cbaacbb81f",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d9ea4216-53da-7216-bcfb-bf2c076ae150",
+      "variantId": "8c371324-1fa8-7fa1-80f7-a24013ccf7f7",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:f99a45a7968cc32bcc42d4abea4c41e5e744a6a546b1257dd5fc2a43e198b5bf",
+      "downloadFilename": "arcaea-02122e2c3f2162e7_640.webp",
+      "sourceRenditionId": "113f2f15-c2be-7a8f-889e-e2cbaacbb81f",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "de088fdd-b235-7d70-ad85-458f6475091c",
+      "variantId": "8c371324-1fa8-7fa1-80f7-a24013ccf7f7",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:f99a45a7968cc32bcc42d4abea4c41e5e744a6a546b1257dd5fc2a43e198b5bf",
+      "downloadFilename": "arcaea-02122e2c3f2162e7_1280.webp",
+      "sourceRenditionId": "113f2f15-c2be-7a8f-889e-e2cbaacbb81f",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0ca2eb8e-781b-7e82-ae5c-88e06c064f34",
+      "variantId": "bcdb97aa-0740-764f-b2c6-f939d8525aad",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:513b6e11d4cae33d574f7bf929dfb07b5b2db570690fc37cfd1211d8be33fdbf",
+      "downloadFilename": "deathbyglamour-256.jpg",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "afd4e350-e006-71fb-9f61-af48cd0ed118",
+      "variantId": "bcdb97aa-0740-764f-b2c6-f939d8525aad",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:1da0dc1f934a54ee1a7874be36b9d6519b4905e252bd76dbb1097c60741c46c3",
+      "downloadFilename": "arcaea-513b6e11d4cae33d_320.webp",
+      "sourceRenditionId": "0ca2eb8e-781b-7e82-ae5c-88e06c064f34",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "91657658-2240-7ff1-b3bc-ac18f7c2feb1",
+      "variantId": "bcdb97aa-0740-764f-b2c6-f939d8525aad",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:0070b4191dfd6dad1dbfe493825a4cebeacb96143065753f8db6218b7831cd22",
+      "downloadFilename": "arcaea-513b6e11d4cae33d_640.webp",
+      "sourceRenditionId": "0ca2eb8e-781b-7e82-ae5c-88e06c064f34",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "3ed25314-d951-7668-9673-4068d22acf28",
+      "variantId": "bcdb97aa-0740-764f-b2c6-f939d8525aad",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:0070b4191dfd6dad1dbfe493825a4cebeacb96143065753f8db6218b7831cd22",
+      "downloadFilename": "arcaea-513b6e11d4cae33d_1280.webp",
+      "sourceRenditionId": "0ca2eb8e-781b-7e82-ae5c-88e06c064f34",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "038f390a-f463-7145-b1f7-9ed0439d0c9b",
+      "variantId": "724b433b-fb04-7962-b9ed-34493ae58d73",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:8a9016a7c93d7ea02c59e2b9ea58b8c01bf7e8d1ad81a00df82c911297b24e44",
+      "downloadFilename": "yourbestnightmare-256.jpg",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ccd1b34e-4ba6-7221-98df-e7ad077bec69",
+      "variantId": "724b433b-fb04-7962-b9ed-34493ae58d73",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:88fbaede8ed773b12247f78d6c4aa7fa73a7f05a5ad856bfd6d6fb085779cab7",
+      "downloadFilename": "arcaea-8a9016a7c93d7ea0_320.webp",
+      "sourceRenditionId": "038f390a-f463-7145-b1f7-9ed0439d0c9b",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "28551063-5d26-7850-97a0-6f0791dbf6e8",
+      "variantId": "724b433b-fb04-7962-b9ed-34493ae58d73",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:3b713274956d953b779c86b9877c1b5ae127a3974d22deff41d8a15e41d1b09a",
+      "downloadFilename": "arcaea-8a9016a7c93d7ea0_640.webp",
+      "sourceRenditionId": "038f390a-f463-7145-b1f7-9ed0439d0c9b",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "45cab6b5-376e-7046-8ab2-7829a89544a2",
+      "variantId": "724b433b-fb04-7962-b9ed-34493ae58d73",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:3b713274956d953b779c86b9877c1b5ae127a3974d22deff41d8a15e41d1b09a",
+      "downloadFilename": "arcaea-8a9016a7c93d7ea0_1280.webp",
+      "sourceRenditionId": "038f390a-f463-7145-b1f7-9ed0439d0c9b",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "960793c1-03c7-79cd-9b65-c73d2beb91e2",
+      "variantId": "8f30eae4-6605-7793-8950-241ffe607746",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:b587a95c396fffab342dc64be6c3a1886ae6453b04282a4b7f56737a968cb773",
+      "downloadFilename": "lastgoodbye-256.jpg",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "27fa9053-68ae-7f09-b38a-39b520e7f1eb",
+      "variantId": "8f30eae4-6605-7793-8950-241ffe607746",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:9c161bf4ffce7fd7cfc28a1c2d424315c0e3eb4e5c885928c74788b6919e298b",
+      "downloadFilename": "arcaea-b587a95c396fffab_320.webp",
+      "sourceRenditionId": "960793c1-03c7-79cd-9b65-c73d2beb91e2",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "70f678ff-5109-7cb8-8bfc-1cb6650ad012",
+      "variantId": "8f30eae4-6605-7793-8950-241ffe607746",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:ee7434e06a70205aff409de697a00a11a1d4d451c2164b4c3afb7ac9a9a1fcd7",
+      "downloadFilename": "arcaea-b587a95c396fffab_640.webp",
+      "sourceRenditionId": "960793c1-03c7-79cd-9b65-c73d2beb91e2",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "e33dfc6d-770f-7741-b161-6d2a8b418130",
+      "variantId": "8f30eae4-6605-7793-8950-241ffe607746",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:ee7434e06a70205aff409de697a00a11a1d4d451c2164b4c3afb7ac9a9a1fcd7",
+      "downloadFilename": "arcaea-b587a95c396fffab_1280.webp",
+      "sourceRenditionId": "960793c1-03c7-79cd-9b65-c73d2beb91e2",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "fa3f71bb-93ed-7e62-a3ea-f1232b6b0aba",
+      "variantId": "55b44c2d-beaa-7b10-8762-a1087ada1054",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:e52b0c9a79e5753145496315c2a9255403223680b3dd8d4e85c651084b747fe2",
+      "downloadFilename": "megalovania-256.jpg",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "86a9a6d3-006d-7381-a45c-888154aee312",
+      "variantId": "55b44c2d-beaa-7b10-8762-a1087ada1054",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:8667dabc31729815efebf9bf947f21e3f0c1844fd8c8f8002d9720a32ded5037",
+      "downloadFilename": "arcaea-e52b0c9a79e57531_320.webp",
+      "sourceRenditionId": "fa3f71bb-93ed-7e62-a3ea-f1232b6b0aba",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0c345381-63b7-7f0e-9d4b-a197e12bbdc0",
+      "variantId": "55b44c2d-beaa-7b10-8762-a1087ada1054",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:0d3f8616cfaee4698df33cc0d2ec7c091331200a8ae6cdbc0ffc4edbff38d6c3",
+      "downloadFilename": "arcaea-e52b0c9a79e57531_640.webp",
+      "sourceRenditionId": "fa3f71bb-93ed-7e62-a3ea-f1232b6b0aba",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "4e99fb17-48b0-7f6d-9b33-88d78a9c8cc8",
+      "variantId": "55b44c2d-beaa-7b10-8762-a1087ada1054",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:0d3f8616cfaee4698df33cc0d2ec7c091331200a8ae6cdbc0ffc4edbff38d6c3",
+      "downloadFilename": "arcaea-e52b0c9a79e57531_1280.webp",
+      "sourceRenditionId": "fa3f71bb-93ed-7e62-a3ea-f1232b6b0aba",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-13T15:25:30+08:00",
       "metadata": {}
     }
   ],
@@ -2355236,6 +2356231,456 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:02122e2c3f2162e7b74dbd27a7d270c5508b2a13c97119f82c35e25c577ee247",
+      "sha256": "02122e2c3f2162e7b74dbd27a7d270c5508b2a13c97119f82c35e25c577ee247",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 40145,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/02122e2c3f2162e7b74dbd27a7d270c5508b2a13c97119f82c35e25c577ee247/jpg",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/heartache.jpg",
+          "sourceFilename": "heartache.jpg",
+          "sourceSha256": "02122e2c3f2162e7b74dbd27a7d270c5508b2a13c97119f82c35e25c577ee247",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_heartache/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:817fe3ccae2e39016edde6e90f8df91d3a18edbcd60794c96d8aecfa0dbd768c",
+      "sha256": "817fe3ccae2e39016edde6e90f8df91d3a18edbcd60794c96d8aecfa0dbd768c",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 6654,
+      "width": 320,
+      "height": 320,
+      "alpha": "opaque",
+      "objectKey": "objects/817fe3ccae2e39016edde6e90f8df91d3a18edbcd60794c96d8aecfa0dbd768c/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/heartache_320.webp",
+          "sourceFilename": "heartache_320.webp",
+          "sourceSha256": "817fe3ccae2e39016edde6e90f8df91d3a18edbcd60794c96d8aecfa0dbd768c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_heartache/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:f99a45a7968cc32bcc42d4abea4c41e5e744a6a546b1257dd5fc2a43e198b5bf",
+      "sha256": "f99a45a7968cc32bcc42d4abea4c41e5e744a6a546b1257dd5fc2a43e198b5bf",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 8098,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/f99a45a7968cc32bcc42d4abea4c41e5e744a6a546b1257dd5fc2a43e198b5bf/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/heartache_640.webp",
+          "sourceFilename": "heartache_640.webp",
+          "sourceSha256": "f99a45a7968cc32bcc42d4abea4c41e5e744a6a546b1257dd5fc2a43e198b5bf",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_heartache/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:513b6e11d4cae33d574f7bf929dfb07b5b2db570690fc37cfd1211d8be33fdbf",
+      "sha256": "513b6e11d4cae33d574f7bf929dfb07b5b2db570690fc37cfd1211d8be33fdbf",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 44951,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/513b6e11d4cae33d574f7bf929dfb07b5b2db570690fc37cfd1211d8be33fdbf/jpg",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/deathbyglamour.jpg",
+          "sourceFilename": "deathbyglamour.jpg",
+          "sourceSha256": "513b6e11d4cae33d574f7bf929dfb07b5b2db570690fc37cfd1211d8be33fdbf",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_deathbyglamour/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:1da0dc1f934a54ee1a7874be36b9d6519b4905e252bd76dbb1097c60741c46c3",
+      "sha256": "1da0dc1f934a54ee1a7874be36b9d6519b4905e252bd76dbb1097c60741c46c3",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 8506,
+      "width": 320,
+      "height": 320,
+      "alpha": "opaque",
+      "objectKey": "objects/1da0dc1f934a54ee1a7874be36b9d6519b4905e252bd76dbb1097c60741c46c3/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/deathbyglamour_320.webp",
+          "sourceFilename": "deathbyglamour_320.webp",
+          "sourceSha256": "1da0dc1f934a54ee1a7874be36b9d6519b4905e252bd76dbb1097c60741c46c3",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_deathbyglamour/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:0070b4191dfd6dad1dbfe493825a4cebeacb96143065753f8db6218b7831cd22",
+      "sha256": "0070b4191dfd6dad1dbfe493825a4cebeacb96143065753f8db6218b7831cd22",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 10698,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/0070b4191dfd6dad1dbfe493825a4cebeacb96143065753f8db6218b7831cd22/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/deathbyglamour_640.webp",
+          "sourceFilename": "deathbyglamour_640.webp",
+          "sourceSha256": "0070b4191dfd6dad1dbfe493825a4cebeacb96143065753f8db6218b7831cd22",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_deathbyglamour/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8a9016a7c93d7ea02c59e2b9ea58b8c01bf7e8d1ad81a00df82c911297b24e44",
+      "sha256": "8a9016a7c93d7ea02c59e2b9ea58b8c01bf7e8d1ad81a00df82c911297b24e44",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 42302,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/8a9016a7c93d7ea02c59e2b9ea58b8c01bf7e8d1ad81a00df82c911297b24e44/jpg",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/yourbestnightmare.jpg",
+          "sourceFilename": "yourbestnightmare.jpg",
+          "sourceSha256": "8a9016a7c93d7ea02c59e2b9ea58b8c01bf7e8d1ad81a00df82c911297b24e44",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_yourbestnightmare/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:88fbaede8ed773b12247f78d6c4aa7fa73a7f05a5ad856bfd6d6fb085779cab7",
+      "sha256": "88fbaede8ed773b12247f78d6c4aa7fa73a7f05a5ad856bfd6d6fb085779cab7",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 6968,
+      "width": 320,
+      "height": 320,
+      "alpha": "opaque",
+      "objectKey": "objects/88fbaede8ed773b12247f78d6c4aa7fa73a7f05a5ad856bfd6d6fb085779cab7/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/yourbestnightmare_320.webp",
+          "sourceFilename": "yourbestnightmare_320.webp",
+          "sourceSha256": "88fbaede8ed773b12247f78d6c4aa7fa73a7f05a5ad856bfd6d6fb085779cab7",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_yourbestnightmare/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:3b713274956d953b779c86b9877c1b5ae127a3974d22deff41d8a15e41d1b09a",
+      "sha256": "3b713274956d953b779c86b9877c1b5ae127a3974d22deff41d8a15e41d1b09a",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 8330,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/3b713274956d953b779c86b9877c1b5ae127a3974d22deff41d8a15e41d1b09a/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/yourbestnightmare_640.webp",
+          "sourceFilename": "yourbestnightmare_640.webp",
+          "sourceSha256": "3b713274956d953b779c86b9877c1b5ae127a3974d22deff41d8a15e41d1b09a",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_yourbestnightmare/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:b587a95c396fffab342dc64be6c3a1886ae6453b04282a4b7f56737a968cb773",
+      "sha256": "b587a95c396fffab342dc64be6c3a1886ae6453b04282a4b7f56737a968cb773",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 27681,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/b587a95c396fffab342dc64be6c3a1886ae6453b04282a4b7f56737a968cb773/jpg",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/lastgoodbye.jpg",
+          "sourceFilename": "lastgoodbye.jpg",
+          "sourceSha256": "b587a95c396fffab342dc64be6c3a1886ae6453b04282a4b7f56737a968cb773",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_lastgoodbye/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:9c161bf4ffce7fd7cfc28a1c2d424315c0e3eb4e5c885928c74788b6919e298b",
+      "sha256": "9c161bf4ffce7fd7cfc28a1c2d424315c0e3eb4e5c885928c74788b6919e298b",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 3530,
+      "width": 320,
+      "height": 320,
+      "alpha": "opaque",
+      "objectKey": "objects/9c161bf4ffce7fd7cfc28a1c2d424315c0e3eb4e5c885928c74788b6919e298b/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/lastgoodbye_320.webp",
+          "sourceFilename": "lastgoodbye_320.webp",
+          "sourceSha256": "9c161bf4ffce7fd7cfc28a1c2d424315c0e3eb4e5c885928c74788b6919e298b",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_lastgoodbye/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:ee7434e06a70205aff409de697a00a11a1d4d451c2164b4c3afb7ac9a9a1fcd7",
+      "sha256": "ee7434e06a70205aff409de697a00a11a1d4d451c2164b4c3afb7ac9a9a1fcd7",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 4090,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/ee7434e06a70205aff409de697a00a11a1d4d451c2164b4c3afb7ac9a9a1fcd7/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/lastgoodbye_640.webp",
+          "sourceFilename": "lastgoodbye_640.webp",
+          "sourceSha256": "ee7434e06a70205aff409de697a00a11a1d4d451c2164b4c3afb7ac9a9a1fcd7",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_lastgoodbye/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:e52b0c9a79e5753145496315c2a9255403223680b3dd8d4e85c651084b747fe2",
+      "sha256": "e52b0c9a79e5753145496315c2a9255403223680b3dd8d4e85c651084b747fe2",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 42318,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/e52b0c9a79e5753145496315c2a9255403223680b3dd8d4e85c651084b747fe2/jpg",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/megalovania.jpg",
+          "sourceFilename": "megalovania.jpg",
+          "sourceSha256": "e52b0c9a79e5753145496315c2a9255403223680b3dd8d4e85c651084b747fe2",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_megalovania/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8667dabc31729815efebf9bf947f21e3f0c1844fd8c8f8002d9720a32ded5037",
+      "sha256": "8667dabc31729815efebf9bf947f21e3f0c1844fd8c8f8002d9720a32ded5037",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 7198,
+      "width": 320,
+      "height": 320,
+      "alpha": "opaque",
+      "objectKey": "objects/8667dabc31729815efebf9bf947f21e3f0c1844fd8c8f8002d9720a32ded5037/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/megalovania_320.webp",
+          "sourceFilename": "megalovania_320.webp",
+          "sourceSha256": "8667dabc31729815efebf9bf947f21e3f0c1844fd8c8f8002d9720a32ded5037",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_megalovania/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:0d3f8616cfaee4698df33cc0d2ec7c091331200a8ae6cdbc0ffc4edbff38d6c3",
+      "sha256": "0d3f8616cfaee4698df33cc0d2ec7c091331200a8ae6cdbc0ffc4edbff38d6c3",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 8668,
+      "width": 384,
+      "height": 384,
+      "alpha": "opaque",
+      "objectKey": "objects/0d3f8616cfaee4698df33cc0d2ec7c091331200a8ae6cdbc0ffc4edbff38d6c3/webp",
+      "createdAt": "2026-12-13T15:25:30+08:00",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceSnapshot": "arcaea:7.3.1c:93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
+          "gameVersion": "7.3.1c",
+          "sourceRelativePath": "input/source/20261213-arcaea-undertale/previews/megalovania_640.webp",
+          "sourceFilename": "megalovania_640.webp",
+          "sourceSha256": "0d3f8616cfaee4698df33cc0d2ec7c091331200a8ae6cdbc0ffc4edbff38d6c3",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_megalovania/1080_base_256.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ],
   "releaseManifestIds": [
@@ -2355284,6 +2356729,7 @@
     "679b1921-7875-78c5-9d47-269698559f05",
     "59e7748a-6e49-7ffa-9012-693b4a08a03d",
     "4899c8bc-6e3d-7da7-ab79-2de9088f3819",
-    "b19b7416-26e3-7b2a-a059-65e8527fa272"
+    "b19b7416-26e3-7b2a-a059-65e8527fa272",
+    "49c40b8d-507e-74cb-b158-bf7047375e17"
   ]
 }

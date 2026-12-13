@@ -3854,6 +3854,38 @@
           "change": "added"
         }
       ]
+    },
+    {
+      "id": "436b1605-d362-7690-982f-be4a37ed38df",
+      "game": "arcaea",
+      "releaseIds": [
+        "49c40b8d-507e-74cb-b158-bf7047375e17"
+      ],
+      "kind": "update",
+      "publishedAt": "2026-12-13T15:25:30+08:00",
+      "contentVersion": "7.3.1c",
+      "items": [
+        {
+          "resourceId": "901f0476-f7fd-71fc-944e-0cd67dfd7eb9",
+          "change": "added"
+        },
+        {
+          "resourceId": "32b0c0fa-256f-72a6-9f2b-ef591125d5b9",
+          "change": "added"
+        },
+        {
+          "resourceId": "1dbf3898-8aaa-7ad4-b2ad-a5d9e774162f",
+          "change": "added"
+        },
+        {
+          "resourceId": "4c385ded-3f85-7b9d-b3fb-03eea99b25d9",
+          "change": "added"
+        },
+        {
+          "resourceId": "3db4c37a-6f3d-7a3f-97db-db84510aadf7",
+          "change": "added"
+        }
+      ]
     }
   ]
 }

@@ -262,8 +262,8 @@ test("Arcaea rating-plus and component version comparisons are semantic", () => 
   assert.ok(compareVersionStrings("6.13.10", "6.3.3") > 0);
 });
 
-test("UNDERTALE append keeps both layouts and selects the full cover by default", () => {
-  for (const id of ["spiderdance", "spearofjustice", "asgore"]) {
+test("UNDERTALE and its append keep both layouts and selects the full cover by default", () => {
+  for (const id of ["heartache", "deathbyglamour", "yourbestnightmare", "lastgoodbye", "megalovania", "spiderdance", "spearofjustice", "asgore"]) {
     const item = formalBrowse.arcaea.items.find(entry => entry.songId === id);
     assert.ok(item);
     const source = sourceBrowse.arcaea.songs.find(song => song.songId === id)!;

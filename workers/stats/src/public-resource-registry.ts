@@ -1,6 +1,6 @@
 /* GENERATED FILE. Run npm run stats:registry after a public Catalog change. */
-export const PUBLIC_RESOURCE_CATALOG_GENERATED_AT = "2026-12-11T15:30:00+08:00" as const;
-export const PUBLIC_RESOURCE_REGISTRY_SHA256 = "9f48e433a3717144720f2d7efb3ceb18704d763cba73867d7b0eea4bb3f42223" as const;
+export const PUBLIC_RESOURCE_CATALOG_GENERATED_AT = "2026-12-13T15:25:30+08:00" as const;
+export const PUBLIC_RESOURCE_REGISTRY_SHA256 = "eb8fac5a2b6499a5f76018baa71b447341ab1003ba330aeb2057646476ff3bca" as const;
 export const PUBLIC_RESOURCE_ID_LIST = [
   "0008cc8e-0f13-798c-9e3a-93168d5f8d6e",
   "00495e71-9b2e-7a25-9147-bdf661b5b7c4",
@@ -2641,6 +2641,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "1d770a97-05f5-7153-92d0-efc863651f5e",
   "1d93792c-64cf-73a9-98c4-4c6c9746e7c3",
   "1d967df7-efec-7caf-8dd6-cb6a347bb1dc",
+  "1dbf3898-8aaa-7ad4-b2ad-a5d9e774162f",
   "1dc2dec5-c83e-745d-968e-2aa98c32094a",
   "1dcc0a3d-c43a-7219-9653-282c4365929b",
   "1df6845b-b73e-76a5-896c-6f3def05cb02",
@@ -2905,6 +2906,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "329b9ddb-5898-70b5-912a-e344f66ed5c8",
   "329fcdb1-b215-710a-a5ae-fd50dccc2fc5",
   "32a8c121-938f-7466-bebc-2a5bfcf9005a",
+  "32b0c0fa-256f-72a6-9f2b-ef591125d5b9",
   "32f216be-23f7-7565-847e-f0549c942af3",
   "332db0fb-1118-7052-8eed-d6e7e3b2763f",
   "332f511b-48c6-7cdf-a084-1a077e64e1ce",
@@ -3035,6 +3037,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "3d6f44eb-c381-7331-8c74-bccb66f88474",
   "3d9a5317-fa90-7891-8173-5335186da251",
   "3db1145e-b249-7c4c-8e33-8a7207ab7f95",
+  "3db4c37a-6f3d-7a3f-97db-db84510aadf7",
   "3dbe9576-97d8-775c-bd66-d46436f1dd50",
   "3de039ad-9097-798a-ac4c-98412430c8b4",
   "3deb72f7-82eb-73a6-8c24-0fd3f04371c7",
@@ -3205,6 +3208,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "4bf481d9-bd53-7f84-9dd4-468e3a41845d",
   "4bf88ba7-0088-7bab-b65c-e720f79ca861",
   "4c06109b-44d2-7296-9c4d-3edd627b0135",
+  "4c385ded-3f85-7b9d-b3fb-03eea99b25d9",
   "4c3e7270-f285-7c03-a6d1-48e1c037d800",
   "4c4e241a-846b-7601-86a7-2274aa0f9749",
   "4c535270-4c88-7799-838d-44b044fb6eaa",
@@ -4034,6 +4038,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "8faf4f08-e644-7018-8ed3-9ee96f818883",
   "8fb91e4b-3f28-750e-9916-0d1418dc066e",
   "9019ef75-76cd-745c-969c-004c59a853d0",
+  "901f0476-f7fd-71fc-944e-0cd67dfd7eb9",
   "90258585-332b-71cf-a48e-d8a75a618675",
   "903c1784-09ed-7164-bd36-1ebe451cc2f3",
   "90437c88-77d8-7a1a-b55c-19d38ec3e0d9",
