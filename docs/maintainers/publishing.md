@@ -29,7 +29,7 @@ Catalog、Browse、Updates 与 `publishedAt` 在首次正式提交前一起准�
 
 registry 与对应 Catalog 一起提交。registry 和公共投影由生成器维护。
 
-大批次精确暂存后、首次提交前，用 `git cat-file -s :catalog/index.json` 检查实际 Git blob 字节数。GitHub 拒绝超过 104,857,600 字节的单文件，待推历史中较早的超限 blob 也会阻塞推送。容量不足时先停在本地，并核对 Tooling 的文本写入器、历史提交读取和 Admin 的字节摘要，再决定是否切换 Catalog 格式。 [GitHub 文件大小限制](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+内容检查逐文件检查 Catalog 索引和分片的大小。达到 30 MiB 时提醒，超过 45 MiB 时停止校验。需要检查暂存的实际字节数时，运行 `git cat-file -s :catalog/<文件>`。待推送范围中的历史 blob 也适用 [GitHub 文件大小限制](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)。
 
 ## 对应源码
 

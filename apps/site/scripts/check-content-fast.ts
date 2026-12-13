@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { readCatalogGit } from '../../../packages/domain/src/catalog-storage.mjs';
 import { loadFormalCatalog, getSiteData, findWorkspaceRoot } from '../src/lib/site-data.js';
 import { loadRawUpdateHistory } from '../src/lib/update-history.js';
 import { validateBrowseFiles } from '../../../tools/validate-browse-projection.js';
@@ -10,6 +10,17 @@ import { chartDataVersionIssues } from '../src/lib/catalog-projection.js';
 import { AssetObject, Resource } from '../../../packages/domain/src/schema.js';
 import { isUuidV7 } from '../../../packages/domain/src/identifiers.js';
 
+const root = findWorkspaceRoot();
+const catalogDir = path.join(root, 'catalog');
+const shardDirectories = ['games', 'objects'].map(name => path.join(catalogDir, name));
+const storageFiles = [path.join(catalogDir, 'index.json'), ...shardDirectories.flatMap(dir =>
+  (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(name => name.endsWith('.json')).map(name => path.join(dir, name))
+)];
+for (const file of storageFiles) {
+  const mib = fs.statSync(file).size / (1024 * 1024);
+  if (mib > 45) throw new Error(`Catalog file ${path.relative(root, file)} is ${mib.toFixed(2)} MiB, above the 45 MiB limit.`);
+  if (mib >= 30) console.warn(`Catalog file ${path.relative(root, file)} is ${mib.toFixed(2)} MiB. Review shard capacity before it reaches 45 MiB.`);
+}
 const catalog = loadFormalCatalog(); // Schema, unique identities and Object/Variant/Rendition references.
 const data = getSiteData();
 await validateBrowseFiles();
@@ -38,12 +49,7 @@ const compareBase = process.env.RHYTHM_COMPARE_BASE ?? 'HEAD';
 const oldResources = new Map<string, string>();
 const oldObjects = new Set<string>();
 try {
-  const raw = execFileSync('git', ['show', `${compareBase}:catalog/index.json`], {
-    encoding: 'utf8',
-    maxBuffer: 128 * 1024 * 1024,
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  const previous: typeof catalog = JSON.parse(raw);
+  const previous = readCatalogGit(root, compareBase).document as typeof catalog;
   if (!Array.isArray(previous?.resources) || !Array.isArray(previous?.objects)) {
     throw new Error('Expected resources and objects arrays in the historical Catalog.');
   }

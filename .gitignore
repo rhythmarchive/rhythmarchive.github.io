@@ -42,6 +42,10 @@ apps/site/apps/site/.astro/
 *.tmp
 *.temp
 *.partial-*
+/catalog/*.json.lock
+/catalog/**/*.json.backup-*
+/catalog/*.json.lock
+/catalog/**/*.json.backup-*
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

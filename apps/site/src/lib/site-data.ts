@@ -3,6 +3,7 @@ import path from "node:path";
 import { ArcaeaBrowseProjection, ArcaeaCategoryBrowseProjection, BrowseDiagnostics, BrowseManifest, PhigrosBrowseProjection, PhigrosCategoryBrowseProjection, RizlineBrowseProjection, RizlineCategoryBrowseProjection, validateBrowseProjectionSet, validateBrowsePublicData, validateCategoryBrowseProjection, validateRizlineBrowseProjection, type ArcaeaBrowseProjectionType, type PhigrosBrowseProjectionType, type RizlineBrowseProjectionType } from "../../../../packages/domain/src/browse.js";
 import { InfalsusCategoryBrowseProjection } from "../../../../packages/domain/src/browse.js";
 import { validateCatalog } from "../../../../packages/domain/src/validation.js";
+import { catalogFileSignature, readCatalogPath } from "../../../../packages/domain/src/catalog-storage.mjs";
 import type { Catalog } from "../../../../packages/domain/src/schema.js";
 import { buildBrowseGalleryData } from "./browse-gallery";
 import { applyCategoryBrowseSemantics, publicSearchNamesByResource, type CategoryBrowseProjections } from "./category-browse";
@@ -22,17 +23,22 @@ let cachedBrowseGalleryBuild: ReturnType<typeof buildBrowseGalleryData> | undefi
 let cachedCatalog: Catalog | undefined;
 let cachedManifest: ReturnType<typeof BrowseManifest.parse> | undefined;
 let sourceStamp = "";
+let catalogFiles = ["index.json"];
 let cachedRosBaseUrl = "";
+
+function currentSourceStamp(root: string, catalogStamp = catalogFileSignature(path.join(root, "catalog", "index.json"), catalogFiles)): string {
+  const files = ["updates/index.json", "browse/manifest.json", "browse/diagnostics.json", "browse/arcaea.json", "browse/phigros.json", "browse/rizline.json", "browse/infalsus.json", "browse/arcaea-semantics.json", "browse/phigros-semantics.json", "browse/rizline-semantics.json"];
+  return `${root}|${catalogStamp}|${files.map((file) => {
+    const stat = fs.statSync(path.join(root, "catalog", file), { throwIfNoEntry: false });
+    return stat ? `${stat.mtimeMs}:${stat.ctimeMs}:${stat.size}` : "missing";
+  }).join("|")}|${process.env.RHYTHM_ARCHIVE_PREVIEW_STORY_CG ?? ""}`;
+}
 
 // One validated snapshot per source revision, shared by all projections.
 function refreshSources(): void {
   const root = findWorkspaceRoot();
   if (process.env.NODE_ENV === "production" && sourceStamp.startsWith(`${root}|`)) return;
-  const files = ["index.json", "updates/index.json", "browse/manifest.json", "browse/diagnostics.json", "browse/arcaea.json", "browse/phigros.json", "browse/rizline.json", "browse/infalsus.json", "browse/arcaea-semantics.json", "browse/phigros-semantics.json", "browse/rizline-semantics.json"];
-  const stamp = `${root}|${files.map((file) => {
-    const stat = fs.statSync(path.join(root, "catalog", file), { throwIfNoEntry: false });
-    return stat ? `${stat.mtimeMs}:${stat.ctimeMs}:${stat.size}` : "missing";
-  }).join("|")}|${process.env.RHYTHM_ARCHIVE_PREVIEW_STORY_CG ?? ""}`;
+  const stamp = currentSourceStamp(root);
   if (stamp === sourceStamp) return;
   cachedCatalog = undefined;
   cachedSiteData = undefined;
@@ -53,13 +59,15 @@ export type FormalBrowseProjections = {
 export function loadFormalCatalog(): Catalog {
   refreshSources();
   if (cachedCatalog) return cachedCatalog;
-  const catalogPath = findWorkspaceFile("catalog", "index.json");
-  const parsed = JSON.parse(fs.readFileSync(catalogPath, "utf8")) as unknown;
-  const validation = validateCatalog(parsed);
+  const root = findWorkspaceRoot();
+  const snapshot = readCatalogPath(path.join(root, "catalog", "index.json"));
+  const validation = validateCatalog(snapshot.document);
   if (!validation.success) {
     const details = validation.issues.slice(0, 3).map((issue) => `${issue.path}: ${issue.message}`).join("; ");
     throw new Error(`Formal Catalog failed runtime validation: ${details}`);
   }
+  catalogFiles = snapshot.files;
+  sourceStamp = currentSourceStamp(root, snapshot.signature);
   cachedCatalog = validation.data;
   return cachedCatalog;
 }

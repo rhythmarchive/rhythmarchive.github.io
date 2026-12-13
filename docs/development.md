@@ -14,7 +14,7 @@ Rhythm Archive 以 Astro 生成静态页面。浏览器执行搜索、筛选、�
 | `tools/` | 公开 Browse 校验与独立 Arcaea APK 更新器 |
 | `.github/workflows/` | PR 检查、Pages 发布、APK 自动更新及用量采集 |
 
-`catalog/index.json` 经 `site-data.ts` 与 `catalog-projection.ts` 转为 `PublicSiteData`，再结合 `catalog/browse/` 的游戏语义与 `catalog/updates/index.json` 的时间线。`generate-public-data.ts` 将图库、搜索、榜单卡片及批量下载数据写入 `apps/site/public/data/`；Astro 构建生成 `apps/site/dist/`。
+[Catalog 索引与分片](catalog.md#文件布局)经 `site-data.ts` 与 `catalog-projection.ts` 转为 `PublicSiteData`，再结合 `catalog/browse/` 的游戏语义与 `catalog/updates/index.json` 的时间线。`generate-public-data.ts` 将图库、搜索、榜单卡片及批量下载数据写入 `apps/site/public/data/`；Astro 构建生成 `apps/site/dist/`。
 
 图库卡片使用预览图，原图和高清图在详情或明确下载操作中提供。批量下载元数据按分类拆分并延迟读取，ZIP 在浏览器打包，图片由公开对象存储或下载网关提供。相关预算由 `traffic:check` 检查实际构建产物。
 

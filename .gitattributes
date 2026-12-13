@@ -1,1 +1,4 @@
 workers/stats/src/public-resource-registry.ts text eol=lf
+catalog/index.json text eol=lf
+catalog/games/*.json text eol=lf
+catalog/objects/*.json text eol=lf

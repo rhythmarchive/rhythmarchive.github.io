@@ -1,6 +1,5 @@
-import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { open, readFile, realpath, rename, rm, stat } from "node:fs/promises";
+import { open, readFile, realpath, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import {
   ArcaeaBrowseProjection,
@@ -21,6 +20,7 @@ import {
   type BrowseProjectionBuildResult,
 } from "../packages/domain/src/browse.js";
 import { validateCatalog } from "../packages/domain/src/validation.js";
+import { catalogFileSignature, readCatalogGit, readCatalogPath } from "../packages/domain/src/catalog-storage.mjs";
 import { Catalog } from "../packages/domain/src/schema.js";
 import { findWorkspaceRoot, loadFormalCatalog } from "../apps/site/src/lib/site-data.js";
 import { fileURLToPath } from "node:url";
@@ -34,9 +34,8 @@ async function json(filePath: string): Promise<unknown> {
   return JSON.parse(await readFile(filePath, "utf8")) as unknown;
 }
 
-async function loadCatalogFile(filePath: string): Promise<Catalog> {
-  if (filePath === path.resolve("catalog/index.json")) return loadFormalCatalog();
-  const validation = validateCatalog(await json(filePath));
+function parseCatalog(value: unknown): Catalog {
+  const validation = validateCatalog(value);
   if (!validation.success) throw new Error("Catalog could not be read or validated: " + validation.issues.slice(0, 3).join("; "));
   return validation.data;
 }
@@ -70,8 +69,9 @@ export async function validateBrowseFiles(): Promise<void> {
   const outputDirectory = path.resolve(root, argument(argv, "--output", "catalog/browse"));
   const manifestPath = path.join(outputDirectory, "manifest.json");
   if (refreshDates) await verifyDateRefreshPaths(catalogPath, manifestPath);
-  const catalogSnapshot = refreshDates ? await stat(catalogPath) : undefined;
-  const catalog = await loadCatalogFile(catalogPath);
+  const catalogSnapshot = refreshDates ? readCatalogPath(catalogPath) : undefined;
+  const catalog = catalogSnapshot ? parseCatalog(catalogSnapshot.document) :
+    catalogPath === path.resolve("catalog/index.json") ? loadFormalCatalog() : parseCatalog(readCatalogPath(catalogPath).document);
   const arcaea = ArcaeaBrowseProjection.parse(await json(path.join(outputDirectory, "arcaea.json")));
   const phigros = PhigrosBrowseProjection.parse(await json(path.join(outputDirectory, "phigros.json")));
   const arcaeaSemantics = ArcaeaCategoryBrowseProjection.parse(await json(path.join(outputDirectory, "arcaea-semantics.json")));
@@ -81,9 +81,7 @@ export async function validateBrowseFiles(): Promise<void> {
   const catalogHash = catalogSnapshot ? catalogSha256FromValue(catalog) : manifest.catalog.catalogSha256;
   let updatedManifest: string | undefined;
   if (manifest.catalog.catalogSha256 !== catalogHash) {
-    const previous = Catalog.parse(JSON.parse(execFileSync("git", ["show", "HEAD:catalog/index.json"], {
-      encoding: "utf8", maxBuffer: 128 * 1024 * 1024,
-    })));
+    const previous = Catalog.parse(readCatalogGit(root, "HEAD").document);
     if (manifest.catalog.catalogSha256 !== catalogSha256FromValue(previous) ||
         catalogSha256FromValue(withoutUpdateDates(previous)) !== catalogSha256FromValue(withoutUpdateDates(catalog))) {
       throw new Error("Date refresh requires the HEAD Browse digest and changes limited to Resource metadata.updateDate.");
@@ -138,10 +136,7 @@ export async function validateBrowseFiles(): Promise<void> {
     try {
       try { await temporary.writeFile(updatedManifest, "utf8"); } finally { await temporary.close(); }
       await verifyDateRefreshPaths(catalogPath, manifestPath);
-      const currentCatalog = await stat(catalogPath);
-      if (currentCatalog.dev !== catalogSnapshot.dev || currentCatalog.ino !== catalogSnapshot.ino ||
-          currentCatalog.ctimeMs !== catalogSnapshot.ctimeMs || currentCatalog.mtimeMs !== catalogSnapshot.mtimeMs ||
-          currentCatalog.size !== catalogSnapshot.size ||
+      if (catalogFileSignature(catalogPath, catalogSnapshot.files) !== catalogSnapshot.signature ||
           await readFile(manifestPath, "utf8") !== manifestText) {
         throw new Error("Catalog or Browse manifest changed during validation; rerun the check.");
       }

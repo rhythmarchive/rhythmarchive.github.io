@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { loadFormalCatalog, getSiteData } from "../src/lib/site-data.js";
+import { writeCatalogStorage } from "../../../packages/domain/src/catalog-storage.mjs";
 import { rankSearchEntries } from "../src/lib/search.js";
 import type { PublicSearchEntry } from "../src/lib/types.js";
 
@@ -48,6 +49,29 @@ test("search understands game names, aliases and category scopes", () => {
   assert.equal(rankSearchEntries(entries, "", { game: "arcaea", category: "startup" }).length, 0);
 });
 
+test("Catalog cache invalidates when an Object shard changes without an index edit", async () => {
+  const cwd = process.cwd();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rhythm-catalog-shard-cache-"));
+  const catalogPath = path.join(root, "catalog", "index.json");
+  const value = { catalogSchemaVersion: "1.0", catalogId: "019f0000-0000-7000-8000-000000000001", generatedAt: "2026-10-01T00:00:00Z", resources: [], variants: [], renditions: [], objects: [], releaseManifestIds: [] };
+  try {
+    await writeCatalogStorage(catalogPath, value, { shard: true });
+    process.chdir(root);
+    const snapshot = loadFormalCatalog();
+    assert.equal(loadFormalCatalog(), snapshot);
+    const shard = path.join(root, "catalog", "objects", "a.json");
+    fs.writeFileSync(shard, "{}");
+    assert.throws(() => loadFormalCatalog(), /Missing objects in Catalog shard/);
+    fs.writeFileSync(shard, '{"objects":[]}');
+    assert.notEqual(loadFormalCatalog(), snapshot);
+    fs.writeFileSync(`${catalogPath}.lock`, "");
+    assert.throws(() => loadFormalCatalog(), /write is in progress or was interrupted/);
+  } finally {
+    process.chdir(cwd);
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("site versions follow adopted sources", () => {
   const data = getSiteData();
   const manifest = JSON.parse(fs.readFileSync("catalog/browse/manifest.json", "utf8"));
@@ -62,7 +86,7 @@ test("all game cards expose adopted game versions, including baseline-only games
     rizline: "2.8.0",
     infalsus: "1.0.7",
     "paradigm-reboot": "5.0",
-    rotaeno: "2.99.0",
+    rotaeno: "3.0.0",
     orzmic: "3.18.0",
     dynamix: "3.20.01",
     milthm: "6.0.5",

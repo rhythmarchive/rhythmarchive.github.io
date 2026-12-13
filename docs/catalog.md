@@ -1,6 +1,16 @@
 # Catalog 与公开数据
 
-`catalog/index.json` 是公开资源的正式源数据。字段与校验定义在 [`schema.ts`](../packages/domain/src/schema.ts)，跨记录引用校验在 [`validation.ts`](../packages/domain/src/validation.ts)。候选提取清单与私有发布输入不是网站的直接数据源。
+`catalog/` 保存公开资源的正式源数据。字段定义在 [`schema.ts`](../packages/domain/src/schema.ts)，跨记录引用校验在 [`validation.ts`](../packages/domain/src/validation.ts)。候选提取清单与私有发布输入不是网站的直接数据源。
+
+## 文件布局
+
+- `catalog/index.json` 保存 Catalog 全局字段、`storageVersion`、游戏清单和各数组的顺序。逻辑 schema 保持 `1.0`。
+- `catalog/games/<game>.json` 保存该游戏的 Resource 及其 Variant 和 Rendition。
+- `catalog/objects/0.json` 至 `catalog/objects/f.json` 以 SHA-256 首位分片，保留共享及尚无 Rendition 直接引用的 Object。
+
+索引的四条顺序序列以逗号分隔 `分片:条数` 片段。读取每个片段时从对应分片继续取记录，恢复完整数组的既有顺序。维护脚本统一使用 [Catalog 存储模块](../packages/domain/src/catalog-storage.mjs)，并兼容旧提交的单文件格式。改动数量、分片归属或顺序时使用维护脚本更新索引和分片。只纠正现有记录字段时可原位置编辑游戏分片。
+
+写入器先暂存变更，再替换分片并最后写入索引。读者遇到活跃或中断写入的锁文件会停止读取。若进程在写入时中断，先确认写入进程已停止，通过 Git 与备份核对并恢复一份完整快照，再移除锁文件。
 
 ## 数据模型
 
@@ -37,7 +47,7 @@
 
 元数据纠错尽量保留资源、变体及文件身份。新增资源需要可核对的出处和完整引用，避免为清理名称重新生成 UUID 或移动不可变对象键。现有检查覆盖 schema、稳定详情路由、Object/Rendition 引用、公共 URL、下载文件名与 Browse 投影。
 
-只修改 Resource 的 `metadata.updateDate` 时，从仓库根运行 `npm run browse:check -- --refresh-catalog-dates`。此命令核对与 HEAD 的差异并验证现有 Browse，只有日期字段发生变化时才同步关联的 Catalog 摘要。提交这两份文件的差异。涉及标题、曲师、分类、资源增删等字段时，先核对对应 Browse 来源和投影，摘要同步不能替代这些更新。
+只修改 Resource 的 `metadata.updateDate` 时，从仓库根运行 `npm run browse:check -- --refresh-catalog-dates`。此命令核对与 HEAD 的差异并验证现有 Browse，只有日期字段发生变化时才同步关联的 Catalog 摘要。提交对应游戏分片与 Browse manifest 的差异。涉及标题、曲师、分类、资源增删等字段时，先核对对应 Browse 来源和投影。
 
 Phigros 曲绘的正式标题使用已核实的原生 `GameInformation.SongBase.songName`，曲师保存在独立的 `composer` 字段。历史文件名可作为来源或搜索别名。
 

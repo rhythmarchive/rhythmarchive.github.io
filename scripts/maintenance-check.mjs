@@ -35,6 +35,7 @@ export function runQuiet(command) {
   const r = spawnSync(executable, args, { env: { ...process.env, npm_config_logs_max: process.env.RHYTHM_TASK_RUNTIME ? '10' : '0' }, encoding: 'utf8', windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
   if (r.error || r.status !== 0) throw new Error(`${command}\n${r.error?.message || ''}\n${((r.stdout || '') + (r.stderr || '')).slice(-6000)}`);
   for (const line of (r.stdout || '').split('\n').filter(line => /^(FAST CONTENT PASS|ROS DELTA|Public stats resource registry)/u.test(line))) console.log(line);
+  for (const line of (r.stderr || '').split('\n').filter(line => /^Catalog file /u.test(line))) console.warn(line);
   console.log(`PASS: ${command}`);
 }
 export function commandsFor(plan, target = 'local', updateRegistry = false) {

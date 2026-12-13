@@ -248,7 +248,7 @@ test("jacket details expose the unified chart field and user-facing identity met
   assert.equal(rotaenoFacets.find((facet) => facet.key === "chart")?.options.find((option) => option.value === "IV_Alpha")?.label, "Ⅳ-α");
   const rotaenoConstantFacet = rotaenoFacets.find((facet) => facet.key === "constant");
   assert.ok(rotaenoConstantFacet?.options.some((option) => option.value === "12.3"));
-  assert.deepEqual(rotaenoConstantFacet?.range, { min: 1, max: 14.5, step: 0.1 });
+  assert.deepEqual(rotaenoConstantFacet?.range, { min: 1, max: 14.6, step: 0.1 });
   const rotaenoWithoutCharts = siteData.resources.find((resource) => resource.game === "rotaeno" && resource.resourceType === "jacket" && resource.chartDataStatus === "unavailable");
   assert.ok(rotaenoWithoutCharts);
   const rizlineJacket = siteData.resources.find((resource) => resource.game === "rizline" && resource.resourceType === "jacket");
@@ -855,7 +855,7 @@ test("category semantic browse data keeps player-facing names and conservative u
   assert.equal((resolvedExtraCg?.badges ?? []).includes("待确认"), false);
   assert.equal((siteData.galleries["arcaea/story-texture"] ?? []).length, 0);
   assert.equal((siteData.galleries["arcaea/startup"] ?? []).length, 0);
-  assert.equal((siteData.galleries["rotaeno/startup"] ?? []).length, 10);
+  assert.equal((siteData.galleries["rotaeno/startup"] ?? []).length, 12);
   const phigrosKinds = getCategoryBrowseConfig("phigros", "pack-cover", siteData.galleries["phigros/pack-cover"] ?? []).facets[0]?.options.map((option) => option.label) ?? [];
   assert.ok(phigrosKinds.includes("主线") && phigrosKinds.includes("支线") && phigrosKinds.includes("单曲") && phigrosKinds.includes("其他曲包"));
 });
@@ -868,7 +868,7 @@ test("category facet options use natural numeric and semantic ordering", () => {
   assert.deepEqual(facetValues(rotaeno, "level"), []);
   const constants = facetValues(rotaeno, "constant");
   assert.equal(constants[0], "1.0");
-  assert.equal(constants.at(-1), "14.5");
+  assert.equal(constants.at(-1), "14.6");
   assert.deepEqual(constants.map(Number), [...constants].map(Number).sort((left, right) => left - right));
 
   const arcaeaStory = getCategoryBrowseConfig("arcaea", "story-cg", siteData.galleries["arcaea/story-cg"] ?? []);
