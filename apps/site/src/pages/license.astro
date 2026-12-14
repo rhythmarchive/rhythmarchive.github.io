@@ -40,7 +40,7 @@ const gameNames = getPublicNavigationGames().map((game) => game.displayName).joi
     {notices.map(({ label, source, license }) => (
       <details><summary>{label}</summary><p><a class="text-link" href={source}>获取源码</a></p><pre>{license}</pre></details>
     ))}
-    <details><summary>Outfit · SIL Open Font License 1.1</summary><pre>{outfit}</pre></details>
+    <details data-font-license><summary>Outfit · SIL Open Font License 1.1</summary><pre>{outfit}</pre></details>
   </section>
 </BaseLayout>
 

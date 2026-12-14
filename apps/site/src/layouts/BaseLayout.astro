@@ -86,6 +86,16 @@ const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(cano
   <body class={bodyClass}>
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <SiteHeader />
+    <a href={urls.sitePath("/achievements/")} data-stamp-toast hidden transition:persist="stamp-toast" aria-live="polite" aria-atomic="true">
+      <span class="award-medal" aria-hidden="true">
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M10 7h16v8a8 8 0 0 1-16 0ZM10 10H5q0 9 6 9m15-9h5q0 9-6 9M18 23v5m-6 1h12"/>
+        <path fill="currentColor" stroke="none" d="m18 10 1.5 3 3.5.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.5-.5Z"/>
+      </svg>
+      </span>
+      <span><small></small><strong></strong></span>
+      <span data-stamp-action>查看成就册 →</span>
+    </a>
     <main class="site-main" id="main-content" tabindex="-1" transition:name="main-content"><slot /></main>
     <Footer />
   </body>

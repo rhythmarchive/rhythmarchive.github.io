@@ -1,3 +1,5 @@
+import { achievementIds, isAchievementId } from "../../../packages/domain/src/achievement-ids.js";
+import { syncAchievements } from "./achievements.js";
 import { ARCAEA_APK_STATS_ID } from "../../../packages/domain/src/apk-download.js";
 import { isUuidV7, normalizeUuid } from "../../../packages/domain/src/identifiers.js";
 import { getResourceRankingWithCache, type RankingCache } from "./ranking-cache.js";
@@ -722,6 +724,7 @@ type RequestRateLimitConfig = {
 const localRateLimitBuckets = new Map<string, { windowStartedAt: number; requestCount: number }>();
 
 function requestRateLimitConfig(path: string, method: string): RequestRateLimitConfig | undefined {
+  if (method === "POST" && path === "/v1/achievements") return { scope: "achievements", windowMs: PUBLIC_EVENT_RATE_LIMIT_WINDOW_MS, maxRequests: 30 };
   if (method === "POST" && path === "/v1/events") return { scope: "events", windowMs: PUBLIC_EVENT_RATE_LIMIT_WINDOW_MS, maxRequests: PUBLIC_EVENT_RATE_LIMIT_MAX_REQUESTS };
   if (method === "POST" && path === "/v1/update-reminders") return { scope: "update-reminders", windowMs: UPDATE_REMINDER_IP_RATE_LIMIT_WINDOW_MS, maxRequests: UPDATE_REMINDER_IP_RATE_LIMIT_MAX_REQUESTS };
   if (method === "POST" && (path === "/v1/resource-feedback" || path === "/v1/download-failures")) return { scope: path.slice(4), windowMs: UPDATE_REMINDER_IP_RATE_LIMIT_WINDOW_MS, maxRequests: 20 };
@@ -784,6 +787,19 @@ export async function handleRequest(request: Request, env: Env, options: Handler
         corsHeaders.set("Retry-After", String(rateLimit.retryAfterSeconds));
         return json({ error: "rate_limited", retryAfterSeconds: rateLimit.retryAfterSeconds }, 429, corsHeaders);
       }
+    }
+    if (path === "/v1/achievements" && request.method === "POST") {
+      if (!origin || !env.DB) return json({ error: "origin_required" }, 403, corsHeaders);
+      const body = await readJsonBody(request);
+      if (!isRecord(body)) return json({ error: "invalid_body" }, 400, corsHeaders);
+      const visitor = normalizeUuid(body.visitorId);
+      const { ids, pending } = body;
+      if (!visitor || !isValidVisitorId(visitor) || !Array.isArray(ids) || !ids.length || ids.length > achievementIds.length ||
+          ids.some(id => !isAchievementId(id)) || new Set(ids).size !== ids.length ||
+          !Array.isArray(pending) || pending.length > ids.length || new Set(pending).size !== pending.length ||
+          pending.some(id => !ids.includes(id))) return json({ error: "invalid_achievement" }, 400, corsHeaders);
+      const achievements = await syncAchievements(env.DB, visitor, ids, pending);
+      return json({ ok: true, achievements }, 200, corsHeaders);
     }
     const adminResolveMatch = /^\/v1\/admin\/update-reminders\/([^/]+)\/resolve$/u.exec(path);
     if (request.method === "POST" && (path === "/v1/resource-feedback" || path === "/v1/download-failures")) {

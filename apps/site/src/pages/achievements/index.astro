@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/achievement-book.css";
+---
+<BaseLayout title="隐藏成就册 | Rhythm Archive" description="查看在 Rhythm Archive 收集的隐藏成就、邮票与唱片架进度。" canonicalPath="/achievements/" bodyClass="album-page">
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="achievement-book">
+<header><button class="vinyl" aria-label="黑胶唱片"><b>RA • 00</b></button><div><div class="eyebrow">RHYTHM ARCHIVE　 /　 SIDE B</div>
+<h1>隐藏成就册<span class="stars"><button aria-label="第一颗星">✦</button><button aria-label="第二颗星">✦</button><button aria-label="第三颗星">✦</button></span></h1>
+<small id="count" role="status"></small><progress max="40" aria-label="收集进度"></progress>
+<div class="album-actions">
+  <button id="switch" class="primary">调查零号唱片　→</button>
+  <button id="openRack" class="ghost">唱片架</button>
+</div>
+</div></header>
+<section id="album"><div class="tabs"><button aria-pressed="true">全部</button><button aria-pressed="false">已获得</button><button aria-pressed="false">未获得</button></div>
+<div id="grid"></div></section>
+<section id="case" hidden>
+<div class="sheet"><div class="eyebrow" style="color:var(--blue)">CASE 00　/　失踪的第五张封面</div>
+<h2>四款游戏，五张封面？</h2>
+<p class="note">归档那晚，值夜的管理员发现四首曲子各自收录在两款游戏里，就把它们连成一圈。可交接单上写的是「共五张」。第五张没有图像，只留下一个空唱片套。</p>
+<details id="catalog" open><summary>曲目索引</summary><table><thead><tr><th>曲名</th><th>曲师</th><th>收录游戏</th></tr></thead><tbody id="records"></tbody></table></details></div>
+<div class="row" style="margin:22px 0 12px"><h2>散落的移交单</h2><a href="#catalog" id="lookup">↑ 查索引</a></div>
+<div class="files" id="files"></div><div class="sheet" id="final"></div>
+</section>
+<section id="rack" hidden><div class="row"><h2>我的曲单</h2><button id="empty" class="ghost">清空曲单</button></div><div id="tape"></div><div id="awards" role="status"></div><div id="games"><button aria-pressed="true">全部</button><button aria-pressed="false">Arcaea</button><button aria-pressed="false">In Falsus</button><button aria-pressed="false">Phigros</button><button aria-pressed="false">Rizline</button></div><div id="sides"></div></section><dialog aria-labelledby="where"><div class="row"><small id="where"></small><button class="close" aria-label="关闭">×</button></div><div id="detail"></div></dialog>
+
+  </div>
+  <script src="../../scripts/achievement-book.js"></script>
+</BaseLayout>

@@ -5,6 +5,8 @@ import { downloadRendition } from "./download";
 import { setupDetailNavigation } from "./list-navigation";
 import { setupDetailLibrary } from "./detail-library";
 import { animateLightboxImage, revealContent, setSurfaceVisible } from "./motion";
+import { jacketAwards } from "../lib/jacket-awards";
+import { unlock } from "./achievements";
 import { formatStatsCount, getBrowserStatsClient, updateResourceStatsInDom } from "../lib/stats-client";
 import { downloadLineChange, getDownloadLine } from "../lib/download-preference";
 
@@ -15,6 +17,12 @@ onPageLoad(() => {
     onPageCleanup(() => document.body.classList.remove("detail-lightbox-open"));
     setupDetailNavigation(root);
     setupDetailLibrary(root);
+    if (root.dataset.category === "jacket") {
+      try {
+        const earned = jacketAwards(root.dataset.game ?? "", root.dataset.resourceTitle ?? "", sessionStorage);
+        if (earned.length) unlock(...earned);
+      } catch { /* Blocked session storage must not interrupt the viewer. */ }
+    }
     const resourceId = root.dataset.resourceId;
     const statsClient = getBrowserStatsClient();
     if (resourceId && statsClient.enabled) {
@@ -144,6 +152,7 @@ onPageLoad(() => {
       const mirror = image.dataset.upscaleMirror;
       const selectSource = (button: HTMLButtonElement) => {
         if (button.ariaSelected === "true") return;
+        if (button === original && upscale.ariaSelected === "true") unlock(8);
         if (!panel.hidden) closeLightbox();
         for (const sourcePanel of panel.querySelectorAll<HTMLElement>("[data-detail-source-panel]")) {
           sourcePanel.hidden = sourcePanel.dataset.detailSourcePanel !== button.dataset.detailSourceSelect;

@@ -1,3 +1,4 @@
+import { unlock } from "./achievements";
 import { onPageCleanup, onPageLoad, pageSignal } from "./page-lifecycle";
 import { motionLevel } from "./motion-preference";
 
@@ -71,8 +72,7 @@ function celebrate(panel: HTMLElement) {
 onPageLoad(() => {
   const panel = document.querySelector<HTMLElement>(".home-stats-panel");
   const button = document.querySelector(".home-stats-heading button");
-  const status = document.querySelector(".home-stats-heading [role=status]");
-  if (!panel || !button || !status) return;
+  if (!panel || !button) return;
 
   let hits = 0;
   let last = 0;
@@ -81,7 +81,6 @@ onPageLoad(() => {
   function clearParty() {
     clearTimeout(timer);
     party?.remove();
-    if (status) status.textContent = "";
   }
   onPageCleanup(clearParty);
   button.addEventListener("click", () => {
@@ -91,7 +90,7 @@ onPageLoad(() => {
     if (hits < 5) return;
     hits = 0;
     clearParty();
-    status.textContent = "✦ 隐藏成就 · 好奇心满格";
+    unlock(0);
     if (motionLevel() !== "reduced") party = celebrate(panel);
     timer = window.setTimeout(clearParty, 3200);
   }, { signal: pageSignal() });

@@ -1,3 +1,4 @@
+import { unlock } from "./achievements";
 import { createLocalLibrary, LIBRARY_KEY } from "../lib/local-library";
 import { revealContent } from "./motion";
 import { pageSignal } from "./page-lifecycle";
@@ -26,6 +27,10 @@ export function setupDetailLibrary(root: HTMLElement): void {
     const wasFavorite = button.getAttribute("aria-pressed") === "true";
     const warning = library.toggleFavorite(entry);
     sync(warning, wasFavorite ? "已取消收藏" : "已收藏");
+    if (!wasFavorite && button.getAttribute("aria-pressed") === "true") {
+      if (new Set(library.read().data.favorites.map(item => item.game)).size >= 3) unlock(11);
+      try { if (sessionStorage.getItem("ra-history-pick") === id) unlock(10); } catch {}
+    }
     revealContent(status);
   });
   window.addEventListener("storage", (event) => { if (event.key === LIBRARY_KEY || event.key === null) sync(); }, { signal: pageSignal() });

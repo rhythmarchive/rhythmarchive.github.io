@@ -1,3 +1,4 @@
+import "./achievement-events";
 import { getBrowserStatsClient, renderSiteStats, updateResourceStatsInDom } from "../lib/stats-client";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 

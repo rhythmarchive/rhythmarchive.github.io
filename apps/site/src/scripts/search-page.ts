@@ -136,6 +136,9 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     navigation.remember(visibleCount);
     more.hidden = visible.length >= matches.length;
     if (empty) empty.hidden = matches.length > 0;
+    if (!matches.length && input.value.trim()) {
+      try { sessionStorage.setItem("ra-empty-search", "1"); } catch {}
+    }
     status.textContent = `找到 ${matches.length.toLocaleString("zh-CN")} 项资源`;
     void updateResourceStatsInDom(results);
   };

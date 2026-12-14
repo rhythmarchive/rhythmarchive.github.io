@@ -57,6 +57,9 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
       <a class:list={{ "nav-resources": true, "is-active": isSearch }} href={urls.sitePath("/search/")} aria-current={isSearch ? "page" : undefined}>资源库</a>
       <a class:list={{ "nav-updates": true, "is-active": isUpdates }} href={urls.sitePath("/updates/")} aria-current={isUpdates ? "page" : undefined}>更新</a>
       <a class:list={{ "is-active": isLibrary }} href={urls.sitePath("/library/")} aria-current={isLibrary ? "page" : undefined}>收藏与历史</a>
+      <a href={urls.sitePath("/achievements/")} data-album-link hidden aria-current={isWithin(urls.sitePath("/achievements/")) ? "page" : undefined}>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0ZM6 6H2q0 7 5 7m11-7h4q0 7-5 7M12 15v5m-5 0h10"/></svg>成就册
+      </a>
       <a class:list={{ "nav-feedback": true, "is-active": isFeedback }} href={urls.sitePath("/feedback/")} aria-current={isFeedback ? "page" : undefined}>反馈</a>
     </nav>
     <div class="site-header-actions">
@@ -71,7 +74,6 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
         <div class="settings-panel" id="site-settings-panel" role="dialog" aria-labelledby="site-settings-title" data-settings-panel hidden>
           <div class="settings-panel-heading">
             <strong id="site-settings-title">设置</strong>
-            <span>仅保存在当前浏览器</span>
           </div>
           <fieldset class="settings-group">
             <legend>主题</legend>

@@ -38,15 +38,15 @@ export function createLocalLibrary(access: StorageAccess = () => localStorage, c
     try {
       const raw = access().getItem(LIBRARY_KEY);
       if (!raw) return { data: empty(), warning: "", writable: true };
-      if (raw.length > 500_000) return { data: empty(), warning: "本地记录过大，无法读取。", writable: false };
+      if (raw.length > 500_000) return { data: empty(), warning: "记录过大，无法读取。", writable: false };
       let value;
       try { value = JSON.parse(raw); }
-      catch { return { data: empty(), warning: "本地记录已损坏，添加收藏或浏览资源后将重新保存。", writable: true }; }
-      if (!value || value.version !== 1) return { data: empty(), warning: "本地记录版本暂不支持。", writable: false };
-      if (!Array.isArray(value.favorites) || !Array.isArray(value.history)) return { data: empty(), warning: "本地记录已损坏，添加收藏或浏览资源后将重新保存。", writable: true };
+      catch { return { data: empty(), warning: "记录已损坏，添加收藏或浏览资源后将重新保存。", writable: true }; }
+      if (!value || value.version !== 1) return { data: empty(), warning: "记录版本暂不支持。", writable: false };
+      if (!Array.isArray(value.favorites) || !Array.isArray(value.history)) return { data: empty(), warning: "记录已损坏，添加收藏或浏览资源后将重新保存。", writable: true };
       const now = clock();
       return { data: { version: 1, favorites: normalizeEntries(value.favorites, FAVORITES_LIMIT, 0, now), history: normalizeEntries(value.history, HISTORY_LIMIT, now - HISTORY_MAX_AGE, now) }, warning: "", writable: true };
-    } catch { return { data: empty(), warning: "浏览器本地存储不可用，无法保存收藏和浏览历史。", writable: false }; }
+    } catch { return { data: empty(), warning: "收藏与浏览历史暂不可用。", writable: false }; }
   }
   function change(edit: (data: LibraryData) => string | void): string {
     const state = read();
@@ -54,7 +54,7 @@ export function createLocalLibrary(access: StorageAccess = () => localStorage, c
     const warning = edit(state.data);
     if (warning) return warning;
     try { access().setItem(LIBRARY_KEY, JSON.stringify(state.data)); return ""; }
-    catch { return "保存失败，本地存储可能已满或被禁用。"; }
+    catch { return "保存失败，请稍后重试。"; }
   }
   return {
     read,

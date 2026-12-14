@@ -4,6 +4,14 @@
 
 本文介绍公开 API、统计口径和本地运行。生产发布和运维入口见[维护者文档](../../docs/maintainers/README.md)。
 
+## 成就统计
+
+发布前先应用 `0011_achievements.sql`。成就 ID 与站点 `apps/site/src/data/achievements.ts` 的永久编号对应。有效编号由 `packages/domain/src/achievement-ids.ts` 定义。下架的编号保留旧记录，不复用，也不计入进度。
+
+`POST /v1/achievements` 接受允许来源的匿名 `visitorId`、已获得的 `ids` 和待上报子集 `pending`。服务端按成就和访客摘要去重，按第一次成功写入的顺序分配名次。只返回本次访客已获得的名次与对应总数。客户端申报不代表身份验证，清除浏览器数据或切换设备可能重复计数。
+
+每次请求共用现有限流机制，独立额度为每分钟 30 次。业务查询按请求的编号查个人记录及该成就最大名次。待上报时另执行一次批量插入，每个新解锁写一行及其唯一索引，重复上报不追加记录。名次只追加，不删除或重排。纯查询不写成就表。浏览器在解锁时合并请求，打开成就册时补报并按需刷新，整册结果复用 60 秒。
+
 ## API
 
 - `GET /health` 返回健康状态、与 registry 对应的 Catalog 生成时间 `catalogGeneratedAt` 和 `registryHash`，不查询 D1。

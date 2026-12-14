@@ -216,7 +216,6 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-.home-stats-heading [role="status"] { font-size: var(--type-meta); color: var(--accent-strong); }
 .home-stats-panel {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

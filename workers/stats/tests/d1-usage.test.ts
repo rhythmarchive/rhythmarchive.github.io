@@ -28,6 +28,25 @@ test('APK source switches share download dedupe, site totals, origin checks and 
   assert.deepEqual(await store.getResourceRanking('7d', '1970-01-01', 12), []);
 });
 
+test("achievement positions are stable across retries and scoped to each stamp", async () => {
+  const db = new SqliteD1();
+  const send = (who: number, ids: number[], pending = ids) => handleRequest(new Request("https://api.test/v1/achievements", {
+    method: "POST", headers: { Origin: "https://rhythmarchive.github.io", "Content-Type": "application/json" },
+    body: JSON.stringify({ visitorId: `11111111-1111-4111-8111-11111111111${who}`, ids, pending }),
+  }), { DB: db });
+  assert.equal((await send(1, [46])).status, 400);
+  assert.equal((await send(1, [19])).status, 400);
+  assert.deepEqual(await (await send(1, [45])).json(), { ok:true, achievements:[{id:45,position:1,total:1}] });
+  assert.equal((await send(1, [0], [2])).status, 400);
+  assert.equal((await send(1, [0, 35])).status, 200);
+  await send(1, [0, 35]);
+  assert.deepEqual(await (await send(2, [0])).json(), { ok: true, achievements: [{id:0, position:2, total:2}] });
+  assert.deepEqual(await (await send(1, [0,35], [])).json(), { ok: true, achievements: [
+    {id:0, position:1, total:2}, {id:35, position:1, total:1}
+  ] });
+  assert.deepEqual(await (await send(3, [0], [])).json(), { ok:true, achievements:[] });
+});
+
 class SqliteD1 implements D1Database {
   // Existing D1 migrations use SQLite's legacy double-quoted string literals.
   readonly sqlite = new DatabaseSync(":memory:", { enableDoubleQuotedStringLiterals: true });

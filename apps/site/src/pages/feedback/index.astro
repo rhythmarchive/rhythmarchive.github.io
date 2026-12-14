@@ -8,7 +8,7 @@ const description = "发现单项资源有误或下载失败，可以在资源�
 
 <BaseLayout title="意见反馈 | Rhythm Archive" description="向 Rhythm Archive 反馈音游曲绘、图片资源与下载中遇到的问题，或提出网站使用建议。发现资源名称、图片内容或下载链接有误时，可通过这里的反馈入口提供具体信息。" canonicalPath="/feedback/" bodyClass="feedback-page">
   <section class="page-container feedback-head page-heading">
-    <h1>意见反馈</h1>
+    <h1>意见反馈 <button type="button" data-paper-plane aria-label="放飞纸飞机"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 10 22 3 15 22 11 14Z M11 14 22 3"/></svg></button></h1>
     <p>{description}</p>
   </section>
   <div class="page-container feedback-body feedback-options">
@@ -27,6 +27,7 @@ const description = "发现单项资源有误或下载失败，可以在资源�
   </div>
 </BaseLayout>
 <style>
+  [data-paper-plane] { color: var(--text-muted); border: 0; background: none; padding: 4px; cursor: pointer; }
   .feedback-head::before { content: none; }
   .feedback-head :is(h1, p) { margin-inline-start: 0; }
   .feedback-head, .feedback-options { max-width: 66rem; }

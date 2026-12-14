@@ -1,0 +1,201 @@
+/* One em is the diameter of the ornament. Only transforms and opacity move. */
+.award-medal, .stamp-stage { position: relative; isolation: isolate; }
+.award-aura {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: -22px -14px;
+  mask-image: radial-gradient(ellipse closest-side, black 76%, transparent 100%);
+}
+.award-medal .award-aura {
+  inset: -38px;
+  mask-image: radial-gradient(circle, black 35px, transparent 59px);
+}
+[data-stamp-toast] .award-medal { margin-inline-end: 11px; }
+.stamp-heading:is([data-award-tier="简单"], [data-award-tier="普通"]) .award-aura {
+  inset: -24px;
+}
+.award-art {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 1em;
+  height: 1em;
+  margin: -.5em;
+  font-size: 106px;
+  color: var(--award-light);
+  --reach: 1;
+}
+.award-medal .award-art { font-size: 53px; }
+.award-art > * { position: absolute; inset: 0; border-radius: 50%; }
+.award-bloom {
+  inset: -50%;
+  background: radial-gradient(circle, currentColor, transparent 65%);
+  opacity: .3;
+}
+.award-wave { border: 2px solid; opacity: 0; }
+.award-orbit {
+  box-shadow: 0 0 12px currentColor, inset 0 0 8px currentColor;
+  border: 1px solid;
+  opacity: .75;
+}
+.award-orbit::before, .award-orbit::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 50%;
+  margin-top: -3.5px;
+  left: -4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 6px 2px currentColor;
+}
+.award-orbit::after { left: auto; right: -4px; }
+.award-flare {
+  inset: 48% -98%;
+  background: linear-gradient(90deg,transparent,currentColor,white,currentColor,transparent);
+  box-shadow: 0 0 12px currentColor;
+  opacity: 0;
+}
+.award-dial {
+  inset: -13%;
+  background: repeating-conic-gradient(currentColor 0deg 1deg,transparent 1deg 6deg);
+  mask: radial-gradient(closest-side, transparent 88%,black 89% 97%,transparent 98%);
+  opacity: .75;
+}
+.award-prisms {
+  inset: -18%;
+  background: repeating-conic-gradient(from -4deg, currentColor 0deg,white 4deg,currentColor 8deg,transparent 8deg 45deg);
+  mask: radial-gradient(closest-side,transparent 83%,black 84%);
+  clip-path: polygon(50% 0,65% 19%,85% 15%,81% 35%,100% 50%,81% 65%,85% 85%,65% 81%,50% 100%,35% 81%,15% 85%,19% 65%,0 50%,19% 35%,15% 15%,35% 19%);
+}
+.award-corona {
+  inset: -37%;
+  background: repeating-conic-gradient(from 3deg,transparent 0deg 3deg,#fff3b4 4deg,transparent 5deg 9deg);
+  mask: radial-gradient(closest-side,transparent 30%,black 52%,transparent 100%);
+  opacity: .42;
+}
+.award-wing { transform: translateX(54%); }
+.award-wing.mirror { transform: translateX(-54%) scaleX(-1); }
+.award-wing i {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  width: calc(104% - var(--plume) * 10%);
+  height: 18%;
+  transform-origin: 0 50%;
+  transform: rotate(var(--slope));
+  clip-path: polygon(0 44%, 54% 26%, 100% 0, 78% 63%, 22% 100%, 0 70%);
+  background: linear-gradient(165deg,#ad5e0a 15%,#ffe395 38%,#fffbe2 49%,#dfa044 52%,#ffecad 78%);
+}
+.award-spark {
+  opacity: 0;
+  transform: rotate(var(--angle)) translateY(calc(-1 * var(--radius) * var(--reach)));
+}
+.award-spark::before {
+  content:"";
+  display: block;
+  margin: auto;
+  width: var(--size);
+  height: var(--size);
+  background: currentColor;
+  clip-path: polygon(50% 0,62% 36%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 36%);
+}
+.award-spark:nth-child(3n)::before { background: #fff; }
+.award-spark:nth-child(even)::before { border-radius: 50%; clip-path: none; transform: scale(.35); }
+[data-award-tier="简单"] .award-art, [data-award-tier="普通"] .award-art {
+  color: var(--award-effect, var(--award-light));
+  --reach: .43;
+}
+[data-stamp-toast] .award-art { --reach: .65; }
+[data-stamp-toast] .award-wing { display: none; }
+[data-stamp-toast]:is([data-award-tier="专家"],[data-award-tier="大师"]) {
+  box-shadow: 0 0 0 3px #fff2, 0 0 26px color-mix(in srgb, var(--award-light) 55%,transparent),0 16px 42px #06152b55;
+}
+[data-stamp-toast][data-award-tier="大师"] {
+  background: linear-gradient(120deg,#3d2416,#182033 38%,#49311a);
+  border-color: #ffdd8c;
+}
+[data-stamp-toast] .award-flare { inset-inline: -30%; }
+[data-stamp-toast] .award-medal svg { background: var(--award-dark); }
+.award-salute {
+  position: absolute;
+  inset: -185px -85px 35% -85px;
+  mask-image: linear-gradient(transparent, black 18% 73%, transparent);
+  pointer-events: none;
+  z-index: -1;
+  color: var(--award-light);
+  --reach: 1;
+}
+.award-salute > span {
+  position: absolute;
+  left: 105px;
+  bottom: 16%;
+  width: 62px;
+  height: 62px;
+}
+.award-salute > span + span { left: auto; right: 105px; bottom: 25%; }
+.award-salute .award-spark { position: absolute; inset: 0; }
+.award-salute > span + span .award-spark { --offset: 230ms; }
+.award-salute > span::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(closest-side,currentColor,transparent);
+}
+:root:not([data-motion-level="reduced"]) .award-salute > span::before {
+  animation: award-salute-glow 950ms ease-out 260ms;
+}
+:root:not([data-motion-level="reduced"]) .award-salute > span + span::before { animation-delay: 490ms; }
+:root[data-motion-level="rich"] .award-salute { --reach: 1.35; }
+@keyframes award-salute-glow {
+  from { opacity: 0; transform: scale(.4); }
+  25% { opacity: .58; }
+  to { opacity: 0; transform: scale(1.5); }
+}
+:root:not([data-motion-level="reduced"]) {
+  .award-bloom { animation: award-bloom 850ms ease-out both; }
+  .award-wave { animation: award-wave 860ms ease-out 140ms; }
+  .award-orbit { animation: award-spin 1.35s var(--motion-ease) 100ms backwards; }
+  .award-dial { animation: award-spin 1.7s var(--motion-ease) 180ms reverse; }
+  .award-flare { animation: award-flare 850ms ease-out 220ms; }
+  .award-prisms { animation: award-spin 1.55s var(--motion-ease) 170ms backwards; }
+  .award-corona { animation: award-bloom 1.6s ease-out 290ms backwards; }
+  .award-wing i { animation: award-wing 760ms var(--motion-spring) calc(200ms + var(--plume) * 55ms) backwards; }
+  .award-spark { animation: award-spark 900ms cubic-bezier(.18,.62,.26,1) calc(var(--wait) + var(--offset, 0ms)) both; }
+  [data-award-tier="专家"] .award-spark { animation-duration: 1.2s; }
+  [data-award-tier="大师"] .award-spark { animation-duration: 1.65s; }
+  [data-award-tier="大师"] .award-flare { animation-delay: 460ms; }
+}
+:root[data-motion-level="rich"] .stamp-heading .award-art { --reach: 1.28; }
+@keyframes award-spark {
+  0% { opacity:0; transform:rotate(var(--angle)) translateY(-2%) scale(.35); }
+  22% { opacity:1; }
+  62% { opacity:.95; }
+  100% { opacity:0; transform:rotate(calc(var(--angle) + 18deg)) translateY(calc(-1 * var(--radius) * var(--reach))) scale(.45); }
+}
+@keyframes award-bloom {
+  0% { opacity:0; transform:scale(.45); }
+  32% { opacity:.85; transform:scale(1.25); }
+  100% { opacity:.3; transform:scale(1); }
+}
+@keyframes award-wave {
+  from { opacity:1; transform:scale(.55); }
+  to { opacity:0; transform:scale(1.75); }
+}
+@keyframes award-spin { from { transform:rotate(-210deg) scale(.6); } to { transform:rotate(0) scale(1); } }
+@keyframes award-flare {
+  from { opacity:0; transform:scaleX(.1); }
+  28% { opacity:1; transform:scaleX(1.18); }
+  to { opacity:0; transform:scaleX(.87); }
+}
+@keyframes award-wing {
+  from { opacity:0; transform:rotate(65deg) scaleX(.15); }
+  to { opacity:1; transform:rotate(var(--slope)) scaleX(1); }
+}

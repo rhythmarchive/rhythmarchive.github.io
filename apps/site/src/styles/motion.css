@@ -21,7 +21,6 @@
 :root[data-motion-level="rich"] .settings-panel { --surface-enter: translateY(-12px) scale(.92); }
 .settings-panel-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 2px 11px; border-bottom: 1px solid var(--line); }
 .settings-panel-heading strong { font-size: .92rem; }
-.settings-panel-heading span { color: var(--text-soft); font-size: var(--type-caption); }
 
 /* Async values keep their footprint; only their paint changes when ready. */
 .detail-resource-stats, .resource-card-views { transition: opacity var(--motion-surface) var(--motion-ease); }
