@@ -12,17 +12,21 @@ import "../styles/experience.css";
 interface Props {
   title: string;
   description: string;
-  canonicalPath: string;
+  canonicalPath?: string;
+  robots?: string;
+  ogImageWidth?: number | undefined;
+  ogImageHeight?: number | undefined;
+  ogImageAlt?: string | undefined;
   ogImage?: string | undefined;
   bodyClass?: string;
 }
 
-const { title, description, canonicalPath, ogImage, bodyClass = "" } = Astro.props;
+const { title, description, canonicalPath, robots, ogImage, ogImageWidth, ogImageHeight, ogImageAlt, bodyClass = "" } = Astro.props;
 // Keep long work/artist names from overflowing search snippets. Count Unicode characters.
 const descriptionCharacters = Array.from(description.replace(/\s+/gu, " ").trim());
 const metaDescription = descriptionCharacters.length > 160 ? `${descriptionCharacters.slice(0, 159).join("")}…` : descriptionCharacters.join("");
 
-const canonical = urls.absoluteUrl(canonicalPath);
+const canonical = canonicalPath ? urls.absoluteUrl(canonicalPath) : undefined;
 const websiteStructuredData = canonicalPath === "/" ? JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -30,8 +34,12 @@ const websiteStructuredData = canonicalPath === "/" ? JSON.stringify({
   url: canonical,
   description: metaDescription,
 }).replace(/</gu, "\\u003c") : undefined;
-const socialImage = ogImage ?? urls.absoluteUrl("/brand-mark.svg");
-const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(canonicalPath) || socialImage.startsWith('https://dl.rhythmarchive.top/'))
+const defaultImage = urls.absoluteUrl("/og/home.png");
+const socialImage = ogImage ?? defaultImage;
+const socialWidth = socialImage === defaultImage ? 1200 : ogImageWidth;
+const socialHeight = socialImage === defaultImage ? 630 : ogImageHeight;
+const socialAlt = socialImage === defaultImage ? "Rhythm Archive 音游图片下载站" : ogImageAlt ?? title;
+const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(canonicalPath ?? "") || socialImage.startsWith('https://dl.rhythmarchive.top/'))
   ? 'https://dl.rhythmarchive.top' : new URL(ROS_BASE_URL).origin;
 ---
 
@@ -48,14 +56,19 @@ const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(cano
     <link rel="manifest" href={urls.sitePath("/site.webmanifest")} />
     <link rel="preconnect" href={mediaOrigin} />
     <link rel="dns-prefetch" href={mediaOrigin} />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {robots && <meta name="robots" content={robots} />}
     {websiteStructuredData && <script is:inline type="application/ld+json" set:html={websiteStructuredData} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rhythm Archive" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDescription} />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content="zh_CN" />
     <meta property="og:image" content={socialImage} />
+    {socialWidth && <meta property="og:image:width" content={String(socialWidth)} />}
+    {socialHeight && <meta property="og:image:height" content={String(socialHeight)} />}
+    <meta property="og:image:alt" content={socialAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
     <slot name="head" />

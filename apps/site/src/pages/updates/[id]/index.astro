@@ -30,9 +30,14 @@ const batchCards = resources.map((resource) => {
 
 const dateLabel = formatUpdateDate(update.publishedAt);
 const contentVersion = publicContentVersion(update.contentVersion);
+const batchTime = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+}).format(new Date(update.publishedAt));
+const batchLabel = update.displayName + (contentVersion ? " " + contentVersion : "");
+const batchDate = dateLabel + " " + batchTime;
 ---
 
-<BaseLayout title={update.displayName + " 更新记录 | Rhythm Archive"} description={`查看 Rhythm Archive 于 ${dateLabel} 收录的 ${update.displayName} 资源更新，共 ${update.summary.count} 项。按资源分类浏览本次更新的图片与作品，进入详情查看预览、资源信息和下载版本。`} canonicalPath={"/updates/" + update.id + "/"} bodyClass="update-detail-page">
+<BaseLayout title={batchLabel + " 更新记录（" + batchDate + "） | Rhythm Archive"} description={`查看 Rhythm Archive 于 ${batchDate} 收录的 ${batchLabel} 资源更新，共 ${update.summary.count} 项。按资源分类浏览本次更新的图片与作品，进入详情查看预览、资源信息和下载版本。`} canonicalPath={"/updates/" + update.id + "/"} bodyClass="update-detail-page">
   <section class="page-container update-detail-head page-heading" aria-labelledby="update-detail-heading">
     <a class="back-link" data-update-return href={urls.sitePath("/updates/")}>返回更新记录</a>
     <h1 id="update-detail-heading">{update.displayName}{contentVersion && <span class="update-version"> {contentVersion}</span>}</h1>

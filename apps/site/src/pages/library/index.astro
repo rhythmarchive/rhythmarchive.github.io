@@ -8,7 +8,7 @@ import "../../styles/local-library.css";
 
 const categories = getPublicNavigationGames().flatMap((game) => game.categories.map((category) => `${game.slug}/${category.slug}`));
 ---
-<BaseLayout title="收藏与历史 | Rhythm Archive" description="在 Rhythm Archive 查看收藏的音游曲绘与图片资源，继续浏览最近打开的资源详情。" canonicalPath="/library/" bodyClass="library-page">
+<BaseLayout title="收藏与历史 | Rhythm Archive" description="在 Rhythm Archive 查看收藏的音游曲绘与图片资源，继续浏览最近打开的资源详情。" canonicalPath="/library/" robots="noindex, follow" bodyClass="library-page">
   <section class="page-container gallery-shell library-shell" data-library-root data-categories={JSON.stringify(categories)}>
     <div class="page-heading library-heading">
       <h1>收藏与历史</h1>

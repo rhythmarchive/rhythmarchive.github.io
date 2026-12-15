@@ -82,8 +82,22 @@ for (const file of files) {
 if (forbiddenHits.length > 0) throw new Error("Forbidden internal data found in dist:\n" + forbiddenHits.slice(0, 12).join("\n"));
 
 const ordinaryImageErrors: string[] = [];
+const resourceTitles = new Set<string>();
+const updateTitles = new Set<string>();
+const metadataFiles = new Set([...detailFiles, ...updateDetailFiles]);
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(dist, file), "utf8");
+  if (metadataFiles.has(file)) {
+    const titles = file.startsWith("r/") ? resourceTitles : updateTitles;
+    const title = html.match(/<title[^>]*>([^<]+)<\/title>/iu)?.[1];
+    if (!title || titles.has(title)) throw new Error(file + ": missing or duplicate page title: " + title);
+    titles.add(title);
+    if (/og:image" content="[^"]+\.svg"/iu.test(html)) throw new Error(file + ": invalid share preview");
+    if (file.startsWith("r/")) {
+      const json = html.match(/<script[^>]+type="application\/ld\+json"[^>]*>([^<]+)<\/script>/iu)?.[1];
+      if (!json || JSON.parse(json)[0]?.["@type"] !== "BreadcrumbList") throw new Error(file + ": missing breadcrumbs");
+    }
+  }
   for (const tag of html.match(/<img\b[^>]*>/giu) ?? []) {
     for (const source of [...tag.matchAll(/(?:\s)(?:src|srcset)="([^"]+)"/giu)].map((match) => match[1] ?? "")) {
       const candidates = source.split(",").map((part) => part.trim().split(/\s+/u)[0]).filter((candidate): candidate is string => Boolean(candidate));

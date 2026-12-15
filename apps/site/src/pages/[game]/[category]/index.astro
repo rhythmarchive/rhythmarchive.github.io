@@ -41,7 +41,7 @@ const gameId = game.slug as GameId;
 const categoryId = category.slug as ResourceTypeId;
 const useBrowseConsole = categoryId !== "video";
 const browseConfig = getCategoryBrowseConfig(gameId, categoryId, resources);
-const firstImage = browseData?.items.find((item) => item.preview.large)?.preview.large?.url ?? resources.find((resource) => resource.preview.large)?.preview.large?.url;
+const firstImage = browseData?.items.find((item) => item.preview.large)?.preview.large ?? resources.find((resource) => resource.preview.large)?.preview.large;
 const categoryCount = browseData?.items.length ?? category.count;
 const cardFrame = cardFrameForPreviews(resources.map((resource) => resource.preview));
 const description = categoryId === "video"
@@ -49,7 +49,7 @@ const description = categoryId === "video"
   : `在 Rhythm Archive 浏览与下载 ${game.displayName} ${category.label}，收录 ${categoryCount} 项资源。查看作品名称与图片信息，按分类查找${categoryId === "jacket" ? "音游曲绘" : "音游图片"}，进入详情预览并下载原图；提供超分版的资源可选择下载版本。`;
 ---
 
-<BaseLayout title={`${game.displayName} ${category.label}${categoryId === "video" ? "" : "下载"} | Rhythm Archive`} description={description} canonicalPath={`/${game.slug}/${category.slug}/`} ogImage={firstImage} bodyClass={useBrowseConsole ? "gallery-page browse-console-page" : "gallery-page"}>
+<BaseLayout title={`${game.displayName} ${category.label}${categoryId === "video" ? "" : "下载"} | Rhythm Archive`} description={description} canonicalPath={`/${game.slug}/${category.slug}/`} ogImage={firstImage?.url} ogImageWidth={firstImage?.width} ogImageHeight={firstImage?.height} ogImageAlt={game.displayName + " " + category.label + "预览"} bodyClass={useBrowseConsole ? "gallery-page browse-console-page" : "gallery-page"}>
   <Fragment slot="head">
     {useBrowseConsole && <link rel="stylesheet" href={browseConsoleStyles} />}
     {storyStructure && <link rel="stylesheet" href={storyStyles} />}

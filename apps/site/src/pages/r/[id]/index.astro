@@ -11,6 +11,7 @@ import { displayDifficultyLabel, GAME_CONFIG } from "../../../lib/game-config";
 import { formatBytes, formatImageDimensions, formatMetadataValue, resourceImageAlt } from "../../../lib/format";
 
 import { getSiteData } from "../../../lib/site-data";
+import { resourcePageNames, resourceStructuredData } from "../../../lib/resource-metadata";
 import { rankRelatedResources } from "../../../lib/related";
 import { urls } from "../../../lib/site-urls";
 import { cardFrameForPreviews } from "../../../lib/card-frame";
@@ -23,10 +24,13 @@ const data = getSiteData();
 
 export function getStaticPaths() {
   const siteData = getSiteData();
-  return siteData.resources.map((resource) => ({ params: { id: resource.resourceId }, props: { resource } }));
+  const names = resourcePageNames(siteData.resources);
+  return siteData.resources.map((resource) => ({
+    params: { id: resource.resourceId }, props: { resource, name: names.get(resource.resourceId) ?? resource.displayTitle },
+  }));
 }
 
-const { resource } = Astro.props;
+const { resource, name } = Astro.props;
 const phigrosDifficultyOrder = ["EZ", "HD", "IN", "AT"];
 const hasDifficultyArtwork = resource.game === "phigros" && resource.resourceType === "jacket" && resource.variants.length > 1 && resource.variants.every((variant) => phigrosDifficultyOrder.includes(variant.variantKey ?? "") && variant.label === variant.variantKey);
 const variants = hasDifficultyArtwork ? [...resource.variants].sort((left, right) => phigrosDifficultyOrder.indexOf(left.variantKey!) - phigrosDifficultyOrder.indexOf(right.variantKey!)) : resource.variants;
@@ -61,7 +65,6 @@ const facetLabels: Record<string, string> = {
 const facetMetadata = Object.entries(resource.facets ?? {})
   .filter(([key, values]) => key !== "chart" && facetLabels[key] && values.length > 0)
   .map(([key, values]) => [facetLabels[key]!, values.join("、")] as [string, string]);
-const preview = firstVariant?.preview.large?.url ?? firstVariant?.preview.medium?.url ?? firstVariant?.preview.small?.url;
 const difficultyValues = [...new Set(resource.variants.map((variant) => variant.difficulty).filter((value): value is string => Boolean(value)))];
 const charts = resource.charts ?? [];
 const specialCharts = resource.specialCharts ?? [];
@@ -118,12 +121,15 @@ const hasUpscaled = variants.some((variant) => variant.upscaled);
 const canDownload = hasOriginal || hasUpscaled;
 const downloadSummary = hasOriginal ? (hasUpscaled ? "提供原图和超分版下载。" : "提供原图下载。") : (hasUpscaled ? "提供超分版下载。" : "");
 const description = resource.resourceType === "video"
-  ? `在 Rhythm Archive 查看 ${resourceSubject}「${resource.displayTitle}」的演出封面、片段与视频内容，浏览相关资源；涉及剧情的内容可在确认后查看。`
-  : `在 Rhythm Archive 查看 ${resourceSubject}「${resource.displayTitle}」${resource.resourceType === "jacket" && resource.artist ? `（曲师：${resource.artist}）` : ""}。${downloadSummary}`;
+  ? `在 Rhythm Archive 查看 ${resourceSubject}「${name}」的演出封面、片段与视频内容，浏览相关资源；涉及剧情的内容可在确认后查看。`
+  : `在 Rhythm Archive 查看 ${resourceSubject}「${name}」${resource.resourceType === "jacket" && resource.artist ? `（曲师：${resource.artist}）` : ""}。${downloadSummary}`;
 ---
 
-<BaseLayout title={`${resource.displayTitle} - ${resourceSubject}${resource.resourceType !== "video" && canDownload ? "下载" : ""} | Rhythm Archive`} description={description} canonicalPath={resource.route} ogImage={preview} bodyClass="detail-page">
-  <Fragment slot="head">{(resource.resourceType === "video" || resource.composition) && <link rel="stylesheet" href={mediaStyles} />}</Fragment>
+<BaseLayout title={`${name} - ${resourceSubject}${resource.resourceType !== "video" && canDownload ? "下载" : ""} | Rhythm Archive`} description={description} canonicalPath={resource.route} ogImage={primaryPreview?.url} ogImageWidth={primaryPreview?.width} ogImageHeight={primaryPreview?.height} ogImageAlt={resourceImageAlt(resource)} bodyClass="detail-page">
+  <Fragment slot="head">
+    {(resource.resourceType === "video" || resource.composition) && <link rel="stylesheet" href={mediaStyles} />}
+    <script is:inline type="application/ld+json" set:html={resourceStructuredData(resource, name, primaryPreview, urls.absoluteUrl)} />
+  </Fragment>
   <div class="page-container detail-shell" data-detail-root data-resource-id={resource.resourceId} data-game={resource.game} data-category={resource.category} data-resource-title={resource.displayTitle}>
     <div class="detail-breadcrumb"><a href={urls.sitePath("/games/")}>游戏库</a><span>/</span><a href={urls.sitePath(`/${resource.game}/${resource.category}/`)}>{GAME_CONFIG[resource.game].displayName}</a><span>/</span><span>{resource.categoryLabel}</span>
       {resource.resourceType !== "video" && canDownload && <button type="button" class="button button-secondary detail-download-entry" data-detail-download-entry>下载文件 <span aria-hidden="true">↓</span></button>}
@@ -153,9 +159,9 @@ const description = resource.resourceType === "video"
           {variants.map((variant, index) => <VariantPanel variant={variant} fallback={variant.original} active={index === activeVariantIndex} labelledBy={!compactVariants && variants.length > 1 ? `variant-tab-${variant.variantId}` : undefined} alt={`${resourceImageAlt(resource)}${variants.length > 1 ? ` · ${variant.label}` : ""}`} sourceToggle={resource.resourceType === "jacket" && (resource.game === "arcaea" || resource.game === "paradigm-reboot")} />)}
         </div> : null}
         <nav class="detail-navigation" data-detail-navigation hidden aria-label="浏览来源列表中的资源">
-          <a class="button button-secondary" data-detail-previous aria-label="上一项">← 上一项</a>
-          <div class="detail-navigation-source"><a class="back-link" data-detail-return>返回列表</a><span data-detail-position></span></div>
-          <a class="button button-secondary" data-detail-next aria-label="下一项">下一项 →</a>
+          <span class="button button-secondary" data-detail-previous role="link" aria-disabled="true">← 上一项</span>
+          <div class="detail-navigation-source"><a class="back-link" data-detail-return href={urls.sitePath("/" + resource.game + "/" + resource.category + "/")}>返回列表</a><span data-detail-position></span></div>
+          <span class="button button-secondary" data-detail-next role="link" aria-disabled="true">下一项 →</span>
         </nav>
       </div>
       <div class="detail-archive-info">

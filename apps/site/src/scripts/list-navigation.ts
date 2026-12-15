@@ -147,19 +147,21 @@ export function setupDetailNavigation(root: HTMLElement): void {
   const index = context.items.findIndex((item) => item.id === root.dataset.resourceId);
   const nav = root.querySelector<HTMLElement>("[data-detail-navigation]");
   if (!context || index < 0 || !nav || !token) return;
-  const links = [nav.querySelector<HTMLAnchorElement>("[data-detail-previous]"), nav.querySelector<HTMLAnchorElement>("[data-detail-next]")];
-  for (const [offset, link] of links.entries()) {
-    if (!link) continue;
+  for (const [offset, attribute] of ["data-detail-previous", "data-detail-next"].entries()) {
+    const placeholder = nav.querySelector<HTMLElement>("[" + attribute + "]");
     const item = context.items[index + (offset === 0 ? -1 : 1)];
-    if (!item) {
-      link.removeAttribute("href");
-      link.setAttribute("aria-disabled", "true");
-      continue;
-    }
+    if (!placeholder || !item) continue;
     const href = new URL(item.href, location.origin);
     if (href.origin !== location.origin) return;
     href.searchParams.set(CONTEXT_PARAM, token);
+    const link = document.createElement("a");
+    link.className = placeholder.className;
+    link.textContent = placeholder.textContent;
     link.href = href.href;
+    link.setAttribute(attribute, "");
+    // Back still leads to the exact originating list after several details.
+    link.setAttribute("data-astro-history", "replace");
+    placeholder.replaceWith(link);
   }
   const back = nav.querySelector<HTMLAnchorElement>("[data-detail-return]");
   if (back) {
@@ -171,7 +173,4 @@ export function setupDetailNavigation(root: HTMLElement): void {
   const count = nav.querySelector<HTMLElement>("[data-detail-position]");
   if (count) count.textContent = `${index + 1} / ${context.items.length}`;
   nav.hidden = false;
-  // Astro intercepts normal anchors; consecutive details replace their history
-  // entry, so Back still leads to the exact originating list.
-  for (const link of links) link?.setAttribute("data-astro-history", "replace");
 }
