@@ -1,3 +1,6 @@
+import { deepStrictEqual } from "node:assert";
+import { compactSearchEntry, searchCardShard } from "../src/lib/search-projection.js";
+import type { PublicSearchCard, PublicSearchEntry } from "../src/lib/types.js";
 import fs from "node:fs";
 import path from "node:path";
 import { findWorkspaceRoot, getSiteData, loadFormalCatalog } from "../src/lib/site-data.js";
@@ -33,6 +36,8 @@ const required = [
   "sitemap.xml",
   "data/search-index.json",
   "data/search-cards.json",
+  "data/search-index-v3.json",
+  "data/search-suggestions-v1.json",
   "data/search-index-v2.json",
   "data/search-cards-v2.json",
   "data/ranking/00.json",
@@ -91,7 +96,7 @@ for (const file of htmlFiles) {
 if (ordinaryImageErrors.length > 0) throw new Error("An ordinary <img> points outside the public preview set:\n" + ordinaryImageErrors.slice(0, 12).join("\n"));
 
 const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-if (/<(?:script|link)\b[^>]+(?:src|href)="[^"]*search-index(?:-v2)?\.json/iu.test(homeHtml)) throw new Error("Home HTML eagerly references search-index.json.");
+if (/<(?:script|link)\b[^>]+(?:src|href)="[^"]*search-index(?:-v[0-9]+)?\.json/iu.test(homeHtml)) throw new Error("Home HTML eagerly references search-index.json.");
 
 const searchIndex = JSON.parse(fs.readFileSync(path.join(dist, "data", "search-index-v2.json"), "utf8")) as unknown;
 if (!Array.isArray(searchIndex) || searchIndex.length !== projection.searchIndex.length) throw new Error("Search index is missing or has the wrong entry count.");
@@ -99,9 +104,25 @@ const legacyIndex = JSON.parse(fs.readFileSync(path.join(dist, "data/search-inde
 const legacyCards = JSON.parse(fs.readFileSync(path.join(dist, "data/search-cards.json"), "utf8")) as Array<{ route?: string; displayTitle?: string }>;
 if (legacyIndex.some(entry => entry.game === "berrymelody") || legacyIndex.length !== projection.searchIndex.filter(entry => entry.game !== "berrymelody").length) throw new Error("Legacy search index is incompatible with pre-Berry clients.");
 if (legacyCards.length !== projection.resources.length || legacyCards.some(card => !card.route || !card.displayTitle)) throw new Error("Legacy search cards lost required fields.");
-const compactCards = JSON.parse(fs.readFileSync(path.join(dist, "data/search-cards-v2.json"), "utf8")) as Array<{ resourceId: string }>;
+const compactCards = JSON.parse(fs.readFileSync(path.join(dist, "data/search-cards-v2.json"), "utf8")) as PublicSearchCard[];
 const indexedIds = new Set((searchIndex as Array<{ resourceId: string }>).map(entry => entry.resourceId));
 if (compactCards.length !== projection.resources.length || compactCards.some(card => !indexedIds.has(card.resourceId))) throw new Error("Compact search cards cannot be resolved through the current index.");
+
+// Check every shard, including categories not covered by the representative pages.
+const available = new Map(compactCards.map((card) => [card.resourceId, card]));
+const expectedShards = new Map<string, PublicSearchCard[]>();
+const expectedIndex = (searchIndex as PublicSearchEntry[]).map((entry) => {
+  const card = available.get(entry.resourceId);
+  if (!card) throw new Error("Missing search card: " + entry.resourceId);
+  const key = searchCardShard(entry);
+  const shard = expectedShards.get(key) ?? [];
+  shard.push(card);
+  expectedShards.set(key, shard);
+  return compactSearchEntry(entry, card);
+});
+const readData = (file: string): unknown => JSON.parse(fs.readFileSync(path.join(dist, "data", file), "utf8"));
+deepStrictEqual(readData("search-index-v3.json"), expectedIndex, "Search index lost display or ranking data");
+for (const [key, cards] of expectedShards) deepStrictEqual(readData("search-cards-v3/" + key), cards, key);
 
 const rankingDir = path.join(dist, "data", "ranking");
 const rankingCards = fs.readdirSync(rankingDir).flatMap((file) => JSON.parse(fs.readFileSync(path.join(rankingDir, file), "utf8")) as unknown[]);

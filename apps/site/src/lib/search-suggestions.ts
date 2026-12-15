@@ -1,9 +1,18 @@
 import { compareNaturalText, foldSearchName, normalizeSearchText } from "./search";
 import type { PublicSearchEntry, PublicSearchSuggestions } from "./types";
 
+type SuggestionBuild = Omit<PublicSearchSuggestions, "songs"> & {
+  songs: Array<PublicSearchSuggestions["songs"][number] & { key: string }>;
+};
+
+export function publicSearchSuggestions(entries: PublicSearchEntry[], generatedAt: string): PublicSearchSuggestions {
+  const { songs, ...data } = buildSearchSuggestions(entries, generatedAt);
+  return { ...data, songs: songs.map(({ key: _key, ...song }) => song) };
+}
+
 /** A small name projection of the current public index, with no image/download data. */
-export function buildSearchSuggestions(entries: PublicSearchEntry[], generatedAt: string): PublicSearchSuggestions {
-  const songs = new Map<string, PublicSearchSuggestions["songs"][number]>();
+export function buildSearchSuggestions(entries: PublicSearchEntry[], generatedAt: string): SuggestionBuild {
+  const songs = new Map<string, SuggestionBuild["songs"][number]>();
   const artists = new Map<string, PublicSearchSuggestions["artists"][number]>();
   for (const entry of entries) {
     if (!entry.song || entry.category !== "jacket") continue;

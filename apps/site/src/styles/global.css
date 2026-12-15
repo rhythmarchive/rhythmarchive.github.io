@@ -549,6 +549,7 @@ html[data-navigating] .site-header::after { content: ""; position: absolute; ins
 .resource-card-media { position: relative; display: block; overflow: hidden; border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--surface-muted); }
 .resource-card-media img { display: block; width: 100%; height: auto; }
 /* No blur/downsample: fade the chosen preview without altering its pixels. */
+img[data-viewport-src]:not([data-image-state]) { opacity: 0; color: transparent; }
 img[data-image-state] { transition: opacity var(--motion-surface) var(--motion-ease); }
 img[data-image-state="loading"], img[data-image-state="error"],
 :is(.has-js, .has-gallery-js) :is([data-gallery-root], [data-browse-gallery-root])[aria-busy="true"] .resource-card-media img { opacity: 0; }

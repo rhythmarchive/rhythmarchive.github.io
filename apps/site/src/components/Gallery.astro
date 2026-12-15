@@ -118,7 +118,7 @@ const hasFacets = config.facets.some((facet) => facet.options.length > 0 || face
 
   <GalleryLoadError />
   <div class="gallery-grid" data-gallery-grid data-card-frame={cardFrame}>
-    {resources.map((resource, index) => <ResourceCard resource={resource} index={index} selectable eager={index < 6} sizes={hasFacets ? SIDEBAR_IMAGE_SIZES : GALLERY_IMAGE_SIZES} />)}
+    {resources.map((resource, index) => <ResourceCard resource={resource} index={index} selectable eager={index < 2} sizes={hasFacets ? SIDEBAR_IMAGE_SIZES : GALLERY_IMAGE_SIZES} />)}
   </div>
 
   <div class="gallery-more">

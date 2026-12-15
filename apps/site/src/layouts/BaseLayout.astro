@@ -6,7 +6,6 @@ import { BASE_PATH, PUBLIC_STATS_API_URL, R2_DOWNLOADS_ENABLED, ROS_BASE_URL } f
 import { urls } from "../lib/site-urls";
 import displayFontUrl from "../assets/fonts/outfit-latin-wght.woff2?url";
 import "../styles/global.css";
-import "../styles/story-atlas.css";
 import "../styles/motion.css";
 import "../styles/experience.css";
 
@@ -47,7 +46,7 @@ const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(cano
     <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" type="image/svg+xml" href={urls.sitePath("/favicon.svg")} />
     <link rel="manifest" href={urls.sitePath("/site.webmanifest")} />
-    <link rel="preconnect" href={mediaOrigin} crossorigin="anonymous" />
+    <link rel="preconnect" href={mediaOrigin} />
     <link rel="dns-prefetch" href={mediaOrigin} />
     <link rel="canonical" href={canonical} />
     {websiteStructuredData && <script is:inline type="application/ld+json" set:html={websiteStructuredData} />}
@@ -79,9 +78,11 @@ const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(cano
           : document.documentElement.dataset.motion;
       })();
     </script>
-    <script src="../scripts/navigation.ts"></script>
-    <script src="../scripts/stats.ts"></script>
-    <script src="../scripts/pointer-effects.ts"></script>
+    <script>
+      import "../scripts/navigation";
+      import "../scripts/stats";
+      import "../scripts/pointer-effects";
+    </script>
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main-content">跳到主要内容</a>

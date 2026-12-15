@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { findWorkspaceRoot, getSiteData } from "../src/lib/site-data";
 import { loadRawUpdateHistory } from "../src/lib/update-history";
-import { formatUpdateDate, renderTimelineCards } from "../src/lib/render-update-card";
+import { formatUpdateDate, renderTimelineCards, renderUpdateCard, timelineUpdate } from "../src/lib/render-update-card";
 
 test("update history keeps explicit per-game baselines out of public records", () => {
   const raw = loadRawUpdateHistory(findWorkspaceRoot());
@@ -69,4 +69,17 @@ test("a timeline slice keeps its day and clock across the loading boundary", () 
   assert.match(first, /update-card-clock">16:34</u);
   assert.match(next, /data-day-start="false"/u);
   assert.match(next, /update-card-clock">16:12</u);
+});
+
+test("projected timeline keeps filtered previews, counts and compact cards identical", () => {
+  const path = (route: string) => route;
+  for (const update of getSiteData().updates) {
+    const projected = timelineUpdate(update);
+    for (const type of ["", ...update.categories.map(({ slug }) => slug)]) {
+      for (const compact of [true, false]) {
+        const options = { type, compact };
+        assert.equal(renderUpdateCard(projected, path, options), renderUpdateCard(update, path, options));
+      }
+    }
+  }
 });

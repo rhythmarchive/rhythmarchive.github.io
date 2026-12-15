@@ -31,8 +31,12 @@ const contextParts = view.context ? cardContextParts(view.context) : [];
       {primary ? (
         <>
         <img
-          data-viewport-src={primary.url}
-          data-viewport-srcset={srcset || undefined}
+          data-card-eager={eager ? "" : undefined}
+          src={eager ? primary.url : undefined}
+          srcset={eager ? srcset || undefined : undefined}
+          data-viewport-src={eager ? undefined : primary.url}
+          data-viewport-srcset={eager ? undefined : srcset || undefined}
+          fetchpriority={eager ? "high" : undefined}
           data-fallback-src={fallback?.url}
           data-fallback-width={fallback?.width}
           data-fallback-height={fallback?.height}
@@ -43,7 +47,7 @@ const contextParts = view.context ? cardContextParts(view.context) : [];
           loading={eager ? "eager" : "lazy"}
           decoding="async"
         />
-        <noscript><img src={primary.url} srcset={srcset || undefined} sizes={sizes} alt={resourceImageAlt(view)} width={primary.width} height={primary.height} loading="lazy" /></noscript>
+        {!eager && <noscript><img src={primary.url} srcset={srcset || undefined} sizes={sizes} alt={resourceImageAlt(view)} width={primary.width} height={primary.height} loading="lazy" /></noscript>}
         </>
       ) : <div class="resource-card-placeholder" aria-label="图片加载失败">图片暂不可用</div>}
     </div>

@@ -2,7 +2,6 @@
 import type { StoryCompositionVariant } from "../lib/story-payload";
 import type { PublicResource } from "../lib/types";
 import { resourceImageAlt } from "../lib/format";
-import "../styles/media-gallery.css";
 interface Props { resource: PublicResource }
 const { resource } = Astro.props;
 const first = resource.variants.find(variant => variant.preferred) ?? resource.variants[0]!;

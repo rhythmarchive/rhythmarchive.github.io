@@ -150,20 +150,6 @@ const UNASSIGNED_CG_WIDTH = 224;
 const UNASSIGNED_CG_HEIGHT = 132;
 const DEFAULT_PORTAL_SIZE = 260;
 
-export function boundsIntersect(left: StoryAtlasBounds, right: StoryAtlasBounds, gap = 0): boolean {
-  return left.left < right.right + gap
-    && left.right + gap > right.left
-    && left.top < right.bottom + gap
-    && left.bottom + gap > right.top;
-}
-
-export function boundsContains(outer: StoryAtlasBounds, inner: StoryAtlasBounds): boolean {
-  return inner.left >= outer.left
-    && inner.top >= outer.top
-    && inner.right <= outer.right
-    && inner.bottom <= outer.bottom;
-}
-
 function makeBounds(left: number, top: number, width: number, height: number): StoryAtlasBounds {
   return { left, top, width, height, right: left + width, bottom: top + height };
 }

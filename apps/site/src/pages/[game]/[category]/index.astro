@@ -11,6 +11,8 @@ import { getBrowseGalleryBuild, getPublicNavigationGames, getSiteData, loadCateg
 import { urls } from "../../../lib/site-urls";
 import VideoGallery from "../../../components/VideoGallery.astro";
 import { cardFrameForPreviews } from "../../../lib/card-frame";
+import storyStyles from "../../../styles/story-atlas.css?url";
+import mediaStyles from "../../../styles/media-gallery.css?url";
 import browseConsoleStyles from "../../../styles/browse-console.css?url";
 
 export function getStaticPaths() {
@@ -48,7 +50,11 @@ const description = categoryId === "video"
 ---
 
 <BaseLayout title={`${game.displayName} ${category.label}${categoryId === "video" ? "" : "下载"} | Rhythm Archive`} description={description} canonicalPath={`/${game.slug}/${category.slug}/`} ogImage={firstImage} bodyClass={useBrowseConsole ? "gallery-page browse-console-page" : "gallery-page"}>
-  <Fragment slot="head">{useBrowseConsole && <link rel="stylesheet" href={browseConsoleStyles} />}</Fragment>
+  <Fragment slot="head">
+    {useBrowseConsole && <link rel="stylesheet" href={browseConsoleStyles} />}
+    {storyStructure && <link rel="stylesheet" href={storyStyles} />}
+    {categoryId === "video" && <link rel="stylesheet" href={mediaStyles} />}
+  </Fragment>
   {storyStructure || categoryId === "video" ? <GalleryHeading game={game} category={category} count={categoryCount} standalone /> : null}
   <div class="page-container">
     {categoryId === "video" ? <VideoGallery resources={resources} /> : browseData ? (

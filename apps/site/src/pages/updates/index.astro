@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatCount } from "../../lib/format";
-import { renderTimelineCards, updatePageSize } from "../../lib/render-update-card";
+import { renderTimelineCards, timelineUpdate, updatePageSize } from "../../lib/render-update-card";
 import { getPublicNavigationGames, getSiteData } from "../../lib/site-data";
 import { urls } from "../../lib/site-urls";
 import "../../styles/update-cards.css";
@@ -12,7 +12,7 @@ const games = getPublicNavigationGames();
 const updates = siteData.updates;
 const categories = [...new Map(updates.flatMap((update) => update.categories).map((category) => [category.slug, category])).values()]
   .sort((left, right) => left.label.localeCompare(right.label, "zh-CN") || left.slug.localeCompare(right.slug, "en"));
-const payload = JSON.stringify(updates).replace(/</gu, "\\u003c");
+const payload = JSON.stringify(updates.map(timelineUpdate)).replace(/</gu, "\\u003c");
 ---
 
 <BaseLayout title="更新记录 | Rhythm Archive" description="查看 Rhythm Archive 音游曲绘与图片资源的更新记录，按游戏和资源类型查找新增、补充或替换的内容。进入每次更新了解收录范围，并查看对应作品的图片预览和下载详情。" canonicalPath="/updates/" bodyClass="updates-page">

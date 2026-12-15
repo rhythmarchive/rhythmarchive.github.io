@@ -8,7 +8,7 @@ import { projectStorySearch } from "../src/lib/story-search.js";
 import { storyDetail, storyDetailFile } from "../src/lib/story-detail.js";
 import { rankingShardKey } from "../src/lib/ranking.js";
 import { compactSearchEntry, searchCardShard } from "../src/lib/search-projection.js";
-import { buildSearchSuggestions } from "../src/lib/search-suggestions.js";
+import { publicSearchSuggestions } from "../src/lib/search-suggestions.js";
 import { findWorkspaceRoot, getSiteData, loadCategoryBrowseProjections, loadFormalBrowseProjections } from "../src/lib/site-data.js";
 
 const root = findWorkspaceRoot();
@@ -38,7 +38,7 @@ await writeJson(path.join(publicDataDir, "game-index.json"), data.games);
 // The v1 search bundle predates Berry Melody and cannot resolve its GameConfig.
 await writeJson(path.join(publicDataDir, "search-index.json"), data.searchIndex.filter(entry => entry.game !== "berrymelody"));
 await writeJson(path.join(publicDataDir, "search-index-v2.json"), data.searchIndex);
-await writeJson(path.join(publicDataDir, "search-suggestions-v1.json"), buildSearchSuggestions(data.searchIndex, data.generatedAt));
+await writeJson(path.join(publicDataDir, "search-suggestions-v1.json"), publicSearchSuggestions(data.searchIndex, data.generatedAt));
 // Retain the unversioned contract for already-open predeployment search clients.
 await writeJson(path.join(publicDataDir, "search-cards.json"), data.resources.map(resource => ({ ...toSearchCard(resource), route: resource.route, displayTitle: resource.displayTitle })));
 const searchCards = data.resources.map(toSearchCard);

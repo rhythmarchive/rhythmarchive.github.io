@@ -16,6 +16,7 @@ import { urls } from "../../../lib/site-urls";
 import { cardFrameForPreviews } from "../../../lib/card-frame";
 import { PUBLIC_STATS_API_URL } from "../../../lib/site-config";
 import type { PublicResource } from "../../../lib/types";
+import mediaStyles from "../../../styles/media-gallery.css?url";
 import "../../../styles/local-library.css";
 
 const data = getSiteData();
@@ -122,6 +123,7 @@ const description = resource.resourceType === "video"
 ---
 
 <BaseLayout title={`${resource.displayTitle} - ${resourceSubject}${resource.resourceType !== "video" && canDownload ? "下载" : ""} | Rhythm Archive`} description={description} canonicalPath={resource.route} ogImage={preview} bodyClass="detail-page">
+  <Fragment slot="head">{(resource.resourceType === "video" || resource.composition) && <link rel="stylesheet" href={mediaStyles} />}</Fragment>
   <div class="page-container detail-shell" data-detail-root data-resource-id={resource.resourceId} data-game={resource.game} data-category={resource.category} data-resource-title={resource.displayTitle}>
     <div class="detail-breadcrumb"><a href={urls.sitePath("/games/")}>游戏库</a><span>/</span><a href={urls.sitePath(`/${resource.game}/${resource.category}/`)}>{GAME_CONFIG[resource.game].displayName}</a><span>/</span><span>{resource.categoryLabel}</span>
       {resource.resourceType !== "video" && canDownload && <button type="button" class="button button-secondary detail-download-entry" data-detail-download-entry>下载文件 <span aria-hidden="true">↓</span></button>}
