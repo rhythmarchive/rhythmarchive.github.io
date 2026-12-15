@@ -9,7 +9,7 @@ import { observeImages } from "./viewport-images";
 import { setupGalleryDownload } from "./gallery-download";
 import { setupSearchableFilters } from "./searchable-filters";
 import { MAX_BATCH_FILES } from "../lib/batch";
-import { showGalleryLoadError } from "./gallery-load-error";
+import { beginGalleryLoad, showGalleryLoadError } from "./gallery-load-error";
 import { createCardReconciler, focusAppendedCard } from "./render-resource-card";
 import { browseCardView } from "../lib/card-view-model";
 import type { BatchResource } from "../lib/batch";
@@ -60,8 +60,6 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   if (root.dataset.galleryInitialized === "true") return;
   root.dataset.galleryInitialized = "true";
   const signal = pageSignal();
-  root.inert = true;
-  root.setAttribute("aria-busy", "true");
   const grid = root.querySelector<HTMLElement>("[data-gallery-grid]");
   const loadMore = root.querySelector<HTMLButtonElement>("[data-load-more]");
   const count = root.querySelector<HTMLElement>("[data-gallery-count]");
@@ -73,6 +71,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   const activeChips = root.querySelector<HTMLElement>("[data-browse-active-chips]");
   const difficultyRange = createBrowseDifficultyRange(root);
   if (!grid || !loadMore || !count || !search || !sort) return;
+  const enableControls = beginGalleryLoad(root, grid);
 
   const facetSelects = [...root.querySelectorAll<HTMLSelectElement>("[data-browse-filter-select]")];
   const filterControls = setupGalleryFilterControls(root, facetSelects, sort);
@@ -139,6 +138,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
     console.error("Browse gallery data failed", error);
     root.inert = false;
     root.removeAttribute("aria-busy");
+    observeImages(grid);
     showGalleryLoadError(root, count);
     return;
   }
@@ -216,6 +216,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
 
   root.inert = false;
   root.removeAttribute("aria-busy");
+  enableControls();
   root.dataset.ready = "true";
   observeImages(grid);
 

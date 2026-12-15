@@ -37,6 +37,7 @@ const hasFacets = config.facets.some((facet) => facet.options.length > 0 || face
 <section class:list={["gallery-shell browse-console", { "has-filters": hasFacets }]} data-gallery-root data-gallery-defer={defer ? "true" : undefined} data-gallery-url={galleryUrl} data-batch-url={galleryUrl.replace("/galleries/", "/batch/")} data-base-path={BASE_PATH} data-game={game} data-category={category} data-total={total}>
   <script is:inline data-astro-rerun>
     (() => {
+      if (!location.search && !history.state?.resourceListPosition) return;
       const galleryRoot = document.currentScript?.closest("[data-gallery-root]");
       if (galleryRoot && !galleryRoot.hasAttribute("data-gallery-initialized") && galleryRoot.getAttribute("data-gallery-defer") !== "true") galleryRoot.setAttribute("aria-busy", "true");
     })();

@@ -1,3 +1,5 @@
+import { storyDetail, storyDetailFile } from "../lib/story-detail";
+import { sitePath } from "../lib/url";
 import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
 import { setSurfaceVisible } from "./motion";
@@ -24,6 +26,7 @@ type CompactEntry = {
   id: string;
   pathId: number;
   key: string;
+  textKey?: string;
   pathTitle: string;
   sectionLabel: string;
   sectionAct: number;
@@ -42,6 +45,7 @@ type CompactEntry = {
 };
 type CompactScene = {
   sceneId: string;
+  textKey?: string;
   pathId?: number;
   pathTitle: string;
   sectionLabel: string;
@@ -471,6 +475,19 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (update) updateUrl({ "story-view": "game", "story-path": String(pathId), "story-entry": undefined, "story-scene": undefined, "story-subworld": undefined });
   }
 
+  async function loadDetail(nodeKey?: string): Promise<ReturnType<typeof storyDetail> | undefined> {
+    if (!nodeKey) return;
+    if (atlasPromise) {
+      const atlas = await atlasPromise;
+      const entry = atlas.text.entries.find((candidate) => candidate.nodeKey === nodeKey);
+      if (entry) return storyDetail(atlas, entry);
+    }
+    const url = sitePath("/data/story/arcaea/" + storyDetailFile(nodeKey), root.dataset.basePath ?? "/");
+    const data = await loadStaticData<ReturnType<typeof storyDetail>>(url);
+    if (data.entry.nodeKey !== nodeKey) throw new Error("Story entry mismatch");
+    return data;
+  }
+
   function ensureAtlas(): Promise<ArcaeaStoryAtlasType> {
     atlasPromise ??= loadStaticData<ArcaeaStoryAtlasType>(root.dataset.storyAtlasUrl ?? "").catch((error) => {
       atlasPromise = undefined;
@@ -768,14 +785,12 @@ async function initialize(root: HTMLElement): Promise<void> {
     return group;
   }
 
-  function renderStoryFlow(textEntry: StoryTextEntry | undefined, nodeIds: string[], sceneIds: string[], pathIds: string[], targetKey: string, atlas?: ArcaeaStoryAtlasType): HTMLElement {
+  function renderStoryFlow(textEntry: StoryTextEntry | undefined, nodeIds: string[], sceneIds: string[], pathIds: string[], targetKey: string, openingPath?: string): HTMLElement {
     const section = element("section", "story-dialog-story");
     const choice = textEntry ? chooseLocale(textEntry, targetKey) : undefined;
     const segments = choice ? buildStorySegments(choice.text) : [];
     const inlineIds = new Set(segments.flatMap((segment) => segment.kind === "visual" && segment.resource ? [segment.resource.resourceId] : []));
-    const entryCover = textEntry && atlas?.relationEvidence.find((relation) => relation.assetPath === textEntry.storyCgPaths[0]
-      && relation.evidence.some((item) => item.kind === "entry-storyCgPath" && item.recordKey === textEntry.rawEntryKey));
-    const opening = resourceForAsset(entryCover?.assetPath);
+    const opening = resourceForAsset(openingPath);
     if (opening && !inlineIds.has(opening.resourceId)) {
       segments.unshift({ kind: "visual", resource: opening, page: 0 });
       inlineIds.add(opening.resourceId);
@@ -854,10 +869,10 @@ async function initialize(root: HTMLElement): Promise<void> {
   }
 
   async function renderEntryDetail(entry: CompactEntry): Promise<void> {
-    const atlas = await ensureAtlas();
+    const data = await loadDetail(entry.textKey);
     if (signal.aborted) return;
     if (openEntryId !== entry.id) return;
-    const textEntry = atlas.text.entries.find((candidate) => candidate.nodeKey === entry.key);
+    const textEntry = data?.entry;
     const scenes = payload.scenes.filter((scene) => entry.sceneIds.includes(scene.sceneId));
     const sceneIds = scenes.filter((scene) => scene.kind === "epilogue" || scene.kind === "vn-scene")
       .flatMap((scene) => scene.resourceIds);
@@ -870,7 +885,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     ];
     const title = entry.endingLabel ?? entry.pathTitle;
     renderDialogHeader(entry.key, title, title !== entry.pathTitle ? entry.pathTitle : "", metadata);
-    detailContentElement.append(renderStoryFlow(textEntry, entry.resourceIds, sceneIds, pathIds, entry.id, atlas));
+    detailContentElement.append(renderStoryFlow(textEntry, entry.resourceIds, sceneIds, pathIds, entry.id, data?.openingPath));
   }
 
   async function renderSceneDetail(scene: CompactScene): Promise<void> {
@@ -885,15 +900,10 @@ async function initialize(root: HTMLElement): Promise<void> {
       }
       return;
     }
-    const atlas = await ensureAtlas();
+    const data = await loadDetail(scene.textKey);
     if (signal.aborted) return;
     if (openSceneId !== scene.sceneId) return;
-    const definition = atlas.scenes.find((candidate) => candidate.sceneId === scene.sceneId);
-    const textEntry = definition?.nodeKey
-      ? atlas.text.entries.find((entry) => entry.nodeKey === definition.nodeKey)
-      : definition?.storyData
-        ? atlas.text.entries.find((entry) => entry.storyData === definition.storyData)
-        : undefined;
+    const textEntry = data?.entry;
     const sceneTitle = scene.displayTitle;
     const entry = textEntry ? payload.entries.find((candidate) => candidate.key === textEntry.nodeKey) : undefined;
     const metadata: Array<[string, string]> = [
@@ -904,7 +914,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     ];
     detailContentElement.replaceChildren();
     renderDialogHeader(textEntry?.nodeKey ?? sceneKindLabel(scene.kind), sceneTitle, "路径：" + scene.pathTitle, metadata);
-    detailContentElement.append(renderStoryFlow(textEntry, entry?.resourceIds ?? [], scene.resourceIds, [], scene.sceneId, atlas));
+    detailContentElement.append(renderStoryFlow(textEntry, entry?.resourceIds ?? [], scene.resourceIds, [], scene.sceneId, data?.openingPath));
   }
 
   function startDialogContent(key: string, title: string, pathTitle: string): HTMLElement {

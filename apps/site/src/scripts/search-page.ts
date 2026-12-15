@@ -1,5 +1,7 @@
 import { navigate } from "astro:transitions/client";
 import { sortResourcesByViews } from "../lib/resource-views-sort";
+import { createSearchCardStore } from "./search-card-store";
+import { expandSearchEntry, type SearchIndex } from "../lib/search-projection";
 import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
 import { compareNaturalText, rankSearchEntries } from "../lib/search";
@@ -12,7 +14,7 @@ import type { CardViewModel } from "../lib/card-view-model";
 import { cardFrameFor } from "../lib/card-frame";
 import type { PublicSearchCard, PublicSearchEntry } from "../lib/types";
 import type { BatchResource } from "../lib/batch";
-import { createBatchTray, downloadSelectedBatchFromManifest } from "./batch-tray";
+import { createBatchTray, downloadSelectedBatchFromManifest, readBatchSelection } from "./batch-tray";
 import { setupGalleryDownload } from "./gallery-download";
 
 onPageLoad(() => {
@@ -82,14 +84,13 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   sort.value = ["views-desc", "title-asc", "title-desc"].includes(params.get("sort") ?? "") ? params.get("sort")! : "relevance";
 
   let entriesPromise: Promise<PublicSearchEntry[]> | undefined;
-  let searchCardsPromise: Promise<Map<string, PublicSearchCard>> | undefined;
+  const store = createSearchCardStore(resolveSitePath("data/search-cards-v3/"), signal);
   let runToken = 0;
-  let matches: PublicSearchCard[] = [];
+  let matches: PublicSearchEntry[] = [];
   let visibleCount = 48;
   let timer: number | undefined;
   let composing = false;
   let loadedEntries: PublicSearchEntry[] | undefined;
-  let loadedCards: Map<string, PublicSearchCard> | undefined;
   let tray: ReturnType<typeof createBatchTray> | undefined;
   let resultDownload: ReturnType<typeof setupGalleryDownload> | undefined;
 
@@ -129,7 +130,10 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   }
 
   const render = (): void => {
-    const visible = matches.slice(0, visibleCount);
+    const visible = matches.slice(0, visibleCount).map((entry) => {
+      const card = store.cards.get(entry.resourceId)!;
+      return { ...card, displayTitle: card.displayTitle ?? entry.title, route: card.route ?? entry.route };
+    });
     reconcile(visible.map(resultCardView), { basePath: document.documentElement.dataset.basePath ?? "/" });
     tray?.syncCards();
     resultDownload?.update();
@@ -162,7 +166,7 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
 
   const loadSearchIndex = async (): Promise<PublicSearchEntry[]> => {
     if (!entriesPromise) {
-      entriesPromise = loadStaticData<PublicSearchEntry[]>(resolveSitePath("data/search-index-v2.json"));
+      entriesPromise = loadStaticData<SearchIndex>(resolveSitePath("data/search-index-v3.json")).then((index) => index.map(expandSearchEntry));
     }
     try {
       return await entriesPromise;
@@ -172,17 +176,6 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     }
   };
 
-  const loadSearchCards = async (): Promise<Map<string, PublicSearchCard>> => {
-    if (!searchCardsPromise) {
-      searchCardsPromise = loadStaticData<PublicSearchCard[]>(resolveSitePath("data/search-cards-v2.json")).then((cards) => new Map(cards.map((card) => [card.resourceId, card])));
-    }
-    try {
-      return await searchCardsPromise;
-    } catch (error) {
-      searchCardsPromise = undefined;
-      throw error;
-    }
-  };
   onPageCleanup(() => { ++runToken; window.clearTimeout(timer); });
 
   const syncCategories = (): boolean => {
@@ -255,6 +248,7 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     visibleCount = initialRun ? navigation.visibleCount(48) : 48;
     initialRun = false;
     more.hidden = true;
+    more.removeAttribute("aria-disabled");
     matches = [];
     resultDownload?.update();
     const rawQuery = input.value;
@@ -288,27 +282,30 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     try {
       // With data loaded, run through render synchronously so the shared pack
       // action can flush a pending input before snapshotting the whole result set.
-      const [entries, cardMap] = loadedEntries && loadedCards ? [loadedEntries, loadedCards] : await Promise.all([loadSearchIndex(), loadSearchCards()]);
+      const entries = loadedEntries ?? await loadSearchIndex();
       if (signal.aborted || token !== runToken) return;
       loadedEntries = entries;
-      loadedCards = cardMap;
-      setupBatch(entries, cardMap);
-      const ranked = query || game.value || category.value ? rankSearchEntries(entries, query, { game: game.value, category: category.value, ...(field && !field.disabled ? { field: "artist" as const } : {}) }) : entries;
-      matches = ranked.flatMap((entry) => {
-        const card = cardMap.get(entry.resourceId);
-        return card ? [{ ...card, displayTitle: card.displayTitle ?? entry.title }] : [];
-      });
+      let ranked = rankSearchEntries(entries, query, { game: game.value, category: category.value, ...(field && !field.disabled ? { field: "artist" as const } : {}) });
       if (sort.value === "views-desc") {
-        const sorted = await sortResourcesByViews(matches, (card) => card.resourceId);
+        ranked = await sortResourcesByViews(ranked, (entry) => entry.resourceId);
         if (signal.aborted || token !== runToken) return;
-        matches = sorted;
-      } else if (sort.value !== "relevance") matches.sort((a, b) => {
-        const compared = compareNaturalText(a.displayTitle ?? "", b.displayTitle ?? "");
+      } else if (sort.value !== "relevance") ranked.sort((a, b) => {
+        const compared = compareNaturalText(a.title, b.title);
         return (sort.value === "title-desc" ? -compared : compared) || a.resourceId.localeCompare(b.resourceId);
       });
+      const needed = ranked.slice(0, visibleCount);
+      if (!tray) {
+        const saved = new Set(readBatchSelection("search"));
+        if (saved.size) needed.push(...entries.filter((entry) => saved.has(entry.resourceId)));
+      }
+      const pending = store.ensure(needed);
+      if (pending) await pending;
+      if (signal.aborted || token !== runToken) return;
+      setupBatch(entries, store.cards);
+      matches = ranked;
       if (!matches.length) { showEmpty(false); return; }
       // One frame per result set (not per batch), so "load more" never reshapes rows.
-      results.dataset.cardFrame = cardFrameFor(matches.map((card) => card.image ?? card.fallback));
+      results.dataset.cardFrame = cardFrameFor(matches);
       render();
       navigation.restore();
     } catch (error) {
@@ -356,11 +353,24 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   sort.addEventListener("change", () => void run());
   clearCategory?.addEventListener("click", () => { category.value = ""; void run(); });
   clearFilters?.addEventListener("click", () => { game.value = category.value = ""; sort.value = "relevance"; void run(); });
-  more.addEventListener("click", (event) => {
+  more.addEventListener("click", async (event) => {
+    if (timer !== undefined || composing || more.hasAttribute("aria-disabled")) return;
+    const token = runToken;
     const firstNew = event.detail === 0 ? results.childElementCount : undefined;
-    visibleCount += 48;
-    render();
-    if (firstNew !== undefined) focusAppendedCard(results, firstNew, more);
+    more.setAttribute("aria-disabled", "true");
+    status.textContent = "正在加载…";
+    try {
+      const pending = store.ensure(matches.slice(visibleCount, visibleCount + 48));
+      if (pending) await pending;
+      if (signal.aborted || token !== runToken) return;
+      visibleCount += 48;
+      render();
+      if (firstNew !== undefined) focusAppendedCard(results, firstNew, more);
+    } catch {
+      if (!signal.aborted && token === runToken) status.textContent = "加载失败，请再次点击加载更多";
+    } finally {
+      if (!signal.aborted && token === runToken) more.removeAttribute("aria-disabled");
+    }
   });
   retry?.addEventListener("click", () => void run());
   const navigateToView = (view: string, control: HTMLElement, keyboard: boolean): void => {

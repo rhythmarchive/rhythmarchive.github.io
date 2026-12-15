@@ -39,6 +39,18 @@ export type BatchTrayController = {
   downloadIds(ids: readonly string[], preferUpscaled: boolean, setStatus: (value: string) => void, signal: AbortSignal): Promise<void>;
 };
 
+function selectionStorageKey(scope: string): string {
+  return "rhythm-archive-selection:" + scope;
+}
+
+export function readBatchSelection(scope?: string): string[] {
+  if (!scope) return [];
+  try {
+    const saved: unknown = JSON.parse(sessionStorage.getItem(selectionStorageKey(scope)) ?? "[]");
+    return Array.isArray(saved) ? saved.slice(0, MAX_BATCH_FILES).filter((id): id is string => typeof id === "string") : [];
+  } catch { return []; }
+}
+
 export function createBatchTray(options: BatchTrayOptions): BatchTrayController {
   const signal = pageSignal();
   const tray = options.root.querySelector<HTMLElement>("[data-batch-tray]");
@@ -55,14 +67,8 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   const lineDialog = options.root.querySelector<HTMLDialogElement>("[data-batch-line-dialog]");
   const versionControl = tray?.querySelector<HTMLLabelElement>("[data-batch-version-control]");
   const version = versionControl?.querySelector("select");
-  const selected = new Set<string>();
-  const selectionKey = options.selectionScope ? "rhythm-archive-selection:" + options.selectionScope : undefined;
-  try {
-    const saved: unknown = JSON.parse(selectionKey ? sessionStorage.getItem(selectionKey) ?? "[]" : "[]");
-    if (Array.isArray(saved)) for (const id of saved.slice(0, MAX_BATCH_FILES)) {
-      if (typeof id === "string" && options.getResource(id)) selected.add(id);
-    }
-  } catch { /* In-memory selection still works without storage. */ }
+  const selectionKey = options.selectionScope ? selectionStorageKey(options.selectionScope) : undefined;
+  const selected = new Set(readBatchSelection(options.selectionScope).filter((id) => options.getResource(id)));
   let panelOpen = false;
   let lastTrigger: HTMLButtonElement | null = null;
   let busy = false;
