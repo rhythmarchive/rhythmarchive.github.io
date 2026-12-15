@@ -18,6 +18,9 @@ test('production navigation, search, download and mobile controls', { timeout: 9
   page.setDefaultTimeout(10_000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.text().startsWith('CSP violation:')) errors.push(message.text());
+  });
   // Render real built files, but never contact storage, analytics, or third-party services.
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
@@ -32,10 +35,12 @@ test('production navigation, search, download and mobile controls', { timeout: 9
     return path.startsWith(dist + sep) && existsSync(path) ? route.fulfill({ path }) : route.fulfill({ status: 404 });
   });
   await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', event => console.error('CSP violation: ' + event.effectiveDirective));
     Object.defineProperty(AbortSignal, 'any', { value: undefined });
   });
   await t.test('search → detail → back restores the query', async () => {
     await page.goto(host + '/search/?q=Tempestissimo');
+    assert.equal(await page.locator('meta[http-equiv="Content-Security-Policy"]').count(), 1);
     await page.locator('.resource-card-link').first().click();
     await page.waitForURL(url => url.pathname.startsWith('/r/'));
     assert.match(await page.locator('h1').first().innerText(), /Tempestissimo/i);

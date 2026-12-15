@@ -35,6 +35,18 @@ async function handleDownload(req,env,ctx) {
   if (!['HEAD', 'GET'].includes(req.method)) return reject(405, { Allow: 'HEAD, GET, OPTIONS' });
   let stage = 'gateway_internal';
   try {
+    // Direct clients (including the APK updater) may omit Referer. Reject
+    // explicit third-party embeds before cache access, never by substring.
+    const referrer = req.headers.get('Referer');
+    if (referrer) {
+      try { if (new URL(referrer).origin !== site) return reject(403, cors); }
+      catch { return reject(403, cors); }
+    }
+    const ip = req.headers.get('CF-Connecting-IP');
+    if (ip && env.CLIENT_LIMITER) {
+      const burst = await env.CLIENT_LIMITER.limit({ key: ip }).catch(() => null);
+      if (burst?.success === false) return reject(429, { ...cors, 'Retry-After': '60' });
+    }
     // Only immutable catalog objects have a shared cache key. Never cache APKs, partial responses, permits or failures.
     const full=asset && !req.headers.has('Range');
     const cache=full?globalThis.caches?.default:undefined;
@@ -44,7 +56,6 @@ async function handleDownload(req,env,ctx) {
     }):undefined;
     if(cached){const headers=new Headers(cached.headers);headers.set('X-Archive-Cache','HIT');return new Response(req.method==='HEAD'?null:cached.body,{headers});}
     // Limit bursts against one object per client. Cache hits and unrelated objects are independent.
-    const ip = req.headers.get('CF-Connecting-IP');
     if (ip && env.RATE_LIMITER) {
       const limit = await env.RATE_LIMITER.limit({ key: `${ip}:${key}` }).catch(() => null);
       if (limit?.success === false) return reject(429, { 'Retry-After': '60', 'Access-Control-Allow-Origin': site });

@@ -15,3 +15,10 @@ namespace_id = "1334342181"
 [ratelimits.simple]
 limit = 180
 period = 60
+
+[[ratelimits]]
+name = "CLIENT_LIMITER"
+namespace_id = "1334342182"
+[ratelimits.simple]
+limit = 600
+period = 60

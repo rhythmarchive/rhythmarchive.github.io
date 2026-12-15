@@ -100,3 +100,20 @@ test('a cache failure falls through to R2 and distinguishes storage errors', asy
   assert.equal(missing.headers.get('X-Archive-Error'), 'mirror_missing');
   assert.deepEqual(logs.mock.calls.map(call => call.arguments[1]), ['cache_read', 'cache_read', 'r2_read', 'cache_read', 'mirror_missing']);
 });
+
+test('aggregate limit and explicit referral check precede cache access while direct clients remain supported', async t => {
+  const key = Object.keys(copies).find(key => key.endsWith('/jpg'));
+  let hits = 0;
+  Object.defineProperty(globalThis, 'caches', { configurable: true, value: {
+    default: { match: async () => { hits++; return new Response('cache'); } },
+  } });
+  t.after(() => { delete globalThis.caches; });
+  const headers = { 'CF-Connecting-IP': '192.0.2.1', Referer: site + '/r/' };
+  const closed = { CLIENT_LIMITER: { limit: async () => ({ success: false }) } };
+  assert.equal((await send(key, {}, { Referer: 'https://unrelated.example/' })).status, 403);
+  assert.equal((await send(key, closed, headers)).status, 429);
+  assert.equal(hits, 0);
+  assert.equal((await send(key, {}, headers)).status, 200);
+  assert.equal((await send(key, {})).status, 200);
+  assert.equal(hits, 2);
+});
