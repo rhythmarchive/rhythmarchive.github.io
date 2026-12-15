@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1189.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^24.19.5",
     "tsx": "4.23.15",
     "typescript": "^5.9.0",
     "@astrojs/check": "^0.9.12",
