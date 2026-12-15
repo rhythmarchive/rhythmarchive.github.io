@@ -12,7 +12,7 @@
     "migrate:remote": "wrangler d1 migrations apply rhythm-archive-stats --remote"
   },
   "devDependencies": {
-    "@types/node": "24.13.3",
+    "@types/node": "24.19.5",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "wrangler": "4.173.1"
