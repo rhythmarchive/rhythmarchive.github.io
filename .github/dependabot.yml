@@ -4,6 +4,13 @@ updates:
     directories: ["/", "/workers/stats"]
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    # Treat compiler/runtime major migrations as separately tested work.
+    # Keep TypeScript 5 and match @types/node to .nvmrc and Actions (Node 24).
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       astro:
         patterns: ["astro", "@astrojs/*"]
