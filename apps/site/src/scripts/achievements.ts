@@ -1,5 +1,5 @@
 import type { AchievementTier } from "../data/achievements";
-import { isAchievementId } from "../../../../packages/domain/src/achievement-ids.js";
+import { isAchievementId } from "@rhythm-archive/domain/achievement-ids.js";
 import { getBrowserStatsClient } from "../lib/stats-client";
 import { onPageLoad } from "./page-lifecycle";
 import { setSurfaceVisible } from "./motion";

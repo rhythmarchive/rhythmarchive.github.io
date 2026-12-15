@@ -1,4 +1,4 @@
-import type { AssetObject, Catalog, Rendition, Resource, Variant } from "../../../../packages/domain/src/schema.js";
+import type { AssetObject, Catalog, Rendition, Resource, Variant } from "@rhythm-archive/domain/schema.js";
 import { categoryOrderIndex, displayVariantLabel, gameCategoryLabel, GAME_CONFIG, isMilthmStoryDifficulty, type GameId, type ResourceTypeId } from "./game-config";
 import { formatArcaeaAddedVersion, normalizePublicDisplay } from "./public-display";
 import { normalizeSearchText } from "./search";

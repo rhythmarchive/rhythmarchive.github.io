@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directories: ["/", "/workers/stats", "/tools/arcaea-apk-updater"]
+    directories: ["/", "/workers/stats"]
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
     groups:

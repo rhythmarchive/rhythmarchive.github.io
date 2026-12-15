@@ -1,4 +1,4 @@
-import type { ArcaeaStoryAtlasType, ArcaeaStorySceneType, ArcaeaStoryStructureType, ArcaeaStoryTextProjectionType } from "../../../../packages/domain/src/browse.js";
+import type { ArcaeaStoryAtlasType, ArcaeaStorySceneType, ArcaeaStoryStructureType, ArcaeaStoryTextProjectionType } from "@rhythm-archive/domain/browse.js";
 import type { PublicResource } from "./types";
 import { auditedStoryResources } from "./arcaea-story-relations";
 import { arcaeaPackLabel } from "./arcaea-pack-names";

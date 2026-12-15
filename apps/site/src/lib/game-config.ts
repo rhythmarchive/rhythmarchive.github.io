@@ -1,4 +1,4 @@
-import type { Resource } from "../../../../packages/domain/src/schema.js";
+import type { Resource } from "@rhythm-archive/domain/schema.js";
 
 export type GameId = Resource["game"];
 export type ResourceTypeId = Resource["resourceType"];

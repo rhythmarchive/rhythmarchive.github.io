@@ -1,4 +1,4 @@
-import type { Resource } from "../../../../packages/domain/src/schema.js";
+import type { Resource } from "@rhythm-archive/domain/schema.js";
 import { gameCategoryLabel } from "./game-config";
 
 type PublicPrimitive = string | number | boolean;

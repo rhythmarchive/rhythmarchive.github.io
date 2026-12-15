@@ -3,7 +3,7 @@ import type {
   PhigrosCategoryBrowseProjectionType,
   RizlineCategoryBrowseProjectionType,
   InfalsusCategoryBrowseProjectionType,
-} from "../../../../packages/domain/src/browse.js";
+} from "@rhythm-archive/domain/browse.js";
 import { categoryLabel, displayFilterDifficultyLabel, gameCategoryLabel, type GameId, type ResourceTypeId } from "./game-config";
 import { galleryKey } from "./catalog-projection";
 import { compareNaturalText, normalizeSearchText } from "./search";

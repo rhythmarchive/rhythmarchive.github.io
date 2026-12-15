@@ -35,7 +35,8 @@
   "dependencies": {
     "astro": "7.5.1",
     "fflate": "^0.8.2",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@rhythm-archive/domain": "0.1.0"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1138.0",
@@ -45,7 +46,10 @@
     "@astrojs/check": "^0.9.4",
     "sharp": "0.35.6",
     "playwright-core": "1.66.0",
-    "stylelint": "18.2.0",
-    "@aws-sdk/lib-storage": "^3.1138.0"
-  }
+    "stylelint": "18.2.0"
+  },
+  "workspaces": [
+    "packages/domain",
+    "tools/arcaea-apk-updater"
+  ]
 }

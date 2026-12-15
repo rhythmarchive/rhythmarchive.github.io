@@ -8,7 +8,7 @@ import type {
   ArcaeaStoryAuthoredPortalType,
   ArcaeaStoryAuthoredSubworldType,
   ArcaeaStoryLayoutType,
-} from "../../../../packages/domain/src/browse";
+} from "@rhythm-archive/domain/browse.js";
 import type { ArcaeaStoryExplorerConnection, ArcaeaStoryExplorerPath, ArcaeaStoryExplorerSection, ArcaeaStoryExplorerModel } from "./arcaea-story-explorer";
 
 export type StoryAtlasPoint = { x: number; y: number };

@@ -16,7 +16,7 @@
 
 ## 第三方软件和字体
 
-本仓库的[站点锁文件](../package-lock.json)、[Stats Worker 锁文件](../workers/stats/package-lock.json)和 [APK 更新器锁文件](../tools/arcaea-apk-updater/package-lock.json)记录各版本依赖及其声明的许可证。分发第三方代码、字体或二进制时，遵守随该版本发布的 LICENSE、NOTICE 及其他适用义务。
+本仓库的[站点、共享包及 APK 更新器锁文件](../package-lock.json)和 [Stats Worker 锁文件](../workers/stats/package-lock.json)记录各版本依赖及其声明的许可证。分发第三方代码、字体或二进制时，遵守随该版本发布的 LICENSE、NOTICE 及其他适用义务。
 
 - Astro、Zod 和浏览器打包下载使用的 fflate 按 MIT 许可分发。AWS SDK、TypeScript 和 sharp 按 Apache-2.0 分发。Wrangler 可按 MIT 或 Apache-2.0 使用。
 - 构建工具链中的 Lightning CSS 按 MPL-2.0 分发。sharp 的预构建原生依赖含 LGPL-3.0-or-later 的 libvips 等组件，具体组合随平台变化。工具链组件与浏览器分发的站点包分别适用其各自的许可。
