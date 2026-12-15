@@ -712,7 +712,7 @@ test("footer keeps first-level links and accessible external social/copyright re
   assert.equal((footer.match(/target="_blank" rel="noopener noreferrer"/gu) ?? []).length, 2);
   assert.match(footer, /new Date\(\)\.getFullYear\(\)/u);
   assert.match(footer, /© \{currentYear\} Rhythm Archive/u);
-  assert.match(footer, /Made with[\s\S]*for rhythm games\./u);
+  assert.match(footer, /献给喜欢音游的你/u);
   assert.doesNotMatch(footer, /getPublicNavigationGames|primaryCategorySlug|B站主页/u);
   assert.match(styles, /\.site-footer-inner \{ display: grid; grid-template-columns: minmax\(0, 1fr\) auto minmax\(0, 1fr\);/u);
   assert.match(styles, /@media \(max-width: 760px\) \{[\s\S]*\.site-footer-links \{ justify-content: flex-start;/u);

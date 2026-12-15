@@ -113,8 +113,6 @@
 }
 .home-page :is(.home-games, .home-recent-updates, .home-apk, .resource-ranking-home) { padding-bottom: clamp(34px, 5vw, 66px); }
 
-.home-recent-updates .recent-updates-entry { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: var(--radius-sm); background: var(--control-selected); color: var(--accent-strong); font-weight: var(--weight-heading); }
-.home-recent-updates .recent-updates-entry:hover { border-color: var(--accent); background: color-mix(in srgb, var(--cyan-soft) 80%, var(--surface)); text-decoration: none; }
 /* A batch summary and its previews use the same structure across widths. */
 .home-recent-updates { container: home-updates / inline-size; }
 .home-recent-updates .recent-update-list {

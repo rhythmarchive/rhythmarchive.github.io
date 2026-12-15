@@ -267,7 +267,7 @@
     & .gallery-filter-content .filter-range-header { display: flex; flex-wrap: wrap; justify-content: space-between; }
     & .gallery-filter-content .filter-range-values { justify-content: end; }
     & .gallery-filter-content .filter-range-input input { width: 66px; }
-    & :is(.gallery-search input, .popover-search, .gallery-filter-dialog select, .searchable-filter-trigger) { min-height: 44px; font-size: 1rem; }
+    & :is(.gallery-search input, .popover-search, .gallery-filter-dialog select, .searchable-filter-trigger, .sort-control select) { min-height: 44px; font-size: 1rem; }
   }
 }
 

@@ -59,162 +59,169 @@ const switchTheme = (theme: string) => {
   void transition.finished.finally(() => { delete root.dataset.themeTransition; });
 };
 
-const nav = document.querySelector<HTMLElement>("#site-primary-nav")!;
-const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]")!;
-const settings = document.querySelector<HTMLElement>(".site-settings")!;
-const settingsToggle = settings.querySelector<HTMLButtonElement>("[data-settings-toggle]")!;
-const settingsPanel = settings.querySelector<HTMLElement>("[data-settings-panel]")!;
-const lineOptions = settingsPanel.querySelectorAll<HTMLInputElement>("[data-download-line-option]");
-const currentLine = settingsPanel.querySelector<HTMLElement>("[data-download-line-current]")!;
-const checkLines = settingsPanel.querySelector<HTMLButtonElement>("[data-check-download-lines]")!;
-const lineResults = settingsPanel.querySelector<HTMLElement>("[data-download-line-results]")!;
-const lineStatus = { reachable: "可连接", unavailable: "不可用", unknown: "无法确认", timeout: "超时" };
+function bindHeader() {
+  const nav = document.querySelector<HTMLElement>("#site-primary-nav");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const settings = document.querySelector<HTMLElement>(".site-settings");
+  const settingsToggle = settings?.querySelector<HTMLButtonElement>("[data-settings-toggle]");
+  const settingsPanel = settings?.querySelector<HTMLElement>("[data-settings-panel]");
+  if (!nav || !toggle) return;
+  const lineOptions = settingsPanel?.querySelectorAll<HTMLInputElement>("[data-download-line-option]");
+  const currentLine = settingsPanel?.querySelector<HTMLElement>("[data-download-line-current]");
+  const checkLines = settingsPanel?.querySelector<HTMLButtonElement>("[data-check-download-lines]");
+  const lineResults = settingsPanel?.querySelector<HTMLElement>("[data-download-line-results]");
+  const lineStatus = { reachable: "可连接", unavailable: "不可用", unknown: "无法确认", timeout: "超时" };
 
-function renderDownloadLine() {
-  const line = getDownloadLine();
-  const mode = getDownloadLineMode();
-  for (const option of lineOptions) option.checked = option.value === mode;
-  currentLine.textContent = `当前首选 ${downloadLineNames[line]}`;
+  const renderDownloadLine = () => {
+    if (!lineOptions || !currentLine) return;
+    const line = getDownloadLine();
+    const mode = getDownloadLineMode();
+    for (const option of lineOptions) option.checked = option.value === mode;
+    currentLine.textContent = `当前首选 ${downloadLineNames[line]}`;
+  };
+
+  window.addEventListener(downloadLineChange, renderDownloadLine);
+  renderDownloadLine();
+  checkLines?.addEventListener("click", async () => {
+    if (!lineResults || !checkLines.dataset.checkDownloadLines) return;
+    if (checkLines.getAttribute("aria-disabled") === "true") return;
+    checkLines.setAttribute("aria-disabled", "true");
+    checkLines.textContent = "检测中…";
+    lineResults.textContent = "";
+    try {
+      const { r2, ros, preferred } = await checkDownloadLines(checkLines.dataset.checkDownloadLines);
+      if (preferred) setAutomaticDownloadLine(preferred);
+      lineResults.textContent = `${downloadLineNames.r2} ${lineStatus[r2]} · ${downloadLineNames.ros} ${lineStatus[ros]}` +
+        (preferred ? "" : "。未切换线路，可稍后重试。");
+    } finally {
+      checkLines.removeAttribute("aria-disabled");
+      checkLines.textContent = "检测线路";
+    }
+  });
+  const mobile = matchMedia("(max-width: 760px)");
+  root.classList.add("has-js");
+  const library = nav?.querySelector<HTMLDetailsElement>(".nav-game-library");
+  const libraryTrigger = library?.querySelector<HTMLElement>("summary");
+  const libraryPanel = library?.querySelector<HTMLElement>(".nav-library-popover");
+  let libraryOpen = false;
+  let settingsOpen = false;
+  let announcements: ReturnType<typeof setupAnnouncements> | undefined;
+  if (libraryPanel) libraryPanel.hidden = true;
+  libraryTrigger?.setAttribute("aria-expanded", "false");
+  const setLibraryOpen = (open: boolean) => {
+    if (!library || !libraryTrigger || !libraryPanel || open === libraryOpen) return;
+    libraryOpen = open;
+    libraryTrigger.setAttribute("aria-expanded", String(open));
+    if (open) {
+      announcements?.close();
+      library.open = true;
+      setSettingsOpen(false);
+    }
+    void setSurfaceVisible(libraryPanel, open).then((settled) => {
+      if (settled && !open) library.open = false;
+    });
+  };
+  const setSettingsOpen = (open: boolean, returnFocus = false) => {
+    if (!settingsToggle || !settingsPanel || open === settingsOpen) return;
+    settingsOpen = open;
+    settingsToggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+      announcements?.close();
+      setLibraryOpen(false);
+      if (mobile.matches) setOpen(false);
+    }
+    void setSurfaceVisible(settingsPanel, open);
+    if (open) settingsPanel.querySelector<HTMLInputElement>("input:checked")?.focus({ preventScroll: true });
+    else if (returnFocus) settingsToggle.focus({ preventScroll: true });
+  };
+  nav.hidden = mobile.matches;
+  nav.inert = mobile.matches;
+  const setOpen = (open: boolean) => {
+    nav.dataset.mobileOpen = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+    if (open) { setSettingsOpen(false); announcements?.close(); }
+    if (mobile.matches) {
+      void setSurfaceVisible(nav, open).then((settled) => {
+        if (settled && !open) setLibraryOpen(false);
+      });
+    } else {
+      // Breakpoint changes cancel a pending mobile exit before restoring desktop nav.
+      void setSurfaceVisible(nav, true, "instant");
+      if (!open) setLibraryOpen(false);
+    }
+  };
+  announcements = setupAnnouncements(() => {
+    setLibraryOpen(false);
+    setSettingsOpen(false);
+    if (mobile.matches) setOpen(false);
+  });
+
+  libraryTrigger?.addEventListener("click", (event) => {
+    event.preventDefault();
+    setLibraryOpen(!libraryOpen);
+  });
+  settingsToggle?.addEventListener("click", () => setSettingsOpen(!settingsOpen));
+  settingsPanel?.addEventListener("change", (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement)) return;
+    if (input.matches("[data-theme-option]")) switchTheme(input.value);
+    if (input.matches("[data-motion-option]")) {
+      applyMotion(input.value);
+      try { localStorage.setItem(motionStorageKey, input.value); } catch { /* Session still works. */ }
+    }
+    if (input.matches("[data-download-line-option]")) {
+      setDownloadLine(input.value);
+    }
+  });
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    setOpen(open);
+    if (open) nav.querySelector("a")?.focus();
+  });
+  nav.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+  });
+  nav.addEventListener("focusout", (event) => {
+    if (mobile.matches && event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) setOpen(false);
+  });
+  library?.addEventListener("focusout", (event) => {
+    if (!mobile.matches && event.relatedTarget instanceof Node && !library?.contains(event.relatedTarget)) setLibraryOpen(false);
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!(event.target instanceof Node)) return;
+    if (mobile.matches && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    if (!mobile.matches && !library?.contains(event.target)) setLibraryOpen(false);
+    if (!settings?.contains(event.target)) setSettingsOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (announcements?.isOpen()) {
+      announcements.close(true);
+    } else if (settingsOpen) {
+      setSettingsOpen(false, true);
+    } else if (libraryOpen) {
+      setLibraryOpen(false);
+      libraryTrigger?.focus();
+    } else if (toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  settings?.addEventListener("focusout", (event) => {
+    if (settingsOpen && event.relatedTarget instanceof Node && !settings?.contains(event.relatedTarget)) setSettingsOpen(false);
+  });
+  mobile.addEventListener("change", () => setOpen(false));
+  document.addEventListener("astro:after-swap", () => {
+    announcements?.close();
+    applyMotion(root.dataset.motion);
+    renderDownloadLine();
+    setOpen(false);
+    setSettingsOpen(false);
+    applyTheme(root.dataset.theme ?? "system");
+  });
 }
 
-window.addEventListener(downloadLineChange, renderDownloadLine);
-renderDownloadLine();
-checkLines.addEventListener("click", async () => {
-  if (checkLines.getAttribute("aria-disabled") === "true") return;
-  checkLines.setAttribute("aria-disabled", "true");
-  checkLines.textContent = "检测中…";
-  lineResults.textContent = "";
-  try {
-    const { r2, ros, preferred } = await checkDownloadLines(checkLines.dataset.checkDownloadLines!);
-    if (preferred) setAutomaticDownloadLine(preferred);
-    lineResults.textContent = `${downloadLineNames.r2} ${lineStatus[r2]} · ${downloadLineNames.ros} ${lineStatus[ros]}` +
-      (preferred ? "" : "。未切换线路，可稍后重试。");
-  } finally {
-    checkLines.removeAttribute("aria-disabled");
-    checkLines.textContent = "检测线路";
-  }
-});
-const mobile = matchMedia("(max-width: 760px)");
-root.classList.add("has-js");
-const library = nav.querySelector<HTMLDetailsElement>(".nav-game-library")!;
-const libraryTrigger = library.querySelector<HTMLElement>("summary")!;
-const libraryPanel = library.querySelector<HTMLElement>(".nav-library-popover")!;
-let libraryOpen = false;
-let settingsOpen = false;
-let announcements: ReturnType<typeof setupAnnouncements> | undefined;
-libraryPanel.hidden = true;
-libraryTrigger.setAttribute("aria-expanded", "false");
-const setLibraryOpen = (open: boolean) => {
-  if (open === libraryOpen) return;
-  libraryOpen = open;
-  libraryTrigger.setAttribute("aria-expanded", String(open));
-  if (open) {
-    announcements?.close();
-    library.open = true;
-    setSettingsOpen(false);
-  }
-  void setSurfaceVisible(libraryPanel, open).then((settled) => {
-    if (settled && !open) library.open = false;
-  });
-};
-const setSettingsOpen = (open: boolean, returnFocus = false) => {
-  if (open === settingsOpen) return;
-  settingsOpen = open;
-  settingsToggle.setAttribute("aria-expanded", String(open));
-  if (open) {
-    announcements?.close();
-    setLibraryOpen(false);
-    if (mobile.matches) setOpen(false);
-  }
-  void setSurfaceVisible(settingsPanel, open);
-  if (open) settingsPanel.querySelector<HTMLInputElement>("input:checked")?.focus({ preventScroll: true });
-  else if (returnFocus) settingsToggle.focus({ preventScroll: true });
-};
-nav.hidden = mobile.matches;
-nav.inert = mobile.matches;
-const setOpen = (open: boolean) => {
-  nav.dataset.mobileOpen = String(open);
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
-  if (open) { setSettingsOpen(false); announcements?.close(); }
-  if (mobile.matches) {
-    void setSurfaceVisible(nav, open).then((settled) => {
-      if (settled && !open) setLibraryOpen(false);
-    });
-  } else {
-    // Breakpoint changes cancel a pending mobile exit before restoring desktop nav.
-    void setSurfaceVisible(nav, true, "instant");
-    if (!open) setLibraryOpen(false);
-  }
-};
-announcements = setupAnnouncements(() => {
-  setLibraryOpen(false);
-  setSettingsOpen(false);
-  if (mobile.matches) setOpen(false);
-});
-
-libraryTrigger.addEventListener("click", (event) => {
-  event.preventDefault();
-  setLibraryOpen(!libraryOpen);
-});
-settingsToggle.addEventListener("click", () => setSettingsOpen(!settingsOpen));
-settingsPanel.addEventListener("change", (event) => {
-  const input = event.target;
-  if (!(input instanceof HTMLInputElement)) return;
-  if (input.matches("[data-theme-option]")) switchTheme(input.value);
-  if (input.matches("[data-motion-option]")) {
-    applyMotion(input.value);
-    try { localStorage.setItem(motionStorageKey, input.value); } catch { /* Session still works. */ }
-  }
-  if (input.matches("[data-download-line-option]")) {
-    setDownloadLine(input.value);
-  }
-});
-toggle.addEventListener("click", () => {
-  const open = toggle.getAttribute("aria-expanded") !== "true";
-  setOpen(open);
-  if (open) nav.querySelector("a")?.focus();
-});
-nav.addEventListener("click", (event) => {
-  if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
-});
-nav.addEventListener("focusout", (event) => {
-  if (mobile.matches && event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) setOpen(false);
-});
-library.addEventListener("focusout", (event) => {
-  if (!mobile.matches && event.relatedTarget instanceof Node && !library.contains(event.relatedTarget)) setLibraryOpen(false);
-});
-document.addEventListener("pointerdown", (event) => {
-  if (!(event.target instanceof Node)) return;
-  if (mobile.matches && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
-  if (!mobile.matches && !library.contains(event.target)) setLibraryOpen(false);
-  if (!settings.contains(event.target)) setSettingsOpen(false);
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
-  if (announcements?.isOpen()) {
-    announcements.close(true);
-  } else if (settingsOpen) {
-    setSettingsOpen(false, true);
-  } else if (libraryOpen) {
-    setLibraryOpen(false);
-    libraryTrigger.focus();
-  } else if (toggle.getAttribute("aria-expanded") === "true") {
-    setOpen(false);
-    toggle.focus();
-  }
-});
-settings.addEventListener("focusout", (event) => {
-  if (settingsOpen && event.relatedTarget instanceof Node && !settings.contains(event.relatedTarget)) setSettingsOpen(false);
-});
-mobile.addEventListener("change", () => setOpen(false));
-document.addEventListener("astro:after-swap", () => {
-  announcements?.close();
-  applyMotion(root.dataset.motion);
-  renderDownloadLine();
-  setOpen(false);
-  setSettingsOpen(false);
-  applyTheme(root.dataset.theme ?? "system");
-});
+bindHeader();
 applyMotion(root.dataset.motion);
 applyTheme(root.dataset.theme ?? "system");

@@ -29,7 +29,7 @@
 
 .guide-footer { display: grid; grid-template-columns: 6em minmax(0, 1fr); align-items: start; font-size: var(--type-control); }
 .guide-footer-bookmark { grid-column: 1 / -1; grid-row: 1; min-width: 0; }
-.guide-footer-star { grid-column: 2; grid-row: 1; }
+.guide-footer-star { white-space: nowrap; grid-column: 2; grid-row: 1; }
 .guide-resume { grid-column: 1 / -1; }
 .guide-footer-bookmark summary, .guide-footer-star, .guide-resume { display: flex; align-items: center; width: fit-content; gap: 6px; min-height: 44px; color: var(--text-muted); cursor: pointer; }
 .guide-footer-bookmark summary::-webkit-details-marker { display: none; }

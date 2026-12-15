@@ -378,7 +378,10 @@ async function initialize(root: HTMLElement): Promise<void> {
 
   function setSelection(pathId: number, key: string): void {
     for (const entry of root.querySelectorAll<HTMLElement>("[data-story-map-entry]")) {
-      entry.classList.toggle("is-selected", entry.dataset.storyPathId === String(pathId) && entry.dataset.storyEntryKey === key);
+      const selected = entry.dataset.storyPathId === String(pathId) && entry.dataset.storyEntryKey === key;
+      entry.classList.toggle("is-selected", selected);
+      if (selected) entry.setAttribute("aria-current", "true");
+      else entry.removeAttribute("aria-current");
     }
     for (const path of root.querySelectorAll<HTMLElement>("[data-story-map-path]")) {
       path.classList.toggle("is-focused", path.dataset.storyMapPath === String(pathId));

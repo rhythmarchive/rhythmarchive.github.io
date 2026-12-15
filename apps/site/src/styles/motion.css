@@ -32,7 +32,7 @@
 .async-placeholder { color: transparent !important; border-color: transparent !important; background: var(--line) !important; border-radius: 4px; pointer-events: none; user-select: none; }
 .apk-card-state { min-height: 76px; }
 @media (max-width: 760px) {
-  .apk-card-state { min-height: 14rem; align-content: start; }
+  .apk-card-state[aria-busy="true"] { min-height: 14rem; align-content: start; }
   .apk-card-main { display: grid; gap: 12px; }
   .apk-card-meta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .apk-download-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -43,6 +43,7 @@
 .settings-hint { min-height: 2.9em; margin: 8px 2px 0; color: var(--text-soft); font-size: var(--type-caption); line-height: 1.45; }
 [data-settings-panel] { max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; }
 .settings-group .segmented small { font-size: var(--type-caption); font-weight: var(--weight-control); }
+.settings-shortcut { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text-muted); font-size: var(--type-meta); }
 .settings-line-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 0; }
 .settings-line-actions span, .settings-line-results { color: var(--text-soft); font-size: var(--type-caption); }
 .settings-line-actions button { flex: none; padding-inline: 2px; }

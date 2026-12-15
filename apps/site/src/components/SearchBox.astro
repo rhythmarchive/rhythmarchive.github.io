@@ -27,11 +27,11 @@ const suggestionsId = `${inputId}-suggestions`;
   <p class="search-suggestion-status" data-search-suggestion-status role="status" hidden></p>
   <div id={suggestionsId} role="listbox" aria-label="搜索联想" data-search-suggestion-groups>
     <div role="group" aria-labelledby={`${suggestionsId}-songs`}>
-      <h2 id={`${suggestionsId}-songs`}>曲名</h2>
+      <span class="search-group-title" aria-hidden="true" id={`${suggestionsId}-songs`}>曲名</span>
       <div class="search-suggestion-options" data-search-songs></div>
     </div>
     <div role="group" aria-labelledby={`${suggestionsId}-artists`}>
-      <h2 id={`${suggestionsId}-artists`}>曲师名</h2>
+      <span class="search-group-title" aria-hidden="true" id={`${suggestionsId}-artists`}>曲师名</span>
       <div class="search-suggestion-options" data-search-artists></div>
     </div>
   </div>

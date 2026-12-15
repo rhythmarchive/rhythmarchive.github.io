@@ -26,3 +26,8 @@ export function formatMetadataValue(value: string | number | boolean): string {
   if (typeof value === "boolean") return value ? "是" : "否";
   return String(value);
 }
+
+// Han-only titles are ambiguous; only opt in on an actual kana letter.
+export function titleLang(text: string): "ja" | undefined {
+  return /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? "ja" : undefined;
+}

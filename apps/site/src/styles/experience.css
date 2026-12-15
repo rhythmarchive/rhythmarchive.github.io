@@ -43,7 +43,7 @@
 :where(label, legend, .gallery-toolbar, .gallery-results-bar, .filter-range-control, .active-filter-row, .segmented, .settings-panel,
   .batch-tray, .resource-badge, .resource-card-variant, .resource-card-views, .ranking-period-switch, .variant-tabs, .artwork-variant-tabs, .library-tabs,
   .detail-navigation, .download-actions, .detail-preview-hint, .update-detail-categories, .games-sort, .gallery-more, .updates-more, .section-kicker,
-  .archive-kicker, .detail-breadcrumb, .detail-resource-stats, .ranking-position, .ranking-stats, .back-to-top, .gallery-filter-heading, .search-identity, .search-suggestions h2) { -webkit-user-select: none; user-select: none; }
+  .archive-kicker, .detail-breadcrumb, .detail-resource-stats, .ranking-position, .ranking-stats, .back-to-top, .gallery-filter-heading, .search-identity, .search-group-title) { -webkit-user-select: none; user-select: none; }
 
 /* Section kicker carries the brand's three-bar rhythm mark. */
 .section-kicker { display: inline-flex; align-items: center; gap: 7px; }
@@ -72,7 +72,7 @@
 }
 
 /* Range filter: distribution bars above the shared slider axis. ------------ */
-.filter-range-control { --thumb: 17px; }
+.filter-range-control { --thumb: 24px; }
 .range-histogram { position: relative; height: 38px; margin: 14px calc(3px + var(--thumb) / 2) -2px; cursor: pointer; touch-action: pan-y; }
 .range-histogram [data-histogram-bars] { position: absolute; inset: 0; }
 .range-histogram [data-index] { position: absolute; bottom: 0; left: calc(var(--l) + 1px); width: max(2px, calc(var(--w) - 2px)); height: 100%; border-radius: 3px 3px 1px 1px; background: color-mix(in srgb, var(--accent) 42%, var(--surface-muted)); transform-origin: 50% 100%; transform: scaleY(var(--h)); transition: transform var(--transition-ui), background-color var(--transition-ui), opacity var(--transition-ui); }

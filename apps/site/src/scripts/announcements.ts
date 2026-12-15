@@ -6,11 +6,13 @@ import { loadStaticData } from "./static-data";
 
 // Owned by the persistent header, just like settings and the game menu.
 export function setupAnnouncements(beforeOpen: () => void) {
-  const root = document.querySelector<HTMLDetailsElement>("[data-announcements]")!;
-  const trigger = root.querySelector<HTMLElement>("summary")!;
-  const panel = root.querySelector<HTMLElement>("[data-announcements-panel]")!;
-  const closeButton = root.querySelector<HTMLButtonElement>("[data-announcements-close]")!;
-  const dot = root.querySelector<HTMLElement>(".announcement-unread")!;
+  const root = document.querySelector<HTMLDetailsElement>("[data-announcements]");
+  if (!root) return;
+  const trigger = root.querySelector<HTMLElement>("summary");
+  const panel = root.querySelector<HTMLElement>("[data-announcements-panel]");
+  const closeButton = root.querySelector<HTMLButtonElement>("[data-announcements-close]");
+  const dot = root.querySelector<HTMLElement>(".announcement-unread");
+  if (!trigger || !panel || !closeButton || !dot) return;
   const latest = root.dataset.latestId;
   const reminder = document.querySelector<HTMLElement>("[data-announcements-notice]");
   const reminderOpen = reminder?.querySelector<HTMLButtonElement>("[data-announcements-notice-open]");
