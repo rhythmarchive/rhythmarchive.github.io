@@ -18,9 +18,9 @@ const dialogId = `resource-feedback-${resourceId}`;
           <label>问题描述<textarea name="description" required minlength="5" maxlength="2000" rows="4" placeholder="请描述遇到的问题。"></textarea></label>
           <p class="detail-note">自动附带当前资源信息，请勿填写密码等隐私信息。</p>
           <div data-feedback-turnstile></div>
-          <button type="submit" class="button button-primary" disabled>完成验证后发送邮件</button>
+          <button type="submit" class="button button-primary" disabled>完成验证后提交</button>
           <p role="status" data-feedback-status aria-live="polite" aria-atomic="true"></p>
-        </form> : <p class="detail-note">邮件反馈暂不可用，请使用 GitHub 反馈。</p>}
+        </form> : <p class="detail-note">站内反馈暂不可用，可以前往 GitHub 反馈。</p>}
       </div>
       <footer class="resource-feedback-links">
         <a class="text-link" href={GITHUB_FEEDBACK_CATEGORY_URL} target="_blank" rel="noopener noreferrer">GitHub 反馈</a>

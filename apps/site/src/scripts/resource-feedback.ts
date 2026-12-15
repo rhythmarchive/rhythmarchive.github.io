@@ -91,7 +91,7 @@ onPageLoad(() => {
         if (signal.aborted || !dialog.open || closing) return;
         widget = api.render(form.querySelector<HTMLElement>('[data-feedback-turnstile]')!, {
           sitekey: root.dataset.siteKey!, action: 'resource-feedback',
-          callback: (value) => { token = value; button.disabled = submitting; button.textContent = '发送邮件反馈'; },
+          callback: (value) => { token = value; button.disabled = submitting; button.textContent = '提交反馈'; },
           'expired-callback': () => { token = ''; button.disabled = true; },
           'error-callback': () => { token = ''; button.disabled = true; status.textContent = '验证失败，请稍后重试或使用 GitHub 反馈。'; },
         });
@@ -115,14 +115,14 @@ onPageLoad(() => {
           body: JSON.stringify({ resourceId: root.dataset.resourceId, name: root.dataset.name,
             kind: data.get('kind'), description: data.get('description'), turnstileToken: token }) });
         const body = await response.json() as { status?: string };
-        status.textContent = response.ok ? body.status === 'duplicate' ? '该资源近期已收到你的反馈。' : '反馈已提交，邮件将在稍后发送。'
+        status.textContent = response.ok ? body.status === 'duplicate' ? '该资源近期已收到你的反馈。' : '反馈已提交。'
           : '提交失败，请稍后重试或使用 GitHub 反馈。';
         if (response.ok) form.reset();
       } catch { status.textContent = '提交结果未确认，请稍后重试或使用 GitHub 反馈。'; }
       finally {
         request.dispose();
         submitting = false; token = ''; button.disabled = true;
-        button.textContent = '完成验证后发送邮件'; form.setAttribute('aria-busy', 'false');
+        button.textContent = '完成验证后提交'; form.setAttribute('aria-busy', 'false');
         if (!signal.aborted && widget !== undefined) window.turnstile?.reset(widget);
       }
     }, { signal });

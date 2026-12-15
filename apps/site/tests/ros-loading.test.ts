@@ -325,3 +325,34 @@ test("when every batch item fails, no empty ZIP or success stats are produced", 
   assert.equal(ui.anchors.length, 0);
   assert.equal(statuses.at(-1), "全部下载失败，请重试。");
 });
+
+test("a user can cancel an in-progress single download without a fallback, a save or statistics", async (t) => {
+  const ui = browser(t);
+  const cancel = Object.assign(new EventTarget(), { remove() {} });
+  const sibling = { disabled: false };
+  const status = { textContent: "", parentElement: {}, after() {} };
+  const panel = { querySelector: () => status, querySelectorAll: () => [sibling] };
+  const button = {
+    dataset: { downloadUrl: "https://dl.rhythmarchive.top/original", backupUrl: "https://assets.test/mirror", downloadFilename: "a.png", resourceId: "a" },
+    closest: () => panel,
+  } as unknown as HTMLButtonElement;
+  t.mock.method(document, "createElement", () => cancel);
+  const requests = t.mock.method(globalThis, "fetch", async (_url: string, init: RequestInit) => new Response(new ReadableStream({
+    start(stream) {
+      stream.enqueue(new Uint8Array([1]));
+      init.signal?.addEventListener("abort", () => stream.error(init.signal?.reason), { once: true });
+    },
+  }), { headers: { "Content-Length": "2" } }));
+  const pending = downloadRendition(button);
+  await new Promise<void>(resolve => setImmediate(resolve));
+  assert.equal(sibling.disabled, true);
+  assert.equal(status.textContent, "正在下载 50%");
+  cancel.dispatchEvent(new Event("click"));
+  await pending;
+  assert.equal(status.textContent, "下载已取消");
+  assert.equal(requests.mock.callCount(), 1);
+  assert.equal(button.ariaBusy, null);
+  assert.equal(sibling.disabled, false);
+  assert.equal(ui.anchors.length, 0);
+  assert.deepEqual(ui.tracked, []);
+});
