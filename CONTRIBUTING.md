@@ -5,7 +5,7 @@
 
 ## 本地运行
 
-需要 Node.js 22.12 或更新版本，以及 npm。先 fork 仓库、克隆自己的 fork，再到仓库根目录运行：
+需要 Node.js 和 npm，建议使用 Node.js 24（如用 22.x，至少 22.13）。先 fork 仓库、克隆自己的 fork，再到仓库根目录运行：
 
 ```sh
 npm ci
