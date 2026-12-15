@@ -43,7 +43,7 @@
     "@types/node": "^24.0.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.0",
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "sharp": "0.35.6",
     "playwright-core": "1.66.0",
     "stylelint": "18.2.0"
