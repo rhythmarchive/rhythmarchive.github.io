@@ -88,7 +88,10 @@ for (const page of ["arcaea/jacket/index.html", "paradigm-reboot/jacket/index.ht
   for (const card of cards) {
     const img = card.match(/<img\b[^>]*>/u)?.[0];
     if (!img) continue;
-    if (/loading="eager"/u.test(img)) eager++;
+    if (/loading="eager"/u.test(img)) {
+      eager++;
+      assert(/\ssrc="/u.test(img), page + ": eager image has no source in HTML");
+    }
     for (const match of img.matchAll(/(?:src|data-fallback-src|srcset)="([^"]+)"/gu)) {
       for (const url of (match[1] ?? "").split(",").map((part) => part.trim().split(" ")[0] ?? "")) assert(!originalUrls.has(url), `${page}: original/upscaled image in card`);
     }

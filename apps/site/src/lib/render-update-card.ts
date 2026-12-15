@@ -35,6 +35,22 @@ function pickPreviews(items: readonly PublicUpdateItem[], limit: number): Public
   return [...representatives, ...items.filter((item) => !selected.has(item))].slice(0, limit);
 }
 
+// Keep category insertion order even when its first image occurs late in
+// the batch. The timeline still uses the original counts, not this slice.
+export function timelineUpdate(update: PublicUpdate): PublicUpdate {
+  const byType = new Map<string, PublicUpdateItem[]>();
+  for (const item of update.items) {
+    const items = byType.get(item.category) ?? [];
+    items.push(item);
+    byType.set(item.category, items);
+  }
+  const keep = new Set<PublicUpdateItem>();
+  for (const items of byType.values()) {
+    for (const item of pickPreviews(items, 4)) keep.add(item);
+  }
+  return { ...update, items: update.items.filter((item) => keep.has(item)) };
+}
+
 function renderPreview(item: PublicUpdateItem, updateId: string, sitePath: (path: string) => string, showCategory: boolean): string {
   const title = escapeHtml(item.displayTitle);
   const category = escapeHtml(item.categoryLabel);

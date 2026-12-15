@@ -4,7 +4,7 @@ import type {
   RizlineCategoryBrowseProjectionType,
   InfalsusCategoryBrowseProjectionType,
 } from "@rhythm-archive/domain/browse.js";
-import { categoryLabel, displayFilterDifficultyLabel, gameCategoryLabel, type GameId, type ResourceTypeId } from "./game-config";
+import { displayFilterDifficultyLabel, type GameId } from "./game-config";
 import { galleryKey } from "./catalog-projection";
 import { compareNaturalText, normalizeSearchText } from "./search";
 import { publicBrowseSearchTerms, resourceSearchTerms } from "./search-terms";
@@ -383,8 +383,4 @@ function toSemanticSearchEntry(resource: PublicResource, publicNames: PublicSear
     ...(song ? { song } : {}),
     keywords: [...keywords].filter((value) => normalizeSearchText(value)).sort(compareNaturalText),
   };
-}
-
-export function resourceCategoryLabel(resourceType: ResourceTypeId, game?: GameId): string {
-  return game ? gameCategoryLabel(game, resourceType) : categoryLabel(resourceType);
 }

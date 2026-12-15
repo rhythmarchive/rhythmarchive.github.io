@@ -151,7 +151,7 @@ export type PublicSearchEntry = {
 export type PublicSearchSuggestions = {
   schemaVersion: 1;
   generatedAt: string;
-  songs: Array<{ key: string; title: string; game: GameId; artist?: string; aliases: string[] }>;
+  songs: Array<{ title: string; game: GameId; artist?: string; aliases: string[] }>;
   artists: Array<{ name: string; games: GameId[]; aliases: string[] }>;
 };
 

@@ -30,8 +30,6 @@ const METADATA_GROUPS: readonly MetadataGroup[] = [
   { keys: ["side", "version", "bpm"], weight: 40 },
 ];
 
-const SHARED_METADATA_KEYS = METADATA_GROUPS.flatMap((group) => group.keys);
-
 export function rankRelatedResources(current: PublicResource, candidates: PublicResource[], limit = 6): PublicResource[] {
   return candidates
     .filter((candidate) => candidate.resourceId !== current.resourceId && candidate.game === current.game)
@@ -79,5 +77,3 @@ function normalizedValue(value: unknown): string | undefined {
   if (typeof value === "boolean") return String(value);
   return undefined;
 }
-
-export const relatedMetadataKeys = SHARED_METADATA_KEYS;

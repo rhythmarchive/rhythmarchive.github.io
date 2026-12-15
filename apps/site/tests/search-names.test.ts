@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getSiteData, loadFormalBrowseProjections } from "../src/lib/site-data";
 import { foldSearchName, normalizeSearchText, rankSearchEntries } from "../src/lib/search";
-import { buildSearchSuggestions, matchSearchSuggestions } from "../src/lib/search-suggestions";
+import { publicSearchSuggestions, buildSearchSuggestions, matchSearchSuggestions } from "../src/lib/search-suggestions";
 import type { PublicSearchEntry } from "../src/lib/types";
 
 const data = getSiteData();
@@ -83,4 +83,19 @@ test("suggestion matching is local, bounded, game scoped and preserves special n
   assert.ok(matchSearchSuggestions(suggestions, "void", "arcaea").artists.some(artist => artist.name === "void (Mournfinale)"));
   assert.deepEqual(matchSearchSuggestions(suggestions, ""), { songs: [], artists: [] });
   assert.deepEqual(buildSearchSuggestions([], data.generatedAt), { schemaVersion: 1, generatedAt: data.generatedAt, songs: [], artists: [] });
+});
+
+test("published suggestions preserve alias matches without build IDs", () => {
+  const data = getSiteData();
+  const build = buildSearchSuggestions(data.searchIndex, data.generatedAt);
+  const published = publicSearchSuggestions(data.searchIndex, data.generatedAt);
+  assert.deepEqual(published.songs, build.songs.map(({ key: _key, ...song }) => song));
+  assert.deepEqual(published.artists, build.artists);
+  for (const query of ["another me", "World Vanquisher", "グリーヴァス"]) {
+    assert.deepEqual(matchSearchSuggestions(published, query).songs,
+      matchSearchSuggestions(build, query).songs.map((song) => {
+        const { title, game, artist, aliases } = song;
+        return { title, game, aliases, ...(artist ? { artist } : {}) };
+      }));
+  }
 });

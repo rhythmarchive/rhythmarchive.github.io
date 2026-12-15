@@ -9,6 +9,7 @@ export default defineConfig({
   build: {
     format: "directory",
   },
+  scopedStyleStrategy: "class",
   compressHTML: true,
 });
 

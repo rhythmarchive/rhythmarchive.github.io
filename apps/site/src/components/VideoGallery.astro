@@ -2,7 +2,6 @@
 import type { PublicResource } from "../lib/types";
 import { buildMediaItems } from "../lib/media";
 import { downloadLineNames } from "../lib/download-preference";
-import "../styles/media-gallery.css";
 interface Props { resources: PublicResource[] }
 const items = buildMediaItems(Astro.props.resources);
 const first = items[0]!, clip = first.clips[0]!;

@@ -1,4 +1,4 @@
-// Keep URLs inert until the image is visible. Native lazy loading may fetch
+// Keep non-critical URLs inert until the image is visible. Native lazy loading may fetch
 // several screens ahead, including images the visitor never scrolls to.
 let observer: IntersectionObserver | undefined;
 const watched = new Set<HTMLImageElement>();
@@ -111,6 +111,8 @@ export function observeImage(image: HTMLImageElement): void {
 }
 
 export function observeImages(scope: ParentNode): void {
+  // A parser-discovered image may already have failed before listeners attach.
+  for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-card-eager]:not([data-image-state])")) prepareImage(image);
   for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-viewport-src]")) observeImage(image);
   for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-detail-image]:not([data-detail-src])")) prepareImage(image);
 }
