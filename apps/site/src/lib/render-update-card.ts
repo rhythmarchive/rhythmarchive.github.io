@@ -2,16 +2,7 @@ import { formatCount } from "./format";
 import { publicContentVersion } from "./game-index";
 import type { PublicUpdate, PublicUpdateItem } from "./types";
 
-const dateFormat = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: "Asia/Shanghai",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
-
-const timeFormat = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-});
+import { archiveDate as dateFormat, archiveTime as timeFormat } from "./format-date";
 
 export const updatePageSize = 20;
 
