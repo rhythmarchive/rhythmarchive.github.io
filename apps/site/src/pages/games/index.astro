@@ -39,7 +39,7 @@ const description = "Rhythm Archive 游戏库汇集 Arcaea、Phigros、Rizline�
                 <span>{featured.label}</span><span class="catalog-game-category-count">{formatCount(featured.count)} <i aria-hidden="true"></i></span>
               </a>
             ) : categories.length > 1 ? <>
-              <button class="catalog-game-overview" type="button" popovertarget={popoverId} aria-label={`查看分类 ${categories.length} 类：${game.displayName}`}>
+              <button class="catalog-game-overview" type="button" popovertarget={popoverId} aria-label={`查看分类${categories.length} 类：${game.displayName}`}>
                 <span>查看分类</span><span class="catalog-game-category-count">{categories.length} 类 <i aria-hidden="true"></i></span>
               </button>
               <a class="catalog-game-overview catalog-game-fallback" href={urls.sitePath("/search/") + "?browse=game#browse-" + game.slug}>

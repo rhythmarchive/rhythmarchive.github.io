@@ -48,7 +48,7 @@ test("image loading preserves responsive assignment order and settles cached/fal
   assert.equal(image.src, "/fallback.webp");
   assert.equal(image.srcset, "");
   assert.equal(trigger.dataset.lightboxPreviewWidth, "640");
-  assert.equal(trigger.label, "查看测试曲绘大图预览");
+  assert.equal(trigger.label, "测试曲绘 点击查看大图（预览）");
   assert.equal(image.dataset.imageState, "loading");
   settleImage(image, true);
   assert.equal(image.dataset.imageState, "ready");
