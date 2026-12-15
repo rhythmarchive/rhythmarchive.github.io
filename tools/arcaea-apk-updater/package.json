@@ -12,6 +12,6 @@
   },
   "dependencies": {
     "@rhythm-archive/domain": "0.1.0",
-    "tsx": "^4.21.0"
+    "tsx": "^4.23.16"
   }
 }
