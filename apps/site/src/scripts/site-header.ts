@@ -87,7 +87,8 @@ checkLines.addEventListener("click", async () => {
   try {
     const { r2, ros, preferred } = await checkDownloadLines(checkLines.dataset.checkDownloadLines!);
     if (preferred) setAutomaticDownloadLine(preferred);
-    lineResults.textContent = `${downloadLineNames.r2} ${lineStatus[r2]} · ${downloadLineNames.ros} ${lineStatus[ros]}`;
+    lineResults.textContent = `${downloadLineNames.r2} ${lineStatus[r2]} · ${downloadLineNames.ros} ${lineStatus[ros]}` +
+      (preferred ? "" : "。未切换线路，可稍后重试。");
   } finally {
     checkLines.removeAttribute("aria-disabled");
     checkLines.textContent = "检测线路";

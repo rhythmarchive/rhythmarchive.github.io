@@ -77,8 +77,10 @@ function initialize(root: HTMLElement) {
 
   function renderSelection() {
     resetPlayer();
-    downloadStatus.textContent = "";
-    downloadStatus.classList.add("sr-only");
+    if (download.ariaBusy !== "true") {
+      downloadStatus.textContent = "";
+      downloadStatus.classList.add("sr-only");
+    }
     const item = currentItem(), clip = currentClip();
     root.querySelectorAll<HTMLButtonElement>("[data-item]").forEach(button => {
       const selected = Number(button.dataset.item) === itemIndex;

@@ -97,6 +97,7 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
           </fieldset>
           <fieldset class="settings-group">
             <legend>下载线路</legend>
+            <p class="settings-hint">仅适用于有备用线路的 Arcaea、Phigros 图片和部分视频。自动模式默认优先 Cloudflare，检测只判断能否连接，不测速。</p>
             <div class="segmented" style="--segments: 3">
               <span class="segmented-thumb" aria-hidden="true"></span>
               <label><input type="radio" name="download-line" value="auto" data-download-line-option checked /><span>自动</span></label>
