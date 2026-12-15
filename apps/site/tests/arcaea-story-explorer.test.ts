@@ -7,7 +7,7 @@ import type { PublicResource } from "../src/lib/types.js";
 
 import { clampAxis, zoomAt } from "../src/lib/story-camera";
 import { storyDetail } from "../src/lib/story-detail";
-import { buildStorySegments } from "../src/lib/story-reader";
+import { buildStorySegments } from "../s../lib/story-segments";
 import { createStorySearch, projectStorySearch } from "../src/lib/story-search";
 import type { CompactEntry } from "../src/lib/story-payload";
 

@@ -1,5 +1,5 @@
 import { storyDetailFile, type StoryDetail, type StoryTextEntry, type StoryLocale } from "../lib/story-detail";
-import { buildStorySegments } from "../lib/story-reader";
+import { buildStorySegments } from "../lib/story-segments";
 import { clamp, clampAxis, zoomAt, CAMERA_MIN, CAMERA_MAX, type Camera } from "../lib/story-camera";
 import { createStorySearch, sceneKindLabel, type StorySearchData } from "../lib/story-search";
 import type { CompactResource, CompactScene, CompactEntry, ClientPayload } from "../lib/story-payload";
