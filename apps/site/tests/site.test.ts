@@ -600,7 +600,7 @@ test("game index formatting and recent labels degrade safely when version or dat
   assert.equal(formatContentVersion(undefined), "");
   assert.equal(publicContentVersion("v141_2_7_1_3c13bbff2bP"), "");
   assert.equal(publicContentVersion(" 2.7.1 "), "2.7.1");
-  assert.equal(formatGameUpdatedAt("2026-08-26T00:00:00Z"), "08-26 更新");
+  assert.equal(formatGameUpdatedAt("2026-08-26T00:00:00Z"), "08/26 更新");
   const now = Date.parse("2026-08-26T00:00:00Z");
   assert.equal(isRecentlyUpdated("2026-08-20T00:00:00Z", now), true);
   assert.equal(isRecentlyUpdated("2026-08-17T00:00:00Z", now), false);
@@ -757,7 +757,6 @@ test("Story Atlas UX contract keeps authored maps, direct dialog reading and pla
   assert.match(script, /DRAG_THRESHOLD = 5/u);
   assert.match(script, /function renderStoryFlow/u);
   assert.match(script, /暂无剧情正文。/u);
-  assert.match(script, /function buildStorySegments/u);
   assert.match(script, /Object\.values\(payload\.resources\)\.find/u);
   assert.match(script, /inlineIds\.has\(id\)/u);
   assert.match(script, /button\[data-story-detail-close\]/u);

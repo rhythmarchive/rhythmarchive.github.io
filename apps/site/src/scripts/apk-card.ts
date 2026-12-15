@@ -1,3 +1,4 @@
+import { archiveDate, archiveTime } from "../lib/format-date";
 import { abortScope } from "../lib/abort";
 import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
 import { beginButtonTask } from "./button-task";
@@ -153,5 +154,5 @@ function createDownloadLink(href: string, fileName: string, className: string, l
 function formatDate(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "发布时间未知";
-  return new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium", timeStyle: "short" }).format(date);
+  return `${archiveDate.format(date)} ${archiveTime.format(date)}`;
 }

@@ -49,6 +49,11 @@ const measured = [
 ];
 
 assert(!fs.existsSync(path.join(dist, "data/resources.json")), "full resources.json must not be published");
+for (const file of fs.readdirSync(path.join(dist, "data/story"), { recursive: true, encoding: "utf8" })) {
+  if (!file.endsWith(".json")) continue;
+  const json = fs.readFileSync(path.join(dist, "data/story", file), "utf8");
+  assert(!/"(?:relationEvidence|sourcePath|parserVersion|rawEntryKey)"\s*:/u.test(json), file + ": private story authoring fields");
+}
 for (const forbidden of ["operator-center", ".dev.vars", ".dev.vars.example", "TRAFFIC_AUDIT.md"]) assert(!fs.existsSync(path.join(dist, forbidden)), `${forbidden} must not be in Pages output`);
 for (const game of fs.readdirSync(path.join(dist, "data/galleries"))) {
   for (const name of fs.readdirSync(path.join(dist, "data/galleries", game))) {

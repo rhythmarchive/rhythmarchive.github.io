@@ -1,67 +1,14 @@
-import { storyDetail, storyDetailFile } from "../lib/story-detail";
+import { storyDetailFile, type StoryDetail, type StoryTextEntry, type StoryLocale } from "../lib/story-detail";
+import { buildStorySegments } from "../lib/story-segments";
+import { clamp, clampAxis, zoomAt, CAMERA_MIN, CAMERA_MAX, type Camera } from "../lib/story-camera";
+import { createStorySearch, sceneKindLabel, type StorySearchData } from "../lib/story-search";
+import type { CompactResource, CompactScene, CompactEntry, ClientPayload } from "../lib/story-payload";
 import { sitePath } from "../lib/url";
 import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
 import { setSurfaceVisible } from "./motion";
 import { downloadRendition } from "./download";
-import type { ArcaeaStoryAtlasType } from "../../../../packages/domain/src/browse.js";
 
-type CompactResource = {
-  resourceId: string;
-  route: string;
-  title: string;
-  subtitle?: string;
-  thumb?: string;
-  preview?: string;
-  previewWidth?: number;
-  previewHeight?: number;
-  role?: string;
-  canonicalResourceId?: string;
-  download?: string;
-  downloadBackup?: string;
-  downloadFilename?: string;
-  assetPaths: string[];
-};
-type CompactEntry = {
-  id: string;
-  pathId: number;
-  key: string;
-  textKey?: string;
-  pathTitle: string;
-  sectionLabel: string;
-  sectionAct: number;
-  subworldId?: string;
-  endingLabel?: string;
-  visualLabel: string;
-  characterIds: number[];
-  characterLabels: string[];
-  relatedSongs: string[];
-  unlockLabel?: string;
-  staffRoll: boolean;
-  storyType?: string;
-  storyData?: string;
-  sceneIds: string[];
-  resourceIds: string[];
-};
-type CompactScene = {
-  sceneId: string;
-  textKey?: string;
-  pathId?: number;
-  pathTitle: string;
-  sectionLabel: string;
-  sectionAct: number;
-  kind: string;
-  displayTitle: string;
-  isUnassignedCg?: boolean;
-  resourceIds: string[];
-};
-type ClientPayload = {
-  entries: CompactEntry[];
-  scenes: CompactScene[];
-  resources: Record<string, CompactResource>;
-  subworlds: Array<{ id: string; title: string; sectionAct: number; nodeKeys: string[]; continuationKeys: string[] }>;
-};
-type Camera = { x: number; y: number; scale: number };
 type Pointer = { x: number; y: number; startX: number; startY: number };
 type Gesture = {
   pointers: Map<number, Pointer>;
@@ -69,13 +16,6 @@ type Gesture = {
   moved: boolean;
   pinchStart?: { distance: number; scale: number; worldX: number; worldY: number };
 };
-type StoryTextEntry = ArcaeaStoryAtlasType["text"]["entries"][number];
-type StoryLocale = StoryTextEntry["texts"][string];
-type StoryTextBlock = StoryLocale["blocks"][number];
-type StoryPage = { page: number; blocks: StoryTextBlock[] };
-type StorySegment =
-  | { kind: "text"; text: string; pageStart: number; pageEnd: number }
-  | { kind: "visual"; resource?: CompactResource; assetPath?: string; page: number };
 
 onPageLoad(() => {
   const root = document.querySelector<HTMLElement>("[data-story-atlas-root]");
@@ -86,7 +26,7 @@ async function initialize(root: HTMLElement): Promise<void> {
   const signal = pageSignal();
   const payloadNode = root.querySelector<HTMLScriptElement>("[data-story-atlas-client-index]");
   if (!payloadNode?.textContent) return;
-  const payload = JSON.parse(payloadNode.textContent) as ClientPayload;
+  const payload: ClientPayload = JSON.parse(payloadNode.textContent);
   const panels = [...root.querySelectorAll<HTMLElement>("[data-story-section-panel]")];
   const subworldPanels = [...root.querySelectorAll<HTMLElement>("[data-story-subworld-panel]")];
   const panelsContainer = root.querySelector<HTMLElement>("[data-story-panels]");
@@ -110,7 +50,7 @@ async function initialize(root: HTMLElement): Promise<void> {
   let subworldOriginScrollY: number | undefined;
   let subworldOriginFocus: HTMLElement | undefined;
   let suppressClickUntil = 0;
-  let atlasPromise: Promise<ArcaeaStoryAtlasType> | undefined;
+  let searchPromise: Promise<ReturnType<typeof createStorySearch>> | undefined;
   const selectedLocale: Record<string, string> = {};
   let openEntryId: string | undefined;
   let openSceneId: string | undefined;
@@ -119,8 +59,6 @@ async function initialize(root: HTMLElement): Promise<void> {
   let savedScrollY = 0;
   let savedBodyStyles: { position: string; top: string; width: string; overflow: string } | undefined;
 
-  const CAMERA_MIN = 0.34;
-  const CAMERA_MAX = 1.8;
   const compactCameraWidth = 900;
   const localScale = (viewport: HTMLElement): number => clamp(viewport.clientWidth / 860, 0.39, 0.78);
 
@@ -155,7 +93,6 @@ async function initialize(root: HTMLElement): Promise<void> {
     return [(x + endX) / 2, y];
   }
   const DRAG_THRESHOLD = 5;
-  const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
   const panelViewport = (panel: HTMLElement): HTMLElement | null => panel.querySelector<HTMLElement>("[data-story-map-viewport]");
   const panelWorld = (panel: HTMLElement): HTMLElement | null => panel.querySelector<HTMLElement>("[data-story-map-world]");
   const panelForViewport = (viewport: HTMLElement): HTMLElement | null => viewport.closest<HTMLElement>("[data-story-section-panel], [data-story-subworld-panel]");
@@ -259,11 +196,7 @@ async function initialize(root: HTMLElement): Promise<void> {
     const rect = viewport.getBoundingClientRect();
     const localX = clientX === undefined ? viewport.clientWidth / 2 : clientX - rect.left;
     const localY = clientY === undefined ? viewport.clientHeight / 2 : clientY - rect.top;
-    const worldX = (localX - camera.x) / camera.scale;
-    const worldY = (localY - camera.y) / camera.scale;
-    camera.scale = clamp(nextScale, minimumZoom(viewport, panelWorld(panel)), CAMERA_MAX);
-    camera.x = localX - worldX * camera.scale;
-    camera.y = localY - worldY * camera.scale;
+    cameras.set(panel, zoomAt(camera, nextScale, localX, localY, minimumZoom(viewport, panelWorld(panel))));
     renderCamera(panel);
   }
 
@@ -278,11 +211,6 @@ async function initialize(root: HTMLElement): Promise<void> {
     camera.scale = clamp(camera.scale, minimumScale, CAMERA_MAX);
     camera.x = clampAxis(camera.x, viewport.clientWidth, width * camera.scale, padding);
     camera.y = clampAxis(camera.y, viewport.clientHeight, height * camera.scale, padding);
-  }
-
-  function clampAxis(offset: number, viewportSize: number, scaledWorldSize: number, padding: number): number {
-    if (scaledWorldSize <= viewportSize - padding * 2) return (viewportSize - scaledWorldSize) / 2;
-    return clamp(offset, viewportSize - padding - scaledWorldSize, padding);
   }
 
   function activateLazyImages(panel: HTMLElement): void {
@@ -475,25 +403,22 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (update) updateUrl({ "story-view": "game", "story-path": String(pathId), "story-entry": undefined, "story-scene": undefined, "story-subworld": undefined });
   }
 
-  async function loadDetail(nodeKey?: string): Promise<ReturnType<typeof storyDetail> | undefined> {
+  async function loadDetail(nodeKey?: string): Promise<StoryDetail | undefined> {
     if (!nodeKey) return;
-    if (atlasPromise) {
-      const atlas = await atlasPromise;
-      const entry = atlas.text.entries.find((candidate) => candidate.nodeKey === nodeKey);
-      if (entry) return storyDetail(atlas, entry);
-    }
     const url = sitePath("/data/story/arcaea/" + storyDetailFile(nodeKey), root.dataset.basePath ?? "/");
-    const data = await loadStaticData<ReturnType<typeof storyDetail>>(url);
+    const data = await loadStaticData<StoryDetail>(url);
     if (data.entry.nodeKey !== nodeKey) throw new Error("Story entry mismatch");
     return data;
   }
 
-  function ensureAtlas(): Promise<ArcaeaStoryAtlasType> {
-    atlasPromise ??= loadStaticData<ArcaeaStoryAtlasType>(root.dataset.storyAtlasUrl ?? "").catch((error) => {
-      atlasPromise = undefined;
-      throw error;
-    });
-    return atlasPromise;
+  function ensureSearch() {
+    searchPromise ??= loadStaticData<StorySearchData>(root.dataset.storyAtlasUrl ?? "")
+      .then((data) => createStorySearch(data, payload))
+      .catch((error) => {
+        searchPromise = undefined;
+        throw error;
+      });
+    return searchPromise;
   }
 
   function element(tag: keyof HTMLElementTagNameMap, className?: string): HTMLElement {
@@ -557,16 +482,6 @@ async function initialize(root: HTMLElement): Promise<void> {
     return resourceIds.map((id) => payload.resources[id]).filter((resource): resource is CompactResource => Boolean(resource));
   }
 
-  function pagesForText(locale: StoryLocale): StoryPage[] {
-    const grouped = new Map<number, StoryTextBlock[]>();
-    for (const block of locale.blocks) {
-      const blocks = grouped.get(block.page) ?? [];
-      blocks.push(block);
-      grouped.set(block.page, blocks);
-    }
-    return [...grouped.entries()].sort(([left], [right]) => left - right).map(([page, blocks]) => ({ page, blocks }));
-  }
-
   function chooseLocale(textEntry: StoryTextEntry, targetKey: string): { locale: string; text: StoryLocale } | undefined {
     const available = Object.keys(textEntry.texts);
     if (available.length === 0) return undefined;
@@ -575,43 +490,6 @@ async function initialize(root: HTMLElement): Promise<void> {
       ? preferred
       : ["zh-Hans", "zh-Hant", "en", "ja", "ko"].find((candidate) => textEntry.texts[candidate]) ?? available[0];
     return locale && textEntry.texts[locale] ? { locale, text: textEntry.texts[locale] } : undefined;
-  }
-
-  function buildStorySegments(locale: StoryLocale): StorySegment[] {
-    const segments: StorySegment[] = [];
-    const pages = pagesForText(locale);
-    let textParts: string[] = [];
-    let textStart = 0;
-    let textEnd = 0;
-    const flushText = (): void => {
-      const text = textParts.join("\n\n").replace(/\n{3,}/gu, "\n\n").trim();
-      if (text) segments.push({ kind: "text", text, pageStart: textStart, pageEnd: textEnd });
-      textParts = [];
-      textStart = 0;
-      textEnd = 0;
-    };
-    for (const page of pages) {
-      for (const block of page.blocks) {
-        const text = block.text?.trim();
-        if (text) {
-          if (textParts.length === 0) textStart = page.page;
-          textEnd = page.page;
-          textParts.push(text);
-        }
-        if (block.kind === "display-event") {
-          flushText();
-          const resource = resourceForAsset(block.assetPath);
-          if (resource) {
-            segments.push(block.assetPath
-              ? { kind: "visual", resource, assetPath: block.assetPath, page: page.page }
-              : { kind: "visual", resource, page: page.page });
-          }
-        }
-      }
-      if (textParts.join("\n\n").length >= 1100) flushText();
-    }
-    flushText();
-    return segments;
   }
 
   function localeLabel(locale: string): string {
@@ -788,7 +666,7 @@ async function initialize(root: HTMLElement): Promise<void> {
   function renderStoryFlow(textEntry: StoryTextEntry | undefined, nodeIds: string[], sceneIds: string[], pathIds: string[], targetKey: string, openingPath?: string): HTMLElement {
     const section = element("section", "story-dialog-story");
     const choice = textEntry ? chooseLocale(textEntry, targetKey) : undefined;
-    const segments = choice ? buildStorySegments(choice.text) : [];
+    const segments = choice ? buildStorySegments(choice.text, resourceForAsset) : [];
     const inlineIds = new Set(segments.flatMap((segment) => segment.kind === "visual" && segment.resource ? [segment.resource.resourceId] : []));
     const opening = resourceForAsset(openingPath);
     if (opening && !inlineIds.has(opening.resourceId)) {
@@ -844,10 +722,6 @@ async function initialize(root: HTMLElement): Promise<void> {
     if (flow.childElementCount) section.append(flow);
     if (groups.length) section.append(related);
     return section;
-  }
-
-  function sceneKindLabel(kind: string): string {
-    return kind === "path-scene" ? "相关场景" : "剧情场景";
   }
 
   function renderDialogHeader(key: string, title: string, summary: string, metadata: Array<[string, string]>): void {
@@ -1276,36 +1150,9 @@ async function initialize(root: HTMLElement): Promise<void> {
     }
     searchStatus.textContent = "正在搜索…";
     try {
-      const atlas = await ensureAtlas();
+      const searchStory = await ensureSearch();
       if (signal.aborted || search?.value !== value) return;
-      const scriptStems = new Set(atlas.scenes.flatMap((scene) => scene.scriptStem ? [scene.scriptStem] : []));
-      const indexByNode = new Map(atlas.searchIndex.map((entry) => [entry.nodeKey, entry.terms.filter((term) => !scriptStems.has(term)).join(" ")]));
-      const textByNode = new Map(atlas.text.entries.map((entry) => [
-        entry.nodeKey,
-        Object.values(entry.texts).flatMap((locale) => locale.blocks.map((block) => block.text ?? block.assetPath ?? "")).join(" "),
-      ]));
-      const matches = payload.entries.filter((entry) => {
-        const resources = entry.resourceIds.map((id) => payload.resources[id]).filter(Boolean).flatMap((resource) => [resource!.title, resource!.subtitle ?? ""]);
-        const haystack = [
-          entry.key,
-          entry.pathTitle,
-          entry.sectionLabel,
-          entry.visualLabel,
-          entry.endingLabel ?? "",
-          ...entry.characterLabels,
-          ...entry.relatedSongs,
-          entry.unlockLabel ?? "",
-          indexByNode.get(entry.key) ?? "",
-          textByNode.get(entry.key) ?? "",
-          ...resources,
-        ].join(" ").normalize("NFKC").toLocaleLowerCase("en");
-        return haystack.includes(query);
-      }).slice(0, 12);
-      const sceneMatches = payload.scenes.filter((scene) => [
-        scene.displayTitle,
-        scene.pathTitle,
-        sceneKindLabel(scene.kind),
-      ].join(" ").normalize("NFKC").toLocaleLowerCase("en").includes(query)).slice(0, 4);
+      const { matches, sceneMatches } = searchStory(query);
       searchResults.replaceChildren();
       for (const entry of matches) {
         const button = document.createElement("button");

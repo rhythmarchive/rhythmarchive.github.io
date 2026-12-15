@@ -79,7 +79,13 @@ const chartPanels = variants.map((variant) => {
 });
 const primaryDownload = resource.original ?? firstVariant?.original;
 const primaryPreview = firstVariant?.preview.large ?? firstVariant?.preview.medium ?? firstVariant?.preview.small;
-const details: Array<[string, string]> = metadata.map(([key, value]) => [GAME_CONFIG[resource.game].metadataLabels[key]!, formatMetadataValue(value)]);
+const sides = new Map([["0", "光芒"], ["1", "纷争"], ["2", "消色"]]);
+const details: Array<[string, string]> = [];
+for (const [key, value] of metadata) {
+  const label = GAME_CONFIG[resource.game].metadataLabels[key];
+  const text = resource.game === "arcaea" && key === "side" ? sides.get(String(value)) : formatMetadataValue(value);
+  if (label && text) details.push([label, text]);
+}
 details.push(...facetMetadata);
 if (difficultyValues.length > 0 && !metadata.some(([key]) => key === "difficulty")) details.push(["难度", difficultyValues.join(" / ")]);
 // Download rows own per-file sizes. Only retain specs which lack a matching row.

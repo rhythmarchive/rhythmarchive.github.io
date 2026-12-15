@@ -1,3 +1,4 @@
+import { archiveDate as activityDate, archiveTime as activityTime } from "../lib/format-date";
 import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { createLocalLibrary, LIBRARY_KEY, matchesHistoryFilter, type HistoryFilter, type LibraryEntry, type LibraryTab } from "../lib/local-library";
@@ -56,8 +57,6 @@ function initialize(root: HTMLElement): void {
   let writable = true;
   let reloadPending = false;
   const categoryKey = (entry: LibraryEntry) => `${entry.game}/${entry.category}`;
-  const activityDate = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long" });
-  const activityTime = new Intl.DateTimeFormat("zh-CN", { timeStyle: "short", hourCycle: "h23" });
   const tray = createBatchTray({
     root, grid,
     onDetailLink: navigation.captureLink,
@@ -250,7 +249,7 @@ function initialize(root: HTMLElement): void {
     if (tab === "history") {
       time.className = "library-entry-time";
       time.textContent = activityTime.format(entry.at);
-    } else time.textContent = new Date(entry.at).toLocaleDateString("zh-CN");
+    } else time.textContent = activityDate.format(entry.at);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "text-link";

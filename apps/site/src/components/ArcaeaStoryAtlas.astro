@@ -1,4 +1,5 @@
 ---
+import type { CompactResource, CompactEntry, CompactScene, ClientPayload } from "../lib/story-payload";
 import type { ArcaeaStoryAtlasType, ArcaeaStoryStructureType } from "../../../../packages/domain/src/browse.js";
 import { buildArcaeaStoryAtlasLayout, buildArcaeaStorySubworldLayout, type StoryAtlasNodeLabel } from "../lib/arcaea-story-layout";
 import { buildArcaeaStoryExplorerModel, type ArcaeaStoryExplorerEntry, type ArcaeaStoryExplorerScene } from "../lib/arcaea-story-explorer";
@@ -105,7 +106,7 @@ function storyUiAsset(filename: string): PublicAsset | undefined {
   return derivativeUi(filename);
 }
 
-function compactEntry(entry: ArcaeaStoryExplorerEntry, pathTitle: string, sectionLabel: string, sectionAct: number, characterIds: number[]): Record<string, unknown> {
+function compactEntry(entry: ArcaeaStoryExplorerEntry, pathTitle: string, sectionLabel: string, sectionAct: number, characterIds: number[]): CompactEntry {
   const subworldId = /^(?:F|E)-/u.test(entry.key) ? "final-verdict" : undefined;
   const endingLabel = entry.key === "E-1" ? "One Last Dream" : entry.key === "E-2" ? "A Perfect Wish" : undefined;
   return {
@@ -131,7 +132,7 @@ function compactEntry(entry: ArcaeaStoryExplorerEntry, pathTitle: string, sectio
   };
 }
 
-function compactScene(scene: ArcaeaStoryExplorerScene, pathTitle: string, sectionLabel: string, sectionAct: number): Record<string, unknown> {
+function compactScene(scene: ArcaeaStoryExplorerScene, pathTitle: string, sectionLabel: string, sectionAct: number): CompactScene {
   const text = scene.nodeKey
     ? storyAtlas?.text.entries.find((entry) => entry.nodeKey === scene.nodeKey)
     : scene.storyData ? storyAtlas?.text.entries.find((entry) => entry.storyData === scene.storyData) : undefined;
@@ -152,7 +153,7 @@ function compactScene(scene: ArcaeaStoryExplorerScene, pathTitle: string, sectio
   };
 }
 
-function compactResource(resource: PublicResource): Record<string, unknown> {
+function compactResource(resource: PublicResource): CompactResource {
   const thumb = derivativeResource(resource, "thumb");
   const preview = derivativeResource(resource, "preview");
   const audit = auditedStoryResources[resource.resourceId];
@@ -197,7 +198,7 @@ const clientPayload = {
       continuationKeys: finaleLayout.continuation?.continuation.nodes.map((node) => node.nodeId) ?? [],
     }]
     : [],
-};
+} satisfies ClientPayload;
 const safeJson = (value: unknown): string => JSON.stringify(value).replaceAll("<", "\\u003c");
 
 function imageAttributes(image: PublicAsset | undefined, active: boolean): Record<string, string | number> {

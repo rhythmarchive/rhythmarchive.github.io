@@ -4,6 +4,7 @@ import { buildBrowseGalleryData } from "../src/lib/browse-gallery.js";
 import { GAME_CONFIG } from "../src/lib/game-config.js";
 import { batchDownloads, browserBrowseData, galleryCard } from "../src/lib/gallery-projection.js";
 import { selectCardPreview, cardImage } from "../src/lib/card-preview.js";
+import { projectStorySearch } from "../src/lib/story-search.js";
 import { storyDetail, storyDetailFile } from "../src/lib/story-detail.js";
 import { rankingShardKey } from "../src/lib/ranking.js";
 import { compactSearchEntry, searchCardShard } from "../src/lib/search-projection.js";
@@ -71,8 +72,7 @@ for (const resource of data.resources) {
 for (const [key, cards] of rankingShards) await writeJson(path.join(rankingDir, `${key}.json`), cards);
 const atlas = categoryBrowse.arcaea.storyAtlas;
 if (atlas) {
-  // Keep the full projection for text search and already-open clients only.
-  await writeJson(path.join(storyDataDir, "arcaea.json"), atlas);
+  await writeJson(path.join(storyDataDir, "arcaea.json"), projectStorySearch(atlas));
   const detailDir = path.join(storyDataDir, "arcaea");
   await mkdir(detailDir, { recursive: true });
   const files = new Set<string>();

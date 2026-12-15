@@ -7,6 +7,7 @@ import { catalogFileSignature, readCatalogPath } from "../../../../packages/doma
 import type { Catalog } from "../../../../packages/domain/src/schema.js";
 import { buildBrowseGalleryData } from "./browse-gallery";
 import { applyCategoryBrowseSemantics, publicSearchNamesByResource, type CategoryBrowseProjections } from "./category-browse";
+import { namePublicDownloads } from "./download-name";
 import { projectCatalog } from "./catalog-projection";
 import { loadRawUpdateHistory, projectUpdates } from "./update-history";
 import { formatArcaeaAddedVersion } from "./public-display";
@@ -84,6 +85,7 @@ export function getSiteData(rosBaseUrl = ROS_BASE_URL): PublicSiteData {
     const browse = loadFormalBrowseProjections();
     const projected = enrichFormalBrowseMetadata(projectCatalog(catalog, rosBaseUrl), browse);
     const publicData = applyCategoryBrowseSemantics(projected, loadCategoryBrowseProjections(), publicSearchNamesByResource(browse, catalog.resources));
+    publicData.resources.forEach(namePublicDownloads);
     const updates = projectUpdates(publicData, findWorkspaceRoot());
     const sourceVersions: Partial<Record<GameId, { sourceVersion: string } | undefined>> = cachedManifest?.games ?? {};
     const history = loadRawUpdateHistory(findWorkspaceRoot());

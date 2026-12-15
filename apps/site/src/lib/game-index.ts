@@ -1,3 +1,4 @@
+import { archiveMonthDay } from "./format-date";
 import type { PublicGameIndex } from "./types";
 import { compareNaturalText } from "./search";
 
@@ -17,10 +18,7 @@ export function sortPublicGames(games: readonly PublicGameIndex[], sort: PublicG
 export function formatGameUpdatedAt(value?: string): string {
   const date = parseDate(value);
   if (!date) return "";
-  const parts = new Intl.DateTimeFormat("zh-CN", { month: "2-digit", day: "2-digit", timeZone: "Asia/Shanghai" }).formatToParts(date);
-  const month = parts.find((part) => part.type === "month")?.value;
-  const day = parts.find((part) => part.type === "day")?.value;
-  return month && day ? `${month}-${day} 更新` : "";
+  return `${archiveMonthDay.format(date)} 更新`;
 }
 
 const INTERNAL_CONTENT_VERSION = /^v\d+_\d+_\d+_\d+_[0-9a-f]+P$/iu;
