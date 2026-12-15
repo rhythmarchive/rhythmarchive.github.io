@@ -41,6 +41,7 @@ const applyTheme = (value: string) => {
   root.style.colorScheme = theme === "system" ? "light dark" : theme;
   for (const input of document.querySelectorAll<HTMLInputElement>("[data-theme-option]")) input.checked = input.value === theme;
   const resolved = theme === "system" ? darkQuery.matches ? "dark" : "light" : theme;
+  root.dataset.resolvedTheme = resolved;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor[resolved]);
   window.dispatchEvent(new CustomEvent("rhythm-theme-change", { detail: theme }));
 };

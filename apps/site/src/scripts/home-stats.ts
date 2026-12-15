@@ -1,3 +1,4 @@
+import { duration, track } from "./motion";
 import { unlock } from "./achievements";
 import { onPageCleanup, onPageLoad, pageSignal } from "./page-lifecycle";
 import { motionLevel } from "./motion-preference";
@@ -5,16 +6,16 @@ import { motionLevel } from "./motion-preference";
 function roll(field: HTMLElement, column: number) {
   const value = field.textContent ?? "";
   if (!/^[\d,]+$/.test(value)) return;
+  const unit = duration(field, "--motion-ui", 200);
   const options: KeyframeAnimationOptions = {
-    delay: column * 65, easing: "cubic-bezier(.22,.58,.24,1)", fill: "backwards",
+    delay: column * unit * .3, easing: "cubic-bezier(.22,.58,.24,1)", fill: "both",
   };
-  field.animate({ opacity: [0, 1], transform: ["translateY(6px)", "none"] }, { ...options, duration: 350 });
-  // Keep the final value accessible throughout the animation.
-  const label = document.createElement("span");
-  label.className = "sr-only";
-  label.textContent = value;
+  // Keep the live region's original text node in place, even on cancellation.
   const digits = document.createElement("span");
+  digits.className = "home-stats-roll";
   digits.setAttribute("aria-hidden", "true");
+  digits.style.color = getComputedStyle(field).color;
+  const animations: Animation[] = [];
   let index = 0;
   for (const char of value) {
     if (char === ",") { digits.append(char); continue; }
@@ -26,14 +27,15 @@ function roll(field: HTMLElement, column: number) {
       i ? (Number(char) + i - steps + 20) % 10 : "\u00a0").join("\n");
     slot.append(strip);
     digits.append(slot);
-    const animation = strip.animate({ transform: ["none", `translateY(-${steps * 1.2}em)`] },
-      { ...options, duration: 630 + index * 65 });
-    animation.onfinish = () => {
-      slot.replaceWith(char);
-      if (!digits.childElementCount) field.textContent = value;
-    };
+    animations.push(track(strip.animate({ transform: ["none", `translateY(-${steps * 1.2}em)`] },
+      { ...options, duration: unit * (3 + index * .3) })));
   }
-  field.replaceChildren(label, digits);
+  field.classList.add("is-rolling");
+  field.append(digits);
+  void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+    digits.remove();
+    field.classList.remove("is-rolling");
+  });
 }
 
 function celebrate(panel: HTMLElement) {
@@ -41,11 +43,12 @@ function celebrate(panel: HTMLElement) {
   layer.className = "home-stats-party";
   layer.setAttribute("aria-hidden", "true");
   document.body.append(layer);
-  const palette = ["#348bfa", "#35cecb", "#ffb743", "#a488ff", "#ff7298"];
+  const palette = ["var(--accent)", "var(--cyan)", "var(--accent-warm)", "var(--accent-strong)"];
+  const unit = duration(panel, "--motion-ui", 200);
   panel.querySelectorAll("strong").forEach((field, column) => {
-    const delay = column * 95;
-    field.animate({ transform: ["none", "translateY(-10px)", "none", "translateY(-2px)", "none"] },
-      { delay, duration: 490 });
+    const delay = column * unit * .45;
+    track(field.animate({ transform: ["none", "translateY(-10px)", "none", "translateY(-2px)", "none"] },
+      { delay, duration: unit * 2.5 }));
     const box = field.getBoundingClientRect();
     for (let j = 0; j < 15; j++) {
       const bit = document.createElement("i");
@@ -63,7 +66,7 @@ function celebrate(panel: HTMLElement) {
           transform: `translate(${dx * t}px, ${780 * t * t - speed * t}px) rotate(${spin * t}deg) rotateX(${t * 760}deg)`,
         };
       });
-      bit.animate(frames, { delay, duration: 1350, fill: "both" }).onfinish = () => bit.remove();
+      track(bit.animate(frames, { delay, duration: unit * 6.75, fill: "both" })).onfinish = () => bit.remove();
     }
   });
   return layer;
@@ -71,8 +74,8 @@ function celebrate(panel: HTMLElement) {
 
 onPageLoad(() => {
   const panel = document.querySelector<HTMLElement>(".home-stats-panel");
-  const button = document.querySelector(".home-stats-heading button");
-  if (!panel || !button) return;
+  const heading = document.querySelector("#home-stats-heading");
+  if (!panel || !heading) return;
 
   let hits = 0;
   let last = 0;
@@ -83,7 +86,7 @@ onPageLoad(() => {
     party?.remove();
   }
   onPageCleanup(clearParty);
-  button.addEventListener("click", () => {
+  heading.addEventListener("click", () => {
     const now = performance.now();
     hits = now - last < 850 ? hits + 1 : 1;
     last = now;
@@ -91,11 +94,11 @@ onPageLoad(() => {
     hits = 0;
     clearParty();
     unlock(0);
-    if (motionLevel() !== "reduced") party = celebrate(panel);
-    timer = window.setTimeout(clearParty, 3200);
+    if (motionLevel() !== "reduced" && typeof panel.animate === "function") party = celebrate(panel);
+    timer = window.setTimeout(clearParty, duration(panel, "--motion-ui", 200) * 10);
   }, { signal: pageSignal() });
 
-  if (!("IntersectionObserver" in window) || motionLevel() === "reduced") return;
+  if (typeof panel.animate !== "function" || !("IntersectionObserver" in window) || motionLevel() === "reduced") return;
   let visible = false;
   const ready = new MutationObserver(start);
   const viewport = new IntersectionObserver(([entry]) => {

@@ -2,7 +2,7 @@ import { motionLevel } from "./motion-preference";
 
 // Only active animations are retained; navigation and preference changes settle them.
 const active = new Set<Animation>();
-function track(animation: Animation): Animation {
+export function track(animation: Animation): Animation {
   active.add(animation);
   void animation.finished.then(() => active.delete(animation), () => active.delete(animation));
   return animation;
@@ -22,7 +22,7 @@ function currentFrame(node: HTMLElement, animation?: Animation): Keyframe | unde
   return { opacity: style.opacity, transform: style.transform };
 }
 
-function duration(node: HTMLElement, token: string, fallback: number): number {
+export function duration(node: HTMLElement, token: string, fallback: number): number {
   // Production CSS can serialize 280ms as .28s; WAAPI takes milliseconds.
   const raw = getComputedStyle(node).getPropertyValue(token).trim();
   const match = /^(\d+(?:\.\d+)?|\.\d+)(ms|s)$/iu.exec(raw);

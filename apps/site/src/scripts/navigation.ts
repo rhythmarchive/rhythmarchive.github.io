@@ -51,6 +51,7 @@ document.addEventListener("astro:before-swap", (event) => {
     }
   }
   next.documentElement.dataset.theme = document.documentElement.dataset.theme ?? "system";
+  next.documentElement.dataset.resolvedTheme = document.documentElement.dataset.resolvedTheme ?? "light";
   next.documentElement.dataset.motion = document.documentElement.dataset.motion ?? "system";
   next.documentElement.dataset.motionLevel = document.documentElement.dataset.motionLevel ?? "standard";
   finishMotion();

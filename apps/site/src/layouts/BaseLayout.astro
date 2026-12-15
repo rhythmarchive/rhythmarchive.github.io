@@ -80,6 +80,10 @@ const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(cano
           const saved = localStorage.getItem("rhythm-archive-theme");
           if (saved === "light" || saved === "dark" || saved === "system") document.documentElement.dataset.theme = saved;
         } catch { /* system theme remains the default */ }
+        const theme = document.documentElement.dataset.theme;
+        document.documentElement.dataset.resolvedTheme = theme === "system"
+          ? matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+          : theme;
         let motion = "system";
         try {
           const saved = localStorage.getItem("rhythm-archive-motion");
