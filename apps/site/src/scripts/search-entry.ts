@@ -14,18 +14,27 @@ onPageLoad(() => {
   }
 });
 
+function searchElements(form: HTMLFormElement) {
+  const root = form.closest<HTMLElement>("[data-search-entry-root]");
+  if (!root) return;
+  const input = form.querySelector<HTMLInputElement>("input[name=q]");
+  const field = form.querySelector<HTMLInputElement>("[data-search-field]");
+  const panel = root.querySelector<HTMLElement>("[data-search-suggestions]");
+  const groups = root.querySelector<HTMLElement>("[data-search-suggestion-groups]");
+  const status = root.querySelector<HTMLElement>("[data-search-suggestion-status]");
+  const songList = root.querySelector<HTMLElement>("[data-search-songs]");
+  const artistList = root.querySelector<HTMLElement>("[data-search-artists]");
+  const identity = root.querySelector<HTMLElement>("[data-search-identity]");
+  const identityLabel = root.querySelector<HTMLElement>("[data-search-identity-label]");
+  const clear = root.querySelector<HTMLButtonElement>("[data-search-identity-clear]");
+  if (!input || !field || !panel || !groups || !status || !songList || !artistList || !identity || !identityLabel || !clear) return;
+  return { root, input, field, panel, groups, status, songList, artistList, identity, identityLabel, clear };
+}
+
 function setupSearchEntry(form: HTMLFormElement): void {
-  const root = form.closest<HTMLElement>("[data-search-entry-root]")!;
-  const input = form.querySelector<HTMLInputElement>("input[name=q]")!;
-  const field = form.querySelector<HTMLInputElement>("[data-search-field]")!;
-  const panel = root.querySelector<HTMLElement>("[data-search-suggestions]")!;
-  const groups = root.querySelector<HTMLElement>("[data-search-suggestion-groups]")!;
-  const status = root.querySelector<HTMLElement>("[data-search-suggestion-status]")!;
-  const songList = root.querySelector<HTMLElement>("[data-search-songs]")!;
-  const artistList = root.querySelector<HTMLElement>("[data-search-artists]")!;
-  const identity = root.querySelector<HTMLElement>("[data-search-identity]")!;
-  const identityLabel = root.querySelector<HTMLElement>("[data-search-identity-label]")!;
-  const clear = root.querySelector<HTMLButtonElement>("[data-search-identity-clear]")!;
+  const elements = searchElements(form);
+  if (!elements) return; // Keep the native search form usable without suggestions.
+  const { root, input, field, panel, groups, status, songList, artistList, identity, identityLabel, clear } = elements;
   const signal = pageSignal();
   let token = 0;
   let timer: number | undefined;
@@ -35,7 +44,7 @@ function setupSearchEntry(form: HTMLFormElement): void {
   let choices: Array<{ name: string; field?: "artist" }> = [];
   let selectedQuery: string | undefined;
   const params = new URLSearchParams(location.search);
-  if (params.has("q")) input.value = params.get("q")!;
+  input.value = params.get("q") ?? input.value;
   field.disabled = params.get("field") !== "artist" || !input.value.trim();
   if (!field.disabled) selectedQuery = input.value;
 
@@ -47,9 +56,10 @@ function setupSearchEntry(form: HTMLFormElement): void {
     active = index;
     const options = [...panel.querySelectorAll<HTMLElement>('[role="option"]')];
     for (const [i, option] of options.entries()) option.setAttribute("aria-selected", String(i === active));
-    if (active >= 0 && options[active]) {
-      input.setAttribute("aria-activedescendant", options[active]!.id);
-      options[active]!.scrollIntoView({ block: "nearest" });
+    const option = options[active];
+    if (option) {
+      input.setAttribute("aria-activedescendant", option.id);
+      option.scrollIntoView({ block: "nearest" });
     } else input.removeAttribute("aria-activedescendant");
   }
   function close(): void {
@@ -69,7 +79,7 @@ function setupSearchEntry(form: HTMLFormElement): void {
     close();
     form.requestSubmit();
   }
-  function fillList(target: HTMLElement, items: Array<{ name: string; context: string; field?: "artist" }>, emptyText: string): void {
+  function fillList(target: HTMLElement, items: Array<{ name: string; context: string; field?: "artist" }>): void {
     const nodes = items.map(item => {
       const index = choices.push({ name: item.name, ...(item.field ? { field: item.field } : {}) }) - 1;
       const button = document.createElement("button");
@@ -87,12 +97,9 @@ function setupSearchEntry(form: HTMLFormElement): void {
       button.append(name, context);
       return button;
     });
-    if (nodes.length) target.replaceChildren(...nodes);
-    else {
-      const empty = document.createElement("p");
-      empty.textContent = emptyText;
-      target.replaceChildren(empty);
-    }
+    target.replaceChildren(...nodes);
+    const group = target.closest<HTMLElement>('[role="group"]');
+    if (group) group.hidden = !nodes.length;
   }
   async function update(): Promise<void> {
     const query = input.value.trim();
@@ -113,13 +120,16 @@ function setupSearchEntry(form: HTMLFormElement): void {
       const game = document.querySelector<HTMLSelectElement>("[data-search-game]")?.value ?? "";
       const matches = matchSearchSuggestions(data, query, game);
       choices = [];
-      fillList(songList, matches.songs.map(song => ({ name: song.title, context: [GAME_CONFIG[song.game].displayName, song.artist].filter(Boolean).join(" · ") })), "暂无匹配曲名");
-      fillList(artistList, matches.artists.map(artist => ({ name: artist.name, context: artist.games.map(game => GAME_CONFIG[game].displayName).join(" · "), field: "artist" })), "暂无匹配曲师");
-      status.hidden = true;
-      groups.hidden = false;
+      fillList(songList, matches.songs.map(song => ({ name: song.title, context: [GAME_CONFIG[song.game].displayName, song.artist].filter(Boolean).join(" · ") })));
+      fillList(artistList, matches.artists.map(artist => ({ name: artist.name, context: artist.games.map(game => GAME_CONFIG[game].displayName).join(" · "), field: "artist" })));
+      status.hidden = choices.length > 0;
+      groups.hidden = choices.length === 0;
+      input.setAttribute("aria-expanded", String(choices.length > 0));
+      if (!choices.length) status.textContent = "没有匹配的曲名或曲师，可直接搜索。";
     } catch {
       if (signal.aborted || current !== token) return;
       failed = true;
+      input.setAttribute("aria-expanded", "false");
       status.textContent = "联想暂不可用，可直接搜索。";
     }
   }

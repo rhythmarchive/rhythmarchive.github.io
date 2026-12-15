@@ -71,7 +71,7 @@ test("browser default crypto.randomUUID creates a UUIDv4 visitor and tracks a si
 
   assert.equal(typeof globalThis.crypto?.randomUUID, "function");
   assert.deepEqual(await client.trackSiteVisit(), { totalVisits: 1, todayVisits: 1 });
-  const generated = storage.getItem(STATS_VISITOR_STORAGE_KEY);
+  const generated = storage.getItem(STATS_VISITOR_STORAGE_KEY)?.split("|")[1];
   assert.ok(generated);
   assert.equal(isValidVisitorId(generated), true);
   assert.equal(generated[14], "4");
@@ -79,9 +79,9 @@ test("browser default crypto.randomUUID creates a UUIDv4 visitor and tracks a si
   assert.deepEqual(eventCalls, [{ type: "site_visit", visitorId: generated }]);
 });
 
-test("an existing UUIDv4 visitor in localStorage is reused without regeneration", () => {
+test("existing achievement and reminder identity is preserved across upgrades", () => {
   const storage = new MemoryStorage();
-  storage.setItem(STATS_VISITOR_STORAGE_KEY, visitorId);
+  storage.setItem("rhythm-archive-anonymous-visitor-id", visitorId);
   let factoryCalls = 0;
   const client = createStatsClient({
     storage,
@@ -143,7 +143,7 @@ test("resource total rendering distinguishes a known zero from a missing or fail
   assert.equal(views.textContent, '—');
   assert.equal(total.textContent, '—');
 });
-test("configured client persists one random visitor ID and reads resource stats in shared batches", async () => {
+test("configured client persists one daily visitor ID and reads resource stats in shared batches", async () => {
   const storage = new MemoryStorage();
   const batchCalls: string[][] = [];
   const eventCalls: Record<string, string>[] = [];
@@ -166,7 +166,7 @@ test("configured client persists one random visitor ID and reads resource stats 
 
   assert.equal(client.enabled, true);
   assert.deepEqual(await client.trackSiteVisit(), { totalVisits: 18524, todayVisits: 23 });
-  assert.equal(storage.getItem(STATS_VISITOR_STORAGE_KEY), visitorId);
+  assert.equal(storage.getItem(STATS_VISITOR_STORAGE_KEY)?.split("|")[1], visitorId);
   assert.deepEqual(await client.getResourceStats([resourceId, secondResourceId, resourceId]), new Map([
     [resourceId, { views: 12, downloads: 3 }],
     [secondResourceId, { views: 0, downloads: 3 }],
@@ -286,4 +286,31 @@ test("site wiring exposes runtime totals and only marks real resource actions", 
   assert.doesNotMatch(stats, /trackResourceDownload/u);
   assert.doesNotMatch(gallery, /IntersectionObserver/u);
   assert.doesNotMatch(browse, /IntersectionObserver/u);
+});
+
+
+test('routine telemetry rotates at Beijing midnight without changing achievement identity', async t => {
+  const storage = new MemoryStorage();
+  const stable = 'rhythm-archive-anonymous-visitor-id';
+  let now = Date.parse('2026-12-31T15:59:59Z');
+  t.mock.method(Date, 'now', () => now);
+  const events: string[] = [];
+  const client = createStatsClient({ storage, apiUrl: 'https://api.example.test',
+    fetchImpl: async (_input, init) => {
+      events.push(JSON.parse(String(init?.body)).visitorId);
+      return Response.json({ ok: true });
+    },
+  });
+  await client.trackSiteVisit();
+  assert.equal(storage.getItem(stable), null);
+  storage.setItem(stable, visitorId);
+  await client.trackResourceDetail(resourceId);
+  assert.equal(events[0], events[1]);
+  now += 1000;
+  await client.trackApkDownload();
+  await client.trackResourceDownload(resourceId);
+  assert.notEqual(events[1], events[2]);
+  assert.equal(events[2], events[3]);
+  assert.equal(client.getVisitorId(), visitorId);
+  assert.ok(events.every(id => id !== visitorId && isValidVisitorId(id)));
 });

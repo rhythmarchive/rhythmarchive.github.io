@@ -1,6 +1,9 @@
 import { isUuidV7, normalizeUuid } from "@rhythm-archive/domain/identifiers.js";
 
-export const STATS_VISITOR_STORAGE_KEY = "rhythm-archive-anonymous-visitor-id";
+// Keep the old key only for durable achievement positions and explicit reminders.
+// Ordinary telemetry never creates or sends that persistent identifier.
+const FEATURE_VISITOR_KEY = "rhythm-archive-anonymous-visitor-id";
+export const STATS_VISITOR_STORAGE_KEY = "rhythm-archive-daily-visitor-id";
 export const STATS_BATCH_SIZE = 100;
 
 export type SiteStats = {
@@ -111,7 +114,7 @@ export function createStatsClient(options: {
     trackResourceDetail,
     trackResourceDownload,
     async trackApkDownload(source) {
-      const visitorId = getVisitorId();
+      const visitorId = getDailyVisitorId();
       if (apiUrl && visitorId) await postEvent({ type: "apk_download", visitorId, ...(source ? { source } : {}) });
     },
     getResourceStats,
@@ -120,18 +123,36 @@ export function createStatsClient(options: {
 
   return client;
 
+  function getDailyVisitorId(): string | undefined {
+    if (!storage || !apiUrl) return undefined;
+    // Check the civil day even in a persistent tab. One atomic value keeps the
+    // identifier and its expiry together across reloads and other tabs.
+    const day = new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
+    try {
+      const [storedDay, value] = (storage.getItem(STATS_VISITOR_STORAGE_KEY) ?? "").split("|");
+      const prior = storedDay === day ? normalizeUuid(value) : undefined;
+      if (prior) return prior;
+      const fresh = normalizeUuid(visitorIdFactory());
+      if (!fresh) return undefined;
+      storage.setItem(STATS_VISITOR_STORAGE_KEY, day + "|" + fresh);
+      return fresh;
+    } catch {
+      return undefined;
+    }
+  }
+
   function getVisitorId(): string | undefined {
     if (cachedVisitorId) return cachedVisitorId;
     if (!storage) return undefined;
     try {
-      const stored = normalizeUuid(storage.getItem(STATS_VISITOR_STORAGE_KEY));
+      const stored = normalizeUuid(storage.getItem(FEATURE_VISITOR_KEY));
       if (stored) {
         cachedVisitorId = stored;
         return cachedVisitorId;
       }
       const generated = normalizeUuid(visitorIdFactory());
       if (!generated) return undefined;
-      storage.setItem(STATS_VISITOR_STORAGE_KEY, generated);
+      storage.setItem(FEATURE_VISITOR_KEY, generated);
       cachedVisitorId = generated;
       return cachedVisitorId;
     } catch {
@@ -140,7 +161,7 @@ export function createStatsClient(options: {
   }
 
   async function trackSiteVisit(includeDownloads = false): Promise<SiteStats | undefined> {
-    const visitorId = getVisitorId();
+    const visitorId = getDailyVisitorId();
     if (!apiUrl || !visitorId) return undefined;
     const payload = await postEvent({ type: "site_visit", visitorId, ...(includeDownloads ? { includeDownloads: true } : {}) });
     const value = payload ? parseSiteStats(payload.site) : undefined;
@@ -175,7 +196,7 @@ export function createStatsClient(options: {
   }
 
   async function trackResourceEvent(event: { type: "resource_detail" | "resource_download"; resourceId: string }): Promise<DetailStatsResult> {
-    const visitorId = getVisitorId();
+    const visitorId = getDailyVisitorId();
     if (!apiUrl || !visitorId || !isValidResourceId(event.resourceId)) return { state: "missing" };
     const payload = await postEvent({ ...event, visitorId });
     if (!payload) return { state: "failed" };

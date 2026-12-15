@@ -123,6 +123,7 @@ const difficultyHistogram = difficultyRange ? browseDifficultyHistogram(data, di
 
 
   <GalleryLoadError />
+  <h2 class="sr-only">资源列表</h2>
   <div class="gallery-grid" data-gallery-grid data-card-frame={cardFrame}>
     {initialItems.map((item, index) => <BrowseCard item={item} selectable eager={index < 2} />)}
   </div>

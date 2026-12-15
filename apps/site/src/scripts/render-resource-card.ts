@@ -1,3 +1,4 @@
+import { titleLang } from "../lib/format";
 import { observeImage } from "./viewport-images";
 import { animateCards, captureCards } from "./motion";
 import { cardContextParts, type CardViewModel } from "../lib/card-view-model";
@@ -75,6 +76,8 @@ export function renderResourceCard(view: CardViewModel, options: CardRenderOptio
   body.className = "resource-card-body";
   const title = document.createElement("h3");
   title.textContent = view.displayTitle;
+  const lang = titleLang(view.displayTitle);
+  if (lang) title.lang = lang;
   body.append(title);
   if (view.artist) {
     const artist = document.createElement("p");

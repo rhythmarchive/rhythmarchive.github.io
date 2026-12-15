@@ -63,7 +63,7 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
       <a class:list={{ "nav-feedback": true, "is-active": isFeedback }} href={urls.sitePath("/feedback/")} aria-current={isFeedback ? "page" : undefined}>反馈</a>
     </nav>
     <div class="site-header-actions">
-      <a class="nav-search header-icon-button" href={urls.sitePath("/search/")} aria-label="搜索资源" title="搜索资源（快捷键 /）" aria-keyshortcuts="/">
+      <a class="nav-search header-icon-button" href={urls.sitePath("/search/")} aria-label="搜索资源" title="搜索资源">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
       </a>
       <SiteAnnouncements />
@@ -110,6 +110,7 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
             </div>
             <p class="settings-line-results" role="status" aria-atomic="true" data-download-line-results></p>
           </fieldset>
+          <label class="settings-shortcut"><input type="checkbox" data-search-shortcut checked />按 / 键聚焦本页搜索框</label>
         </div>
       </div>
       <button class="site-menu-toggle" type="button" data-menu-toggle aria-controls="site-primary-nav" aria-expanded="false" aria-label="打开导航菜单">
@@ -120,13 +121,13 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
 </header>
 
 {latestNotice?.notify === true && (
-  <div id="site-announcement-notice" class="site-announcement-notice" data-announcements-notice data-nosnippet transition:persist="site-announcement-notice" hidden>
+  <aside aria-label="站点公告提醒" id="site-announcement-notice" class="site-announcement-notice" data-announcements-notice data-nosnippet transition:persist="site-announcement-notice" hidden>
     <div class="page-container announcement-notice-inner">
       <span class="announcement-notice-title">{latestNotice.title}</span>
       <button class="text-link announcement-notice-open" type="button" data-announcements-notice-open aria-controls="site-announcements-panel" aria-haspopup="dialog">查看公告</button>
       <button class="header-icon-button announcement-notice-dismiss" type="button" data-announcements-notice-dismiss aria-label="关闭公告提示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
-  </div>
+  </aside>
 )}
 
 {latestNotice?.notify === true && (

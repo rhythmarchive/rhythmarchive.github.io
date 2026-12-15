@@ -117,6 +117,7 @@ const hasFacets = config.facets.some((facet) => facet.options.length > 0 || face
   ) : null}
 
   <GalleryLoadError />
+  <h2 class="sr-only">资源列表</h2>
   <div class="gallery-grid" data-gallery-grid data-card-frame={cardFrame}>
     {resources.map((resource, index) => <ResourceCard resource={resource} index={index} selectable eager={index < 2} sizes={hasFacets ? SIDEBAR_IMAGE_SIZES : GALLERY_IMAGE_SIZES} />)}
   </div>

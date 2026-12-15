@@ -39,16 +39,19 @@ document.addEventListener("astro:before-swap", (event) => {
   const header = document.querySelector(".site-header");
   const incoming = next.querySelector(".site-header");
   if (header && incoming) {
-    const targets = incoming.querySelectorAll(".site-nav a, .nav-game-library, .nav-library-trigger");
-    header.querySelectorAll(".site-nav a, .nav-game-library, .nav-library-trigger").forEach((node, index) => {
-      const target = targets[index];
-      if (!target) return;
-      node.className = target.className;
-      if (target.hasAttribute("aria-current")) node.setAttribute("aria-current", target.getAttribute("aria-current")!);
+    const selector = ".site-nav a[href], .nav-game-library, .nav-library-trigger";
+    const key = (node: Element) => node.getAttribute("href") ?? node.tagName;
+    const targets = new Map([...incoming.querySelectorAll(selector)].map(node => [key(node), node]));
+    for (const node of header.querySelectorAll(selector)) {
+      const target = targets.get(key(node));
+      node.classList.toggle("is-active", target?.classList.contains("is-active") ?? false);
+      const current = target?.getAttribute("aria-current");
+      if (current) node.setAttribute("aria-current", current);
       else node.removeAttribute("aria-current");
-    });
+    }
   }
   next.documentElement.dataset.theme = document.documentElement.dataset.theme ?? "system";
+  next.documentElement.dataset.resolvedTheme = document.documentElement.dataset.resolvedTheme ?? "light";
   next.documentElement.dataset.motion = document.documentElement.dataset.motion ?? "system";
   next.documentElement.dataset.motionLevel = document.documentElement.dataset.motionLevel ?? "standard";
   finishMotion();
@@ -85,7 +88,7 @@ onPageLoad(() => {
   // Reveal the active category horizontally without moving a restored page.
   if (active && nav && nav.scrollWidth > nav.clientWidth) {
     const item = active.getBoundingClientRect(), strip = nav.getBoundingClientRect();
-    const delta = item.left < strip.left ? item.left - strip.left : item.right > strip.right ? item.right - strip.right : 0;
-    if (delta) nav.scrollBy({ left: delta, behavior: "instant" });
+    const delta = item.left + item.width / 2 - (strip.left + strip.width / 2);
+    if (Math.abs(delta) > 1) nav.scrollBy({ left: delta, behavior: "instant" });
   }
 });

@@ -1,4 +1,3 @@
-import { navigate } from "astro:transitions/client";
 import { motionLevel } from "./motion-preference";
 import { onPageCleanup, onPageLoad } from "./page-lifecycle";
 
@@ -89,22 +88,28 @@ function visibleSearchField(): HTMLInputElement | undefined {
   return [...document.querySelectorAll<HTMLInputElement>("main input[type='search']")].find((input) => input.offsetParent !== null);
 }
 
-// "/" focuses the page's search field, including after navigating to search.
+// Never navigate away from an unrelated page on a single character.
+const shortcut = document.querySelector<HTMLInputElement>("[data-search-shortcut]");
+const shortcutKey = "rhythm-archive-search-shortcut";
+if (shortcut) {
+  try { shortcut.checked = localStorage.getItem(shortcutKey) !== "off"; } catch { /* Session only. */ }
+  shortcut.addEventListener("change", () => {
+    try { localStorage.setItem(shortcutKey, shortcut.checked ? "on" : "off"); } catch { /* Session only. */ }
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === shortcutKey || event.key === null) shortcut.checked = event.newValue !== "off";
+  });
+}
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented || event.isComposing || document.querySelector("dialog[open]")) return;
+  if (!shortcut?.checked || event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented || event.isComposing) return;
+  if (document.querySelector('dialog[open], [role="dialog"]:not([hidden]):not([inert])')) return;
   const active = document.activeElement;
   if (active instanceof HTMLElement && (active.isContentEditable || active.matches("input, textarea, select"))) return;
   const field = visibleSearchField();
+  if (!field) return;
   event.preventDefault();
-  if (field) {
-    field.focus();
-    field.select();
-  } else {
-    const link = document.querySelector<HTMLAnchorElement>(".nav-search");
-    if (link) void navigate(link.href).then(() => {
-      if (location.pathname === link.pathname) visibleSearchField()?.focus();
-    });
-  }
+  field.focus();
+  field.select();
 });
 
 // Back to top for long pages; one button per document, toggled from a throttled scroll check.

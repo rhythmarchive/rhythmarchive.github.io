@@ -2,7 +2,7 @@
 import { cardContextParts, type CardViewModel } from "../lib/card-view-model";
 import { cardRatioStyle } from "../lib/card-frame";
 import { urls } from "../lib/site-urls";
-import { resourceImageAlt } from "../lib/format";
+import { resourceImageAlt, titleLang } from "../lib/format";
 import { PUBLIC_STATS_API_URL } from "../lib/site-config";
 
 interface Props {
@@ -49,10 +49,10 @@ const contextParts = view.context ? cardContextParts(view.context) : [];
         />
         {!eager && <noscript><img src={primary.url} srcset={srcset || undefined} sizes={sizes} alt={resourceImageAlt(view)} width={primary.width} height={primary.height} loading="lazy" /></noscript>}
         </>
-      ) : <div class="resource-card-placeholder" aria-label="图片加载失败">图片暂不可用</div>}
+      ) : <div class="resource-card-placeholder">图片暂不可用</div>}
     </div>
     <div class="resource-card-body">
-      <h3>{view.displayTitle}</h3>
+      <h3 lang={titleLang(view.displayTitle)}>{view.displayTitle}</h3>
       {view.artist ? <p class="resource-card-artist">{view.artist}</p> : null}
       {view.subtitle ? <p class="resource-card-subtitle">{view.subtitle}</p> : null}
       {(hasMetadata || PUBLIC_STATS_API_URL) && <div class="resource-card-footer">

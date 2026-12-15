@@ -48,7 +48,7 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
     <div class="home-hero-stage" aria-hidden="true">
       <div class="hero-highway">
         {lanes.map((lane, laneIndex) => (
-          <div class="hero-lane" style={`--lane: ${laneIndex}`}>
+          <div class="hero-lane" style={`--lane: ${laneIndex}; --notes: ${lane.length / 2}; --beats: ${[3, 5, 6][laneIndex]}`}>
             <div class="hero-lane-track">
               {lane.map((game) => <span class="hero-note"><GameIcon game={game.slug} /></span>)}
             </div>
@@ -95,7 +95,7 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
   {PUBLIC_STATS_API_URL && (
     <section class="page-container home-stats" aria-labelledby="home-stats-heading">
       <div class="home-stats-heading">
-        <h2 id="home-stats-heading"><button type="button">站点统计</button></h2>
+        <h2 id="home-stats-heading">站点统计</h2>
       </div>
       <div class="home-stats-panel" data-site-stats data-stats-state="loading" aria-live="polite" aria-busy="true">
         <p>

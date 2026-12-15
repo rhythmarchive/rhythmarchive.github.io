@@ -64,7 +64,7 @@ The settings panel in the header (theme + motion segmented radios) saves `rhythm
 | --- | --- |
 | 跟随系统 (system, default) | Standard normally; reduced when prefers-reduced-motion requests it |
 | 精简 (reduced) | Short opacity/color feedback only; no travel, stagger, shimmer, smooth scroll, hero animation or tap rings |
-| 标准 (standard) | Crossfades, anchored surfaces, list enter/exit, desktop thumbnail-to-viewer continuity, tap ring |
+| 标准 (standard) | Fade-through page changes, anchored surfaces, list enter/exit, desktop thumbnail-to-viewer continuity, tap ring |
 | 丰富 (rich) | Larger travel and stagger, directional page travel, retained-card sorting movement, tap sparks on non-touch |
 
 Tokens (`global.css`, overridden per level): `--motion-fast/ui/surface`, `--motion-ease` (decelerate), `--motion-spring`, `--motion-exit-ease`, `--motion-rise/travel/lift/stagger`. Rich means more amplitude and choreography, not longer waits.
@@ -79,7 +79,7 @@ Tokens (`global.css`, overridden per level): `--motion-fast/ui/surface`, `--moti
 | Status or panel text that changed | `revealContent(node)` |
 | Settling everything on level change | `finishMotion` |
 | Page lifecycle | `onPageLoad`, `pageSignal`, `onPageCleanup` in `page-lifecycle.ts` |
-| Pointer feedback | `scripts/pointer-effects.ts`: one pooled tap layer (add selectors to `TAP_TARGETS`), spotlight, `/` search shortcut, back-to-top, hero pause observer |
+| Pointer feedback | `scripts/pointer-effects.ts`: one pooled tap layer (add selectors to `TAP_TARGETS`), spotlight, optional `/` shortcut for visible search fields, back-to-top, hero pause observer |
 
 One owner per transition: ClientRouter owns page changes, the reconciler owns changed cards and chips, the surface helper owns visibility, the viewer image owns its geometry, CSS owns image readiness. Initial SSR/restore never replays list entrances; cached images do not fade again.
 
@@ -126,7 +126,7 @@ Maintain `apps/site/src/data/announcements.ts`, newest first, with an `id`, titl
 
 ## Stats and ranking
 
-With Stats configured, the home panel reserves four slots for total visits, today's visits, resource detail views and recorded downloads including Arcaea APK. Missing or invalid optional counts keep their dashes, and genuine zeroes display as zero. A small beat mark animates once on viewport entry in standard and rich motion. Card and detail counts reserve their line while pending. APK loading uses the final card structure.
+With Stats configured, the home panel reserves four slots for total visits, today's visits, resource detail views and recorded downloads including Arcaea APK. Missing or invalid optional counts keep their dashes, and genuine zeroes display as zero. In standard and rich motion, an aria-hidden digit overlay rolls once on viewport entry without rewriting the live value. Five quick taps on the statistics heading trigger the optional celebration; both effects use the shared motion tokens. Card and detail counts reserve their line while pending. APK loading uses the final card structure.
 
 Site totals use the existing `site_visit` response on direct entry. Coming to home through the router uses the existing totals read. Ranking (`ResourceRanking.astro` on home with 6 rows, `/ranking/` with 30) uses one `/v1/resources/ranking` request per period with the existing session cache, then loads the card shards needed for those IDs from `data/ranking/<xx>.json` (128 shards by the UUID's random tail, `rankingShardKey`; ~4 KB gzip each).
 

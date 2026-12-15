@@ -34,7 +34,7 @@ export function settleImage(image: HTMLImageElement, loaded: boolean): void {
         trigger.dataset.lightboxPreviewUrl = image.currentSrc || image.src;
         trigger.dataset.lightboxPreviewWidth = String(image.naturalWidth);
         trigger.dataset.lightboxPreviewHeight = String(image.naturalHeight);
-        trigger.setAttribute("aria-label", `查看${image.alt}大图预览`);
+        trigger.setAttribute("aria-label", `${image.alt} 点击查看大图（预览）`);
       }
     }
     return;
@@ -50,7 +50,7 @@ export function settleImage(image: HTMLImageElement, loaded: boolean): void {
     const trigger = image.closest<HTMLElement>("[data-lightbox-open]");
     if (trigger) {
       trigger.dataset.lightboxPreviewUrl = fallback;
-      trigger.setAttribute("aria-label", `查看${image.alt}大图预览`);
+      trigger.setAttribute("aria-label", `${image.alt} 点击查看大图（预览）`);
       if (image.dataset.fallbackWidth) trigger.dataset.lightboxPreviewWidth = image.dataset.fallbackWidth;
       if (image.dataset.fallbackHeight) trigger.dataset.lightboxPreviewHeight = image.dataset.fallbackHeight;
     }

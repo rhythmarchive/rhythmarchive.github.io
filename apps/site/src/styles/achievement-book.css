@@ -276,7 +276,7 @@
   }
   .badge {
     mask: none;
-    border-radius: 5px;
+    border-radius: var(--radius-xs);
   }
   .stamp small {
     font:
@@ -578,7 +578,7 @@
   .track,
   .record {
     padding: 14px;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     text-align: left;
     background: var(--paper);
     border: 1px solid var(--line);
@@ -716,7 +716,7 @@
   }
   .tier-label {
     display: inline-block;
-    border-radius: 5px;
+    border-radius: var(--radius-xs);
     padding: 1px 8px;
     color: var(--award-ink);
     background: var(--award-light);

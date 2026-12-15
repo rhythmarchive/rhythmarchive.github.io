@@ -16,7 +16,7 @@
   --stage-judge-glow: rgb(47 128 237 / .45);
   --stage-note-shadow: 0 10px 22px rgb(31 72 140 / .20), 0 0 0 1px rgb(255 255 255 / .9);
 }
-:root[data-theme="dark"] {
+:root[data-resolved-theme="dark"] {
   --accent-warm: #ff8cc4;
   --stage-floor: rgb(25 48 76 / .78);
   --stage-lane-line: rgb(146 193 255 / .16);
@@ -26,24 +26,12 @@
   --stage-judge-glow: rgb(143 227 255 / .7);
   --stage-note-shadow: 0 12px 26px rgb(0 0 0 / .36), 0 0 0 1px rgb(255 255 255 / .14);
 }
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] {
-    --accent-warm: #ff8cc4;
-    --stage-floor: rgb(25 48 76 / .78);
-    --stage-lane-line: rgb(146 193 255 / .16);
-    --stage-glow-warm: rgb(255 140 196 / .24);
-    --stage-glow-cool: rgb(107 217 223 / .20);
-    --stage-judge: linear-gradient(90deg, transparent, #8fe3ff 18%, #fff 50%, #ffa3d3 82%, transparent);
-    --stage-judge-glow: rgb(143 227 255 / .7);
-    --stage-note-shadow: 0 12px 26px rgb(0 0 0 / .36), 0 0 0 1px rgb(255 255 255 / .14);
-  }
-}
 
 /* Operational chrome is not text to copy; content (titles, artists, metadata) stays selectable. */
 :where(label, legend, .gallery-toolbar, .gallery-results-bar, .filter-range-control, .active-filter-row, .segmented, .settings-panel,
   .batch-tray, .resource-badge, .resource-card-variant, .resource-card-views, .ranking-period-switch, .variant-tabs, .artwork-variant-tabs, .library-tabs,
   .detail-navigation, .download-actions, .detail-preview-hint, .update-detail-categories, .games-sort, .gallery-more, .updates-more, .section-kicker,
-  .archive-kicker, .detail-breadcrumb, .detail-resource-stats, .ranking-position, .ranking-stats, .back-to-top, .gallery-filter-heading, .search-identity, .search-suggestions h2) { -webkit-user-select: none; user-select: none; }
+  .archive-kicker, .detail-breadcrumb, .detail-resource-stats, .ranking-position, .ranking-stats, .back-to-top, .gallery-filter-heading, .search-identity, .search-group-title) { -webkit-user-select: none; user-select: none; }
 
 /* Section kicker carries the brand's three-bar rhythm mark. */
 .section-kicker { display: inline-flex; align-items: center; gap: 7px; }
@@ -72,7 +60,7 @@
 }
 
 /* Range filter: distribution bars above the shared slider axis. ------------ */
-.filter-range-control { --thumb: 17px; }
+.filter-range-control { --thumb: 24px; }
 .range-histogram { position: relative; height: 38px; margin: 14px calc(3px + var(--thumb) / 2) -2px; cursor: pointer; touch-action: pan-y; }
 .range-histogram [data-histogram-bars] { position: absolute; inset: 0; }
 .range-histogram [data-index] { position: absolute; bottom: 0; left: calc(var(--l) + 1px); width: max(2px, calc(var(--w) - 2px)); height: 100%; border-radius: 3px 3px 1px 1px; background: color-mix(in srgb, var(--accent) 42%, var(--surface-muted)); transform-origin: 50% 100%; transform: scaleY(var(--h)); transition: transform var(--transition-ui), background-color var(--transition-ui), opacity var(--transition-ui); }
@@ -91,8 +79,8 @@
 
 /* Tap feedback: one pooled ring layer, drawn above everything, never hit-tested. */
 .tap-layer { position: fixed; inset: 0; z-index: 300; overflow: hidden; pointer-events: none; contain: strict; }
-.tap-ring { position: absolute; top: 0; left: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; box-shadow: 0 0 0 2px var(--tap-color, var(--accent)), inset 0 0 12px color-mix(in srgb, var(--tap-color, var(--accent)) 40%, transparent); opacity: 0; will-change: transform, opacity; }
-.tap-spark { position: absolute; top: 0; left: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--tap-color, var(--accent)); transform: rotate(45deg); opacity: 0; will-change: transform, opacity; }
+.tap-ring { position: absolute; top: 0; left: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; box-shadow: 0 0 0 2px var(--tap-color, var(--accent)), inset 0 0 12px color-mix(in srgb, var(--tap-color, var(--accent)) 40%, transparent); opacity: 0; }
+.tap-spark { position: absolute; top: 0; left: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--tap-color, var(--accent)); transform: rotate(45deg); opacity: 0; }
 
 /* Back to top: appears on long lists, sits above the batch tray when present. */
 .back-to-top { position: fixed; right: max(18px, calc((100vw - var(--content)) / 2 - 58px)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 25; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text-muted); box-shadow: var(--shadow-hover); opacity: 0; visibility: hidden; transform: translateY(12px) scale(.9); transition: opacity var(--motion-ui) var(--motion-ease), transform var(--motion-ui) var(--motion-spring), visibility 0s linear var(--motion-ui), color var(--transition-ui), border-color var(--transition-ui); }
