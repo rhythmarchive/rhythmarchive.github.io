@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/", "/workers/stats", "/tools/arcaea-apk-updater"]
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      aws-sdk:
+        patterns: ["@aws-sdk/*"]
+      tools:
+        patterns: ["typescript", "tsx", "@types/*", "wrangler", "sharp", "stylelint", "playwright-core"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ["*"]

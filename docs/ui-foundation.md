@@ -13,16 +13,18 @@
 
 ## 视觉与布局规格
 
+具体数值以 [global.css](../apps/site/src/styles/global.css) 的主题与断点定义为准。
+
 | 用途 | 现有入口与规格 |
 | --- | --- |
 | 页面宽度 | `.page-container`，最大 1320px，桌面两侧 24px，600px 以下两侧 14px |
 | 列表页标题 | `.page-heading`，共用 `--page-title` 与 `--page-head-space`；搜索居中、反馈页和更新详情的宽度由页面保留 |
 | 正文与辅助信息 | `--text`、`--text-muted`、`--text-soft`，使用主题变量，不另写局部灰色 |
-| 圆角 | `--radius-sm: 9px` 用于控件与缩略图；`--radius-md: 14px` 用于卡片与媒体画布；`--radius-lg: 20px` 用于浮层 |
-| 原生输入与选择框 | `--control-height: 40px`，600px 以下 44px；同一背景、边框、内边距与焦点规格 |
-| 密集切换按钮 | `--control-compact: 36px`，600px 以下 44px；沿用现有按钮组和标签形状 |
+| 圆角 | `--radius-sm` 用于控件与缩略图；`--radius-md` 用于卡片与媒体画布；`--radius-lg` 用于浮层 |
+| 原生输入与选择框 | `--control-height`，小屏使用触控尺寸；同一背景、边框、内边距与焦点规格 |
+| 密集切换按钮 | `--control-compact`，小屏使用触控尺寸；沿用现有按钮组和标签形状 |
 | 选中状态 | `--control-selected` 与 `--accent-strong`；语义使用 `aria-selected`、`aria-pressed` 或 `aria-current` |
-| 键盘焦点 | `--focus-ring`，3px 描边；搜索框使用同色外环，专用地图继续使用画布焦点样式 |
+| 键盘焦点 | `--focus-ring`，高对比描边；搜索框使用同色外环，专用地图继续使用画布焦点样式 |
 | 空状态 | 搜索、收藏、更新共用面板边界、背景、间距；对齐方式与恢复动作按场景保留 |
 
 页面标题可在原有容器添加 `.page-heading`，不必为不同标题创建新的组件。通用字段的共享选择器列出真实使用者；新增使用者应加入现有规则，页面自己的 CSS 仅保留宽度、布局等差异。
@@ -41,7 +43,7 @@
 
 ## 动效与过渡
 
-标准档共用 `--motion-fast: 140ms`、`--motion-ui: 200ms`、`--motion-surface: 280ms`、`--motion-ease: cubic-bezier(.22, 1, .36, 1)`，另有 `--motion-spring`、`--motion-exit-ease` 与位移变量；丰富档和精简档在 `:root[data-motion-level]` 上覆盖这些值。普通反馈最快，页面过渡其次，浮层稍长；交互结果立即更新，不等待动画。档位语义与共享机制见 [site-design.md](site-design.md#motion-system)。
+标准、丰富和精简档共用 `--motion-*` 变量，时长、缓动和位移以 `global.css` 为准。普通反馈最快，页面过渡其次，浮层稍长；交互结果立即更新，不等待动画。档位语义与共享机制见 [site-design.md](site-design.md#motion-system)。
 
 | 场景 | 行为与边界 |
 | --- | --- |
