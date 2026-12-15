@@ -1,9 +1,11 @@
+import { publicCsp } from "./scripts/public-csp.mjs";
 import { defineConfig } from "astro/config";
 
 const basePath = normalizeBasePath(process.env.PUBLIC_BASE_PATH ?? "/");
 
 export default defineConfig({
   output: "static",
+  integrations: [publicCsp],
   site: process.env.PUBLIC_SITE_ORIGIN ?? "https://rhythmarchive.github.io",
   base: basePath,
   build: {
