@@ -627,3 +627,15 @@ test('reported sources use the existing dedupe claim and distinguish manual star
   await store.recordEvent(event,now,date);await store.recordEvent({...event,source:'r2',manual:false},now+1000,date);
   const row=db.sqlite.prepare('SELECT * FROM download_source_daily').get();assert.equal(row?.events,1);assert.equal(row?.manual,1);assert.equal(row?.logical_bytes,512);assert.equal(row?.source,'ros');
 });
+
+test('an edge network gets a shared resource window without collapsing distinct visits into one', async () => {
+  const db = new SqliteD1();
+  const post = (at: number) => {
+    const request = req('/v1/events', { type: 'resource_detail', visitorId: crypto.randomUUID(), resourceId });
+    request.headers.set('CF-Connecting-IP', '192.0.2.1');
+    return api(db, request, at);
+  };
+  for (let i = 0; i < 60; i++) assert.equal((await post(now + i * 1001)).status, 200);
+  assert.equal((await post(now + 70_000)).status, 429);
+  assert.equal((await post(now + 1_800_000)).status, 200);
+});

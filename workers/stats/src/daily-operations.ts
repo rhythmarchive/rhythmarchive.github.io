@@ -1,3 +1,4 @@
+import { adminStatus } from './request-identity.js';
 import { infrastructure, formatInfra, saveSample } from './infrastructure.js';
 import { ARCAEA_APK_STATS_ID } from '../../../packages/domain/src/apk-download.js';
 import type { D1Database, Env, NotificationFetch } from './core.js';
@@ -519,15 +520,14 @@ export async function processDailyOperations(env: OperationsEnv, now = Date.now(
 export async function handleOperationsRequest(request: Request, env: OperationsEnv, now = Date.now(), fetchImpl: NotificationFetch = fetch): Promise<Response> {
   const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status,
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
-  // Reuse the existing operator bearer token; no public report, recipient, or feedback endpoint.
-  if (new URL(request.url).pathname === '/v1/admin/operations/quota-snapshot') {
-    if(!env.QUOTA_SNAPSHOT_TOKEN || request.headers.get('Authorization')!==`Bearer ${env.QUOTA_SNAPSHOT_TOKEN}`)return reply({error:'unauthorized'},401);
+  const quota = new URL(request.url).pathname === '/v1/admin/operations/quota-snapshot';
+  const auth = await adminStatus(request, env, quota ? env.QUOTA_SNAPSHOT_TOKEN : env.UPDATE_REMINDER_ADMIN_TOKEN, now);
+  if (auth !== 200) return reply({ error: auth === 429 ? 'rate_limited' : 'unauthorized' }, auth);
+  if (quota) {
     if(request.method!=='POST'||!env.INFRASTRUCTURE_DB)return reply({error:'unavailable'},503);
     if(Number(request.headers.get('Content-Length'))>8192)return reply({error:'too_large'},413);
     try{const body=await request.text();if(body.length>8192||!await saveSample(env.INFRASTRUCTURE_DB,body,now))return reply({error:'invalid_sample'},400);return reply({saved:true});}catch{return reply({error:'storage_unavailable'},503);}
   }
-  const expected = env.UPDATE_REMINDER_ADMIN_TOKEN?.trim();
-  if (!expected || request.headers.get('Authorization') !== `Bearer ${expected}`) return reply({error: 'unauthorized'}, 401);
   if (!env.DB) return reply({error: 'db_missing'}, 503);
   const path = new URL(request.url).pathname;
   try {

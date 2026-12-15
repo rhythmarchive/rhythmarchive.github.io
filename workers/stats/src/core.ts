@@ -1,3 +1,4 @@
+import { adminStatus, rateLimitClientKey } from "./request-identity.js";
 import { achievementIds, isAchievementId } from "../../../packages/domain/src/achievement-ids.js";
 import { syncAchievements } from "./achievements.js";
 import { ARCAEA_APK_STATS_ID } from "../../../packages/domain/src/apk-download.js";
@@ -733,15 +734,6 @@ function requestRateLimitConfig(path: string, method: string): RequestRateLimitC
   return undefined;
 }
 
-async function rateLimitClientKey(request: Request, env: Env, nowMs: number): Promise<string> {
-  const edgeClient = request.headers.get("CF-Connecting-IP")?.trim() || "no-edge-client";
-  const day = new Date(nowMs).toISOString().slice(0, 10);
-  const salt = env.RATE_LIMIT_HASH_SECRET?.trim() || "rhythm-archive-rate-limit";
-  const input = new TextEncoder().encode(salt + "\n" + day + "\n" + edgeClient);
-  const digest = await globalThis.crypto.subtle.digest("SHA-256", input);
-  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
 async function checkRequestRateLimit(request: Request, env: Env, store: StatsStore, config: RequestRateLimitConfig, nowMs: number, clientKeyOverride?: string): Promise<RequestRateLimitResult> {
   const clientKey = clientKeyOverride ?? await rateLimitClientKey(request, env, nowMs);
   if (env.RATE_LIMITER) {
@@ -781,8 +773,9 @@ export async function handleRequest(request: Request, env: Env, options: Handler
   };
   try {
     const rateLimitConfig = requestRateLimitConfig(path, request.method);
+    const clientKey = rateLimitConfig ? await rateLimitClientKey(request, env, nowMs) : undefined;
     if (rateLimitConfig) {
-      const rateLimit = await checkRequestRateLimit(request, env, store, rateLimitConfig, nowMs);
+      const rateLimit = await checkRequestRateLimit(request, env, store, rateLimitConfig, nowMs, clientKey);
       if (!rateLimit.allowed) {
         corsHeaders.set("Retry-After", String(rateLimit.retryAfterSeconds));
         return json({ error: "rate_limited", retryAfterSeconds: rateLimit.retryAfterSeconds }, 429, corsHeaders);
@@ -801,20 +794,22 @@ export async function handleRequest(request: Request, env: Env, options: Handler
       const achievements = await syncAchievements(env.DB, visitor, ids, pending);
       return json({ ok: true, achievements }, 200, corsHeaders);
     }
+    if (path.startsWith("/v1/admin/")) {
+      const auth = await adminStatus(request, env, env.UPDATE_REMINDER_ADMIN_TOKEN, nowMs);
+      if (auth !== 200) return json({ error: auth === 429 ? "rate_limited" : "unauthorized" }, auth, corsHeaders);
+    }
     const adminResolveMatch = /^\/v1\/admin\/update-reminders\/([^/]+)\/resolve$/u.exec(path);
     if (request.method === "POST" && (path === "/v1/resource-feedback" || path === "/v1/download-failures")) {
       if (!origin || !allowedOrigins.has(origin)) return json({ error: "origin_required" }, 403, corsHeaders);
       const result = await acceptResourceReport(await readJsonBody(request), path === "/v1/resource-feedback", env,
-        await rateLimitClientKey(request, env, nowMs), nowMs, options.fetchImpl);
+        clientKey ?? await rateLimitClientKey(request, env, nowMs), nowMs, options.fetchImpl);
       return json(result.body, result.status, corsHeaders);
     }
     const adminRetryMatch = /^\/v1\/admin\/update-reminders\/([^/]+)\/retry-notification$/u.exec(path);
     if (path === "/v1/admin/update-reminders" && request.method === "GET") {
-      if (!isAdminAuthorized(request, env)) return json({ error: "unauthorized" }, 401, corsHeaders);
       return json({ pending: await store.listPendingUpdateReminders() }, 200, corsHeaders);
     }
     if (adminResolveMatch && request.method === "POST") {
-      if (!isAdminAuthorized(request, env)) return json({ error: "unauthorized" }, 401, corsHeaders);
       const game = decodeAdminGame(adminResolveMatch[1]);
       if (!game) return json({ error: "invalid_game" }, 400, corsHeaders);
       let createdBeforeMs: number | undefined;
@@ -829,7 +824,6 @@ export async function handleRequest(request: Request, env: Env, options: Handler
       return json({ ok: true, status: "resolved", reminder: resolved }, 200, corsHeaders);
     }
     if (adminRetryMatch && request.method === "POST") {
-      if (!isAdminAuthorized(request, env)) return json({ error: "unauthorized" }, 401, corsHeaders);
       const game = decodeAdminGame(adminRetryMatch[1]);
       if (!game) return json({ error: "invalid_game" }, 400, corsHeaders);
       const retried = await store.retryUpdateReminderNotification(game, nowMs);
@@ -893,6 +887,15 @@ export async function handleRequest(request: Request, env: Env, options: Handler
       const validation = validateEventPayload(body);
       const event = validation.event;
       if (!event) return json({ error: validation.error ?? "invalid_event" }, 400, corsHeaders);
+      // Allow a shared network (school, arcade, household) multiple visitors, but do
+      // not let rotating visitor IDs produce unlimited events for a single resource.
+      if (clientKey && request.headers.has("CF-Connecting-IP") && event.type !== "site_visit" && store.consumeRequestRateLimit) {
+        const cap = await store.consumeRequestRateLimit(clientKey, "resource:" + event.resourceId, nowMs, SITE_SESSION_WINDOW_MS, 60);
+        if (!cap.allowed) {
+          corsHeaders.set("Retry-After", String(cap.retryAfterSeconds));
+          return json({ error: "rate_limited", retryAfterSeconds: cap.retryAfterSeconds }, 429, corsHeaders);
+        }
+      }
       const recorded = await store.recordEvent(event, nowMs, date);
       return json({
         ok: true,
@@ -1046,12 +1049,6 @@ function allowedMethodsForPath(path: string): string {
   if (path === "/v1/site/stats" || path === "/v1/resources/ranking") return "GET";
   if (path === "/v1/admin/update-reminders") return "GET";
   return "POST";
-}
-
-function isAdminAuthorized(request: Request, env: Env): boolean {
-  const token = env.UPDATE_REMINDER_ADMIN_TOKEN?.trim();
-  if (!token) return false;
-  return request.headers.get("Authorization") === "Bearer " + token;
 }
 
 function decodeAdminGame(value: string | undefined): PublicGameSlug | undefined {
