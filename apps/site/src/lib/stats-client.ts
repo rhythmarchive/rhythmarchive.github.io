@@ -1,4 +1,4 @@
-import { isUuidV7, normalizeUuid } from "../../../../packages/domain/src/identifiers.js";
+import { isUuidV7, normalizeUuid } from "@rhythm-archive/domain/identifiers.js";
 
 export const STATS_VISITOR_STORAGE_KEY = "rhythm-archive-anonymous-visitor-id";
 export const STATS_BATCH_SIZE = 100;

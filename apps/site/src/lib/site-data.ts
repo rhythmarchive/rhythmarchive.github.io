@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ArcaeaBrowseProjection, ArcaeaCategoryBrowseProjection, BrowseDiagnostics, BrowseManifest, PhigrosBrowseProjection, PhigrosCategoryBrowseProjection, RizlineBrowseProjection, RizlineCategoryBrowseProjection, validateBrowseProjectionSet, validateBrowsePublicData, validateCategoryBrowseProjection, validateRizlineBrowseProjection, type ArcaeaBrowseProjectionType, type PhigrosBrowseProjectionType, type RizlineBrowseProjectionType } from "../../../../packages/domain/src/browse.js";
-import { InfalsusCategoryBrowseProjection } from "../../../../packages/domain/src/browse.js";
-import { validateCatalog } from "../../../../packages/domain/src/validation.js";
-import { catalogFileSignature, readCatalogPath } from "../../../../packages/domain/src/catalog-storage.mjs";
-import type { Catalog } from "../../../../packages/domain/src/schema.js";
+import { ArcaeaBrowseProjection, ArcaeaCategoryBrowseProjection, BrowseDiagnostics, BrowseManifest, PhigrosBrowseProjection, PhigrosCategoryBrowseProjection, RizlineBrowseProjection, RizlineCategoryBrowseProjection, validateBrowseProjectionSet, validateBrowsePublicData, validateCategoryBrowseProjection, validateRizlineBrowseProjection, type ArcaeaBrowseProjectionType, type PhigrosBrowseProjectionType, type RizlineBrowseProjectionType } from "@rhythm-archive/domain/browse.js";
+import { InfalsusCategoryBrowseProjection } from "@rhythm-archive/domain/browse.js";
+import { validateCatalog } from "@rhythm-archive/domain/validation.js";
+import { catalogFileSignature, readCatalogPath } from "@rhythm-archive/domain/catalog-storage.mjs";
+import type { Catalog } from "@rhythm-archive/domain/schema.js";
 import { buildBrowseGalleryData } from "./browse-gallery";
 import { applyCategoryBrowseSemantics, publicSearchNamesByResource, type CategoryBrowseProjections } from "./category-browse";
 import { namePublicDownloads } from "./download-name";

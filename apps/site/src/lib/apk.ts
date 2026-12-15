@@ -1,4 +1,4 @@
-import { validArcaeaR2Url } from "../../../../packages/domain/src/apk-download";
+import { validArcaeaR2Url } from "@rhythm-archive/domain/apk-download.js";
 export const ARCAEA_GITHUB_REPOSITORY = "rhythmarchive/rhythmarchive.github.io";
 export const ARCAEA_GITHUB_RELEASE_TAG_PREFIX = "arcaea-apk-";
 export const ARCAEA_OFFICIAL_CDN_HOST = "arcaea-static.lowiro-cdn.net";

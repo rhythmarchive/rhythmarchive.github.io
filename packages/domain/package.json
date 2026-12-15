@@ -1,0 +1,16 @@
+{
+  "name": "@rhythm-archive/domain",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "version": "0.1.0",
+  "exports": {
+    "./*.js": "./src/*.ts",
+    "./*.mjs": "./src/*.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1138.0",
+    "@aws-sdk/lib-storage": "^3.1138.0",
+    "zod": "4.6.7"
+  }
+}

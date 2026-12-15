@@ -1,4 +1,4 @@
-import type { ArcaeaStoryAtlasType } from "../../../../packages/domain/src/browse.js";
+import type { ArcaeaStoryAtlasType } from "@rhythm-archive/domain/browse.js";
 
 type SourceEntry = ArcaeaStoryAtlasType["text"]["entries"][number];
 

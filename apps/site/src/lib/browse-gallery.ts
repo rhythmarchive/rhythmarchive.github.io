@@ -4,9 +4,9 @@ import type {
   PhigrosBrowseProjectionType,
   PhigrosTrackRecordType,
   RizlineBrowseProjectionType,
-} from "../../../../packages/domain/src/browse.js";
+} from "@rhythm-archive/domain/browse.js";
 import type { GameId, ResourceTypeId } from "./game-config";
-import type { CategoryBrowseProjectionType } from "../../../../packages/domain/src/browse.js";
+import type { CategoryBrowseProjectionType } from "@rhythm-archive/domain/browse.js";
 import { compareNaturalText, normalizeSearchText } from "./search";
 import { buildRangeHistogram, type RangeHistogram } from "./range-histogram";
 import { formatRangeValue, numericRange, parseRangeValue, snapRangeValue, type NumericRange } from "./numeric-range";

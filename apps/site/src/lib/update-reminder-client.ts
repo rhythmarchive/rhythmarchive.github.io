@@ -1,6 +1,6 @@
-import { normalizeUuid } from "../../../../packages/domain/src/identifiers.js";
+import { normalizeUuid } from "@rhythm-archive/domain/identifiers.js";
 import { normalizeStatsApiUrl } from "./stats-client";
-import { normalizeUpdateReminderNote } from "../../../../packages/domain/src/update-reminder.js";
+import { normalizeUpdateReminderNote } from "@rhythm-archive/domain/update-reminder.js";
 
 export type UpdateReminderStatus = "accepted" | "duplicate" | "failed";
 export type UpdateReminderFailureReason = "not-configured" | "invalid-request" | "network" | "server";

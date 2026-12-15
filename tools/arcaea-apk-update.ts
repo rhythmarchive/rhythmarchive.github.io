@@ -1,10 +1,13 @@
 import path from "node:path";
-import { runArcaeaApkUpdate } from "../packages/domain/src/arcaea-apk.js";
-import { S3StorageClient } from "../packages/domain/src/storage.js";
+import { runArcaeaApkUpdate } from "@rhythm-archive/domain/arcaea-apk.js";
+import { S3StorageClient } from "@rhythm-archive/domain/storage.js";
+
+const envFile = process.env.RHYTHM_ENV_FILE?.trim();
+if (envFile) process.loadEnvFile(envFile);
 
 function usage(): never {
   console.log([
-    "Usage: npm --prefix tools/arcaea-apk-updater run check -- [--check-only | --mode check-only|stage-private|publish] [--staging-dir <dir>]",
+    "Usage: npm --workspace tools/arcaea-apk-updater run check -- [--check-only | --mode check-only|stage-private|publish] [--staging-dir <dir>]",
     "",
     "The official source is fixed to https://webapi.lowiro.com/webapi/serve/static/bin/arcaea/apk.",
     "--check-only discovers the official version and CDN host without reading or writing ROS.",

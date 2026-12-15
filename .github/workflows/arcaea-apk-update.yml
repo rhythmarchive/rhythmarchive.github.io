@@ -37,19 +37,17 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
-          cache-dependency-path: tools/arcaea-apk-updater/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Install Arcaea updater dependencies
-        run: npm --prefix tools/arcaea-apk-updater ci --no-audit --no-fund
-
-      - name: Expose updater dependencies to shared domain source
-        run: ln -s tools/arcaea-apk-updater/node_modules node_modules
+        run: npm ci --workspace tools/arcaea-apk-updater --workspace packages/domain --ignore-scripts --no-audit --no-fund
 
       - name: Run Arcaea APK updater
-        run: npm --prefix tools/arcaea-apk-updater run check -- --mode "${{ inputs.mode || 'publish' }}" --staging-dir "$RUNNER_TEMP/arcaea-update"
+        run: npm --workspace tools/arcaea-apk-updater run check -- --mode "$UPDATER_MODE" --staging-dir "$RUNNER_TEMP/arcaea-update"
         env:
+          UPDATER_MODE: ${{ inputs.mode || 'publish' }}
           ROS_REFERER: https://rhythmarchive.github.io/
           ROS_ACCESS_KEY: ${{ secrets.ROS_ACCESS_KEY }}
           ROS_SECRET_KEY: ${{ secrets.ROS_SECRET_KEY }}

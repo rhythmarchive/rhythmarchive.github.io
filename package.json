@@ -1,9 +1,9 @@
 {
-  "name": "rhythm-assets-gallery-v2",
+  "name": "rhythm-archive",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
-  "version": "0.2.0",
+  "version": "5.0.0",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -22,26 +22,34 @@
     "worker:typecheck": "tsc -p workers/stats/tsconfig.json --noEmit",
     "worker:test": "tsx --test workers/stats/tests/*.test.ts",
     "worker:check": "npm run worker:typecheck && npm run worker:test",
-    "test:all": "npm run typecheck && npm test",
+    "test:all": "npm run lint && npm run typecheck && npm test",
     "ci:check": "npm run test:all && npm run content:check && npm run worker:check && npm run site:check && astro build --root apps/site && npm run traffic:check && npm run site:smoke",
     "check:fast": "node scripts/maintenance-check.mjs",
     "update:fast": "node scripts/maintenance-check.mjs --update",
     "check:changed": "node scripts/maintenance-check.mjs --allow-full",
     "check:full": "node scripts/maintenance-check.mjs --full",
-    "content:check": "tsx apps/site/scripts/check-content-fast.ts"
+    "content:check": "tsx apps/site/scripts/check-content-fast.ts",
+    "lint": "stylelint \"apps/site/src/**/*.css\"",
+    "test:browser": "node --test apps/site/e2e/browser.test.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "astro": "7.3.3",
+    "astro": "7.5.1",
     "fflate": "^0.8.2",
-    "sharp": "0.35.4",
-    "zod": "^3.25.76"
+    "zod": "4.6.7",
+    "@rhythm-archive/domain": "0.1.0"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1138.0",
-    "@aws-sdk/lib-storage": "^3.1138.0",
     "@types/node": "^24.0.0",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.0"
-  }
+    "typescript": "^5.9.0",
+    "@astrojs/check": "^0.9.4",
+    "sharp": "0.35.6",
+    "playwright-core": "1.66.0",
+    "stylelint": "18.2.0"
+  },
+  "workspaces": [
+    "packages/domain",
+    "tools/arcaea-apk-updater"
+  ]
 }

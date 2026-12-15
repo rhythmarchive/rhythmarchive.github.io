@@ -64,3 +64,8 @@ PUBLIC_STATS_API_URL=http://127.0.0.1:4322 npm run site:dev -- --host 127.0.0.1 
 页面交互和数据投影的测试在 [`apps/site/tests/`](../apps/site/tests/)。单文件可用 `node --import tsx --test apps/site/tests/<文件名>` 运行。Worker 测试在 [`workers/stats/tests/`](../workers/stats/tests/)。首次运行 `npm run worker:check` 或 `npm run ci:check` 前，从仓库根运行 `npm ci --prefix workers/stats` 安装 Worker 自己的锁定依赖。下载网关可单独运行 `node --test workers/download/gateway.test.mjs`。
 
 [贡献指南](../CONTRIBUTING.md#验证改动)按改动列出检查。已发布内容和生产环境相关操作见[维护者文档](maintainers/README.md)。
+
+
+## 交互回归与样式检查
+
+`npm run lint` 检查 CSS 的错误属性、颜色、选择器和重复声明，不强制重排样式。提交交互改动时优先验证可见结果，不用正则锁定组件源码写法。运行 `npm run site:build` 后使用 `npm run test:browser`，测试只从构建目录读取站内页面，并替代外部图片和下载请求，不发送生产统计。需要本机安装 Chrome 或 Chromium；非标准路径可设置 `CHROME_PATH`。

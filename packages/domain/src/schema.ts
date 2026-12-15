@@ -406,7 +406,7 @@ export const CandidateReview = z.object({
     filename: FILE_NAME.optional(),
     resourceType: ResourceType.optional(),
     variantKey: z.string().min(1).optional(),
-    metadata: z.record(JsonValue).optional(),
+    metadata: z.record(z.string(), JsonValue).optional(),
     resourceId: UUIDV7.optional(),
     variantId: UUIDV7.optional(),
     renditionId: UUIDV7.optional(),

@@ -1,5 +1,9 @@
 # Site design
 
+**中文速览**：让访客尽快找到、看清并下载所需资源。优先复用现有卡片和导航，保留键盘焦点、返回位置及精简动效，避免在首屏预取原图和非必要数据。访客可见内容只写已确认的信息，未知的可选字段省略，核查过程不进入展示数据。修改前读[文案规则](#copy)和[共享实现](ui-foundation.md)，按[复核要求](#change-review)验证实际受影响的页面与设备。
+
+FAST 指按改动范围检查，FULL 指完整检查；ROS 是雨云对象存储。Tooling 管理资源制作，Admin 管理私有运维，ReleaseManifest 是可选的私有发布清单，都不是本仓库正常构建的前置条件。
+
 This document is the design contract for the public site: what must stay, which shared mechanisms to reuse, and what may evolve. Layout tokens and control specs are in [ui-foundation.md](ui-foundation.md); local development and checks are in [CONTRIBUTING](../CONTRIBUTING.md).
 
 ## Product principles
