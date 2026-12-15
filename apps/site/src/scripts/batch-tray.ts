@@ -1,3 +1,4 @@
+import { abortScope, throwIfAborted } from "../lib/abort";
 import { observeImage } from "./viewport-images";
 import { reconcileList, setSurfaceVisible } from "./motion";
 import { saveDownloadBlob } from "./save-download";
@@ -12,6 +13,7 @@ import { pageSignal } from "./page-lifecycle";
 
 type BatchDownloadPreference = {
   preferUpscaled: boolean;
+  keepFailed?: (ids: readonly string[]) => void;
   line?: DownloadLine | undefined;
   chooseLine?: (dual: number, total: number, signal: AbortSignal) => Promise<DownloadLine | undefined>;
 };
@@ -395,6 +397,13 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       await startDownload({
         preferUpscaled: version?.value === "upscaled",
         ...(lineDialog ? { chooseLine } : {}),
+        // Only a download of the current selection may narrow it for a retry.
+        keepFailed(ids) {
+          selected.clear();
+          for (const id of ids) selected.add(id);
+          renderTray();
+          options.onSelectionChange?.([...selected]);
+        },
       }, [...selected], controller.setStatus, task.signal);
     } finally {
       selectionTask = undefined;
@@ -438,20 +447,26 @@ export async function downloadSelectedBatchFromManifest(options: BatchDownloadPr
   signal?: AbortSignal;
 }): Promise<void> {
   const page = pageSignal();
-  const signal = options.signal ? AbortSignal.any([page, options.signal]) : page;
   if (options.selectedIds.length === 0 || options.selectedIds.length > MAX_BATCH_FILES) {
     options.setStatus(options.selectedIds.length ? `最多选择 ${MAX_BATCH_FILES} 项，请减少选择。` : "没有符合条件的资源。");
     return;
   }
-  const manifestsController = new AbortController();
+  const { signal, dispose } = abortScope(options.signal ? [page, options.signal] : [page]);
   try {
-    signal.throwIfAborted();
+    throwIfAborted(signal);
     const urls = typeof options.manifestUrl === "string" ? [options.manifestUrl] : options.manifestUrl;
-    const manifestSignal = AbortSignal.any([signal, manifestsController.signal]);
-    const manifests = await Promise.all(urls.map(url => readDownloadResponse(url, manifestSignal,
+    const manifests = await Promise.allSettled(urls.map(url => readDownloadResponse(url, signal,
       (response, onActivity) => monitorDownloadBody(response, onActivity).json() as Promise<Record<string, Pick<BatchResource, "original" | "upscaled">>>)));
-    signal.throwIfAborted();
-    const downloads = Object.assign({}, ...manifests) as Record<string, Pick<BatchResource, "original" | "upscaled">>;
+    throwIfAborted(signal);
+    // A category outage must not prevent other categories from being saved.
+    if (manifests[0]?.status === "rejected" && manifests.every(result => result.status === "rejected")) {
+      options.setStatus(downloadFailureMessage(manifests[0].reason));
+      return;
+    }
+    const downloads: Record<string, Pick<BatchResource, "original" | "upscaled">> = {};
+    for (const result of manifests) {
+      if (result.status === "fulfilled") Object.assign(downloads, result.value);
+    }
     await downloadSelectedBatch({
       ...options,
       getResource: (resourceId) => {
@@ -460,10 +475,11 @@ export async function downloadSelectedBatchFromManifest(options: BatchDownloadPr
       },
     });
   } catch (error) {
-    manifestsController.abort();
     if (signal.aborted) { if (!page.aborted) options.setStatus("下载已取消"); return; }
     console.error("Batch manifest failed", error);
     options.setStatus(downloadFailureMessage(error));
+  } finally {
+    dispose();
   }
 }
 
@@ -479,15 +495,14 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
     options.setStatus("最多选择 " + MAX_BATCH_FILES + " 项，请减少选择。");
     return;
   }
-  const resolved = options.selectedIds.map((resourceId) => {
-    const resource = options.getResource(resourceId);
-    return resource ? { resource, download: chooseDownload(resource, options.preferUpscaled) } : undefined;
-  });
-  if (resolved.some((item) => !item?.download)) {
-    options.setStatus("下载失败，请重试");
-    return;
+  const failed = new Set<string>();
+  const items: { resource: BatchResource; download: PublicDownload }[] = [];
+  for (const id of options.selectedIds) {
+    const resource = options.getResource(id);
+    const download = resource && chooseDownload(resource, options.preferUpscaled);
+    if (resource && download) items.push({ resource, download });
+    else failed.add(id);
   }
-  const items = resolved as Array<{ resource: BatchResource; download: PublicDownload }>;
   const totalBytes = items.reduce((sum, item) => sum + item.download.sizeBytes, 0);
   if (totalBytes > MAX_BATCH_BYTES) {
     options.setStatus("所选文件总大小超过 " + MAX_BATCH_BYTES / (1024 * 1024) + " MiB，请减少选择。");
@@ -497,13 +512,14 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
   const multiplicity = new Map<string, number>();
   for (const { download } of items) multiplicity.set(download.url, (multiplicity.get(download.url) ?? 0) + 1);
   let downloadedBytes = 0;
-  let completed = 0;
+  let completed = failed.size;
   const controller = new AbortController();
   const page = pageSignal();
-  const signal = AbortSignal.any([controller.signal, page, ...(options.signal ? [options.signal] : [])]);
+  const { signal, dispose } = abortScope([controller.signal, page, ...(options.signal ? [options.signal] : [])]);
   let line = options.line ?? getDownloadLine();
   const dual = items.filter(({ download }) => download.fallbackUrl && download.fallbackUrl !== download.url).length;
-  const objects = new Map<string, ReturnType<typeof readDownload<Blob>>>();
+  type Delivery = Awaited<ReturnType<typeof readDownload<Blob>>>;
+  const objects = new Map<string, Promise<Delivery | undefined>>();
   try {
     let chosenLine = options.line;
     if (dual > 0 && options.chooseLine) {
@@ -513,9 +529,9 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
       line = chosen;
       chosenLine = chosen;
     }
-    options.setStatus("正在下载 0 / " + items.length);
+    options.setStatus("正在下载 " + completed + " / " + options.selectedIds.length);
     await runWithConcurrency(items, DOWNLOAD_CONCURRENCY, async ({ download, resource }) => {
-      signal.throwIfAborted();
+      throwIfAborted(signal);
       let delivery = objects.get(download.url);
       if (!delivery) {
         const [primary, backup] = orderDownloadSources(download.url, download.fallbackUrl, line);
@@ -536,35 +552,53 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
             throw error;
           }
         }).catch(error => {
-          if (!signal.aborted) {
-            reportDownloadFailure(resource.resourceId, error);
+          if (signal.aborted) throw error;
+          // The byte cap applies to the entire archive, not to one failed URL.
+          if (error instanceof BatchSizeError) {
             controller.abort(error);
+            throw error;
           }
-          throw error;
+          reportDownloadFailure(resource.resourceId, error);
+          return undefined;
         });
         objects.set(download.url, delivery);
       }
-      await delivery;
-      signal.throwIfAborted();
-      options.setStatus("正在下载 " + ++completed + " / " + items.length);
+      if (!(await delivery)) failed.add(resource.resourceId);
+      throwIfAborted(signal);
+      options.setStatus("正在下载 " + ++completed + " / " + options.selectedIds.length);
     });
-    signal.throwIfAborted();
+    throwIfAborted(signal);
+    if (failed.size === options.selectedIds.length) {
+      options.setStatus("全部下载失败，请重试。");
+      return;
+    }
     options.setStatus("正在打包 ZIP…");
     const { packBatchZip } = await import("../lib/batch-zip");
     const usedNames = new Set<string>();
     const entries: [string, Blob][] = [];
     const stats = [];
     for (const { resource, download } of items) {
-      const { data, source, automatic } = await objects.get(download.url)!;
+      const delivery = await objects.get(download.url)!;
+      if (!delivery) continue;
+      const { data, source, automatic } = delivery;
       entries.push([uniqueZipFilename(usedNames, download.downloadFilename), data]);
       const manual = chosenLine === "ros" && Boolean(download.fallbackUrl) && !automatic;
       stats.push({ resourceId: resource.resourceId, source, automatic, bytes: data.size, ...(manual ? { manual } : {}) });
     }
     objects.clear();
     const archive = await packBatchZip(entries, signal);
-    signal.throwIfAborted();
+    throwIfAborted(signal);
     saveDownloadBlob(archive, options.filename);
-    options.setStatus("已开始下载");
+    if (failed.size) {
+      const ids = options.selectedIds.filter(id => failed.has(id));
+      const names = ids.map(id => options.getResource(id)?.displayTitle || `第 ${options.selectedIds.indexOf(id) + 1} 项`);
+      const summary = options.keepFailed && names.length > 2 ? names.slice(0, 2).join("、") + "等" : names.join("、");
+      options.keepFailed?.(ids);
+      const next = options.keepFailed ? "已保留失败项，可重新下载。" : "请单独重试。";
+      options.setStatus(`已打包 ${entries.length} 项，${ids.length} 项失败：${summary}。${next}`);
+    } else {
+      options.setStatus("已开始下载");
+    }
     const statsClient = getBrowserStatsClient();
     for (const { resourceId, ...delivery } of stats) void statsClient.trackResourceDownload(resourceId, delivery);
   } catch (error) {
@@ -574,6 +608,7 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
     console.error("Batch download failed", failure);
     options.setStatus(downloadFailureMessage(failure));
   } finally {
+    dispose();
     objects.clear();
   }
 }

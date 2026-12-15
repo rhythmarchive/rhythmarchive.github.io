@@ -1,3 +1,4 @@
+import { throwIfAborted } from "../lib/abort";
 import { beginButtonTask } from "./button-task";
 import { saveDownloadBlob } from "./save-download";
 import { pageSignal } from "./page-lifecycle";
@@ -35,7 +36,7 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
         transferring = true;
       });
     });
-    signal.throwIfAborted();
+    throwIfAborted(signal);
     fetched = true;
     saveDownloadBlob(blob, filename);
     if (resourceId) void getBrowserStatsClient().trackResourceDownload(resourceId, { source, bytes: blob.size, automatic, manual: manual && !automatic });

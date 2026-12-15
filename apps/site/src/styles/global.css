@@ -616,7 +616,7 @@ img[data-image-state="loading"], img[data-image-state="error"],
 .batch-tray-thumb-more { border-color: var(--line); }
 .batch-tray-copy { display: grid; gap: 1px; min-width: 0; }
 .batch-tray-copy strong { color: var(--text); font-size: .78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.batch-tray-copy [data-batch-status] { min-height: 1.1em; overflow: hidden; color: var(--text-muted); font-size: .67rem; text-overflow: ellipsis; white-space: nowrap; }
+.batch-tray-copy [data-batch-status] { min-height: 1.1em; max-height: 6em; overflow: auto; overflow-wrap: anywhere; color: var(--text-muted); font-size: .67rem; }
 .batch-tray-utility-actions, .batch-tray-download-actions { display: flex; align-items: stretch; gap: 7px; }
 .batch-tray-main .button { min-height: 34px; padding-inline: 10px; font-size: .72rem; text-align: center; }
 .batch-tray-version select { min-height: 34px; min-width: 0; height: 100%; font-size: .72rem; }

@@ -1,3 +1,4 @@
+import { abortScope } from "../lib/abort";
 import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
 import { loadTurnstile } from '../lib/turnstile';
 import { normalizeStatsApiUrl } from '../lib/stats-client';
@@ -107,9 +108,10 @@ onPageLoad(() => {
       button.textContent = '提交中…';
       form.setAttribute('aria-busy', 'true');
       const data = new FormData(form);
+      const request = abortScope([signal], 10_000);
       try {
         const response = await fetch(`${api}/v1/resource-feedback`, { method: 'POST', credentials: 'omit',
-          signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]), headers: { 'Content-Type': 'application/json' },
+          signal: request.signal, headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ resourceId: root.dataset.resourceId, name: root.dataset.name,
             kind: data.get('kind'), description: data.get('description'), turnstileToken: token }) });
         const body = await response.json() as { status?: string };
@@ -118,6 +120,7 @@ onPageLoad(() => {
         if (response.ok) form.reset();
       } catch { status.textContent = '提交结果未确认，请稍后重试或使用 GitHub 反馈。'; }
       finally {
+        request.dispose();
         submitting = false; token = ''; button.disabled = true;
         button.textContent = '完成验证后发送邮件'; form.setAttribute('aria-busy', 'false');
         if (!signal.aborted && widget !== undefined) window.turnstile?.reset(widget);

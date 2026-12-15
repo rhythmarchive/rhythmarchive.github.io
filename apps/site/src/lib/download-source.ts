@@ -1,3 +1,4 @@
+import { abortScope, throwIfAborted } from "./abort";
 import { getDownloadLine, type DownloadLine } from "./download-preference";
 import { DownloadHttpError } from "./resource-reports-client";
 
@@ -20,9 +21,9 @@ async function withDownloadAttempt<T>(
   signal: AbortSignal,
   run: (signal: AbortSignal, onActivity: () => void) => Promise<T>,
 ): Promise<T> {
-  signal.throwIfAborted();
+  throwIfAborted(signal);
   const attempt = new AbortController();
-  const attemptSignal = AbortSignal.any([signal, attempt.signal]);
+  const { signal: attemptSignal, dispose } = abortScope([signal, attempt.signal]);
   let timer: ReturnType<typeof setTimeout> | undefined;
   const onActivity = () => {
     clearTimeout(timer);
@@ -31,15 +32,16 @@ async function withDownloadAttempt<T>(
   try {
     onActivity();
     const data = await run(attemptSignal, onActivity);
-    attemptSignal.throwIfAborted();
+    throwIfAborted(attemptSignal);
     return data;
   } catch (error) {
     // Stop unread bodies as well as readers that failed a local size check.
     attempt.abort();
-    signal.throwIfAborted();
+    throwIfAborted(signal);
     if (attempt.signal.reason instanceof DownloadTimeoutError) throw attempt.signal.reason;
     throw error;
   } finally {
+    dispose();
     clearTimeout(timer);
   }
 }
@@ -78,7 +80,7 @@ export async function readDownload<T>(
   try {
     return { data: await read(primary, signal), source: downloadLineOf(primary), automatic: false };
   } catch (error) {
-    signal.throwIfAborted();
+    throwIfAborted(signal);
     if (!backup || backup === primary || !(error instanceof TypeError || error instanceof DownloadHttpError)) throw error;
     return { data: await read(backup, signal), source: downloadLineOf(backup), automatic: true };
   }

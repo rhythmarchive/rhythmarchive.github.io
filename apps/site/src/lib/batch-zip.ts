@@ -1,3 +1,4 @@
+import { throwIfAborted } from "./abort";
 import { Zip, ZipPassThrough } from "fflate";
 
 const CRC_CHUNK_BYTES = 1024 * 1024;
@@ -14,19 +15,19 @@ export async function packBatchZip(entries: Iterable<[string, Blob]>, signal: Ab
   });
   let sliceStarted = performance.now();
   for (const [name, blob] of entries) {
-    signal.throwIfAborted();
+    throwIfAborted(signal);
     const entry = new ZipPassThrough(name);
     zip.add(entry);
     entry.push(empty); // Flush this entry's local header before inserting its payload.
     parts.push(blob);
     for (let offset = 0; offset < blob.size; offset += CRC_CHUNK_BYTES) {
       payload = new Uint8Array(await blob.slice(offset, offset + CRC_CHUNK_BYTES).arrayBuffer());
-      signal.throwIfAborted();
+      throwIfAborted(signal);
       entry.push(payload);
       payload = empty;
       if (performance.now() - sliceStarted >= 12) {
         await new Promise<void>(resolve => setTimeout(resolve, 0));
-        signal.throwIfAborted();
+        throwIfAborted(signal);
         sliceStarted = performance.now();
       }
     }

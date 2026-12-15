@@ -59,3 +59,14 @@ test('content updates generate the registry inside content validation', () => {
     'node --import tsx apps/site/scripts/check-content-fast.ts --update-registry',
   ]);
 });
+
+test('FAST PRs and Pages run site typechecking and tests before building, including test-only changes', () => {
+  for (const file of ['apps/site/src/scripts/download.ts', 'apps/site/src/styles/global.css', 'apps/site/tests/site.test.ts']) {
+    for (const target of ['pr', 'pages']) {
+      assert.deepEqual(commandsFor(classifyChanges([file]), target), [
+        'npm run test:all', 'npm run site:check', 'npm exec --offline -- astro build --root apps/site', 'npm run traffic:check', 'npm run site:smoke',
+      ]);
+      assert.deepEqual(commandsFor(classifyChanges([file, 'package-lock.json']), target), ['npm run ci:check']);
+    }
+  }
+});

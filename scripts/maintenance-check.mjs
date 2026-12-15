@@ -47,8 +47,13 @@ export function commandsFor(plan, target = 'local', updateRegistry = false) {
   if (plan.mode === 'FULL') return [...commands, 'npm run ci:check'];
   if (plan.registry && !plan.content) commands.push('npm run stats:registry:check');
   if (plan.worker) commands.push('npm run worker:check');
-  if (plan.site && target === 'local') commands.push('npm run typecheck', 'npm run site:check');
-  if (target === 'pages' || (target === 'pr' && !plan.docsOnly)) commands.push('npm run site:build', 'npm run traffic:check', 'npm run site:smoke');
+  if (plan.site) {
+    commands.push(target === 'local' ? 'npm run typecheck' : 'npm run test:all', 'npm run site:check');
+  }
+  if (target === 'pages' || (target === 'pr' && !plan.docsOnly)) {
+    // site:check already generates the public data; do not regenerate it for this build.
+    commands.push(plan.site ? 'npm exec --offline -- astro build --root apps/site' : 'npm run site:build', 'npm run traffic:check', 'npm run site:smoke');
+  }
   return commands;
 }
 function main(args) {

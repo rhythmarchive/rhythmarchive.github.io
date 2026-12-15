@@ -1,3 +1,4 @@
+import { abortScope } from "../lib/abort";
 import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
 import { beginButtonTask } from "./button-task";
 import { getBrowserStatsClient } from "../lib/stats-client";
@@ -60,8 +61,9 @@ async function loadManifest(cardElement: HTMLElement, stateElement: HTMLElement,
   if (retry && !finish) return;
   stateElement.setAttribute("aria-busy", "true");
   const signal = pageSignal();
+  const request = abortScope([signal], 10_000);
   try {
-    const response = await fetch(url, { credentials: "omit", signal: AbortSignal.any([signal,AbortSignal.timeout(10000)]), headers: { Accept: "application/json" } });
+    const response = await fetch(url, { credentials: "omit", signal: request.signal, headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("manifest unavailable");
     const manifest = parsePublicArcaeaApkManifest(await response.json(), { publicBaseUrl: import.meta.env.PUBLIC_ARCAEA_R2_BASE_URL });
     if (!manifest?.latest.downloads.r2) throw new Error("manifest invalid");
@@ -78,6 +80,8 @@ async function loadManifest(cardElement: HTMLElement, stateElement: HTMLElement,
     button.textContent = "重新获取版本";
     button.onclick = () => void loadManifest(cardElement, stateElement, url, button);
     stateElement.replaceChildren("版本信息暂时无法获取。", button);
+  } finally {
+    request.dispose();
   }
 }
 
