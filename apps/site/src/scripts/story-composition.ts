@@ -1,11 +1,11 @@
 import { onPageLoad } from "./page-lifecycle";
-import type { PublicDownload } from "../lib/types";
+import type { StoryCompositionVariant } from "../lib/story-payload";
 import { prepareImage } from "./viewport-images";
 
 onPageLoad(() => {
   const root = document.querySelector<HTMLElement>("[data-story-composition]");
   if (root) {
-    const variants = JSON.parse(root.dataset.variants ?? "[]") as Array<{ id: string; label: string; alt: string; original: PublicDownload; preview: string; overlay: boolean }>;
+    const variants: StoryCompositionVariant[] = JSON.parse(root.dataset.variants ?? "[]");
     const layer = root.querySelector<HTMLImageElement>("[data-cg-layer]")!;
     const base = root.querySelector<HTMLImageElement>("[data-cg-base]")!;
     const frames = root.querySelector<HTMLElement>("[data-cg-frames]")!;

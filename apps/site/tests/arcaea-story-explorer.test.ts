@@ -5,6 +5,12 @@ import { buildArcaeaStoryExplorerModel, isArcaeaStoryCgResource, isArcaeaVnCgRes
 import { getSiteData, loadCategoryBrowseProjections, loadFormalBrowseProjections } from "../src/lib/site-data.js";
 import type { PublicResource } from "../src/lib/types.js";
 
+import { clampAxis, zoomAt } from "../src/lib/story-camera";
+import { storyDetail } from "../src/lib/story-detail";
+import { buildStorySegments } from "../src/lib/story-reader";
+import { createStorySearch, projectStorySearch } from "../src/lib/story-search";
+import type { CompactEntry } from "../src/lib/story-payload";
+
 test("story unlock text resolves song names through Browse", () => {
   const { storyStructure, storyAtlas } = loadCategoryBrowseProjections().arcaea;
   const songTitles = new Map(loadFormalBrowseProjections().arcaea.songs.map(song => [song.songId, song.displayTitle]));
@@ -335,4 +341,59 @@ test("Arcaea Story projection preserves raw text provenance and deterministic fa
   const fallback = buildArcaeaStoryAtlasLayout(model.sections[0]!);
   assert.equal(fallback.layoutSource, "fallback-generated");
   assert.equal(fallback.lines.some((line) => line.provenance === "sequential-fallback"), true);
+});
+
+test("camera zoom preserves a point even at bounds; padding limits panning", () => {
+  const camera = { x: 10, y: 20, scale: 1 };
+  assert.deepEqual(zoomAt(camera, 3, 110, 70), { x: -70, y: -20, scale: 1.8 });
+  assert.deepEqual(zoomAt(camera, 0, 110, 70, 0.1), { x: 100, y: 65, scale: 0.1 });
+  assert.equal(clampAxis(-40, 400, 200, 32), 100);
+  assert.equal(clampAxis(-700, 400, 800, 32), -432);
+  assert.equal(clampAxis(700, 400, 800, 32), 32);
+});
+
+test("reading order follows page numbers and inline art splits text without swallowing it", () => {
+  const resource = { resourceId: "cover", title: "cover", route: "/", assetPaths: ["cover"] };
+  const segments = buildStorySegments({ blocks: [
+    { page: 2, kind: "paragraph", text: "after" },
+    { page: 1, kind: "paragraph", text: "before" },
+    { page: 1, kind: "display-event", assetPath: "cover" },
+  ] }, (path) => path === "cover" ? resource : undefined);
+  assert.deepEqual(segments.map((part) => part.kind === "visual" ? part.resource?.resourceId : part.text), ["before", "cover", "after"]);
+});
+
+test("story publication preserves covers and multilingual search, not authoring records", () => {
+  const atlas = loadCategoryBrowseProjections().arcaea.storyAtlas;
+  assert.ok(atlas);
+  const search = projectStorySearch(atlas);
+  assert.equal(search.text.entries.length, 0);
+  assert.deepEqual(search.scenes, []);
+  assert.doesNotMatch(JSON.stringify(search), /"(relationEvidence|sourcePath|rawEntryKey|parserVersion)":/u);
+  const entries: CompactEntry[] = [];
+  let covers = 0;
+  for (const entry of atlas.text.entries) {
+    const detail = storyDetail(atlas, entry);
+    assert.doesNotMatch(JSON.stringify(detail), /"(relationEvidence|sourcePath|rawEntryKey|parserVersion)":/u);
+    const display = search.searchIndex.find((item) => item.nodeKey === entry.nodeKey);
+    assert.ok(display);
+    for (const [locale, text] of Object.entries(entry.texts)) {
+      assert.deepEqual(detail.entry.texts[locale]?.blocks, text.blocks);
+      const first = text.blocks.find((block) => block.text)?.text;
+      if (first) assert.ok(display.terms.some((term) => term.includes(first)));
+    }
+    if (detail.openingPath) {
+      covers++;
+      assert.equal(detail.openingPath, entry.storyCgPaths[0]);
+    }
+    entries.push({ id: entry.nodeKey, key: entry.nodeKey, pathId: entry.pathId, pathTitle: "", sectionLabel: "",
+      sectionAct: 1, visualLabel: "", characterIds: [], characterLabels: [], relatedSongs: [], staffRoll: false, sceneIds: [], resourceIds: [] });
+  }
+  assert.ok(covers > 0);
+  const payload = { entries, scenes: [], resources: {}, subworlds: [] };
+  const fromCache = createStorySearch(atlas, payload);
+  const fromSearch = createStorySearch(search, payload);
+  for (const query of ["Ｃ-８", "光", "Tairitsu", "対立", "히카리"]) {
+    assert.ok(fromSearch(query).matches.length > 0, query);
+    assert.deepEqual(fromCache(query), fromSearch(query));
+  }
 });

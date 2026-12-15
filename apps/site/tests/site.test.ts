@@ -757,7 +757,6 @@ test("Story Atlas UX contract keeps authored maps, direct dialog reading and pla
   assert.match(script, /DRAG_THRESHOLD = 5/u);
   assert.match(script, /function renderStoryFlow/u);
   assert.match(script, /暂无剧情正文。/u);
-  assert.match(script, /function buildStorySegments/u);
   assert.match(script, /Object\.values\(payload\.resources\)\.find/u);
   assert.match(script, /inlineIds\.has\(id\)/u);
   assert.match(script, /button\[data-story-detail-close\]/u);
