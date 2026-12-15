@@ -102,11 +102,11 @@ html[data-theme-transition]::view-transition-old(site-header) { display: block; 
 .library-storage-note { interpolate-size: allow-keywords; }
 .library-storage-note::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size var(--motion-ui) var(--motion-ease), opacity var(--motion-ui) var(--motion-ease), content-visibility var(--motion-ui) allow-discrete; }
 .library-storage-note[open]::details-content { block-size: auto; opacity: 1; }
-.library-storage-note summary { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--accent); list-style: none; transition: color var(--transition-ui); }
+.library-storage-note summary { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--accent-strong); list-style: none; }
 .library-storage-note summary::-webkit-details-marker { display: none; }
 .library-storage-note summary::before { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform var(--motion-ui) var(--motion-spring); }
 .library-storage-note[open] summary::before { transform: rotate(45deg); }
-.library-storage-note summary:hover { color: var(--accent-strong); }
+.library-storage-note summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Content revealed by scripts rises in once; it never replays on its own. */
 :is(.gallery-empty, .search-empty, [data-update-no-results], .gallery-load-error, .gallery-pack-progress, .update-reminder-status, .detail-library-status, .ranking-retry, [data-favorite-toggle], .detail-navigation, .giscus-fallback) { animation: archive-rise-in var(--motion-surface) var(--motion-ease) backwards; }

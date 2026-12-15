@@ -112,6 +112,7 @@ function compactEntry(entry: ArcaeaStoryExplorerEntry, pathTitle: string, sectio
     id: sectionAct + ":" + entry.pathId + ":" + entry.key,
     pathId: entry.pathId,
     key: entry.key,
+    textKey: entry.text?.nodeKey,
     pathTitle,
     sectionLabel,
     sectionAct,
@@ -131,11 +132,15 @@ function compactEntry(entry: ArcaeaStoryExplorerEntry, pathTitle: string, sectio
 }
 
 function compactScene(scene: ArcaeaStoryExplorerScene, pathTitle: string, sectionLabel: string, sectionAct: number): Record<string, unknown> {
+  const text = scene.nodeKey
+    ? storyAtlas?.text.entries.find((entry) => entry.nodeKey === scene.nodeKey)
+    : scene.storyData ? storyAtlas?.text.entries.find((entry) => entry.storyData === scene.storyData) : undefined;
   const displayTitle = scene.isUnassignedCg ? "路径补充资料"
     : scene.kind === "epilogue" ? "One Last Dream"
     : scene.nodeKey ? `剧情 ${scene.nodeKey}` : "相关场景";
   return {
     sceneId: scene.sceneId,
+    textKey: text?.nodeKey,
     pathId: scene.pathId,
     pathTitle,
     sectionLabel,

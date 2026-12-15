@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { loadSelectedDetailImages, observeImage } from "../src/scripts/viewport-images.js";
 import { downloadRendition } from "../src/scripts/download.js";
-import { downloadSelectedBatch } from "../src/scripts/batch-tray.js";
+import { downloadSelectedBatch, downloadSelectedBatchFromManifest } from "../src/scripts/batch-tray.js";
 import { unzipSync } from "fflate";
 import { classifyDownloadFailure, DownloadHttpError } from '../src/lib/resource-reports-client.js';
 
@@ -104,24 +104,28 @@ test("batch fetches a shared ROS object once while preserving both ZIP filenames
   assert.deepEqual([...zip["a.png"]!], [...zip["b.png"]!]);
 });
 
-test("batch failure aborts in-flight transfers and never starts queued ROS downloads", async (t) => {
+test("user cancellation aborts in-flight transfers and never starts queued downloads without AbortSignal.any", async (t) => {
+  const original = Object.getOwnPropertyDescriptor(AbortSignal, "any")!;
+  Reflect.deleteProperty(AbortSignal, "any");
+  t.after(() => { Object.defineProperty(AbortSignal, "any", original); });
+  const controller = new AbortController();
   const ui = browser(t), signals: AbortSignal[] = [], requested: string[] = [], statuses: string[] = [];
   t.mock.method(console, "error", () => undefined);
   t.mock.method(globalThis, "fetch", async (url: RequestInfo | URL, init?: RequestInit) => {
     requested.push(String(url));
     const signal = init!.signal as AbortSignal;
     signals.push(signal);
-    if (String(url).endsWith("/a")) return new Response(null, { status: 403 });
+    if (String(url).endsWith("/a")) queueMicrotask(() => controller.abort());
     return await new Promise<Response>((_, reject) => signal.addEventListener("abort", () => reject(new Error("aborted")), { once: true }));
   });
   await downloadSelectedBatch({ selectedIds: ["a", "b", "c", "d"], getResource: id => ({
     resourceId: id, route: "/", displayTitle: id, preview: { small: null, medium: null, large: null },
     original: { url: "https://assets.test/" + id, downloadFilename: id + ".png", sizeBytes: 2, mime: "image/png" },
-  }), preferUpscaled: false, filename: "batch.zip", setStatus: s => statuses.push(s) });
+  }), preferUpscaled: false, filename: "batch.zip", signal: controller.signal, setStatus: s => statuses.push(s) });
   assert.equal(requested.length, 3);
   assert.ok(signals.every(signal => signal.aborted));
   assert.equal(ui.anchors.length, 0);
-  assert.equal(statuses.at(-1), "下载失败，请重试");
+  assert.equal(statuses.at(-1), "下载已取消");
 });
 
 test("batch retries an interrupted R2 body and tracks only completed ROS bytes", async (t) => {
@@ -172,6 +176,9 @@ test("manual batch backup prefers the mirror for the requested rendition and inc
 });
 
 test("detail download shows first bytes once per line and permits retry after disconnection", async (t) => {
+  const original = Object.getOwnPropertyDescriptor(AbortSignal, "any")!;
+  Reflect.deleteProperty(AbortSignal, "any");
+  t.after(() => { Object.defineProperty(AbortSignal, "any", original); });
   const ui = browser(t), messages: string[] = [], requests: string[] = [];
   const status = { set textContent(value: string) { messages.push(value); } };
   const primary = "https://dl.rhythmarchive.top/file", backup = "https://assets.test/file";
@@ -257,7 +264,10 @@ test('single HTTP failures report once, keep downloads zero, and cancellation do
   assert.equal(reports.length, 1);
 });
 
-test('batch attributes its triggering HTTP failure and suppresses aborted siblings and success stats', async (t) => {
+test('partial batches save and count only successes, identify failures and keep them selected', async (t) => {
+  const realFetch = globalThis.fetch;
+  const statuses: string[] = [];
+  let retry: readonly string[] = [];
   const ui = browser(t);
   (document as unknown as { documentElement: unknown }).documentElement = { dataset: { statsApiUrl: 'https://api.test' } };
   const ids = ['00495e71-9b2e-7a25-9147-bdf661b5b7c4', '007eb8d6-55f8-75c2-b119-23ce1f06c0d1'];
@@ -266,11 +276,52 @@ test('batch attributes its triggering HTTP failure and suppresses aborted siblin
   t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
     if (String(input).startsWith('https://api.test')) { reports.push(JSON.parse(init!.body as string)); return Response.json({ ok: true }); }
     if (String(input).endsWith(ids[0]!)) return new Response(null, { status: 403 });
-    return new Promise<Response>((_, reject) => init!.signal!.addEventListener('abort', () => reject(new DOMException('cancel', 'AbortError')), { once: true }));
+    return new Response(new Uint8Array([42]));
   });
-  await downloadSelectedBatch({ selectedIds: ids, getResource: id => ({ resourceId: id, route: `/r/${id}/`, displayTitle: id,
+  await downloadSelectedBatch({ selectedIds: ids, getResource: id => ({ resourceId: id, route: `/r/${id}/`, displayTitle: id === ids[0] ? '测试曲绘' : '成功项',
     preview: { small: null, medium: null, large: null }, original: { url: `https://assets.test/${id}`, downloadFilename: `${id}.png`, mime: 'image/png', sizeBytes: 1 } }),
-    preferUpscaled: false, filename: 'test.zip', setStatus: () => undefined });
+    preferUpscaled: false, filename: 'test.zip', setStatus: s => statuses.push(s), keepFailed: ids => { retry = ids; } });
   assert.deepEqual(reports, [{ resourceId: ids[0], kind: 'http_403' }]);
+  assert.deepEqual(ui.tracked, [ids[1]]);
+  assert.deepEqual(retry, [ids[0]]);
+  assert.match(statuses.at(-1)!, /已打包 1 项，1 项失败：测试曲绘。已保留失败项/u);
+  assert.ok(statuses.includes('正在下载 2 / 2'));
+  const zip = unzipSync(new Uint8Array(await (await realFetch(ui.archiveUrl())).arrayBuffer()));
+  assert.deepEqual(Object.keys(zip), [ids[1] + '.png']);
+  assert.deepEqual([...zip[ids[1] + '.png']!], [42]);
+});
+
+test("a failed manifest and shared URL do not drop a successful queued item", async t => {
+  const ui = browser(t);
+  const statuses: string[] = [], requests: string[] = [];
+  const entry = (id: string) => ({ original: {
+    url: "https://assets.test/" + (id === "d" ? "good" : "shared"),
+    downloadFilename: id + ".png", sizeBytes: 2, mime: "image/png",
+  } });
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    requests.push(url);
+    if (url === "/batch.json") return Response.json({ a: entry("a"), b: entry("b"), c: entry("c"), d: entry("d") });
+    if (url.endsWith("/good")) return new Response(new Uint8Array([1, 2]));
+    return new Response(null, { status: 503 });
+  });
+  await downloadSelectedBatchFromManifest({
+    selectedIds: ["a", "b", "c", "d", "e"], manifestUrl: ["/batch.json", "/missing.json"],
+    getResource: id => ({ resourceId: id, route: "/", displayTitle: id, preview: { small: null, medium: null, large: null } }),
+    preferUpscaled: false, filename: "batch.zip", setStatus: s => statuses.push(s),
+  });
+  assert.deepEqual(requests, ["/batch.json", "/missing.json", "https://assets.test/shared", "https://assets.test/good"]);
+  assert.deepEqual(ui.tracked, ["d"]);
+  assert.match(statuses.at(-1)!, /已打包 1 项，4 项失败：a、b、c、e。请单独重试/u);
+});
+
+test("when every batch item fails, no empty ZIP or success stats are produced", async t => {
+  const ui = browser(t), statuses: string[] = [];
+  t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 503 }));
+  await downloadSelectedBatch({ selectedIds: ["a", "missing"], getResource: id => id === "missing" ? undefined : ({
+    resourceId: id, route: "/", displayTitle: id, preview: { small: null, medium: null, large: null },
+    original: { url: "https://assets.test/a", downloadFilename: "a.png", sizeBytes: 1, mime: "image/png" },
+  }), preferUpscaled: false, filename: "batch.zip", setStatus: s => statuses.push(s) });
   assert.deepEqual(ui.tracked, []);
+  assert.equal(ui.anchors.length, 0);
+  assert.equal(statuses.at(-1), "全部下载失败，请重试。");
 });

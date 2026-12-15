@@ -4,7 +4,9 @@ import { buildBrowseGalleryData } from "../src/lib/browse-gallery.js";
 import { GAME_CONFIG } from "../src/lib/game-config.js";
 import { batchDownloads, browserBrowseData, galleryCard } from "../src/lib/gallery-projection.js";
 import { selectCardPreview, cardImage } from "../src/lib/card-preview.js";
+import { storyDetail, storyDetailFile } from "../src/lib/story-detail.js";
 import { rankingShardKey } from "../src/lib/ranking.js";
+import { compactSearchEntry, searchCardShard } from "../src/lib/search-projection.js";
 import { buildSearchSuggestions } from "../src/lib/search-suggestions.js";
 import { findWorkspaceRoot, getSiteData, loadCategoryBrowseProjections, loadFormalBrowseProjections } from "../src/lib/site-data.js";
 
@@ -38,7 +40,27 @@ await writeJson(path.join(publicDataDir, "search-index-v2.json"), data.searchInd
 await writeJson(path.join(publicDataDir, "search-suggestions-v1.json"), buildSearchSuggestions(data.searchIndex, data.generatedAt));
 // Retain the unversioned contract for already-open predeployment search clients.
 await writeJson(path.join(publicDataDir, "search-cards.json"), data.resources.map(resource => ({ ...toSearchCard(resource), route: resource.route, displayTitle: resource.displayTitle })));
-await writeJson(path.join(publicDataDir, "search-cards-v2.json"), data.resources.map(toSearchCard));
+const searchCards = data.resources.map(toSearchCard);
+await writeJson(path.join(publicDataDir, "search-cards-v2.json"), searchCards);
+// Unlike ranking previews, these retain search-specific fallback and variant
+// labels. Group related results together instead of scattering them by UUID.
+const cardsById = new Map(searchCards.map(card => [card.resourceId, card]));
+const searchShards = new Map<string, typeof searchCards>();
+const searchIndex = data.searchIndex.map((entry) => {
+  const card = cardsById.get(entry.resourceId);
+  if (!card) throw new Error("Search entry has no card: " + entry.resourceId);
+  const key = searchCardShard(entry);
+  const shard = searchShards.get(key) ?? [];
+  shard.push(card);
+  searchShards.set(key, shard);
+  return compactSearchEntry(entry, card);
+});
+await writeJson(path.join(publicDataDir, "search-index-v3.json"), searchIndex);
+for (const [key, cards] of searchShards) {
+  const file = path.join(publicDataDir, "search-cards-v3", key);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeJson(file, cards);
+}
 const rankingShards = new Map<string, ReturnType<typeof toRankingCard>[]>();
 for (const resource of data.resources) {
   const key = rankingShardKey(resource.resourceId);
@@ -47,7 +69,20 @@ for (const resource of data.resources) {
   rankingShards.set(key, shard);
 }
 for (const [key, cards] of rankingShards) await writeJson(path.join(rankingDir, `${key}.json`), cards);
-if (categoryBrowse.arcaea.storyAtlas) await writeJson(path.join(storyDataDir, "arcaea.json"), categoryBrowse.arcaea.storyAtlas);
+const atlas = categoryBrowse.arcaea.storyAtlas;
+if (atlas) {
+  // Keep the full projection for text search and already-open clients only.
+  await writeJson(path.join(storyDataDir, "arcaea.json"), atlas);
+  const detailDir = path.join(storyDataDir, "arcaea");
+  await mkdir(detailDir, { recursive: true });
+  const files = new Set<string>();
+  for (const entry of atlas.text.entries) {
+    const file = storyDetailFile(entry.nodeKey);
+    if (files.has(file)) throw new Error("Duplicate story node: " + entry.nodeKey);
+    files.add(file);
+    await writeJson(path.join(detailDir, file), storyDetail(atlas, entry));
+  }
+}
 
 for (const [key, resources] of Object.entries(data.galleries)) {
   const [game, category] = key.split("/");

@@ -9,7 +9,7 @@ import { galleryInputUpdates } from "./gallery-input";
 import { observeImages } from "./viewport-images";
 import { setupGalleryDownload } from "./gallery-download";
 import { setupSearchableFilters } from "./searchable-filters";
-import { showGalleryLoadError } from "./gallery-load-error";
+import { beginGalleryLoad, showGalleryLoadError } from "./gallery-load-error";
 import { createCardReconciler, focusAppendedCard } from "./render-resource-card";
 import { galleryCardView } from "../lib/card-view-model";
 import type { GalleryCard } from "../lib/gallery-projection";
@@ -55,8 +55,6 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
   if (root.dataset.galleryInitialized === "true") return;
   root.dataset.galleryInitialized = "true";
   const signal = pageSignal();
-  root.inert = true;
-  root.setAttribute("aria-busy", "true");
   const grid = root.querySelector<HTMLElement>("[data-gallery-grid]");
   const loadMore = root.querySelector<HTMLButtonElement>("[data-load-more]");
   const count = root.querySelector<HTMLElement>("[data-gallery-count]");
@@ -80,6 +78,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
   const active = root.querySelector<HTMLElement>("[data-gallery-active]");
   const activeChips = root.querySelector<HTMLElement>("[data-gallery-active-chips]");
   if (!grid || !loadMore || !count) return;
+  const enableControls = beginGalleryLoad(root, grid);
 
   let resources: GalleryCard[] = [];
   const histogramKeys = new Map<string, string>();
@@ -138,6 +137,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     console.error("Gallery data failed", error);
     root.inert = false;
     root.removeAttribute("aria-busy");
+    observeImages(grid);
     showGalleryLoadError(root, count);
     return;
   }
@@ -190,6 +190,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
 
   root.inert = false;
   root.removeAttribute("aria-busy");
+  enableControls();
   root.dataset.ready = "true";
   observeImages(grid);
   const pathname = location.pathname;

@@ -131,6 +131,10 @@ export type PublicGameIndex = {
 };
 
 export type PublicSearchEntry = {
+  // v3 can size the entire result grid before fetching any preview URLs.
+  width?: number;
+  height?: number;
+  upscaled?: boolean;
   resourceId: string;
   route: string;
   title: string;
