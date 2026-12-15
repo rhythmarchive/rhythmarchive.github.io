@@ -26,7 +26,7 @@
 
 图片信息有误、下载遇到问题，或想提网站建议，可以到[意见反馈](https://rhythmarchive.github.io/feedback/)。代码问题和改进建议可以发到 [GitHub Issues](https://github.com/rhythmarchive/rhythmarchive.github.io/issues)。
 
-网站使用 Astro。克隆仓库后，在根目录用 **Node.js 22.12+** 启动开发站点：
+网站使用 Astro。克隆仓库后，在根目录用 **Node.js 24**（22.x 至少为 22.13）启动开发站点：
 
 ```sh
 npm ci

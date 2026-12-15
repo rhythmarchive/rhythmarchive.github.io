@@ -5,7 +5,7 @@
   "type": "module",
   "version": "5.0.0",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.13.0 || >=23.5.0"
   },
   "scripts": {
     "test": "tsx --test apps/site/tests/*.test.ts apps/site/tests/*.test.mjs",
@@ -34,16 +34,16 @@
   },
   "dependencies": {
     "astro": "7.5.1",
-    "fflate": "^0.8.2",
+    "fflate": "^0.8.4",
     "zod": "4.6.7",
     "@rhythm-archive/domain": "0.1.0"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "^3.1138.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
     "@types/node": "^24.0.0",
-    "tsx": "^4.21.0",
+    "tsx": "4.23.15",
     "typescript": "^5.9.0",
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "sharp": "0.35.6",
     "playwright-core": "1.66.0",
     "stylelint": "18.2.0"
