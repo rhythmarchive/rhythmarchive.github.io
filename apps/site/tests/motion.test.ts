@@ -11,21 +11,45 @@ function fixture(t: TestContext, reduced = false, coarse = false) {
   Object.defineProperty(globalThis, "window", { configurable: true, value: {
     innerHeight: 800, matchMedia: (query: string) => ({ matches: query.includes("reduced-motion") ? reduced : coarse }),
   } });
-  Object.defineProperty(globalThis, "getComputedStyle", { configurable: true, value: () => ({ opacity: ".45", transform: "translateY(3px)", getPropertyValue: (key: string) => key === "--motion-ease" ? "ease-out" : "" }) });
-  const animations: Array<{ frames: Keyframe[]; resolve: () => void; reject: () => void; cancelled: boolean }> = [];
+  const tokens = new Map([["--motion-ease", "ease-out"]]);
+  Object.defineProperty(globalThis, "getComputedStyle", { configurable: true, value: () => ({ opacity: ".45", transform: "translateY(3px)", getPropertyValue: (key: string) => tokens.get(key) ?? "" }) });
+  const animations: Array<{ frames: Keyframe[]; duration: KeyframeAnimationOptions["duration"]; resolve: () => void; reject: () => void; cancelled: boolean }> = [];
   const node = {
     hidden: true, inert: false, scrollHeight: 200,
     getBoundingClientRect: () => ({ x: 100, y: 100, width: 800, height: 400 }),
-    animate: (frames: Keyframe[]) => {
+    animate: (frames: Keyframe[], options: KeyframeAnimationOptions) => {
       let resolve!: () => void, reject!: () => void;
       const finished = new Promise<void>((yes, no) => { resolve = yes; reject = () => no(new Error("cancelled")); });
-      const state = { frames, resolve, reject, cancelled: false };
+      const state = { frames, duration: options.duration, resolve, reject, cancelled: false };
       animations.push(state);
       return { finished, playState: "running", finish: resolve, cancel: () => { state.cancelled = true; reject(); } };
     },
   } as unknown as HTMLElement;
-  return { node, animations };
+  return { node, animations, tokens };
 }
+
+test("surface animations convert minified CSS seconds to milliseconds and reject invalid times", async (t) => {
+  const { node, animations, tokens } = fixture(t);
+  for (const [enter, exit, openMs, closeMs] of [
+    [" .28s ", ".14s", 280, 140],
+    ["400ms", "0.17s", 400, 170],
+    [".1s", "80ms", 100, 80],
+    ["0s", "0ms", 0, 0],
+    ["-1s", "14px", 220, 140],
+    ["", "50", 220, 140],
+  ] as const) {
+    tokens.set("--motion-surface", enter);
+    tokens.set("--motion-fast", exit);
+    const opening = setSurfaceVisible(node, true);
+    assert.equal(animations.at(-1)?.duration, openMs);
+    finishMotion();
+    await opening;
+    const closing = setSurfaceVisible(node, false);
+    assert.equal(animations.at(-1)?.duration, closeMs);
+    finishMotion();
+    await closing;
+  }
+});
 
 test("an interrupted surface exit cannot hide a reopened dialog", async (t) => {
   const { node, animations } = fixture(t);

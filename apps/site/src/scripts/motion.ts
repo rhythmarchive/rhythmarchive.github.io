@@ -23,7 +23,11 @@ function currentFrame(node: HTMLElement, animation?: Animation): Keyframe | unde
 }
 
 function duration(node: HTMLElement, token: string, fallback: number): number {
-  const value = Number.parseFloat(getComputedStyle(node).getPropertyValue(token));
+  // Production CSS can serialize 280ms as .28s; WAAPI takes milliseconds.
+  const raw = getComputedStyle(node).getPropertyValue(token).trim();
+  const match = /^(\d+(?:\.\d+)?|\.\d+)(ms|s)$/iu.exec(raw);
+  if (!match) return fallback;
+  const value = Number(match[1]) * (match[2]?.toLowerCase() === "s" ? 1000 : 1);
   return Number.isFinite(value) ? value : fallback;
 }
 

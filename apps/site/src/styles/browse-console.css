@@ -211,8 +211,6 @@
     --console-header-height: 64px;
     --console-gutter: 16px;
     --console-sticky-top: calc(var(--console-header-height) + var(--console-gutter));
-    /* Clip horizontal spill without creating a vertical scrolling ancestor. */
-    overflow-x: clip;
     & .site-header { height: var(--console-header-height); }
   }
   .gallery-shell.browse-console.has-filters {
