@@ -68887,6 +68887,35 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:92b2d76aade17724e13a86bf9ef95c05e14c979b7a85ab4392e49afa8b993f56",
+      "sha256": "92b2d76aade17724e13a86bf9ef95c05e14c979b7a85ab4392e49afa8b993f56",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 39060,
+      "width": 1280,
+      "height": 675,
+      "alpha": "unknown",
+      "objectKey": "objects/92b2d76aade17724e13a86bf9ef95c05e14c979b7a85ab4392e49afa8b993f56/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/WrittenLines.Iris.0_1280.webp",
+          "sourceFilename": "WrittenLines.Iris.0_1280.webp",
+          "sourceSha256": "92b2d76aade17724e13a86bf9ef95c05e14c979b7a85ab4392e49afa8b993f56",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/WrittenLines.Iris.0/Illustration.jpg in assets/aa/Android/a9f5aac53e5ddd96fce10bc301c56884.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

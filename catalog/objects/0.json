@@ -71532,6 +71532,64 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:002009173de4ed7a7bfe22f2e2582c230dcf7bf9b5f8b82aaf4b474b83318920",
+      "sha256": "002009173de4ed7a7bfe22f2e2582c230dcf7bf9b5f8b82aaf4b474b83318920",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 9470,
+      "width": 320,
+      "height": 169,
+      "alpha": "unknown",
+      "objectKey": "objects/002009173de4ed7a7bfe22f2e2582c230dcf7bf9b5f8b82aaf4b474b83318920/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/EradicationCatastrophe.NceS.0_320.webp",
+          "sourceFilename": "EradicationCatastrophe.NceS.0_320.webp",
+          "sourceSha256": "002009173de4ed7a7bfe22f2e2582c230dcf7bf9b5f8b82aaf4b474b83318920",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/EradicationCatastrophe.NceS.0/Illustration.jpg in assets/aa/Android/c0e6bebb9b9da6e2bef5556a793f12b6.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:0319d265d3b0f86be794f87aeacffa1a535de0fee5eb9b23341bdb95836f5001",
+      "sha256": "0319d265d3b0f86be794f87aeacffa1a535de0fee5eb9b23341bdb95836f5001",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 29262,
+      "width": 640,
+      "height": 338,
+      "alpha": "unknown",
+      "objectKey": "objects/0319d265d3b0f86be794f87aeacffa1a535de0fee5eb9b23341bdb95836f5001/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/Rizline_640.webp",
+          "sourceFilename": "Rizline_640.webp",
+          "sourceSha256": "0319d265d3b0f86be794f87aeacffa1a535de0fee5eb9b23341bdb95836f5001",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/#ChapterCover/Rizline.jpg in assets/aa/Android/c19f2aaf92525dc5acbe0606bebe03b0.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

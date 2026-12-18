@@ -1,6 +1,6 @@
 /* GENERATED FILE. Run npm run stats:registry after a public Catalog change. */
-export const PUBLIC_RESOURCE_CATALOG_GENERATED_AT = "2026-12-13T15:25:30+08:00" as const;
-export const PUBLIC_RESOURCE_REGISTRY_SHA256 = "eb8fac5a2b6499a5f76018baa71b447341ab1003ba330aeb2057646476ff3bca" as const;
+export const PUBLIC_RESOURCE_CATALOG_GENERATED_AT = "2026-12-18T12:23:56.593Z" as const;
+export const PUBLIC_RESOURCE_REGISTRY_SHA256 = "7613b0b4feb509accb2870dad7e972c9fa1f84d3721b452ffe137d06eabe0245" as const;
 export const PUBLIC_RESOURCE_ID_LIST = [
   "0008cc8e-0f13-798c-9e3a-93168d5f8d6e",
   "00495e71-9b2e-7a25-9147-bdf661b5b7c4",
@@ -3662,6 +3662,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "70d4a766-6402-7809-bdb6-ad237e7da33c",
   "71158091-35b0-7a96-af26-781384754642",
   "7115ffee-da36-74c6-9215-775d2fab647a",
+  "711fde6e-c589-79d0-ac5a-0f7eae90e769",
   "7135cedb-2fe8-75d0-914d-40f022683e14",
   "7138b820-d53f-72a1-8bb6-7b398ab4ec09",
   "713b54b4-f603-797c-8127-0d51e3990d3b",
@@ -4570,6 +4571,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "bbe3579b-aa79-7cb4-83f5-3fad3de43e05",
   "bbe7d86b-d14b-7650-b3c0-2607ab79084d",
   "bbfab9dd-f1e2-7ddf-96d3-54fa12f619fb",
+  "bbfd0b32-97fa-7c38-8e94-cd36e6ba4635",
   "bc383696-2441-7b67-acc0-ae8f924de84c",
   "bc400461-7b7a-7af9-9288-146174dea31c",
   "bc4e24af-78e9-79f2-ae20-e73727dca026",
@@ -4646,6 +4648,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "c2af5d82-1b6a-7e00-a713-2b5dbaf0162d",
   "c2c9a75f-be51-70d2-b55e-8d0fa6543f2c",
   "c2d2e23e-e159-7bf7-b1e9-3e7f562c4774",
+  "c2de3784-74e8-77fe-af7b-d36dd73e7613",
   "c31528ff-0d13-77f3-aca9-0edb882dc24a",
   "c321aec2-ab13-7909-8393-c1436f996e93",
   "c33e9d7a-826d-78f3-b62b-9644f4ce3eb7",
@@ -4847,6 +4850,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "d218a796-f624-70c0-88f7-832d18b9cce7",
   "d21981ef-abd3-77af-8a11-893677c74864",
   "d21f9244-0a17-7258-967f-6e289c97f827",
+  "d293e341-12ae-7189-9222-b2c0f1f15fca",
   "d299802f-926c-7999-8c35-4399f25ce5bb",
   "d2a390b3-7759-71be-a496-af7d200125e6",
   "d2b58afc-de13-70ea-b125-76f52f42431b",

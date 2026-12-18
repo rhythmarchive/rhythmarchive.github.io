@@ -3886,6 +3886,46 @@
           "change": "added"
         }
       ]
+    },
+    {
+      "id": "3e071144-9cac-7d8e-8b20-cddd132f4c6f",
+      "game": "phigros",
+      "releaseIds": [
+        "a53323fe-e736-7242-b9f5-298e2baaf3ac"
+      ],
+      "kind": "update",
+      "publishedAt": "2026-12-18T12:23:56.593Z",
+      "contentVersion": "4.2.0",
+      "items": [
+        {
+          "resourceId": "c2de3784-74e8-77fe-af7b-d36dd73e7613",
+          "change": "added"
+        },
+        {
+          "resourceId": "711fde6e-c589-79d0-ac5a-0f7eae90e769",
+          "change": "added"
+        },
+        {
+          "resourceId": "bbfd0b32-97fa-7c38-8e94-cd36e6ba4635",
+          "change": "added"
+        },
+        {
+          "resourceId": "01a00093-6694-750b-b033-9a56bfa2608b",
+          "change": "replaced"
+        },
+        {
+          "resourceId": "01a00093-24f3-7d64-9e31-b904a5da8bab",
+          "change": "replaced"
+        },
+        {
+          "resourceId": "01a00093-1bb0-794a-b4ab-7b0f9c7b51e8",
+          "change": "replaced"
+        },
+        {
+          "resourceId": "d293e341-12ae-7189-9222-b2c0f1f15fca",
+          "change": "added"
+        }
+      ]
     }
   ]
 }

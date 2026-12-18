@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "game": "phigros",
-  "generatedAt": "2026-11-28T07:45:16.723Z",
+  "generatedAt": "2026-12-18T12:23:56.593Z",
   "source": {
-    "snapshot": "Phigros APK 4.1.0.1",
-    "sha256": "aacfc462fb3ba77d937571f2f72e3b5a549e08d25fbae3f593890bad7791b13b"
+    "snapshot": "Phigros APK 4.2.0",
+    "sha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87"
   },
   "resources": [
     {
@@ -822,6 +822,24 @@
         "vividstasis"
       ],
       "sortOrder": 3043,
+      "facets": {
+        "kind": [
+          "其他曲包"
+        ]
+      }
+    },
+    {
+      "resourceId": "d293e341-12ae-7189-9222-b2c0f1f15fca",
+      "resourceType": "pack-cover",
+      "displayTitle": "Rizline",
+      "subtitle": "曲包封面",
+      "metadata": {},
+      "badges": [],
+      "searchTerms": [
+        "Rizline",
+        "律动轨迹"
+      ],
+      "sortOrder": 3044,
       "facets": {
         "kind": [
           "其他曲包"

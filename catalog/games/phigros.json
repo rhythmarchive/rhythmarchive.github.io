@@ -1854,11 +1854,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 92,
+        "chapterSongOrder": 89,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -1983,8 +1983,8 @@
         "chapterSongOrder": 17,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -2109,8 +2109,8 @@
         "chapterSongOrder": 11,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -2243,12 +2243,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Camellia",
-        "chapterOrder": 24,
+        "chapterOrder": 25,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -2373,8 +2373,8 @@
         "chapterSongOrder": 18,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -2500,8 +2500,8 @@
         "chapterSongOrder": 5,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -2623,11 +2623,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 85,
+        "chapterSongOrder": 82,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -2748,12 +2748,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RhythmMaster",
-        "chapterOrder": 18,
+        "chapterOrder": 19,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -2875,11 +2875,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 34,
+        "chapterSongOrder": 33,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -3001,12 +3001,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Liminality",
-        "chapterOrder": 13,
+        "chapterOrder": 14,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -3128,11 +3128,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 29,
+        "chapterSongOrder": 28,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -3258,8 +3258,8 @@
         "chapterSongOrder": 14,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -3381,12 +3381,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Cytus2",
-        "chapterOrder": 12,
+        "chapterOrder": 13,
         "chapterSongOrder": 5,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -3507,12 +3507,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "TEA12",
-        "chapterOrder": 26,
+        "chapterOrder": 27,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -3634,11 +3634,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 101,
+        "chapterSongOrder": 98,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -3772,11 +3772,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 139,
+        "chapterSongOrder": 136,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -3901,8 +3901,8 @@
         "chapterSongOrder": 5,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -4024,11 +4024,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 131,
+        "chapterSongOrder": 128,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -4161,12 +4161,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RhythmMaster",
-        "chapterOrder": 18,
+        "chapterOrder": 19,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -4287,12 +4287,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RhythmMaster",
-        "chapterOrder": 18,
+        "chapterOrder": 19,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -4417,8 +4417,8 @@
         "chapterSongOrder": 7,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -4540,11 +4540,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 44,
+        "chapterSongOrder": 41,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -4665,12 +4665,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RhythmMaster",
-        "chapterOrder": 18,
+        "chapterOrder": 19,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -4792,11 +4792,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 132,
+        "chapterSongOrder": 129,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -4930,11 +4930,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 128,
+        "chapterSongOrder": 125,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -5055,12 +5055,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "ParadigmReboot",
-        "chapterOrder": 21,
+        "chapterOrder": 22,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -5186,8 +5186,8 @@
         "chapterSongOrder": 7,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -5313,8 +5313,8 @@
         "chapterSongOrder": 3,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -5435,12 +5435,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "SHINOBISLASH",
-        "chapterOrder": 20,
+        "chapterOrder": 21,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -5573,12 +5573,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "CHUNITHM",
-        "chapterOrder": 22,
+        "chapterOrder": 23,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -5699,12 +5699,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "SHINOBISLASH",
-        "chapterOrder": 20,
+        "chapterOrder": 21,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -5826,11 +5826,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 67,
+        "chapterSongOrder": 64,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -5951,12 +5951,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "TEA12",
-        "chapterOrder": 26,
+        "chapterOrder": 27,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -6077,12 +6077,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "OverRapid",
-        "chapterOrder": 25,
+        "chapterOrder": 26,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -6204,11 +6204,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 53,
+        "chapterSongOrder": 50,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -6329,12 +6329,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RhythmMaster",
-        "chapterOrder": 18,
+        "chapterOrder": 19,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -6468,12 +6468,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "CHUNITHM",
-        "chapterOrder": 22,
+        "chapterOrder": 23,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -6595,11 +6595,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 140,
+        "chapterSongOrder": 137,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -6724,8 +6724,8 @@
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -6851,8 +6851,8 @@
         "chapterSongOrder": 9,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -6974,11 +6974,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 30,
+        "chapterSongOrder": 29,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -7099,12 +7099,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "JMT",
-        "chapterOrder": 27,
+        "chapterOrder": 28,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -7229,8 +7229,8 @@
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -7356,8 +7356,8 @@
         "chapterSongOrder": 1,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -7494,8 +7494,8 @@
         "chapterSongOrder": 21,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -7617,11 +7617,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 105,
+        "chapterSongOrder": 102,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -7742,12 +7742,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "WAVEAT",
-        "chapterOrder": 31,
+        "chapterOrder": 32,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -7869,11 +7869,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 141,
+        "chapterSongOrder": 138,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -7994,12 +7994,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "SHINOBISLASH",
-        "chapterOrder": 20,
+        "chapterOrder": 21,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -8121,11 +8121,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 95,
+        "chapterSongOrder": 92,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -8247,11 +8247,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 25,
+        "chapterSongOrder": 24,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -8373,11 +8373,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 78,
+        "chapterSongOrder": 75,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -8510,12 +8510,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "CHUNITHM",
-        "chapterOrder": 22,
+        "chapterOrder": 23,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -8637,11 +8637,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 136,
+        "chapterSongOrder": 133,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -8762,12 +8762,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "TEA12",
-        "chapterOrder": 26,
+        "chapterOrder": 27,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -8892,8 +8892,8 @@
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -9019,8 +9019,8 @@
         "chapterSongOrder": 16,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -9145,8 +9145,8 @@
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -9267,12 +9267,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "OverRapid",
-        "chapterOrder": 25,
+        "chapterOrder": 26,
         "chapterSongOrder": 5,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -9393,12 +9393,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "TAKUMI3",
-        "chapterOrder": 19,
+        "chapterOrder": 20,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -9531,12 +9531,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "EGTS",
-        "chapterOrder": 17,
+        "chapterOrder": 18,
         "chapterSongOrder": 5,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -9662,8 +9662,8 @@
         "chapterSongOrder": 13,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -9784,12 +9784,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "OverRapid",
-        "chapterOrder": 25,
+        "chapterOrder": 26,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -9914,8 +9914,8 @@
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10041,8 +10041,8 @@
         "chapterSongOrder": 10,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10164,12 +10164,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Cytus2",
-        "chapterOrder": 12,
+        "chapterOrder": 13,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10309,11 +10309,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 123,
+        "chapterSongOrder": 120,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10435,11 +10435,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 24,
+        "chapterSongOrder": 23,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10484,8 +10484,8 @@
       ],
       "externalIdentities": [],
       "metadata": {
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10606,12 +10606,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "KALPA",
-        "chapterOrder": 29,
+        "chapterOrder": 30,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10732,12 +10732,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RST",
-        "chapterOrder": 34,
+        "chapterOrder": 35,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10859,11 +10859,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 86,
+        "chapterSongOrder": 83,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -10997,11 +10997,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 48,
+        "chapterSongOrder": 45,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -11123,11 +11123,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 133,
+        "chapterSongOrder": 130,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -11172,8 +11172,8 @@
       ],
       "externalIdentities": [],
       "metadata": {
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -11294,12 +11294,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "ImmaculeeSekai",
-        "chapterOrder": 16,
+        "chapterOrder": 17,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -11420,12 +11420,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Lanota",
-        "chapterOrder": 28,
+        "chapterOrder": 29,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -11547,11 +11547,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 96,
+        "chapterSongOrder": 93,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -11685,12 +11685,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Liminality",
-        "chapterOrder": 13,
+        "chapterOrder": 14,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -11827,8 +11827,8 @@
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -11949,12 +11949,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "ParadigmReboot",
-        "chapterOrder": 21,
+        "chapterOrder": 22,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -12091,8 +12091,8 @@
         "chapterSongOrder": 5,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -12225,12 +12225,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "KALPA",
-        "chapterOrder": 29,
+        "chapterOrder": 30,
         "chapterSongOrder": 7,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -12352,11 +12352,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 107,
+        "chapterSongOrder": 104,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -12494,8 +12494,8 @@
         "chapterSongOrder": 17,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -12541,8 +12541,8 @@
       "externalIdentities": [],
       "metadata": {
         "artist": "Dew Pleiades",
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -12664,11 +12664,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 69,
+        "chapterSongOrder": 66,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -12790,11 +12790,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 99,
+        "chapterSongOrder": 96,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -12916,11 +12916,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 55,
+        "chapterSongOrder": 52,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -13042,11 +13042,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 45,
+        "chapterSongOrder": 42,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -13171,8 +13171,8 @@
         "chapterSongOrder": 18,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -13294,11 +13294,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 62,
+        "chapterSongOrder": 59,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -13420,11 +13420,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 43,
+        "chapterSongOrder": 40,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -13546,11 +13546,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 49,
+        "chapterSongOrder": 46,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -13672,11 +13672,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 74,
+        "chapterSongOrder": 71,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -13810,11 +13810,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 70,
+        "chapterSongOrder": 67,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -13953,12 +13953,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RST",
-        "chapterOrder": 34,
+        "chapterOrder": 35,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -14080,11 +14080,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 50,
+        "chapterSongOrder": 47,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -14206,11 +14206,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 124,
+        "chapterSongOrder": 121,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -14332,11 +14332,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 54,
+        "chapterSongOrder": 51,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -14458,11 +14458,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 75,
+        "chapterSongOrder": 72,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -14587,8 +14587,8 @@
         "chapterSongOrder": 12,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -14710,11 +14710,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 104,
+        "chapterSongOrder": 101,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -14839,8 +14839,8 @@
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -14965,8 +14965,8 @@
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -15092,8 +15092,8 @@
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -15214,12 +15214,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RST",
-        "chapterOrder": 34,
+        "chapterOrder": 35,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -15344,8 +15344,8 @@
         "chapterSongOrder": 8,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -15470,8 +15470,8 @@
         "chapterSongOrder": 16,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -15597,8 +15597,8 @@
         "chapterSongOrder": 6,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -15723,8 +15723,8 @@
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -15849,8 +15849,8 @@
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -15972,11 +15972,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 35,
+        "chapterSongOrder": 34,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -16097,12 +16097,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Camellia",
-        "chapterOrder": 24,
+        "chapterOrder": 25,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -16224,11 +16224,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 89,
+        "chapterSongOrder": 86,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -16353,8 +16353,8 @@
         "chapterSongOrder": 0,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -16491,8 +16491,8 @@
         "chapterSongOrder": 2,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -16613,12 +16613,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Cytus2",
-        "chapterOrder": 12,
+        "chapterOrder": 13,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -16739,12 +16739,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "HyuN",
-        "chapterOrder": 33,
+        "chapterOrder": 34,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -16866,11 +16866,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 51,
+        "chapterSongOrder": 48,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -16995,8 +16995,8 @@
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -17129,12 +17129,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "MUSEDASH",
-        "chapterOrder": 30,
+        "chapterOrder": 31,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -17267,12 +17267,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "TAKUMI3",
-        "chapterOrder": 19,
+        "chapterOrder": 20,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -17393,12 +17393,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Camellia",
-        "chapterOrder": 24,
+        "chapterOrder": 25,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -17520,11 +17520,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 137,
+        "chapterSongOrder": 134,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -17646,11 +17646,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 76,
+        "chapterSongOrder": 73,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -17784,11 +17784,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 138,
+        "chapterSongOrder": 135,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -17910,11 +17910,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 120,
+        "chapterSongOrder": 117,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -18039,8 +18039,8 @@
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -18165,8 +18165,8 @@
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -18303,8 +18303,8 @@
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -18442,8 +18442,8 @@
         "chapterSongOrder": 2,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -18488,8 +18488,8 @@
       ],
       "externalIdentities": [],
       "metadata": {
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -18626,8 +18626,8 @@
         "chapterSongOrder": 4,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -18748,12 +18748,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "ImmaculeeSekai",
-        "chapterOrder": 16,
+        "chapterOrder": 17,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -18875,11 +18875,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 33,
+        "chapterSongOrder": 32,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19012,12 +19012,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Ongeki",
-        "chapterOrder": 15,
+        "chapterOrder": 16,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19139,11 +19139,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 56,
+        "chapterSongOrder": 53,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19264,12 +19264,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "HyuN",
-        "chapterOrder": 33,
+        "chapterOrder": 34,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19406,8 +19406,8 @@
         "chapterSongOrder": 5,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19452,8 +19452,8 @@
       ],
       "externalIdentities": [],
       "metadata": {
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19578,8 +19578,8 @@
         "chapterSongOrder": 3,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19700,12 +19700,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "KALPA",
-        "chapterOrder": 29,
+        "chapterOrder": 30,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19827,11 +19827,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 144,
+        "chapterSongOrder": 141,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -19853,12 +19853,32 @@
               "confidence": "high"
             }
           ]
+        },
+        {
+          "sourceType": "phigros_apk",
+          "sourceSnapshot": "apk:phigros:4.2.0:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "gameVersion": "4.2.0",
+          "sourceRelativePath": "apk/Phigros_4.2.0.apk",
+          "sourceFilename": "Phigros_4.2.0.apk",
+          "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/aa/Android/efd05d2cf9df464e2832de88c9e937e3.bundle",
+              "confidence": "high"
+            },
+            {
+              "kind": "metadata",
+              "detail": "Assets/Tracks/Doppelganger.LeaF.0/Illustration.jpg",
+              "confidence": "high"
+            }
+          ]
         }
       ],
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-08-14T13:57:23.100Z",
-        "updatedAt": "2026-10-19T10:53:06.692Z",
+        "updatedAt": "2026-12-18T12:23:56.593Z",
         "publishedAt": "2026-08-14T13:57:23.100Z"
       }
     },
@@ -19953,11 +19973,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 87,
+        "chapterSongOrder": 84,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -20079,11 +20099,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 135,
+        "chapterSongOrder": 132,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -20205,11 +20225,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 71,
+        "chapterSongOrder": 68,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -20330,12 +20350,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "OverRapid",
-        "chapterOrder": 25,
+        "chapterOrder": 26,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -20457,11 +20477,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 110,
+        "chapterSongOrder": 107,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -20583,11 +20603,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 100,
+        "chapterSongOrder": 97,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -20709,11 +20729,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 113,
+        "chapterSongOrder": 110,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -20856,8 +20876,8 @@
         "chapterSongOrder": 19,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -20979,11 +20999,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 94,
+        "chapterSongOrder": 91,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -21108,8 +21128,8 @@
         "chapterSongOrder": 4,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -21234,8 +21254,8 @@
         "chapterSongOrder": 1,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -21257,12 +21277,32 @@
               "confidence": "high"
             }
           ]
+        },
+        {
+          "sourceType": "phigros_apk",
+          "sourceSnapshot": "apk:phigros:4.2.0:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "gameVersion": "4.2.0",
+          "sourceRelativePath": "apk/Phigros_4.2.0.apk",
+          "sourceFilename": "Phigros_4.2.0.apk",
+          "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/aa/Android/c0e6bebb9b9da6e2bef5556a793f12b6.bundle",
+              "confidence": "high"
+            },
+            {
+              "kind": "metadata",
+              "detail": "Assets/Tracks/EradicationCatastrophe.NceS.0/Illustration.jpg",
+              "confidence": "high"
+            }
+          ]
         }
       ],
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-08-14T13:57:23.100Z",
-        "updatedAt": "2026-10-19T10:53:06.692Z",
+        "updatedAt": "2026-12-18T12:23:56.593Z",
         "publishedAt": "2026-08-14T13:57:23.100Z"
       }
     },
@@ -21357,11 +21397,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 73,
+        "chapterSongOrder": 70,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -21482,12 +21522,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "TEA12",
-        "chapterOrder": 26,
+        "chapterOrder": 27,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -21608,12 +21648,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "MUSEDASH",
-        "chapterOrder": 30,
+        "chapterOrder": 31,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -21735,11 +21775,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 130,
+        "chapterSongOrder": 127,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -21860,12 +21900,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "vividstasis",
-        "chapterOrder": 11,
+        "chapterOrder": 12,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -21986,12 +22026,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "KALPA",
-        "chapterOrder": 29,
+        "chapterOrder": 30,
         "chapterSongOrder": 5,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -22112,12 +22152,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "EGTS",
-        "chapterOrder": 17,
+        "chapterOrder": 18,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -22242,8 +22282,8 @@
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -22294,7 +22334,7 @@
         "composer": "A-39 / 沙包P",
         "illustrator": "山山奇",
         "charter": "EZ: SantR / HD: SantR / IN: Likey & Gausbon",
-        "pack": "Single",
+        "pack": "Rizline",
         "gameVersion": "4.0.0",
         "metadataStatus": "confirmed",
         "displayMetadataSource": "phigros-apk-game-information",
@@ -22363,13 +22403,13 @@
         "isCnLimited": false,
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
-        "chapterCode": "Single",
-        "chapterOrder": 0,
-        "chapterSongOrder": 23,
-        "unlockType": 1,
+        "chapterCode": "Rizline",
+        "chapterOrder": 11,
+        "chapterSongOrder": 0,
+        "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -22491,11 +22531,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 82,
+        "chapterSongOrder": 79,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -22620,8 +22660,8 @@
         "chapterSongOrder": 9,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -22743,11 +22783,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 84,
+        "chapterSongOrder": 81,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -22869,11 +22909,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 52,
+        "chapterSongOrder": 49,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -22995,11 +23035,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 117,
+        "chapterSongOrder": 114,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -23120,12 +23160,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "WAVEAT",
-        "chapterOrder": 31,
+        "chapterOrder": 32,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -23250,8 +23290,8 @@
         "chapterSongOrder": 0,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -23372,12 +23412,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Good",
-        "chapterOrder": 32,
+        "chapterOrder": 33,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -23498,12 +23538,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Good",
-        "chapterOrder": 32,
+        "chapterOrder": 33,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -23624,12 +23664,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Good",
-        "chapterOrder": 32,
+        "chapterOrder": 33,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -23750,12 +23790,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Good",
-        "chapterOrder": 32,
+        "chapterOrder": 33,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -23876,12 +23916,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Good",
-        "chapterOrder": 32,
+        "chapterOrder": 33,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -24003,11 +24043,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 42,
+        "chapterSongOrder": 39,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -24133,8 +24173,8 @@
         "chapterSongOrder": 4,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -24256,11 +24296,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 108,
+        "chapterSongOrder": 105,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -24381,12 +24421,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "KALPA",
-        "chapterOrder": 29,
+        "chapterOrder": 30,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -24511,8 +24551,8 @@
         "chapterSongOrder": 22,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -24633,12 +24673,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Lanota",
-        "chapterOrder": 28,
+        "chapterOrder": 29,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -24763,8 +24803,8 @@
         "chapterSongOrder": 10,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -24902,12 +24942,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Cytus2",
-        "chapterOrder": 12,
+        "chapterOrder": 13,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -25029,11 +25069,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 81,
+        "chapterSongOrder": 78,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -25170,8 +25210,8 @@
         "chapterSongOrder": 5,
         "unlockType": 4,
         "secretType": 1,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -25292,12 +25332,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "TAKUMI3",
-        "chapterOrder": 19,
+        "chapterOrder": 20,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -25419,12 +25459,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Cytus2",
-        "chapterOrder": 12,
+        "chapterOrder": 13,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -25557,12 +25597,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "ParadigmReboot",
-        "chapterOrder": 21,
+        "chapterOrder": 22,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -25683,12 +25723,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "JMT",
-        "chapterOrder": 27,
+        "chapterOrder": 28,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -25825,8 +25865,8 @@
         "chapterSongOrder": 5,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -25947,12 +25987,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "HyuN",
-        "chapterOrder": 33,
+        "chapterOrder": 34,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -26073,12 +26113,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "WAVEAT",
-        "chapterOrder": 31,
+        "chapterOrder": 32,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -26174,8 +26214,8 @@
         "isCnLimited": false,
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -26308,12 +26348,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Rotaeno",
-        "chapterOrder": 23,
+        "chapterOrder": 24,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -26434,12 +26474,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Rotaeno",
-        "chapterOrder": 23,
+        "chapterOrder": 24,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -26564,8 +26604,8 @@
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -26686,12 +26726,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Rotaeno",
-        "chapterOrder": 23,
+        "chapterOrder": 24,
         "chapterSongOrder": 5,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -26813,11 +26853,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 91,
+        "chapterSongOrder": 88,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -26942,8 +26982,8 @@
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -27065,11 +27105,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 126,
+        "chapterSongOrder": 123,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -27191,11 +27231,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 32,
+        "chapterSongOrder": 31,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -27316,12 +27356,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "EGTS",
-        "chapterOrder": 17,
+        "chapterOrder": 18,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -27442,12 +27482,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Maimai",
-        "chapterOrder": 14,
+        "chapterOrder": 15,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -27568,12 +27608,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Camellia",
-        "chapterOrder": 24,
+        "chapterOrder": 25,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -27695,11 +27735,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 38,
+        "chapterSongOrder": 35,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -27836,8 +27876,8 @@
         "chapterSongOrder": 6,
         "unlockType": 0,
         "secretType": 1,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -27958,12 +27998,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RST",
-        "chapterOrder": 34,
+        "chapterOrder": 35,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -28089,8 +28129,8 @@
         "chapterSongOrder": 15,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -28215,8 +28255,8 @@
         "chapterSongOrder": 2,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -28338,11 +28378,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 83,
+        "chapterSongOrder": 80,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -28463,12 +28503,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "EGTS",
-        "chapterOrder": 17,
+        "chapterOrder": 18,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -28623,8 +28663,8 @@
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -28746,11 +28786,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 118,
+        "chapterSongOrder": 115,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -28871,12 +28911,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Rotaeno",
-        "chapterOrder": 23,
+        "chapterOrder": 24,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -28998,11 +29038,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 142,
+        "chapterSongOrder": 139,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -29123,12 +29163,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "RST",
-        "chapterOrder": 34,
+        "chapterOrder": 35,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -29253,8 +29293,8 @@
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -29379,8 +29419,8 @@
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -29505,8 +29545,8 @@
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -29628,11 +29668,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 103,
+        "chapterSongOrder": 100,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -29754,11 +29794,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 122,
+        "chapterSongOrder": 119,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -29880,11 +29920,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 93,
+        "chapterSongOrder": 90,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30009,8 +30049,8 @@
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30135,8 +30175,8 @@
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30261,8 +30301,8 @@
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30383,12 +30423,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "ImmaculeeSekai",
-        "chapterOrder": 16,
+        "chapterOrder": 17,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30513,8 +30553,8 @@
         "chapterSongOrder": 14,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30636,11 +30676,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 61,
+        "chapterSongOrder": 58,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30765,8 +30805,8 @@
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30788,12 +30828,32 @@
               "confidence": "high"
             }
           ]
+        },
+        {
+          "sourceType": "phigros_apk",
+          "sourceSnapshot": "apk:phigros:4.2.0:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "gameVersion": "4.2.0",
+          "sourceRelativePath": "apk/Phigros_4.2.0.apk",
+          "sourceFilename": "Phigros_4.2.0.apk",
+          "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/aa/Android/bfac15d5d1886645eb52a089efefb798.bundle",
+              "confidence": "high"
+            },
+            {
+              "kind": "metadata",
+              "detail": "Assets/Tracks/NYA.FLuoRiTe姜米條.0/Illustration.jpg",
+              "confidence": "high"
+            }
+          ]
         }
       ],
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-08-14T13:57:23.100Z",
-        "updatedAt": "2026-10-19T10:53:06.692Z",
+        "updatedAt": "2026-12-18T12:23:56.593Z",
         "publishedAt": "2026-08-14T13:57:23.100Z"
       }
     },
@@ -30811,8 +30871,8 @@
       ],
       "externalIdentities": [],
       "metadata": {
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -30934,11 +30994,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 77,
+        "chapterSongOrder": 74,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -31060,11 +31120,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 80,
+        "chapterSongOrder": 77,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -31186,11 +31246,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 40,
+        "chapterSongOrder": 37,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -31312,11 +31372,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 114,
+        "chapterSongOrder": 111,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -31438,11 +31498,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 116,
+        "chapterSongOrder": 113,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -31579,8 +31639,8 @@
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -31702,11 +31762,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 112,
+        "chapterSongOrder": 109,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -31831,8 +31891,8 @@
         "chapterSongOrder": 13,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -31954,11 +32014,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 64,
+        "chapterSongOrder": 61,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -32080,11 +32140,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 68,
+        "chapterSongOrder": 65,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -32218,11 +32278,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 47,
+        "chapterSongOrder": 44,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -32343,12 +32403,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Lanota",
-        "chapterOrder": 28,
+        "chapterOrder": 29,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -32473,8 +32533,8 @@
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -32607,12 +32667,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Maimai",
-        "chapterOrder": 14,
+        "chapterOrder": 15,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -32745,12 +32805,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Ongeki",
-        "chapterOrder": 15,
+        "chapterOrder": 16,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -32872,11 +32932,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 60,
+        "chapterSongOrder": 57,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -32998,11 +33058,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 72,
+        "chapterSongOrder": 69,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -33127,8 +33187,8 @@
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -33250,11 +33310,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 63,
+        "chapterSongOrder": 60,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -33379,8 +33439,8 @@
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -33501,12 +33561,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "KALPA",
-        "chapterOrder": 29,
+        "chapterOrder": 30,
         "chapterSongOrder": 6,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -33643,8 +33703,8 @@
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -33766,11 +33826,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 59,
+        "chapterSongOrder": 56,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -33895,8 +33955,8 @@
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -34017,12 +34077,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "EGTS",
-        "chapterOrder": 17,
+        "chapterOrder": 18,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -34143,12 +34203,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "KALPA",
-        "chapterOrder": 29,
+        "chapterOrder": 30,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -34273,8 +34333,8 @@
         "chapterSongOrder": 20,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -34399,8 +34459,8 @@
         "chapterSongOrder": 3,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -34522,11 +34582,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 134,
+        "chapterSongOrder": 131,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -34663,8 +34723,8 @@
         "chapterSongOrder": 5,
         "unlockType": 4,
         "secretType": 1,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -34786,11 +34846,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 121,
+        "chapterSongOrder": 118,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -34923,12 +34983,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Camellia",
-        "chapterOrder": 24,
+        "chapterOrder": 25,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -35050,11 +35110,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 39,
+        "chapterSongOrder": 36,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -35175,12 +35235,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Rotaeno",
-        "chapterOrder": 23,
+        "chapterOrder": 24,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -35302,11 +35362,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 129,
+        "chapterSongOrder": 126,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -35439,12 +35499,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "JMT",
-        "chapterOrder": 27,
+        "chapterOrder": 28,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -35566,11 +35626,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 31,
+        "chapterSongOrder": 30,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -35692,11 +35752,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 46,
+        "chapterSongOrder": 43,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -35818,11 +35878,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 109,
+        "chapterSongOrder": 106,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -35943,12 +36003,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "EGTS",
-        "chapterOrder": 17,
+        "chapterOrder": 18,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -36074,8 +36134,8 @@
         "chapterSongOrder": 8,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -36197,11 +36257,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 125,
+        "chapterSongOrder": 122,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -36326,8 +36386,8 @@
         "chapterSongOrder": 19,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -36460,12 +36520,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Maimai",
-        "chapterOrder": 14,
+        "chapterOrder": 15,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -36587,11 +36647,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 127,
+        "chapterSongOrder": 124,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -36728,8 +36788,8 @@
         "chapterSongOrder": 5,
         "unlockType": 4,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -36851,11 +36911,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 119,
+        "chapterSongOrder": 116,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -36980,8 +37040,8 @@
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -37114,12 +37174,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Ongeki",
-        "chapterOrder": 15,
+        "chapterOrder": 16,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -37241,11 +37301,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 111,
+        "chapterSongOrder": 108,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -37378,12 +37438,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Lanota",
-        "chapterOrder": 28,
+        "chapterOrder": 29,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -37508,8 +37568,8 @@
         "chapterSongOrder": 15,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -37631,11 +37691,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 26,
+        "chapterSongOrder": 25,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -37768,12 +37828,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "CHUNITHM",
-        "chapterOrder": 22,
+        "chapterOrder": 23,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -37894,12 +37954,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "OverRapid",
-        "chapterOrder": 25,
+        "chapterOrder": 26,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -38024,8 +38084,8 @@
         "chapterSongOrder": 1,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -38147,11 +38207,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 115,
+        "chapterSongOrder": 112,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -38272,12 +38332,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Cytus2",
-        "chapterOrder": 12,
+        "chapterOrder": 13,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -38399,11 +38459,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 41,
+        "chapterSongOrder": 38,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -38524,12 +38584,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "KALPA",
-        "chapterOrder": 29,
+        "chapterOrder": 30,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -38651,11 +38711,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 106,
+        "chapterSongOrder": 103,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -38777,11 +38837,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 57,
+        "chapterSongOrder": 54,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -38902,12 +38962,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "OverRapid",
-        "chapterOrder": 25,
+        "chapterOrder": 26,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -39029,11 +39089,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 97,
+        "chapterSongOrder": 94,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -39155,11 +39215,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 65,
+        "chapterSongOrder": 62,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -39280,12 +39340,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "vividstasis",
-        "chapterOrder": 11,
+        "chapterOrder": 12,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -39411,8 +39471,8 @@
         "chapterSongOrder": 11,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -39545,12 +39605,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "WAVEAT",
-        "chapterOrder": 31,
+        "chapterOrder": 32,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -39675,8 +39735,8 @@
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -39798,11 +39858,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 102,
+        "chapterSongOrder": 99,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -39927,8 +39987,8 @@
         "chapterSongOrder": 6,
         "unlockType": -1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -40050,11 +40110,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 98,
+        "chapterSongOrder": 95,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -40175,12 +40235,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "ParadigmReboot",
-        "chapterOrder": 21,
+        "chapterOrder": 22,
         "chapterSongOrder": 1,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -40306,8 +40366,8 @@
         "chapterSongOrder": 12,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -40429,12 +40489,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Liminality",
-        "chapterOrder": 13,
+        "chapterOrder": 14,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -40555,12 +40615,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "MUSEDASH",
-        "chapterOrder": 30,
+        "chapterOrder": 31,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -40693,12 +40753,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Lanota",
-        "chapterOrder": 28,
+        "chapterOrder": 29,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -40835,8 +40895,8 @@
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -40958,11 +41018,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 90,
+        "chapterSongOrder": 87,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -41083,12 +41143,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Maimai",
-        "chapterOrder": 14,
+        "chapterOrder": 15,
         "chapterSongOrder": 0,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -41210,11 +41270,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 79,
+        "chapterSongOrder": 76,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -41336,11 +41396,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 66,
+        "chapterSongOrder": 63,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -41462,11 +41522,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 28,
+        "chapterSongOrder": 27,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -41588,11 +41648,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 88,
+        "chapterSongOrder": 85,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -41713,12 +41773,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Rotaeno",
-        "chapterOrder": 23,
+        "chapterOrder": 24,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -41763,8 +41823,8 @@
       ],
       "externalIdentities": [],
       "metadata": {
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -41886,11 +41946,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 27,
+        "chapterSongOrder": 26,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -42012,11 +42072,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 58,
+        "chapterSongOrder": 55,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -42150,11 +42210,11 @@
         "hasDifferentCover": false,
         "chapterCode": "Single",
         "chapterOrder": 0,
-        "chapterSongOrder": 143,
+        "chapterSongOrder": 140,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -48313,12 +48373,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "Liminality",
-        "chapterOrder": 13,
+        "chapterOrder": 14,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -48459,12 +48519,12 @@
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
         "chapterCode": "ParadigmReboot",
-        "chapterOrder": 21,
+        "chapterOrder": 22,
         "chapterSongOrder": 4,
         "unlockType": 0,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -48609,8 +48669,8 @@
         "chapterSongOrder": 2,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -48767,8 +48827,8 @@
         "chapterSongOrder": 3,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -48913,8 +48973,8 @@
         "chapterSongOrder": 1,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -49059,8 +49119,8 @@
         "chapterSongOrder": 0,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -49217,8 +49277,8 @@
         "chapterSongOrder": 4,
         "unlockType": 2,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -49363,8 +49423,8 @@
         "chapterSongOrder": 0,
         "unlockType": 1,
         "secretType": 0,
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -50635,8 +50695,8 @@
         "unlockType": 2,
         "secretType": 0,
         "sourceVersion": "4.0.1",
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -50788,8 +50848,8 @@
         "unlockType": 2,
         "secretType": 0,
         "sourceVersion": "4.0.1",
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -50941,8 +51001,8 @@
         "unlockType": 2,
         "secretType": 0,
         "sourceVersion": "4.0.1",
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -51094,8 +51154,8 @@
         "unlockType": 2,
         "secretType": 0,
         "sourceVersion": "4.0.1",
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -51235,8 +51295,8 @@
         "unlockType": 2,
         "secretType": 0,
         "sourceVersion": "4.0.1",
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -51388,8 +51448,8 @@
         "unlockType": 2,
         "secretType": 0,
         "sourceVersion": "4.0.1",
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -51541,8 +51601,8 @@
         "unlockType": 2,
         "secretType": 0,
         "sourceVersion": "4.0.1",
-        "chartDataUpdatedAt": "2026-11-28",
-        "chartDataVersion": "4.1.0.1"
+        "chartDataUpdatedAt": "2026-12-18",
+        "chartDataVersion": "4.2.0"
       },
       "relations": [],
       "provenance": [
@@ -52401,7 +52461,7 @@
         "charter": "EZ: Phigros Chart Team / HD: Phigros Chart Team / IN: Phigros Chart Team / AT: Phigros Chart Team",
         "pack": "vivid/stasis",
         "chapterCode": "vividstasis",
-        "chapterOrder": 11,
+        "chapterOrder": 12,
         "chapterSongOrder": 2,
         "unlockType": 0,
         "secretType": 0,
@@ -52484,8 +52544,8 @@
         "isCnLimited": false,
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
-        "chartDataVersion": "4.1.0.1",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataVersion": "4.2.0",
+        "chartDataUpdatedAt": "2026-12-18"
       },
       "relations": [],
       "provenance": [
@@ -52551,7 +52611,7 @@
         "charter": "EZ: Akko / HD: Akko / IN: MAS",
         "pack": "TAKUMI³",
         "chapterCode": "TAKUMI3",
-        "chapterOrder": 19,
+        "chapterOrder": 20,
         "chapterSongOrder": 3,
         "unlockType": 0,
         "secretType": 0,
@@ -52622,8 +52682,8 @@
         "isCnLimited": false,
         "hasDifferentMusic": false,
         "hasDifferentCover": false,
-        "chartDataVersion": "4.1.0.1",
-        "chartDataUpdatedAt": "2026-11-28"
+        "chartDataVersion": "4.2.0",
+        "chartDataUpdatedAt": "2026-12-18"
       },
       "relations": [],
       "provenance": [
@@ -52713,6 +52773,492 @@
         "createdAt": "2026-11-20T09:30:09.795+00:00",
         "updatedAt": "2026-11-20T09:30:09.795+00:00",
         "publishedAt": "2026-11-20T09:30:09.795+00:00"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "c2de3784-74e8-77fe-af7b-d36dd73e7613",
+      "game": "phigros",
+      "resourceType": "jacket",
+      "title": "Pierrot Fixer",
+      "aliases": [
+        {
+          "value": "PierrotFixer.ルゼ.0.png",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "phigros",
+          "key": "addressablesKey",
+          "value": "Assets/Tracks/PierrotFixer.ルゼ.0/Illustration.jpg",
+          "source": "phigros-key",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "addressablesKey": "Assets/Tracks/PierrotFixer.ルゼ.0/Illustration.jpg",
+        "bundle": "assets/aa/Android/929d2e739d67e985398ac17b2dddbbe6.bundle",
+        "sourceVersion": "4.2.0",
+        "gameVersion": "4.2.0",
+        "songId": "PierrotFixer.ルゼ.0",
+        "songName": "Pierrot Fixer",
+        "songKey": "Pierrot Fixer",
+        "composer": "ルゼ",
+        "illustrator": "Rutumn (Jimwaz & Ctymax modified)",
+        "charter": "EZ: 真月 / HD: Knight vs. Likey / IN: 縦連打推し",
+        "pack": "Rizline",
+        "chapterCode": "Rizline",
+        "chapterOrder": 11,
+        "chapterSongOrder": 2,
+        "unlockType": 0,
+        "secretType": 0,
+        "metadataStatus": "confirmed",
+        "displayMetadataSource": "phigros-apk-game-information",
+        "charts": [
+          {
+            "difficulty": "EZ",
+            "level": "5.5",
+            "available": true,
+            "status": "available",
+            "constant": "5.5",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/641d82ef36a8adc709f5e27469439e40.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 347,
+            "noteCountProvenance": {
+              "bundleSha256": "368902e8a5ea77f86de8582fe479d3167335c018715a29de8c0de5e8da37b19d",
+              "formatVersion": 3
+            },
+            "noter": "真月"
+          },
+          {
+            "difficulty": "HD",
+            "level": "12.8",
+            "available": true,
+            "status": "available",
+            "constant": "12.8",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/ea0d6591cdd6e2c24446aeb17e9018eb.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 869,
+            "noteCountProvenance": {
+              "bundleSha256": "1e7a0ef51f65c7a1ea8cef613a3fba225ca359ae1f8b89826feca270ca0a90c6",
+              "formatVersion": 3
+            },
+            "noter": "Knight vs. Likey"
+          },
+          {
+            "difficulty": "IN",
+            "level": "16.6",
+            "available": true,
+            "status": "available",
+            "constant": "16.6",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/40d5c41b72f8bb0f241c9ef5a0cecad0.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 1648,
+            "noteCountProvenance": {
+              "bundleSha256": "1cdab3c5855eed72285f5684bec3a9303f2f0974c05e1b73fbf971510716e98e",
+              "formatVersion": 3
+            },
+            "noter": "縦連打推し"
+          },
+          {
+            "difficulty": "AT",
+            "level": "0.0",
+            "available": false,
+            "status": "unavailable"
+          }
+        ],
+        "isCnLimited": false,
+        "hasDifferentMusic": false,
+        "hasDifferentCover": false,
+        "chartDataVersion": "4.2.0",
+        "chartDataUpdatedAt": "2026-12-18"
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceSnapshot": "apk:phigros:4.2.0:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "gameVersion": "4.2.0",
+          "sourceRelativePath": "apk/Phigros_4.2.0.apk",
+          "sourceFilename": "Phigros_4.2.0.apk",
+          "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/aa/Android/929d2e739d67e985398ac17b2dddbbe6.bundle",
+              "confidence": "high"
+            },
+            {
+              "kind": "metadata",
+              "detail": "Assets/Tracks/PierrotFixer.ルゼ.0/Illustration.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-18T12:23:56.593Z",
+        "updatedAt": "2026-12-18T12:23:56.593Z",
+        "publishedAt": "2026-12-18T12:23:56.593Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "711fde6e-c589-79d0-ac5a-0f7eae90e769",
+      "game": "phigros",
+      "resourceType": "jacket",
+      "title": "Never Say Goodbye",
+      "aliases": [
+        {
+          "value": "NeverSayGoodbye.黒魔.0.png",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "phigros",
+          "key": "addressablesKey",
+          "value": "Assets/Tracks/NeverSayGoodbye.黒魔.0/Illustration.jpg",
+          "source": "phigros-key",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "addressablesKey": "Assets/Tracks/NeverSayGoodbye.黒魔.0/Illustration.jpg",
+        "bundle": "assets/aa/Android/a996d6c30f1e18867b2a0668932f37c9.bundle",
+        "sourceVersion": "4.2.0",
+        "gameVersion": "4.2.0",
+        "songId": "NeverSayGoodbye.黒魔.0",
+        "songName": "Never Say Goodbye",
+        "songKey": "Never Say Goodbye",
+        "composer": "黒魔",
+        "illustrator": "山山奇 feat. Jimwaz (Ctymax modified)",
+        "charter": "EZ: Su1fuR / HD: 咏歌 / IN: 人外侵略地球计划 / AT: Colorful Memories",
+        "pack": "Rizline",
+        "chapterCode": "Rizline",
+        "chapterOrder": 11,
+        "chapterSongOrder": 3,
+        "unlockType": 0,
+        "secretType": 0,
+        "metadataStatus": "confirmed",
+        "displayMetadataSource": "phigros-apk-game-information",
+        "charts": [
+          {
+            "difficulty": "EZ",
+            "level": "6.5",
+            "available": true,
+            "status": "available",
+            "constant": "6.5",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/6a242dffc5a1747604552728021eb7c0.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 678,
+            "noteCountProvenance": {
+              "bundleSha256": "cb7041b0089463d02df594ef8a849bbd4e959a146bc7df172982ea61d981c1f3",
+              "formatVersion": 3
+            },
+            "noter": "Su1fuR"
+          },
+          {
+            "difficulty": "HD",
+            "level": "12.3",
+            "available": true,
+            "status": "available",
+            "constant": "12.3",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/e6c576f35799b5ad82fe07501e245b06.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 1043,
+            "noteCountProvenance": {
+              "bundleSha256": "47f36c37bbe3c85a12e8c84c98822ca2a7bc2f299b76b0fbf43066f6e2ee1419",
+              "formatVersion": 3
+            },
+            "noter": "咏歌"
+          },
+          {
+            "difficulty": "IN",
+            "level": "16.4",
+            "available": true,
+            "status": "available",
+            "constant": "16.4",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/fb09e88df7949109fd4bbbc0405a9e68.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 1345,
+            "noteCountProvenance": {
+              "bundleSha256": "827f030ee3d66179c582e335d475cb66dac613c0d54deffe3ea0fa8d9e75e68e",
+              "formatVersion": 3
+            },
+            "noter": "人外侵略地球计划"
+          },
+          {
+            "difficulty": "AT",
+            "level": "17.4",
+            "available": true,
+            "status": "available",
+            "constant": "17.4",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/6d874aa0c4ead5a2bcdda2dd2d50e4b5.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 1842,
+            "noteCountProvenance": {
+              "bundleSha256": "b02ef3ca6d3bd9e97a078c8213d354a84b01596b681f9142f04986473a345079",
+              "formatVersion": 3
+            },
+            "noter": "Colorful Memories"
+          }
+        ],
+        "isCnLimited": false,
+        "hasDifferentMusic": false,
+        "hasDifferentCover": false,
+        "chartDataVersion": "4.2.0",
+        "chartDataUpdatedAt": "2026-12-18"
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceSnapshot": "apk:phigros:4.2.0:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "gameVersion": "4.2.0",
+          "sourceRelativePath": "apk/Phigros_4.2.0.apk",
+          "sourceFilename": "Phigros_4.2.0.apk",
+          "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/aa/Android/a996d6c30f1e18867b2a0668932f37c9.bundle",
+              "confidence": "high"
+            },
+            {
+              "kind": "metadata",
+              "detail": "Assets/Tracks/NeverSayGoodbye.黒魔.0/Illustration.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-18T12:23:56.593Z",
+        "updatedAt": "2026-12-18T12:23:56.593Z",
+        "publishedAt": "2026-12-18T12:23:56.593Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "bbfd0b32-97fa-7c38-8e94-cd36e6ba4635",
+      "game": "phigros",
+      "resourceType": "jacket",
+      "title": "Written Lines",
+      "aliases": [
+        {
+          "value": "WrittenLines.Iris.0.png",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "phigros",
+          "key": "addressablesKey",
+          "value": "Assets/Tracks/WrittenLines.Iris.0/Illustration.jpg",
+          "source": "phigros-key",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "addressablesKey": "Assets/Tracks/WrittenLines.Iris.0/Illustration.jpg",
+        "bundle": "assets/aa/Android/a9f5aac53e5ddd96fce10bc301c56884.bundle",
+        "sourceVersion": "4.2.0",
+        "gameVersion": "4.2.0",
+        "songId": "WrittenLines.Iris.0",
+        "songName": "Written Lines",
+        "songKey": "Written Lines",
+        "composer": "Iris",
+        "illustrator": "山山奇 (Jimwaz modified)",
+        "charter": "EZ: Akko / HD: Su1fuR / IN: Skuwo & Barbarianerman",
+        "pack": "Rizline",
+        "chapterCode": "Rizline",
+        "chapterOrder": 11,
+        "chapterSongOrder": 1,
+        "unlockType": 0,
+        "secretType": 0,
+        "metadataStatus": "confirmed",
+        "displayMetadataSource": "phigros-apk-game-information",
+        "charts": [
+          {
+            "difficulty": "EZ",
+            "level": "4.5",
+            "available": true,
+            "status": "available",
+            "constant": "4.5",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/61121f922bfcbea4e498e43af58643e9.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 398,
+            "noteCountProvenance": {
+              "bundleSha256": "93dac97e7817b95ddb87c436ce682fcaffa171ca394d66ca6b097e39fb9295a5",
+              "formatVersion": 3
+            },
+            "noter": "Akko"
+          },
+          {
+            "difficulty": "HD",
+            "level": "9.5",
+            "available": true,
+            "status": "available",
+            "constant": "9.5",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/ed03ace91046ea13a70c8e2be3898f04.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 243,
+            "noteCountProvenance": {
+              "bundleSha256": "f1bf3b5247300b9c6739c636d77b08ce54c983a1760161318a0ff196f66ff3d9",
+              "formatVersion": 3
+            },
+            "noter": "Su1fuR"
+          },
+          {
+            "difficulty": "IN",
+            "level": "14.7",
+            "available": true,
+            "status": "available",
+            "constant": "14.7",
+            "fieldSources": {
+              "constant": "apk:4.2.0/GameInformation.SongBase.difficultyRaw",
+              "notes": "apk:sha256:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87/assets/aa/Android/c69c16bd4dccbe955e29f128aebeeb7a.bundle",
+              "noter": "apk:4.2.0/GameInformation.SongBase.charter"
+            },
+            "notes": 915,
+            "noteCountProvenance": {
+              "bundleSha256": "31774be806a739e5d3ebed7b44c8d85c6694446463a858e100411e7411d737de",
+              "formatVersion": 3
+            },
+            "noter": "Skuwo & Barbarianerman"
+          },
+          {
+            "difficulty": "AT",
+            "level": "0.0",
+            "available": false,
+            "status": "unavailable"
+          }
+        ],
+        "isCnLimited": false,
+        "hasDifferentMusic": false,
+        "hasDifferentCover": false,
+        "chartDataVersion": "4.2.0",
+        "chartDataUpdatedAt": "2026-12-18"
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceSnapshot": "apk:phigros:4.2.0:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "gameVersion": "4.2.0",
+          "sourceRelativePath": "apk/Phigros_4.2.0.apk",
+          "sourceFilename": "Phigros_4.2.0.apk",
+          "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/aa/Android/a9f5aac53e5ddd96fce10bc301c56884.bundle",
+              "confidence": "high"
+            },
+            {
+              "kind": "metadata",
+              "detail": "Assets/Tracks/WrittenLines.Iris.0/Illustration.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-18T12:23:56.593Z",
+        "updatedAt": "2026-12-18T12:23:56.593Z",
+        "publishedAt": "2026-12-18T12:23:56.593Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d293e341-12ae-7189-9222-b2c0f1f15fca",
+      "game": "phigros",
+      "resourceType": "pack-cover",
+      "title": "Rizline",
+      "aliases": [
+        {
+          "value": "Rizline.png",
+          "kind": "filename"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "phigros",
+          "key": "addressablesKey",
+          "value": "Assets/Tracks/#ChapterCover/Rizline.jpg",
+          "source": "phigros-key",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "addressablesKey": "Assets/Tracks/#ChapterCover/Rizline.jpg",
+        "bundle": "assets/aa/Android/c19f2aaf92525dc5acbe0606bebe03b0.bundle",
+        "sourceVersion": "4.2.0",
+        "gameVersion": "4.2.0",
+        "chapterCode": "Rizline",
+        "metadataStatus": "addressables-key",
+        "displayMetadataSource": "phigros-addressables-key"
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceSnapshot": "apk:phigros:4.2.0:98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "gameVersion": "4.2.0",
+          "sourceRelativePath": "apk/Phigros_4.2.0.apk",
+          "sourceFilename": "Phigros_4.2.0.apk",
+          "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/aa/Android/c19f2aaf92525dc5acbe0606bebe03b0.bundle",
+              "confidence": "high"
+            },
+            {
+              "kind": "metadata",
+              "detail": "Assets/Tracks/#ChapterCover/Rizline.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-18T12:23:56.593Z",
+        "updatedAt": "2026-12-18T12:23:56.593Z",
+        "publishedAt": "2026-12-18T12:23:56.593Z"
       }
     }
   ],
@@ -59131,6 +59677,50 @@
       "catalogSchemaVersion": "1.0",
       "id": "1ffd386c-c331-7524-851c-ac933c6877ac",
       "resourceId": "b77630d1-5563-7cac-8390-31bcb5a882d2",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ec727aa5-03d6-7f3b-94e4-7c377be50169",
+      "resourceId": "c2de3784-74e8-77fe-af7b-d36dd73e7613",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ce53055e-67e0-7b02-aff3-611dda015e8b",
+      "resourceId": "711fde6e-c589-79d0-ac5a-0f7eae90e769",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "00bdaa6f-b200-7c9a-ab99-5c7bfd416621",
+      "resourceId": "bbfd0b32-97fa-7c38-8e94-cd36e6ba4635",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "34dba17d-ef3d-7f46-939c-f558001457f4",
+      "resourceId": "d293e341-12ae-7189-9222-b2c0f1f15fca",
       "variantKey": "default",
       "kind": "default",
       "semanticStatus": "confirmed",
@@ -69267,10 +69857,10 @@
       "renditionType": "original",
       "origin": "source",
       "publishable": true,
-      "objectId": "sha256:309b76779ec5d084d4b183670682f1eb267718df54a9e1feacee3d8e30a20cce",
+      "objectId": "sha256:a7e59193c0ee6180cb7966a25c1dceb23b0e18c301b3ea69971f6da35c155c8b",
       "downloadFilename": "Doppelganger.png",
       "generatedBy": "extractor",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -69280,11 +69870,11 @@
       "renditionType": "thumbnail-320",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:08058466d71d498bf2ea166ce29bbbe6c321803c4ede8230131b5c142036e220",
+      "objectId": "sha256:cb7c07f6e95007155383e313f2809aa191c6824eaf481d9867b0955e6fbf198d",
       "downloadFilename": "320.webp",
       "sourceRenditionId": "01a00093-1bb1-7764-b678-2d16aa91a76e",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -69294,11 +69884,11 @@
       "renditionType": "thumbnail-640",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:a66e527d165f3e557914aeb2ec0367b07cb1e2468997a5bd8264985fae39ed6c",
+      "objectId": "sha256:bff654610e5cf66a88f0bab75e573210643439063cdfddb62b7faef98aabba0b",
       "downloadFilename": "640.webp",
       "sourceRenditionId": "01a00093-1bb1-7764-b678-2d16aa91a76e",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -69308,11 +69898,11 @@
       "renditionType": "thumbnail-1280",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:7d18e331f0dcca020e14d937ccf7a288ea8629024d1a21f27bd839901ca02f65",
+      "objectId": "sha256:2353a6d2f2ad9a310a37d481bf6c138e09cb18934e3ac949dc5711105c2da485",
       "downloadFilename": "1280.webp",
       "sourceRenditionId": "01a00093-1bb1-7764-b678-2d16aa91a76e",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -69872,10 +70462,10 @@
       "renditionType": "original",
       "origin": "source",
       "publishable": true,
-      "objectId": "sha256:3c8c70c21fd08a2fd1b7aea9f46bc502cef2f4746a77561ccc27fdb00b8cdb44",
+      "objectId": "sha256:ab1cf4fe9548838a82e0511b21995bb6a2a29c78a6c02dbfd6e98b7c3dbe4018",
       "downloadFilename": "Eradication Catastrophe.png",
       "generatedBy": "extractor",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -69885,11 +70475,11 @@
       "renditionType": "thumbnail-320",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:356dea2dbaaec3a4b3803d16da7078dd3548cee2a35667f7f3f79df0360baa5d",
+      "objectId": "sha256:002009173de4ed7a7bfe22f2e2582c230dcf7bf9b5f8b82aaf4b474b83318920",
       "downloadFilename": "320.webp",
       "sourceRenditionId": "01a00093-24f4-7964-b197-12a4c5ce4a05",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -69899,11 +70489,11 @@
       "renditionType": "thumbnail-640",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:691fd9b634ccac2fe0741c7cbb2a473a876f26b4923912059a76ec4ee09443d3",
+      "objectId": "sha256:55b6ee2084a75dcf207169524439f59e99f29c3e2dfb0fcf2531b4ba0f79beb3",
       "downloadFilename": "640.webp",
       "sourceRenditionId": "01a00093-24f4-7964-b197-12a4c5ce4a05",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -69913,11 +70503,11 @@
       "renditionType": "thumbnail-1280",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:4fcaebd75b0ac91de6cd9afefbfa97c95a308ea13c87cfe75c919130f12e1f64",
+      "objectId": "sha256:bc1264dd1ff3c05e63a974ef28f7dbb715b9887bd1689b9db5c8a04e42d7117b",
       "downloadFilename": "1280.webp",
       "sourceRenditionId": "01a00093-24f4-7964-b197-12a4c5ce4a05",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -73997,10 +74587,10 @@
       "renditionType": "original",
       "origin": "source",
       "publishable": true,
-      "objectId": "sha256:3b2a6eee05ebe11b6c3e07c49dae4edeb0591230619f43fa9e0a7138cbcf9b2b",
+      "objectId": "sha256:c42dcb425b30c46252b1865993ab5d83fabb56ba3b827af10c6962299c3d267d",
       "downloadFilename": "NYA!!!(Phigros ver.).png",
       "generatedBy": "extractor",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -74010,11 +74600,11 @@
       "renditionType": "thumbnail-320",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:740be4e09dd57905714e9336b9415d0244fd609265235ac33ede3fdff2883cdb",
+      "objectId": "sha256:a60b139ffe562c9e11c0445b5ecf900d1c600a1d6d7222a117b237a8eb3e4f62",
       "downloadFilename": "320.webp",
       "sourceRenditionId": "01a00093-6694-765c-8bca-0e1a9307946b",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -74024,11 +74614,11 @@
       "renditionType": "thumbnail-640",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:fa86553200245ca3b956d20af0b23024ae8b9d99a6e01fd7d0f4b0530ca655e2",
+      "objectId": "sha256:1e3a54e47b2e9b19c5f53c82fab6a4882a15d3c174d88111ea60dc35fec0e932",
       "downloadFilename": "640.webp",
       "sourceRenditionId": "01a00093-6694-765c-8bca-0e1a9307946b",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -74038,11 +74628,11 @@
       "renditionType": "thumbnail-1280",
       "origin": "derived",
       "publishable": false,
-      "objectId": "sha256:632b56668f287e0e87f7389fd9e3d9531cf7b549067f7e1ad1882719a5f5ee19",
+      "objectId": "sha256:59eef5489f501f9dd2298469b7e847adfae5de97aefdd64eeef5b143e0cfcd1b",
       "downloadFilename": "1280.webp",
       "sourceRenditionId": "01a00093-6694-765c-8bca-0e1a9307946b",
       "generatedBy": "thumbnailer",
-      "createdAt": "2026-08-14T13:57:23.100Z",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     },
     {
@@ -90598,6 +91188,226 @@
       "sourceRenditionId": "ce5b1561-8579-77b6-a460-41f56c3982de",
       "generatedBy": "thumbnailer",
       "createdAt": "2026-11-20T09:30:09.795+00:00",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "64cb3e22-7e0e-7587-a1fc-0377c0a5a8e3",
+      "variantId": "ec727aa5-03d6-7f3b-94e4-7c377be50169",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:3a3f5bcee49d86b238fb18fc333b582918dc302a36da88b62b5181afccd06f5e",
+      "downloadFilename": "Pierrot Fixer.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "96d02111-8886-792b-8541-300a7cbdd329",
+      "variantId": "ec727aa5-03d6-7f3b-94e4-7c377be50169",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:5fbf97da1095fcdbdfce0956bc9c0ea4b178ecb813a323ff913e48f7993b9ea1",
+      "downloadFilename": "320.webp",
+      "sourceRenditionId": "64cb3e22-7e0e-7587-a1fc-0377c0a5a8e3",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "f15d4823-6827-7af6-9be5-a317e8c42779",
+      "variantId": "ec727aa5-03d6-7f3b-94e4-7c377be50169",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:a9bd95f1992204b00f4afe2a98e0cf117d7fb3b1e1ef275c21274576c4c04205",
+      "downloadFilename": "640.webp",
+      "sourceRenditionId": "64cb3e22-7e0e-7587-a1fc-0377c0a5a8e3",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "68df833e-870f-75ee-975f-57f4d9ecff76",
+      "variantId": "ec727aa5-03d6-7f3b-94e4-7c377be50169",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:c21b5695e5a36940947bab88dfc3e8bc529250e6f857e95b5c904f4a2ec47f29",
+      "downloadFilename": "1280.webp",
+      "sourceRenditionId": "64cb3e22-7e0e-7587-a1fc-0377c0a5a8e3",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0791c6c8-4158-7daa-87e6-6d6466f36819",
+      "variantId": "ce53055e-67e0-7b02-aff3-611dda015e8b",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:ce5aac179382e733bfbf19ef0ec6c96eeb25b24b89638a3d951a6e3754323c86",
+      "downloadFilename": "Never Say Goodbye.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0fb0a984-8941-7bcd-b4db-20afe0ef611d",
+      "variantId": "ce53055e-67e0-7b02-aff3-611dda015e8b",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:7ac00d795c24133a605feeeace1acc7b4ff4122cec2b704e4ea41b57bfbe90c5",
+      "downloadFilename": "320.webp",
+      "sourceRenditionId": "0791c6c8-4158-7daa-87e6-6d6466f36819",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d1d0a1e7-fb27-7434-9e69-024208f56815",
+      "variantId": "ce53055e-67e0-7b02-aff3-611dda015e8b",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:20ea83dab9313bf915669b4f2532bdbafda639b4d09f6cee04175e065ec5d176",
+      "downloadFilename": "640.webp",
+      "sourceRenditionId": "0791c6c8-4158-7daa-87e6-6d6466f36819",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "b62256dd-2f04-7664-8e6b-5015135c8d26",
+      "variantId": "ce53055e-67e0-7b02-aff3-611dda015e8b",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:551d7eff6dfbd8e8a04c550264b02168545d6c1b8ee62d7f19e10ba0fb435d54",
+      "downloadFilename": "1280.webp",
+      "sourceRenditionId": "0791c6c8-4158-7daa-87e6-6d6466f36819",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "7555a8d3-706f-7553-918d-2b9c5c48fd27",
+      "variantId": "00bdaa6f-b200-7c9a-ab99-5c7bfd416621",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:ec38d7adb0166f954658446d06b5d1cd82bbb36ce3bbe7fb6f83dcbe2227400c",
+      "downloadFilename": "Written Lines.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "2f2227a2-0a2a-7c78-9cf8-4233bf78e47f",
+      "variantId": "00bdaa6f-b200-7c9a-ab99-5c7bfd416621",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:d69d32a8129e5a43494ee5b3db7cc33abacc033892f11391f78478f2bae3b4aa",
+      "downloadFilename": "320.webp",
+      "sourceRenditionId": "7555a8d3-706f-7553-918d-2b9c5c48fd27",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "41cb2eec-ec13-73f0-a911-874f7dcbde80",
+      "variantId": "00bdaa6f-b200-7c9a-ab99-5c7bfd416621",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:dff66e81547ba49038d85ea362793cf517ac6dec2797744ac8136cf1cb1e9adb",
+      "downloadFilename": "640.webp",
+      "sourceRenditionId": "7555a8d3-706f-7553-918d-2b9c5c48fd27",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "348ff3eb-5e95-771d-a6ec-82d0851bb375",
+      "variantId": "00bdaa6f-b200-7c9a-ab99-5c7bfd416621",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:92b2d76aade17724e13a86bf9ef95c05e14c979b7a85ab4392e49afa8b993f56",
+      "downloadFilename": "1280.webp",
+      "sourceRenditionId": "7555a8d3-706f-7553-918d-2b9c5c48fd27",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "f6cc531a-94cd-7085-a969-a96a48ca25d6",
+      "variantId": "34dba17d-ef3d-7f46-939c-f558001457f4",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:c920d24431e731b81dd6b8573922ec65a0fe014516b544fd039daa1bf6f8a6be",
+      "downloadFilename": "Rizline.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "9b812e8f-c08e-71c1-831f-19aa3efcfef0",
+      "variantId": "34dba17d-ef3d-7f46-939c-f558001457f4",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:c57b18e1e6b86d9e8c70bef7e0696ce6333e60ed1c5b484a7f76e9531a256bcf",
+      "downloadFilename": "320.webp",
+      "sourceRenditionId": "f6cc531a-94cd-7085-a969-a96a48ca25d6",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "f9c599cf-260f-76bc-890a-df0029ccac6c",
+      "variantId": "34dba17d-ef3d-7f46-939c-f558001457f4",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:0319d265d3b0f86be794f87aeacffa1a535de0fee5eb9b23341bdb95836f5001",
+      "downloadFilename": "640.webp",
+      "sourceRenditionId": "f6cc531a-94cd-7085-a969-a96a48ca25d6",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "4c48bac1-bba9-75c2-937f-1b361b9346d2",
+      "variantId": "34dba17d-ef3d-7f46-939c-f558001457f4",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:bbb9422935ba9ba38fd3b0ed300ba6af4f2281cfd1e632dfb8d808d8dd8b6657",
+      "downloadFilename": "1280.webp",
+      "sourceRenditionId": "f6cc531a-94cd-7085-a969-a96a48ca25d6",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
     }
   ]

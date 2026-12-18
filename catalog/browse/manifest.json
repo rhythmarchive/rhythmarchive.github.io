@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T07:45:16.723Z",
+  "generatedAt": "2026-12-18T12:23:56.593Z",
   "games": {
     "arcaea": {
       "sourceVersion": "7.3.1c",
       "sourceSha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
-      "fileSha256": "ee7c4fb535f990c958f5376ae584c347f2d37cf14e4092f83cb68bd42899d0e7",
+      "fileSha256": "33fd39526dcb5b0fcd90f7a9868c5ffcba314f9f422ca13e67cadf9831d92caf",
       "recordCounts": {
         "regularSongs": 569,
         "currentArtworkSlots": 636,
@@ -17,12 +17,12 @@
       }
     },
     "phigros": {
-      "sourceVersion": "4.1.0.1",
-      "sourceSha256": "aacfc462fb3ba77d937571f2f72e3b5a549e08d25fbae3f593890bad7791b13b",
-      "fileSha256": "4d8a8b64e371de4ce2da98da35a2993bf6bd7dbfa08aa83a8ae7e3c26580541a",
+      "sourceVersion": "4.2.0",
+      "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
+      "fileSha256": "2b41b85e1aef77ab145dd8d614346ae44cbc8ce635142473dc2bb684bfd3d0f0",
       "recordCounts": {
-        "sourceTrackRecords": 336,
-        "currentTrackArtworkEntries": 330,
+        "sourceTrackRecords": 339,
+        "currentTrackArtworkEntries": 333,
         "specialRecords": 33,
         "archiveExtras": 7,
         "sourceOnlyTracks": 6
@@ -58,8 +58,8 @@
   },
   "catalog": {
     "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-    "catalogSha256": "51ce5dc91cca23c03b262a1f82ce7d5318c3b17201dfe3168accf7428e878943",
-    "catalogGeneratedAt": "2026-12-13T15:25:30+08:00"
+    "catalogSha256": "0b45b8d0c11ab0ab50b4c79d40afefa62b1bedcabe7f7b531c0901fd28e380b2",
+    "catalogGeneratedAt": "2026-12-18T12:23:56.593Z"
   },
   "files": {
     "arcaea": "arcaea.json",

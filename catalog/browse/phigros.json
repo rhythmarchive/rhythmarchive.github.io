@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "game": "phigros",
-  "generatedAt": "2026-11-28T07:45:16.723Z",
+  "generatedAt": "2026-12-18T12:23:56.593Z",
   "source": {
-    "version": "4.1.0.1",
-    "sha256": "aacfc462fb3ba77d937571f2f72e3b5a549e08d25fbae3f593890bad7791b13b"
+    "version": "4.2.0",
+    "sha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87"
   },
   "tracks": [
     {
@@ -7770,6 +7770,51 @@
       ]
     },
     {
+      "sourceIdentityCandidate": "Assets/Tracks/NeverSayGoodbye.黒魔.0/",
+      "sourceTrackPath": "Assets/Tracks/NeverSayGoodbye.黒魔.0/",
+      "displayTitle": "Never Say Goodbye",
+      "sourceTitle": "NeverSayGoodbye",
+      "displayArtist": "黒魔",
+      "sourceArtist": "黒魔",
+      "indexRaw": "0",
+      "artwork": {
+        "resourceId": "711fde6e-c589-79d0-ac5a-0f7eae90e769",
+        "confidence": "high",
+        "role": "current-track-artwork"
+      },
+      "charts": [
+        {
+          "difficultyClass": "AT",
+          "structurallyPresent": true,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "EZ",
+          "structurallyPresent": true,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "HD",
+          "structurallyPresent": true,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "IN",
+          "structurallyPresent": true,
+          "errorVariant": false
+        }
+      ],
+      "displayLevel": null,
+      "chapter": null,
+      "searchAliases": [],
+      "searchTerms": [
+        "assets/tracks/neversaygoodbye.黒魔.0/",
+        "never say goodbye",
+        "neversaygoodbye",
+        "黒魔"
+      ]
+    },
+    {
       "sourceIdentityCandidate": "Assets/Tracks/NextTime.SaMZIng.0/",
       "sourceTrackPath": "Assets/Tracks/NextTime.SaMZIng.0/",
       "displayTitle": "Next Time",
@@ -8659,6 +8704,51 @@
         "assets/tracks/petrichor.voidmournfinale.0/",
         "petrichor",
         "void (mournfinale)"
+      ]
+    },
+    {
+      "sourceIdentityCandidate": "Assets/Tracks/PierrotFixer.ルゼ.0/",
+      "sourceTrackPath": "Assets/Tracks/PierrotFixer.ルゼ.0/",
+      "displayTitle": "Pierrot Fixer",
+      "sourceTitle": "PierrotFixer",
+      "displayArtist": "ルゼ",
+      "sourceArtist": "ルゼ",
+      "indexRaw": "0",
+      "artwork": {
+        "resourceId": "c2de3784-74e8-77fe-af7b-d36dd73e7613",
+        "confidence": "high",
+        "role": "current-track-artwork"
+      },
+      "charts": [
+        {
+          "difficultyClass": "AT",
+          "structurallyPresent": false,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "EZ",
+          "structurallyPresent": true,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "HD",
+          "structurallyPresent": true,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "IN",
+          "structurallyPresent": true,
+          "errorVariant": false
+        }
+      ],
+      "displayLevel": null,
+      "chapter": null,
+      "searchAliases": [],
+      "searchTerms": [
+        "assets/tracks/pierrotfixer.ルゼ.0/",
+        "pierrot fixer",
+        "pierrotfixer",
+        "ルゼ"
       ]
     },
     {
@@ -11827,6 +11917,51 @@
         "cashew",
         "with you",
         "withyou"
+      ]
+    },
+    {
+      "sourceIdentityCandidate": "Assets/Tracks/WrittenLines.Iris.0/",
+      "sourceTrackPath": "Assets/Tracks/WrittenLines.Iris.0/",
+      "displayTitle": "Written Lines",
+      "sourceTitle": "WrittenLines",
+      "displayArtist": "Iris",
+      "sourceArtist": "Iris",
+      "indexRaw": "0",
+      "artwork": {
+        "resourceId": "bbfd0b32-97fa-7c38-8e94-cd36e6ba4635",
+        "confidence": "high",
+        "role": "current-track-artwork"
+      },
+      "charts": [
+        {
+          "difficultyClass": "AT",
+          "structurallyPresent": false,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "EZ",
+          "structurallyPresent": true,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "HD",
+          "structurallyPresent": true,
+          "errorVariant": false
+        },
+        {
+          "difficultyClass": "IN",
+          "structurallyPresent": true,
+          "errorVariant": false
+        }
+      ],
+      "displayLevel": null,
+      "chapter": null,
+      "searchAliases": [],
+      "searchTerms": [
+        "assets/tracks/writtenlines.iris.0/",
+        "iris",
+        "written lines",
+        "writtenlines"
       ]
     },
     {
@@ -15502,8 +15637,8 @@
     }
   ],
   "recordCounts": {
-    "sourceTrackRecords": 336,
-    "currentTrackArtworkEntries": 330,
+    "sourceTrackRecords": 339,
+    "currentTrackArtworkEntries": 333,
     "specialRecords": 33,
     "archiveExtras": 7,
     "sourceOnlyTracks": 6

@@ -70925,6 +70925,35 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:7ac00d795c24133a605feeeace1acc7b4ff4122cec2b704e4ea41b57bfbe90c5",
+      "sha256": "7ac00d795c24133a605feeeace1acc7b4ff4122cec2b704e4ea41b57bfbe90c5",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 6818,
+      "width": 320,
+      "height": 169,
+      "alpha": "unknown",
+      "objectKey": "objects/7ac00d795c24133a605feeeace1acc7b4ff4122cec2b704e4ea41b57bfbe90c5/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/NeverSayGoodbye.黒魔.0_320.webp",
+          "sourceFilename": "NeverSayGoodbye.黒魔.0_320.webp",
+          "sourceSha256": "7ac00d795c24133a605feeeace1acc7b4ff4122cec2b704e4ea41b57bfbe90c5",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/NeverSayGoodbye.黒魔.0/Illustration.jpg in assets/aa/Android/a996d6c30f1e18867b2a0668932f37c9.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

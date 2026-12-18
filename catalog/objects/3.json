@@ -69220,6 +69220,35 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:3a3f5bcee49d86b238fb18fc333b582918dc302a36da88b62b5181afccd06f5e",
+      "sha256": "3a3f5bcee49d86b238fb18fc333b582918dc302a36da88b62b5181afccd06f5e",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 731064,
+      "width": 2048,
+      "height": 1080,
+      "alpha": "unknown",
+      "objectKey": "objects/3a3f5bcee49d86b238fb18fc333b582918dc302a36da88b62b5181afccd06f5e/png",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/PierrotFixer.ルゼ.0.png",
+          "sourceFilename": "PierrotFixer.ルゼ.0.png",
+          "sourceSha256": "3a3f5bcee49d86b238fb18fc333b582918dc302a36da88b62b5181afccd06f5e",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/PierrotFixer.ルゼ.0/Illustration.jpg in assets/aa/Android/929d2e739d67e985398ac17b2dddbbe6.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

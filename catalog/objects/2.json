@@ -72166,6 +72166,64 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:20ea83dab9313bf915669b4f2532bdbafda639b4d09f6cee04175e065ec5d176",
+      "sha256": "20ea83dab9313bf915669b4f2532bdbafda639b4d09f6cee04175e065ec5d176",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 17654,
+      "width": 640,
+      "height": 338,
+      "alpha": "unknown",
+      "objectKey": "objects/20ea83dab9313bf915669b4f2532bdbafda639b4d09f6cee04175e065ec5d176/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/NeverSayGoodbye.黒魔.0_640.webp",
+          "sourceFilename": "NeverSayGoodbye.黒魔.0_640.webp",
+          "sourceSha256": "20ea83dab9313bf915669b4f2532bdbafda639b4d09f6cee04175e065ec5d176",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/NeverSayGoodbye.黒魔.0/Illustration.jpg in assets/aa/Android/a996d6c30f1e18867b2a0668932f37c9.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:2353a6d2f2ad9a310a37d481bf6c138e09cb18934e3ac949dc5711105c2da485",
+      "sha256": "2353a6d2f2ad9a310a37d481bf6c138e09cb18934e3ac949dc5711105c2da485",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 54618,
+      "width": 1280,
+      "height": 675,
+      "alpha": "unknown",
+      "objectKey": "objects/2353a6d2f2ad9a310a37d481bf6c138e09cb18934e3ac949dc5711105c2da485/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/Doppelganger.LeaF.0_1280.webp",
+          "sourceFilename": "Doppelganger.LeaF.0_1280.webp",
+          "sourceSha256": "2353a6d2f2ad9a310a37d481bf6c138e09cb18934e3ac949dc5711105c2da485",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/Doppelganger.LeaF.0/Illustration.jpg in assets/aa/Android/efd05d2cf9df464e2832de88c9e937e3.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

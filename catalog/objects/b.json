@@ -70613,6 +70613,93 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:bc1264dd1ff3c05e63a974ef28f7dbb715b9887bd1689b9db5c8a04e42d7117b",
+      "sha256": "bc1264dd1ff3c05e63a974ef28f7dbb715b9887bd1689b9db5c8a04e42d7117b",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 56916,
+      "width": 1280,
+      "height": 675,
+      "alpha": "unknown",
+      "objectKey": "objects/bc1264dd1ff3c05e63a974ef28f7dbb715b9887bd1689b9db5c8a04e42d7117b/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/EradicationCatastrophe.NceS.0_1280.webp",
+          "sourceFilename": "EradicationCatastrophe.NceS.0_1280.webp",
+          "sourceSha256": "bc1264dd1ff3c05e63a974ef28f7dbb715b9887bd1689b9db5c8a04e42d7117b",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/EradicationCatastrophe.NceS.0/Illustration.jpg in assets/aa/Android/c0e6bebb9b9da6e2bef5556a793f12b6.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:bff654610e5cf66a88f0bab75e573210643439063cdfddb62b7faef98aabba0b",
+      "sha256": "bff654610e5cf66a88f0bab75e573210643439063cdfddb62b7faef98aabba0b",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 23400,
+      "width": 640,
+      "height": 338,
+      "alpha": "unknown",
+      "objectKey": "objects/bff654610e5cf66a88f0bab75e573210643439063cdfddb62b7faef98aabba0b/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/Doppelganger.LeaF.0_640.webp",
+          "sourceFilename": "Doppelganger.LeaF.0_640.webp",
+          "sourceSha256": "bff654610e5cf66a88f0bab75e573210643439063cdfddb62b7faef98aabba0b",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/Doppelganger.LeaF.0/Illustration.jpg in assets/aa/Android/efd05d2cf9df464e2832de88c9e937e3.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:bbb9422935ba9ba38fd3b0ed300ba6af4f2281cfd1e632dfb8d808d8dd8b6657",
+      "sha256": "bbb9422935ba9ba38fd3b0ed300ba6af4f2281cfd1e632dfb8d808d8dd8b6657",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 58330,
+      "width": 1024,
+      "height": 540,
+      "alpha": "unknown",
+      "objectKey": "objects/bbb9422935ba9ba38fd3b0ed300ba6af4f2281cfd1e632dfb8d808d8dd8b6657/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/Rizline_1280.webp",
+          "sourceFilename": "Rizline_1280.webp",
+          "sourceSha256": "bbb9422935ba9ba38fd3b0ed300ba6af4f2281cfd1e632dfb8d808d8dd8b6657",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/#ChapterCover/Rizline.jpg in assets/aa/Android/c19f2aaf92525dc5acbe0606bebe03b0.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

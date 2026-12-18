@@ -70384,6 +70384,35 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:1e3a54e47b2e9b19c5f53c82fab6a4882a15d3c174d88111ea60dc35fec0e932",
+      "sha256": "1e3a54e47b2e9b19c5f53c82fab6a4882a15d3c174d88111ea60dc35fec0e932",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 21204,
+      "width": 640,
+      "height": 338,
+      "alpha": "unknown",
+      "objectKey": "objects/1e3a54e47b2e9b19c5f53c82fab6a4882a15d3c174d88111ea60dc35fec0e932/webp",
+      "createdAt": "2026-12-18T12:23:56.593Z",
+      "provenance": [
+        {
+          "sourceType": "phigros_apk",
+          "sourceRelativePath": "input/source/20261218-phigros420/objects/NYA.FLuoRiTe姜米條.0_640.webp",
+          "sourceFilename": "NYA.FLuoRiTe姜米條.0_640.webp",
+          "sourceSha256": "1e3a54e47b2e9b19c5f53c82fab6a4882a15d3c174d88111ea60dc35fec0e932",
+          "gameVersion": "4.2.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Addressables Assets/Tracks/NYA.FLuoRiTe姜米條.0/Illustration.jpg in assets/aa/Android/bfac15d5d1886645eb52a089efefb798.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
