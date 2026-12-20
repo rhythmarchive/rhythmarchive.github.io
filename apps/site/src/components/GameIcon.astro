@@ -1,8 +1,8 @@
 ---
 import type { GameId } from "../lib/game-config";
+import { REMOTE_GAME_ICONS } from "../lib/game-icon-source";
 
 import { urls } from "../lib/site-urls";
-import { ROS_BASE_URL } from "../lib/site-config";
 
 interface Props {
   game: GameId;
@@ -13,9 +13,7 @@ const { game, eager = false } = Astro.props;
 const labels: Record<GameId, string> = { arcaea: "A", phigros: "P", rizline: "R", infalsus: "F", rotaeno: "R", "paradigm-reboot": "范", orzmic: "O", dynamix: "D", milthm: "M", berrymelody: "B", vividstasis: "V" };
 const label = labels[game] ?? "R";
 const name = game;
-const remoteIcon = game === "vividstasis"
-  ? `${ROS_BASE_URL}/objects/0ce85bcd003a901c87971efaecf2abb9316dba14ddaceff2cd402fe671373f0a/png`
-  : undefined;
+const remoteIcon = REMOTE_GAME_ICONS[game];
 
 ---
 

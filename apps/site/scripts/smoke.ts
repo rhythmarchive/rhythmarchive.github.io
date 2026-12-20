@@ -5,13 +5,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { findWorkspaceRoot, getSiteData, loadFormalCatalog } from "../src/lib/site-data.js";
 import { projectCatalog } from "../src/lib/catalog-projection.js";
+import { REMOTE_GAME_ICONS } from "../src/lib/game-icon-source.js";
+import { ROS_BASE_URL } from "../src/lib/site-config.js";
 
 const root = findWorkspaceRoot();
 const dist = path.join(root, "apps", "site", "dist");
 if (!fs.existsSync(dist)) throw new Error("apps/site/dist does not exist; run npm run site:build first.");
 
 const catalog = loadFormalCatalog();
-const projection = projectCatalog(catalog, process.env.PUBLIC_ROS_BASE_URL?.trim() || "https://rhythm-assets.cn-nb1.rains3.com");
+const projection = projectCatalog(catalog, ROS_BASE_URL);
 const files = listFiles(dist);
 const htmlFiles = files.filter((file) => file.toLowerCase().endsWith(".html"));
 const required = [
@@ -22,6 +24,7 @@ const required = [
   "phigros/index.html",
   "rizline/index.html",
   "infalsus/index.html",
+  "vividstasis/index.html",
   "orzmic/index.html",
   "search/index.html",
   "ranking/index.html",
@@ -31,6 +34,7 @@ const required = [
   "phigros/jacket/index.html",
   "rizline/jacket/index.html",
   "infalsus/jacket/index.html",
+  "vividstasis/jacket/index.html",
   "orzmic/jacket/index.html",
   "robots.txt",
   "sitemap.xml",
@@ -57,6 +61,7 @@ for (const resource of projection.resources) {
 }
 
 const previewUrls = new Set<string>();
+const gameIconUrls = new Set(Object.values(REMOTE_GAME_ICONS));
 const publicPreviewResources = [...projection.resources, ...Object.values(projection.storyUi.arcaea)];
 for (const resource of publicPreviewResources) {
   for (const variant of resource.variants) {
@@ -99,15 +104,17 @@ for (const file of htmlFiles) {
     }
   }
   for (const tag of html.match(/<img\b[^>]*>/giu) ?? []) {
+    const isGameIcon = /\bclass="[^"]*\bgame-icon-image\b/u.test(tag);
     for (const source of [...tag.matchAll(/(?:\s)(?:src|srcset)="([^"]+)"/giu)].map((match) => match[1] ?? "")) {
       const candidates = source.split(",").map((part) => part.trim().split(/\s+/u)[0]).filter((candidate): candidate is string => Boolean(candidate));
       for (const candidate of candidates) {
-        if (/^https?:\/\//iu.test(candidate) && !previewUrls.has(candidate) && !gallerySourceUrls.has(candidate)) ordinaryImageErrors.push(file + ": " + candidate);
+        if (/^https?:\/\//iu.test(candidate) && !previewUrls.has(candidate) && !gallerySourceUrls.has(candidate)
+            && !(isGameIcon && gameIconUrls.has(candidate))) ordinaryImageErrors.push(file + ": " + candidate);
       }
     }
   }
 }
-if (ordinaryImageErrors.length > 0) throw new Error("An ordinary <img> points outside the public preview set:\n" + ordinaryImageErrors.slice(0, 12).join("\n"));
+if (ordinaryImageErrors.length > 0) throw new Error("An <img> points outside the approved public image set:\n" + ordinaryImageErrors.slice(0, 12).join("\n"));
 
 const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 if (/<(?:script|link)\b[^>]+(?:src|href)="[^"]*search-index(?:-v[0-9]+)?\.json/iu.test(homeHtml)) throw new Error("Home HTML eagerly references search-index.json.");
