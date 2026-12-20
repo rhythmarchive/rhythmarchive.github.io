@@ -215,13 +215,13 @@
   }
   .gallery-shell.browse-console.has-filters {
     --console-track: light-dark(#e2edf5, #122336);
-    /* The side rail spans the result rows, including the load-more control. */
-    grid-template-rows: repeat(8, auto);
-    & .gallery-filters { grid-row: 1 / -1; position: static; align-self: stretch; height: auto; overflow: visible; padding: 0; contain: size; }
+    /* Keep result rows compact when the filter rail is taller than the results. */
+    grid-template-rows: repeat(7, auto) 1fr;
+    & .gallery-filters { grid-row: 1 / -1; position: static; align-self: stretch; height: auto; overflow: visible; padding: 0; }
     & .gallery-filters .gallery-filter-content {
       position: sticky;
       top: var(--console-sticky-top);
-      max-height: min(100%, calc(100dvh - var(--console-sticky-top) - var(--console-gutter)));
+      max-height: calc(100dvh - var(--console-sticky-top) - var(--console-gutter));
       overflow-y: auto;
       overscroll-behavior-y: auto;
       scroll-padding-block: 12px;
