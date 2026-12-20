@@ -9,17 +9,18 @@ interface Props {
 }
 
 const { game, eager = false } = Astro.props;
-const labels: Record<GameId, string> = { arcaea: "A", phigros: "P", rizline: "R", infalsus: "F", rotaeno: "R", "paradigm-reboot": "范", orzmic: "O", dynamix: "D", milthm: "M", berrymelody: "B" };
+const labels: Record<GameId, string> = { arcaea: "A", phigros: "P", rizline: "R", infalsus: "F", rotaeno: "R", "paradigm-reboot": "范", orzmic: "O", dynamix: "D", milthm: "M", berrymelody: "B", vividstasis: "V" };
 const label = labels[game] ?? "R";
 const name = game;
+const fallbackOnly = game === "vividstasis";
 
 ---
 
-<span class={`game-icon game-icon-${game}`} aria-hidden="true">
-  <picture>
+<span class:list={["game-icon", `game-icon-${game}`, { "game-icon-text": fallbackOnly }]} aria-hidden="true">
+  {!fallbackOnly && <picture>
     <source type="image/webp" srcset={urls.sitePath(`/game-icons/${name}.webp`)} />
     <img class="game-icon-image" src={urls.sitePath(`/game-icons/${name}.png`)} alt="" width="192" height="192" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'" />
-  </picture>
+  </picture>}
   <span class="game-icon-fallback" aria-hidden="true">
     <span class="game-icon-mark">{label}</span>
     <span class="game-icon-name">{name}</span>

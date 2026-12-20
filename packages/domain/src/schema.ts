@@ -36,7 +36,7 @@ const LEGACY_PUBLISH_PLAN_SCHEMA_VERSION = z.literal(PUBLISH_PLAN_SCHEMA_VERSION
 const JsonPrimitive = z.union([z.string(), z.number().finite(), z.boolean(), z.null()]);
 const JsonValue: z.ZodType<unknown> = z.lazy(() => z.union([JsonPrimitive, z.array(JsonValue), z.record(z.string(), JsonValue)]));
 
-export const Game = z.enum(["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic", "dynamix", "milthm", "berrymelody"]);
+export const Game = z.enum(["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic", "dynamix", "milthm", "berrymelody", "vividstasis"]);
 export const LegacyGame = z.enum(["arcaea", "phigros"]);
 export const ResourceType = z.enum([
   "jacket",

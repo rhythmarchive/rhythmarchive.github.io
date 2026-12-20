@@ -82,14 +82,15 @@ test("all game cards expose adopted game versions, including baseline-only games
   const data = getSiteData();
   assert.deepEqual(Object.fromEntries(data.games.map((game) => [game.slug, game.contentVersion])), {
     arcaea: "7.3.1c",
-    phigros: "4.1.0.1",
+    phigros: "4.2.0",
     rizline: "2.8.0",
-    infalsus: "1.0.7",
+    infalsus: "1.5",
     "paradigm-reboot": "5.0",
     rotaeno: "3.0.0",
     orzmic: "3.18.0",
     dynamix: "3.20.01",
     milthm: "6.0.5",
     berrymelody: "3.4.1",
+    vividstasis: "6.2.2.2",
   });
 });

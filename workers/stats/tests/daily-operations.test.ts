@@ -236,7 +236,7 @@ test('report queries real SQLite, full midnight boundaries, historical compariso
   const report=await collectReport(db,day,now,website);
   assert.equal(report.feedback?.length,2); assert.equal(report.traffic?.length,8);
   assert.equal(report.traffic?.filter(x=>x.visits===null).length,5);
-  assert.equal(report.website.games?.length,10);
+  assert.equal(report.website.games?.length,PUBLIC_GAME_SLUGS.length);
   const text=renderReport(report); assert.match(text,/网站 1.0.0/); assert.match(text,/环比 \+10 \(100.0%\)/);
   assert.match(text,/上周同日 \+15 \(300.0%\)/); assert.match(text,/无法确认是否有更新/);
   assert.match(text,/private feedback/); assert.match(text,/BEGIN_RHYTHM_ARCHIVE_REPORT_JSON/);

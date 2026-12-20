@@ -35,8 +35,8 @@ for (const category of hiddenArcaeaCategories) {
   await rm(path.join(galleryDir, "arcaea", `${category}.json`), { force: true });
 }
 await writeJson(path.join(publicDataDir, "game-index.json"), data.games);
-// The v1 search bundle predates Berry Melody and cannot resolve its GameConfig.
-await writeJson(path.join(publicDataDir, "search-index.json"), data.searchIndex.filter(entry => entry.game !== "berrymelody"));
+// Keep the v1 search bundle compatible with its original GameConfig.
+await writeJson(path.join(publicDataDir, "search-index.json"), data.searchIndex.filter(entry => entry.game !== "berrymelody" && entry.game !== "vividstasis"));
 await writeJson(path.join(publicDataDir, "search-index-v2.json"), data.searchIndex);
 await writeJson(path.join(publicDataDir, "search-suggestions-v1.json"), publicSearchSuggestions(data.searchIndex, data.generatedAt));
 // Retain the unversioned contract for already-open predeployment search clients.

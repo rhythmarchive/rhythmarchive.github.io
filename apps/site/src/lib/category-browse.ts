@@ -260,6 +260,7 @@ function compareFacetValues(left: string, right: string, key: string, game?: Gam
   if (game === "orzmic" && key === "chart") return compareOrderedValues(left, right, ["EASY", "NORMAL", "HARD", "SPECIAL"]);
   if (game === "milthm" && key === "chart") return compareOrderedValues(left, right, ["Drizzle", "Sprinkle", "Cloudburst", "Clear", "Special"]);
   if (game === "berrymelody" && key === "chart") return compareOrderedValues(left, right, ["REALITY", "ILLUSION", "TWIST", "RUIN", "VOID", "DREAMY", "FOOL"]);
+  if (game === "vividstasis" && key === "chart") return compareOrderedValues(left, right, ["OPENING", "MIDDLE", "FINALE", "ENCORE"]);
   if (game === "dynamix" && key === "level") return compareNumericFacetValues(left, right);
   if (game === "rotaeno" && key === "chart") return compareOrderedValues(left, right, ROTAENO_CHART_ORDER);
   if (game === "paradigm-reboot" && key === "chart") return compareOrderedValues(left, right, PARADIGM_CHART_ORDER);

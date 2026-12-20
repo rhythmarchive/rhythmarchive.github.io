@@ -94,7 +94,7 @@ test("game updates invalidate old chart metadata even with unchanged display gra
 
 test("jacket galleries keep constant histograms and only verified integer-only games use level ranges", () => {
   const data = getSiteData();
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic", "dynamix", "milthm", "berrymelody"] as const) {
+  for (const game of ["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic", "dynamix", "milthm", "berrymelody", "vividstasis"] as const) {
     const config = getCategoryBrowseConfig(game, "jacket", data.galleries[`${game}/jacket`] ?? []);
     assert.ok(!config.facets.some((f) => f.key === "level" && !f.range), `${game}: level dropdown remains`);
     const constant = config.facets.find((f) => f.key === "constant");

@@ -38,6 +38,12 @@ export const CATEGORY_LABELS: Record<ResourceTypeId, string> = {
 };
 
 export const GAME_CONFIG: Record<GameId, GameConfig> = {
+  vividstasis: {
+    slug: "vividstasis", displayName: "vivid/stasis", searchAliases: ["vividstasis"],
+    categoryOrder: ["jacket"], featuredCategories: ["jacket"],
+    filters: { difficulty: true, upscale: false },
+    metadataLabels: { artist: "曲师", jacketIllustrator: "曲绘画师", bpm: "BPM" },
+  },
   berrymelody: {
     slug: "berrymelody", displayName: "Berry Melody",
     categoryOrder: ["jacket"], featuredCategories: ["jacket"],

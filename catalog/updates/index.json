@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "baselines": [
     {
+      "id": "4ef8f150-96ae-7e7d-9731-691965585125",
+      "game": "vividstasis",
+      "releaseIds": [
+        "27094698-2a2e-7b77-bf2d-9fa9c6272d70"
+      ],
+      "publishedAt": "2026-12-20T03:24:23.937Z",
+      "contentVersion": "6.2.2.2"
+    },
+    {
       "id": "77406e44-29a5-7631-9447-e7befa0af98f",
       "game": "berrymelody",
       "releaseIds": [
@@ -93,6 +102,27 @@
     }
   ],
   "records": [
+    {
+      "id": "infalsus-1.5",
+      "game": "infalsus",
+      "releaseIds": [
+        "3e0f5acb-7513-7143-aa6a-b46af927b920"
+      ],
+      "publishedAt": "2026-12-20T11:24:40+08:00",
+      "contentVersion": "1.5",
+      "kind": "update",
+      "items": [
+        { "resourceId": "35e71ee9-17ba-7de9-a9c6-9e1535c83b82", "change": "added" },
+        { "resourceId": "66952651-2058-7d90-9338-35df55eab9c3", "change": "added" },
+        { "resourceId": "07e3ad3e-235a-7b15-8240-d4e035b2c9dc", "change": "added" },
+        { "resourceId": "456b669a-d83b-7eed-8200-87b865dd47e7", "change": "added" },
+        { "resourceId": "b2aeb6a9-9023-7058-a500-30b268490d12", "change": "added" },
+        { "resourceId": "fb76b795-bbde-7446-97b6-c2fcf5af0938", "change": "added" },
+        { "resourceId": "94086297-b8c3-7bcf-9b2f-78b861c3f362", "change": "added" },
+        { "resourceId": "fec194b0-128f-7391-ae86-a84238801035", "change": "added" },
+        { "resourceId": "69e49af0-8713-7577-a5b9-82337daab5aa", "change": "replaced" }
+      ]
+    },
     {
       "id": "57f31190-43f9-7cfc-92c4-de24262cd696",
       "game": "arcaea",

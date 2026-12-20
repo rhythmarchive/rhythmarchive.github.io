@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "game": "infalsus",
-  "generatedAt": "2026-10-22T12:21:42.999Z",
+  "generatedAt": "2026-12-20T03:20:07.620Z",
   "source": {
-    "snapshot": "infalsus-formal:Steam build 26126718:4db250eed51c0b7fe24b5e366667f1a64576c13e7335789b4b60f3dc8e5bfc4d",
-    "sha256": "4db250eed51c0b7fe24b5e366667f1a64576c13e7335789b4b60f3dc8e5bfc4d"
+    "snapshot": "infalsus-formal:1.5:c38a459d2856ca8c8847074d951d6f1edbc574f5e6e9743556b68708d9fccb70",
+    "sha256": "c38a459d2856ca8c8847074d951d6f1edbc574f5e6e9743556b68708d9fccb70"
   },
   "resources": [
     {
@@ -330,7 +330,7 @@
     {
       "resourceId": "f83a7aab-e47d-70ca-bd3d-268034fab55b",
       "resourceType": "jacket",
-      "displayTitle": "FFFF",
+      "displayTitle": "FFFF (Feel Fall For False)",
       "metadata": {
         "songId": "19",
         "artist": "zts",
@@ -342,7 +342,8 @@
         "FFFF",
         "zts",
         "19",
-        "ffff"
+        "ffff",
+        "FFFF (Feel Fall For False)"
       ],
       "sortOrder": 16,
       "facets": {}
@@ -1615,6 +1616,159 @@
         "yumenohajimari"
       ],
       "sortOrder": 79,
+      "facets": {}
+    },
+    {
+      "resourceId": "35e71ee9-17ba-7de9-a9c6-9e1535c83b82",
+      "resourceType": "jacket",
+      "displayTitle": "Graces of Heaven",
+      "metadata": {
+        "songId": "90",
+        "artist": "aran",
+        "gameVersion": "1.5"
+      },
+      "badges": [],
+      "searchTerms": [
+        "Graces of Heaven",
+        "aran",
+        "90",
+        "gracesofheaven"
+      ],
+      "sortOrder": 80,
+      "facets": {}
+    },
+    {
+      "resourceId": "66952651-2058-7d90-9338-35df55eab9c3",
+      "resourceType": "jacket",
+      "displayTitle": "Hercules",
+      "metadata": {
+        "songId": "91",
+        "artist": "Gram",
+        "gameVersion": "1.5"
+      },
+      "badges": [],
+      "searchTerms": [
+        "Hercules",
+        "Gram",
+        "91",
+        "hercules"
+      ],
+      "sortOrder": 81,
+      "facets": {}
+    },
+    {
+      "resourceId": "07e3ad3e-235a-7b15-8240-d4e035b2c9dc",
+      "resourceType": "jacket",
+      "displayTitle": "See the Lights!",
+      "metadata": {
+        "songId": "92",
+        "artist": "polysha feat. しろさきあや",
+        "jacketIllustrator": "桑島黎音",
+        "gameVersion": "1.5"
+      },
+      "badges": [],
+      "searchTerms": [
+        "See the Lights!",
+        "polysha feat. しろさきあや",
+        "92",
+        "seethelights"
+      ],
+      "sortOrder": 82,
+      "facets": {}
+    },
+    {
+      "resourceId": "456b669a-d83b-7eed-8200-87b865dd47e7",
+      "resourceType": "jacket",
+      "displayTitle": "Twisted Drop Party",
+      "metadata": {
+        "songId": "93",
+        "artist": "t+pazolite & Getty",
+        "gameVersion": "1.5"
+      },
+      "badges": [],
+      "searchTerms": [
+        "Twisted Drop Party",
+        "t+pazolite & Getty",
+        "93",
+        "twisteddropparty"
+      ],
+      "sortOrder": 83,
+      "facets": {}
+    },
+    {
+      "resourceId": "b2aeb6a9-9023-7058-a500-30b268490d12",
+      "resourceType": "jacket",
+      "displayTitle": "Hope Rewrites",
+      "metadata": {
+        "songId": "94",
+        "artist": "Kobaryo",
+        "gameVersion": "1.5"
+      },
+      "badges": [],
+      "searchTerms": [
+        "Hope Rewrites",
+        "Kobaryo",
+        "94",
+        "hoperewrites"
+      ],
+      "sortOrder": 84,
+      "facets": {}
+    },
+    {
+      "resourceId": "fb76b795-bbde-7446-97b6-c2fcf5af0938",
+      "resourceType": "jacket",
+      "displayTitle": "Wind Again",
+      "metadata": {
+        "songId": "95",
+        "artist": "Srav3R",
+        "gameVersion": "1.5"
+      },
+      "badges": [],
+      "searchTerms": [
+        "Wind Again",
+        "Srav3R",
+        "95",
+        "windagain"
+      ],
+      "sortOrder": 85,
+      "facets": {}
+    },
+    {
+      "resourceId": "94086297-b8c3-7bcf-9b2f-78b861c3f362",
+      "resourceType": "jacket",
+      "displayTitle": "Reverie For The Another Sphere",
+      "metadata": {
+        "songId": "96",
+        "artist": "Taishi",
+        "gameVersion": "1.5"
+      },
+      "badges": [],
+      "searchTerms": [
+        "Reverie For The Another Sphere",
+        "Taishi",
+        "96",
+        "anothersphere"
+      ],
+      "sortOrder": 86,
+      "facets": {}
+    },
+    {
+      "resourceId": "fec194b0-128f-7391-ae86-a84238801035",
+      "resourceType": "jacket",
+      "displayTitle": "Elysium",
+      "metadata": {
+        "songId": "97",
+        "artist": "Ashrount",
+        "gameVersion": "1.5"
+      },
+      "badges": [],
+      "searchTerms": [
+        "Elysium",
+        "Ashrount",
+        "97",
+        "elysium"
+      ],
+      "sortOrder": 87,
       "facets": {}
     }
   ]

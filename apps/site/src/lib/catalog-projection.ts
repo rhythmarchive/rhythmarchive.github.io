@@ -333,7 +333,7 @@ function projectResource(resource: Resource, variants: Variant[], renditionsByVa
       ...(charts.length > 0 ? { chart: [...new Set(charts.map((chart) => chart.difficulty))] } : {}),
       ...(charts.some((chart) => chart.level) ? { level: [...new Set(charts.flatMap((chart) => chart.level ? [chart.level] : []))] } : {}),
     }
-    : (resource.game === "orzmic" || resource.game === "milthm" || resource.game === "berrymelody") && resource.resourceType === "jacket"
+    : (resource.game === "orzmic" || resource.game === "milthm" || resource.game === "berrymelody" || resource.game === "vividstasis") && resource.resourceType === "jacket"
       ? {
         ...(charts.length > 0 ? { chart: [...new Set(charts.map((chart) => chart.difficulty))] } : {}),
         ...(typeof metadata.bpm === "string" && metadata.bpm ? { bpm: [metadata.bpm] } : {}),
@@ -355,7 +355,7 @@ function projectResource(resource: Resource, variants: Variant[], renditionsByVa
     resourceType: resource.resourceType,
     category: promotedArcaeaStoryCg ? "story-cg" : publicCategorySlug(resource.game, resource.resourceType),
     categoryLabel: promotedArcaeaStoryCg ? "剧情 CG" : publicCategoryLabel(resource.game, resource.resourceType, metadata),
-    ...((resource.game === "dynamix" || resource.game === "milthm" || resource.game === "berrymelody") && typeof resource.metadata.orderHint === "number" ? { sortOrder: resource.metadata.orderHint } : {}),
+    ...((resource.game === "dynamix" || resource.game === "milthm" || resource.game === "berrymelody" || resource.game === "vividstasis") && typeof resource.metadata.orderHint === "number" ? { sortOrder: resource.metadata.orderHint } : {}),
     ...(resource.game === "dynamix" && metadata.contentKind === "段位封面" ? { badges: ["段位封面"] } : {}),
     ...(resource.game === "dynamix" && resource.resourceType === "character-portrait" ? { badges: [`${projectedVariants.length} 张图片`] } : {}),
     displayTitle: display.title || gameCategoryLabel(resource.game, resource.resourceType),
@@ -493,7 +493,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
       return [{ difficulty: c.difficulty, level: String(level), ...supplementalChartFields(c, resource.game), available: true, status: "available" as const }];
     }).sort((a, b) => order.indexOf(a.difficulty) - order.indexOf(b.difficulty));
   }
-  if (resource.game === "milthm" || resource.game === "berrymelody") {
+  if (resource.game === "milthm" || resource.game === "berrymelody" || resource.game === "vividstasis") {
     return rawCharts.flatMap(candidate => {
       if (!candidate || typeof candidate !== "object") return [];
       const chart = candidate as Record<string, unknown>;
@@ -533,10 +533,11 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
       const difficulty = INFALSUS_CHART_DIFFICULTIES[rawDifficulty] ?? (["MIN", "EVO", "ULT", "FBD"].includes(rawDifficulty) ? rawDifficulty : undefined);
       if (!difficulty) return [];
       const available = typeof chart.available === "boolean" ? chart.available : true;
-      const rating = typeof chart.rating === "number" || typeof chart.rating === "string" ? String(chart.rating) : undefined;
+      const rawLevel = chart.level ?? chart.rating;
+      const level = typeof rawLevel === "number" || typeof rawLevel === "string" ? String(rawLevel) : undefined;
       return [{
         difficulty,
-        ...(rating ? { level: rating } : {}),
+        ...(level ? { level } : {}),
         ...supplementalChartFields(chart, resource.game),
         available,
         status: available ? "available" as const : "unavailable" as const,

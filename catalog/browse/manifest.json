@@ -38,12 +38,12 @@
       }
     },
     "infalsus": {
-      "sourceVersion": "Steam build 26126718",
-      "sourceSha256": "4db250eed51c0b7fe24b5e366667f1a64576c13e7335789b4b60f3dc8e5bfc4d",
-      "fileSha256": "d265882f5e22a920c5fded9670ec9596b3a02f1deb98e9a6c9d129126b8ef74b",
+      "sourceVersion": "Steam build 27494335",
+      "sourceSha256": "c38a459d2856ca8c8847074d951d6f1edbc574f5e6e9743556b68708d9fccb70",
+      "fileSha256": "e6d8cdac9a038e4fa3880fdcd099fb9e2ade09fcf7a6260e88210b7e23408a77",
       "recordCounts": {
-        "songs": 80,
-        "artworks": 80
+        "songs": 88,
+        "artworks": 88
       }
     },
     "berrymelody": {
@@ -58,8 +58,8 @@
   },
   "catalog": {
     "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-    "catalogSha256": "0b45b8d0c11ab0ab50b4c79d40afefa62b1bedcabe7f7b531c0901fd28e380b2",
-    "catalogGeneratedAt": "2026-12-18T12:23:56.593Z"
+    "catalogSha256": "0aebc691b3129348d04e8a6dde4c354ae8791c399f6e5093150a09001394937a",
+    "catalogGeneratedAt": "2026-12-20T03:24:23.937Z"
   },
   "files": {
     "arcaea": "arcaea.json",

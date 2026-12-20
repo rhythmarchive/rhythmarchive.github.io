@@ -68431,6 +68431,615 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cc0234c443e47c0d784ed30c4bf46ad6b2bdf980b604aa945bca91bfd5218731",
+      "sha256": "cc0234c443e47c0d784ed30c4bf46ad6b2bdf980b604aa945bca91bfd5218731",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 6044,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/cc0234c443e47c0d784ed30c4bf46ad6b2bdf980b604aa945bca91bfd5218731/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/lostcity.png",
+          "sourceFilename": "lostcity.png",
+          "sourceSha256": "cc0234c443e47c0d784ed30c4bf46ad6b2bdf980b604aa945bca91bfd5218731",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cf388d53870cc7bb92836e15209cb0f53aa12ea8d894306aa91d87cac1b01d2e",
+      "sha256": "cf388d53870cc7bb92836e15209cb0f53aa12ea8d894306aa91d87cac1b01d2e",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 21005,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/cf388d53870cc7bb92836e15209cb0f53aa12ea8d894306aa91d87cac1b01d2e/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/infiniteenergy.png",
+          "sourceFilename": "infiniteenergy.png",
+          "sourceSha256": "cf388d53870cc7bb92836e15209cb0f53aa12ea8d894306aa91d87cac1b01d2e",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cbadc7ba00810beeb86410517098f047b152b1306a884e27bdb17251fba363c5",
+      "sha256": "cbadc7ba00810beeb86410517098f047b152b1306a884e27bdb17251fba363c5",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 2446,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/cbadc7ba00810beeb86410517098f047b152b1306a884e27bdb17251fba363c5/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/f1055.png",
+          "sourceFilename": "f1055.png",
+          "sourceSha256": "cbadc7ba00810beeb86410517098f047b152b1306a884e27bdb17251fba363c5",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cdeb3c4a9619edaa63253af9f0f032a2a1a26973a75b85a57c70f439281a5e5c",
+      "sha256": "cdeb3c4a9619edaa63253af9f0f032a2a1a26973a75b85a57c70f439281a5e5c",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 13510,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/cdeb3c4a9619edaa63253af9f0f032a2a1a26973a75b85a57c70f439281a5e5c/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/hotline.png",
+          "sourceFilename": "hotline.png",
+          "sourceSha256": "cdeb3c4a9619edaa63253af9f0f032a2a1a26973a75b85a57c70f439281a5e5c",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c2c7c86900404f1cf8e350f9b9bf5a60965643e6e8a9738d064837c291107b40",
+      "sha256": "c2c7c86900404f1cf8e350f9b9bf5a60965643e6e8a9738d064837c291107b40",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 11596,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c2c7c86900404f1cf8e350f9b9bf5a60965643e6e8a9738d064837c291107b40/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/bpm.png",
+          "sourceFilename": "bpm.png",
+          "sourceSha256": "c2c7c86900404f1cf8e350f9b9bf5a60965643e6e8a9738d064837c291107b40",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c4e75964e9bf6828ba3e2e944aa90539dab685998556fc2b02ee35ad69e01b37",
+      "sha256": "c4e75964e9bf6828ba3e2e944aa90539dab685998556fc2b02ee35ad69e01b37",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 19529,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c4e75964e9bf6828ba3e2e944aa90539dab685998556fc2b02ee35ad69e01b37/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/collab_time.png",
+          "sourceFilename": "collab_time.png",
+          "sourceSha256": "c4e75964e9bf6828ba3e2e944aa90539dab685998556fc2b02ee35ad69e01b37",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c9c551b297784ca7e835cc0fa91a8d7df1a133800259adf57e5ff1fe0815d1bc",
+      "sha256": "c9c551b297784ca7e835cc0fa91a8d7df1a133800259adf57e5ff1fe0815d1bc",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 3907,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c9c551b297784ca7e835cc0fa91a8d7df1a133800259adf57e5ff1fe0815d1bc/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/attractor.png",
+          "sourceFilename": "attractor.png",
+          "sourceSha256": "c9c551b297784ca7e835cc0fa91a8d7df1a133800259adf57e5ff1fe0815d1bc",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:ca37b51e40960d8d8dec50b410c158701e47c27ffc39ffe7eedad3ef574313d3",
+      "sha256": "ca37b51e40960d8d8dec50b410c158701e47c27ffc39ffe7eedad3ef574313d3",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 19201,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/ca37b51e40960d8d8dec50b410c158701e47c27ffc39ffe7eedad3ef574313d3/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/voltage.png",
+          "sourceFilename": "voltage.png",
+          "sourceSha256": "ca37b51e40960d8d8dec50b410c158701e47c27ffc39ffe7eedad3ef574313d3",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c76e4eb0997a24599c906dd7bd3596efbf6ab137b99279cc4097e42dd9466e36",
+      "sha256": "c76e4eb0997a24599c906dd7bd3596efbf6ab137b99279cc4097e42dd9466e36",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 7772,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c76e4eb0997a24599c906dd7bd3596efbf6ab137b99279cc4097e42dd9466e36/webp",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails/nonsense.webp",
+          "sourceFilename": "nonsense.webp",
+          "sourceSha256": "c76e4eb0997a24599c906dd7bd3596efbf6ab137b99279cc4097e42dd9466e36",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c9ede9100874a0b9bab627dad10fb0acbcd5f7805cab156805ab850b1d129b82",
+      "sha256": "c9ede9100874a0b9bab627dad10fb0acbcd5f7805cab156805ab850b1d129b82",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 5700,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c9ede9100874a0b9bab627dad10fb0acbcd5f7805cab156805ab850b1d129b82/webp",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails/stargazers.webp",
+          "sourceFilename": "stargazers.webp",
+          "sourceSha256": "c9ede9100874a0b9bab627dad10fb0acbcd5f7805cab156805ab850b1d129b82",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c8f998bd4c5180533c506a4afd7f329133f447a9f78fe8e34c90f407f3d3a4b5",
+      "sha256": "c8f998bd4c5180533c506a4afd7f329133f447a9f78fe8e34c90f407f3d3a4b5",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 5704,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c8f998bd4c5180533c506a4afd7f329133f447a9f78fe8e34c90f407f3d3a4b5/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/collab_ult.png",
+          "sourceFilename": "collab_ult.png",
+          "sourceSha256": "c8f998bd4c5180533c506a4afd7f329133f447a9f78fe8e34c90f407f3d3a4b5",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c61a94d98b03793bdfe8f1aca5d002529f839f05959b8fdc1102b431998c4c94",
+      "sha256": "c61a94d98b03793bdfe8f1aca5d002529f839f05959b8fdc1102b431998c4c94",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 15202,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c61a94d98b03793bdfe8f1aca5d002529f839f05959b8fdc1102b431998c4c94/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/seeyoumove.png",
+          "sourceFilename": "seeyoumove.png",
+          "sourceSha256": "c61a94d98b03793bdfe8f1aca5d002529f839f05959b8fdc1102b431998c4c94",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cefcfdfddbf7f37188e799a1aade3327a7c957549225417f63460844e38a1065",
+      "sha256": "cefcfdfddbf7f37188e799a1aade3327a7c957549225417f63460844e38a1065",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 6670,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/cefcfdfddbf7f37188e799a1aade3327a7c957549225417f63460844e38a1065/webp",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails/moreicarry.webp",
+          "sourceFilename": "moreicarry.webp",
+          "sourceSha256": "cefcfdfddbf7f37188e799a1aade3327a7c957549225417f63460844e38a1065",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c64438a4f6316d0a2790f78a7a0a4aa0513483b16bfc2c2f2de08d34c685fbf9",
+      "sha256": "c64438a4f6316d0a2790f78a7a0a4aa0513483b16bfc2c2f2de08d34c685fbf9",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 3684,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c64438a4f6316d0a2790f78a7a0a4aa0513483b16bfc2c2f2de08d34c685fbf9/webp",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails/self.webp",
+          "sourceFilename": "self.webp",
+          "sourceSha256": "c64438a4f6316d0a2790f78a7a0a4aa0513483b16bfc2c2f2de08d34c685fbf9",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cfb73634c7b4f1a0bfa091bf005d44db6b34e804532bb08e790d440649e375a5",
+      "sha256": "cfb73634c7b4f1a0bfa091bf005d44db6b34e804532bb08e790d440649e375a5",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 10025,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/cfb73634c7b4f1a0bfa091bf005d44db6b34e804532bb08e790d440649e375a5/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/collab_star.png",
+          "sourceFilename": "collab_star.png",
+          "sourceSha256": "cfb73634c7b4f1a0bfa091bf005d44db6b34e804532bb08e790d440649e375a5",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cd311224afa14b2fdf59ba94375003b8d8597e1ce88e0b990948f9a675824a21",
+      "sha256": "cd311224afa14b2fdf59ba94375003b8d8597e1ce88e0b990948f9a675824a21",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 5946,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/cd311224afa14b2fdf59ba94375003b8d8597e1ce88e0b990948f9a675824a21/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/collab_wave.png",
+          "sourceFilename": "collab_wave.png",
+          "sourceSha256": "cd311224afa14b2fdf59ba94375003b8d8597e1ce88e0b990948f9a675824a21",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c5b5e944b25ac48cd2f593d2a447abfbb49ad55b7a8e40cc62e11f1d7a542612",
+      "sha256": "c5b5e944b25ac48cd2f593d2a447abfbb49ad55b7a8e40cc62e11f1d7a542612",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 3512,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c5b5e944b25ac48cd2f593d2a447abfbb49ad55b7a8e40cc62e11f1d7a542612/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/bloom.png",
+          "sourceFilename": "bloom.png",
+          "sourceSha256": "c5b5e944b25ac48cd2f593d2a447abfbb49ad55b7a8e40cc62e11f1d7a542612",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:ca40e8b2eb8b680af85087593c7c84fdd705e652b8a1a97a0dc3fb43f1136e12",
+      "sha256": "ca40e8b2eb8b680af85087593c7c84fdd705e652b8a1a97a0dc3fb43f1136e12",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 4836,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/ca40e8b2eb8b680af85087593c7c84fdd705e652b8a1a97a0dc3fb43f1136e12/webp",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails/pygmalion.webp",
+          "sourceFilename": "pygmalion.webp",
+          "sourceSha256": "ca40e8b2eb8b680af85087593c7c84fdd705e652b8a1a97a0dc3fb43f1136e12",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c2b75a9228365e54118a986d8d91808e39ab56d6ccd7a39499656be0f5fc6c69",
+      "sha256": "c2b75a9228365e54118a986d8d91808e39ab56d6ccd7a39499656be0f5fc6c69",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 4472,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c2b75a9228365e54118a986d8d91808e39ab56d6ccd7a39499656be0f5fc6c69/webp",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails/crimson.webp",
+          "sourceFilename": "crimson.webp",
+          "sourceSha256": "c2b75a9228365e54118a986d8d91808e39ab56d6ccd7a39499656be0f5fc6c69",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cd92f3d0c91b74855734587876706eea7cbf3cab0ece14b3a385c09c4197bbc5",
+      "sha256": "cd92f3d0c91b74855734587876706eea7cbf3cab0ece14b3a385c09c4197bbc5",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 7178,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/cd92f3d0c91b74855734587876706eea7cbf3cab0ece14b3a385c09c4197bbc5/webp",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails/zylph.webp",
+          "sourceFilename": "zylph.webp",
+          "sourceSha256": "cd92f3d0c91b74855734587876706eea7cbf3cab0ece14b3a385c09c4197bbc5",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c895d55ad120fd012f2732298b22f751fd61e809edf4f5402147b7a6f5b9df42",
+      "sha256": "c895d55ad120fd012f2732298b22f751fd61e809edf4f5402147b7a6f5b9df42",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 8619,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/c895d55ad120fd012f2732298b22f751fd61e809edf4f5402147b7a6f5b9df42/png",
+      "createdAt": "2026-12-20T03:24:23.937Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/collab_until.png",
+          "sourceFilename": "collab_until.png",
+          "sourceSha256": "c895d55ad120fd012f2732298b22f751fd61e809edf4f5402147b7a6f5b9df42",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Steam build 24423071, data.win GameMaker sprite/texture references and song_information.bin.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

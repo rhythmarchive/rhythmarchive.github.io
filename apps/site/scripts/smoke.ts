@@ -116,7 +116,7 @@ const searchIndex = JSON.parse(fs.readFileSync(path.join(dist, "data", "search-i
 if (!Array.isArray(searchIndex) || searchIndex.length !== projection.searchIndex.length) throw new Error("Search index is missing or has the wrong entry count.");
 const legacyIndex = JSON.parse(fs.readFileSync(path.join(dist, "data/search-index.json"), "utf8")) as Array<{ game: string }>;
 const legacyCards = JSON.parse(fs.readFileSync(path.join(dist, "data/search-cards.json"), "utf8")) as Array<{ route?: string; displayTitle?: string }>;
-if (legacyIndex.some(entry => entry.game === "berrymelody") || legacyIndex.length !== projection.searchIndex.filter(entry => entry.game !== "berrymelody").length) throw new Error("Legacy search index is incompatible with pre-Berry clients.");
+if (legacyIndex.some(entry => entry.game === "berrymelody" || entry.game === "vividstasis") || legacyIndex.length !== projection.searchIndex.filter(entry => entry.game !== "berrymelody" && entry.game !== "vividstasis").length) throw new Error("Legacy search index contains unsupported games.");
 if (legacyCards.length !== projection.resources.length || legacyCards.some(card => !card.route || !card.displayTitle)) throw new Error("Legacy search cards lost required fields.");
 const compactCards = JSON.parse(fs.readFileSync(path.join(dist, "data/search-cards-v2.json"), "utf8")) as PublicSearchCard[];
 const indexedIds = new Set((searchIndex as Array<{ resourceId: string }>).map(entry => entry.resourceId));
