@@ -15,7 +15,10 @@ const large = variant.preview.large ?? variant.preview.medium ?? variant.preview
 // A cold original remains available at full resolution on demand. Don't spend ROS
 // bytes merely opening a detail page when its verified large preview is on R2.
 const initialOriginal = large?.url.startsWith('https://dl.rhythmarchive.top/objects/') && !variant.original?.fallbackUrl ? large : variant.original;
-const srcset = [variant.preview.medium ? variant.preview.medium.url + " 640w" : "", variant.preview.large ? variant.preview.large.url + " 1280w" : ""].filter(Boolean).join(", ");
+const { medium } = variant.preview;
+const srcset = medium?.width && large?.width && medium.width < large.width
+  ? `${medium.url} ${medium.width}w, ${large.url} ${large.width}w`
+  : undefined;
 const useOriginalSource = sourceToggle && Boolean(variant.original);
 const canToggleSource = useOriginalSource && Boolean(variant.upscaled);
 ---

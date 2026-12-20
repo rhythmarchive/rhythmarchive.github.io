@@ -534,6 +534,7 @@ html[data-navigating] .site-header::after { content: ""; position: absolute; ins
 .resource-card-link { display: block; min-width: 0; }
 .resource-card-media { position: relative; display: block; overflow: hidden; border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--surface-muted); }
 .resource-card-media img { display: block; width: 100%; height: auto; }
+:is([data-resource-card], [data-detail-root])[data-game="vividstasis"] img[width="100"][height="100"] { image-rendering: pixelated; }
 /* No blur/downsample: fade the chosen preview without altering its pixels. */
 img[data-viewport-src]:not([data-image-state]) { opacity: 0; color: transparent; }
 img[data-image-state] { transition: opacity var(--motion-surface) var(--motion-ease); }

@@ -70071,6 +70071,383 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:815a909277c7fac30121ba3eac333f4315ea04ffe006d43434628570f5d4b8eb",
+      "sha256": "815a909277c7fac30121ba3eac333f4315ea04ffe006d43434628570f5d4b8eb",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 676,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/815a909277c7fac30121ba3eac333f4315ea04ffe006d43434628570f5d4b8eb/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/crosshatch.webp",
+          "sourceFilename": "crosshatch.webp",
+          "sourceSha256": "815a909277c7fac30121ba3eac333f4315ea04ffe006d43434628570f5d4b8eb",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8745dbfb7c037510d3fbed78957312a437870ba86e230be49744f9ba2c9aa7ff",
+      "sha256": "8745dbfb7c037510d3fbed78957312a437870ba86e230be49744f9ba2c9aa7ff",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 1160,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8745dbfb7c037510d3fbed78957312a437870ba86e230be49744f9ba2c9aa7ff/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/energy.webp",
+          "sourceFilename": "energy.webp",
+          "sourceSha256": "8745dbfb7c037510d3fbed78957312a437870ba86e230be49744f9ba2c9aa7ff",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8303c68080d2f197c45f350d2f91637c6a1e62eeafa24e66164926d0dfecefe5",
+      "sha256": "8303c68080d2f197c45f350d2f91637c6a1e62eeafa24e66164926d0dfecefe5",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 21626,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8303c68080d2f197c45f350d2f91637c6a1e62eeafa24e66164926d0dfecefe5/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/cosmo.webp",
+          "sourceFilename": "cosmo.webp",
+          "sourceSha256": "8303c68080d2f197c45f350d2f91637c6a1e62eeafa24e66164926d0dfecefe5",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8756b243b0d1c56c17c8d5da2b22e4d010742e53fdbf1a9c9a7b2eae00b4bbe5",
+      "sha256": "8756b243b0d1c56c17c8d5da2b22e4d010742e53fdbf1a9c9a7b2eae00b4bbe5",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 11446,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8756b243b0d1c56c17c8d5da2b22e4d010742e53fdbf1a9c9a7b2eae00b4bbe5/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/anarchic.webp",
+          "sourceFilename": "anarchic.webp",
+          "sourceSha256": "8756b243b0d1c56c17c8d5da2b22e4d010742e53fdbf1a9c9a7b2eae00b4bbe5",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8f9635dc6fc4eed0caa7897decdf304291dc5b75517a700ef7d98cae6c39c5c8",
+      "sha256": "8f9635dc6fc4eed0caa7897decdf304291dc5b75517a700ef7d98cae6c39c5c8",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 13686,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8f9635dc6fc4eed0caa7897decdf304291dc5b75517a700ef7d98cae6c39c5c8/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/arcady.webp",
+          "sourceFilename": "arcady.webp",
+          "sourceSha256": "8f9635dc6fc4eed0caa7897decdf304291dc5b75517a700ef7d98cae6c39c5c8",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8943a346616eb52a4084460292916612082b684caec9ce9b0d140584e6d97959",
+      "sha256": "8943a346616eb52a4084460292916612082b684caec9ce9b0d140584e6d97959",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 6190,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8943a346616eb52a4084460292916612082b684caec9ce9b0d140584e6d97959/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/grodermx.webp",
+          "sourceFilename": "grodermx.webp",
+          "sourceSha256": "8943a346616eb52a4084460292916612082b684caec9ce9b0d140584e6d97959",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8705a87c17163afae924669a687b2d79cadd3054882d06db708fab1c804b5345",
+      "sha256": "8705a87c17163afae924669a687b2d79cadd3054882d06db708fab1c804b5345",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 14962,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8705a87c17163afae924669a687b2d79cadd3054882d06db708fab1c804b5345/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/nightfright.webp",
+          "sourceFilename": "nightfright.webp",
+          "sourceSha256": "8705a87c17163afae924669a687b2d79cadd3054882d06db708fab1c804b5345",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:81fe3fd36987cd5ac078c6cc40ae2d290781f1b697d0b8f9f6a6800ba951684e",
+      "sha256": "81fe3fd36987cd5ac078c6cc40ae2d290781f1b697d0b8f9f6a6800ba951684e",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 5648,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/81fe3fd36987cd5ac078c6cc40ae2d290781f1b697d0b8f9f6a6800ba951684e/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/lostconnection.webp",
+          "sourceFilename": "lostconnection.webp",
+          "sourceSha256": "81fe3fd36987cd5ac078c6cc40ae2d290781f1b697d0b8f9f6a6800ba951684e",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8f54590f47f8023e631bbc16bcfd8a579592628133ded4a8fec5e9d7deda27dd",
+      "sha256": "8f54590f47f8023e631bbc16bcfd8a579592628133ded4a8fec5e9d7deda27dd",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 1008,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8f54590f47f8023e631bbc16bcfd8a579592628133ded4a8fec5e9d7deda27dd/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/ultimatum.webp",
+          "sourceFilename": "ultimatum.webp",
+          "sourceSha256": "8f54590f47f8023e631bbc16bcfd8a579592628133ded4a8fec5e9d7deda27dd",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8f0cf9390f51f06b90cbe4ff63103ada280359ad10f14053bfcd6bdd47ce22d6",
+      "sha256": "8f0cf9390f51f06b90cbe4ff63103ada280359ad10f14053bfcd6bdd47ce22d6",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 5026,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8f0cf9390f51f06b90cbe4ff63103ada280359ad10f14053bfcd6bdd47ce22d6/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/slic.webp",
+          "sourceFilename": "slic.webp",
+          "sourceSha256": "8f0cf9390f51f06b90cbe4ff63103ada280359ad10f14053bfcd6bdd47ce22d6",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:8958c8b99bfaf4c52e1c0531031a1db0083a99130e9dac11c9444519b87c15d6",
+      "sha256": "8958c8b99bfaf4c52e1c0531031a1db0083a99130e9dac11c9444519b87c15d6",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 1118,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/8958c8b99bfaf4c52e1c0531031a1db0083a99130e9dac11c9444519b87c15d6/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/t.webp",
+          "sourceFilename": "t.webp",
+          "sourceSha256": "8958c8b99bfaf4c52e1c0531031a1db0083a99130e9dac11c9444519b87c15d6",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:84f004399aff7bc7536878139d1af9afe3e90428b4219d6d3d33cef329e04264",
+      "sha256": "84f004399aff7bc7536878139d1af9afe3e90428b4219d6d3d33cef329e04264",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 2972,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/84f004399aff7bc7536878139d1af9afe3e90428b4219d6d3d33cef329e04264/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/zylph.webp",
+          "sourceFilename": "zylph.webp",
+          "sourceSha256": "84f004399aff7bc7536878139d1af9afe3e90428b4219d6d3d33cef329e04264",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:885b5c372d14a884d900d1fce990c2cf4335a663458324b0e36cfc640485b86e",
+      "sha256": "885b5c372d14a884d900d1fce990c2cf4335a663458324b0e36cfc640485b86e",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 1908,
+      "width": 100,
+      "height": 100,
+      "alpha": "unknown",
+      "objectKey": "objects/885b5c372d14a884d900d1fce990c2cf4335a663458324b0e36cfc640485b86e/webp",
+      "createdAt": "2026-12-20T03:56:44.335Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/vividstasis/steam-24423071/thumbnails-lossless/collab_soma1.webp",
+          "sourceFilename": "collab_soma1.webp",
+          "sourceSha256": "885b5c372d14a884d900d1fce990c2cf4335a663458324b0e36cfc640485b86e",
+          "gameVersion": "6.2.2.2",
+          "evidence": [
+            {
+              "kind": "sha256",
+              "detail": "Lossless WebP preview verified against all visible pixels of the native 100?100 GameMaker jacket.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

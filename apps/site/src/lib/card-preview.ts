@@ -13,11 +13,11 @@ export function selectCardPreview(preview: PublicPreview): {
 } {
   const candidates = [preview.small, preview.medium, preview.large].filter((asset): asset is PublicAsset => Boolean(asset));
   const primary = candidates[0] ?? null;
-  const fallback = candidates[1] ?? null;
-  const srcset = [preview.small, preview.medium]
-    .filter((asset): asset is PublicAsset => Boolean(asset))
-    .map((asset) => `${asset.url} ${asset.width}w`)
-    .join(", ");
+  const fallback = candidates.find((asset) => asset.url !== primary?.url) ?? null;
+  const { small, medium } = preview;
+  const srcset = small?.width && medium?.width && small.width < medium.width
+    ? `${small.url} ${small.width}w, ${medium.url} ${medium.width}w`
+    : "";
   return { primary, fallback, srcset };
 }
 

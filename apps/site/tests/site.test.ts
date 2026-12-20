@@ -1117,6 +1117,13 @@ test("card previews stay separate from download renditions", () => {
   assert.equal(dynamicView.preview.primary?.url, selected.primary?.url);
   assert.deepEqual(dynamicView.labels, initialView.labels);
   assert.equal("original" in dynamicView || "upscaled" in dynamicView, false);
+  const nativeJacket = getSiteData().galleries["vividstasis/jacket"]?.find((item) => item.displayTitle === "Acolyte");
+  assert.ok(nativeJacket?.original);
+  const nativePreview = selectCardPreview(nativeJacket.preview);
+  assert.equal(nativePreview.primary?.width, 100);
+  assert.notEqual(nativePreview.primary?.url, nativeJacket.original.url);
+  assert.equal(nativePreview.fallback, null);
+  assert.equal(nativePreview.srcset, "");
   const astroCard = fs.readFileSync(path.join(siteRoot, "src", "components", "CardShell.astro"), "utf8");
   const dynamicCard = fs.readFileSync(path.join(siteRoot, "src", "scripts", "render-resource-card.ts"), "utf8");
   assert.doesNotMatch(astroCard, /set:html/u);

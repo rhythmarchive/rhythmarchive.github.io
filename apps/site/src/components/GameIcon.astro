@@ -2,6 +2,7 @@
 import type { GameId } from "../lib/game-config";
 
 import { urls } from "../lib/site-urls";
+import { ROS_BASE_URL } from "../lib/site-config";
 
 interface Props {
   game: GameId;
@@ -12,12 +13,16 @@ const { game, eager = false } = Astro.props;
 const labels: Record<GameId, string> = { arcaea: "A", phigros: "P", rizline: "R", infalsus: "F", rotaeno: "R", "paradigm-reboot": "范", orzmic: "O", dynamix: "D", milthm: "M", berrymelody: "B", vividstasis: "V" };
 const label = labels[game] ?? "R";
 const name = game;
-const fallbackOnly = game === "vividstasis";
+const remoteIcon = game === "vividstasis"
+  ? `${ROS_BASE_URL}/objects/0ce85bcd003a901c87971efaecf2abb9316dba14ddaceff2cd402fe671373f0a/png`
+  : undefined;
 
 ---
 
-<span class:list={["game-icon", `game-icon-${game}`, { "game-icon-text": fallbackOnly }]} aria-hidden="true">
-  {!fallbackOnly && <picture>
+<span class={`game-icon game-icon-${game}`} aria-hidden="true">
+  {remoteIcon ? (
+    <img class="game-icon-image" src={remoteIcon} alt="" width="256" height="256" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'; this.closest('.game-icon').classList.add('game-icon-text')" />
+  ) : <picture>
     <source type="image/webp" srcset={urls.sitePath(`/game-icons/${name}.webp`)} />
     <img class="game-icon-image" src={urls.sitePath(`/game-icons/${name}.png`)} alt="" width="192" height="192" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'" />
   </picture>}
