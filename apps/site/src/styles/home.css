@@ -76,10 +76,10 @@
 .hero-note { display: block; padding-block: 10px; }
 .hero-note .game-icon { width: 100%; height: auto; aspect-ratio: 1; clip-path: none; transform: none; border-radius: 22%; overflow: hidden; background: var(--surface-muted); box-shadow: var(--stage-note-shadow); }
 .hero-note .game-icon::before, .hero-note .game-icon-fallback { display: none; }
-.hero-note .game-icon-text { background: var(--action-bg); }
-.hero-note .game-icon-text .game-icon-fallback { display: grid; }
-.home-page .game-icon-text .game-icon-mark { font-size: 1.4rem; letter-spacing: 0; }
-.home-page .game-icon-text :is(.game-icon-name, .game-icon-wave) { display: none; }
+.hero-note .game-icon:has(.game-icon-image[style*="none"]) { background: var(--action-bg); }
+.hero-note .game-icon:has(.game-icon-image[style*="none"]) .game-icon-fallback { display: grid; }
+.home-page .game-icon:has(.game-icon-image[style*="none"]) .game-icon-mark { font-size: 1.4rem; letter-spacing: 0; }
+.home-page .game-icon:has(.game-icon-image[style*="none"]) :is(.game-icon-name, .game-icon-wave) { display: none; }
 .hero-note .game-icon-image { inset: 0; width: 100%; height: 100%; border-radius: 0; }
 .hero-judge-line { position: absolute; right: 9%; bottom: 19%; left: 9%; z-index: 3; height: 3px; border-radius: var(--radius-xs); background: var(--stage-judge); box-shadow: 0 0 18px var(--stage-judge-glow); pointer-events: none; }
 .hero-judge-line span { position: absolute; inset: -9px 20%; border-radius: 50%; background: radial-gradient(closest-side, var(--stage-judge-glow), transparent); animation: hero-beat var(--pulse) ease-in-out calc(var(--pulse) * -.12) infinite; }
