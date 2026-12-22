@@ -581,18 +581,22 @@ test("publication resolve closes earlier reminders and keeps the ones received a
   assert.equal((await store.listPendingUpdateReminders())[0]!.notificationStatus, "sent");
 });
 
-test("a publication resolve cannot reopen what an overlapping resolve already closed", async () => {
-  const db = new SqliteD1();
-  const store = new D1StatsStore(db);
-  for (const offset of [1, 3, 4]) await store.recordUpdateReminder(crypto.randomUUID(), "arcaea", now + offset);
-  const stale = await store["getPendingUpdateReminderCycleV2"]("arcaea");
-  assert.ok(await store.resolveUpdateReminder("arcaea", now + 10));
+test("overlapping resolves with different cutoffs keep the first result, even in the same millisecond", async () => {
   const tables = ["cycles", "notifications", "cycle_visitors", "games"];
-  const read = () => tables.map(table => db.sqlite.prepare(`SELECT * FROM update_reminder_${table}`).all().map(row => ({ ...row })));
-  const closed = read();
-  store["getPendingUpdateReminderCycleV2"] = async () => stale;
-  assert.equal(await store.resolveUpdateReminder("arcaea", now + 11, now + 2), undefined);
-  assert.deepEqual(read(), closed);
+  for (const [first, second] of [[10, 2], [2, 10], [3, 2], [2, 3]] as const) for (const delay of [0, 1]) {
+    const db = new SqliteD1();
+    const store = new D1StatsStore(db);
+    for (const offset of [1, 3, 4]) await store.recordUpdateReminder(crypto.randomUUID(), "arcaea", now + offset);
+    db.sqlite.exec("UPDATE update_reminder_cycles SET last_notification_error = 'http_500'");
+    const stale = await store["getPendingUpdateReminderCycleV2"]("arcaea");
+    assert.ok(await store.resolveUpdateReminder("arcaea", now + 20, now + first));
+    const read = () => tables.map(table => db.sqlite.prepare(`SELECT * FROM update_reminder_${table}`).all().map(row => ({ ...row })));
+    const closed = read();
+    assert.equal(closed[0]![0]!.last_notification_error, "http_500", "the claim never outlives the transaction");
+    store["getPendingUpdateReminderCycleV2"] = async () => stale;
+    assert.equal(await store.resolveUpdateReminder("arcaea", now + 20 + delay, now + second), undefined);
+    assert.deepEqual(read(), closed, `cutoffs ${first} then ${second}`);
+  }
 });
 
 test("publication resolve handles a legacy cycle whose earlier reminders have no notification rows", async () => {
