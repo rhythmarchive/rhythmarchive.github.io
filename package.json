@@ -33,7 +33,7 @@
     "test:browser": "node --test apps/site/e2e/browser.test.mjs"
   },
   "dependencies": {
-    "astro": "7.5.1",
+    "astro": "7.5.2",
     "fflate": "^0.8.4",
     "zod": "4.6.7",
     "@rhythm-archive/domain": "0.1.0"
