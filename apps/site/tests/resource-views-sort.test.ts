@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { sortResourcesByViews } from "../src/lib/resource-views-sort";
-import { parseBrowseUrlState, serializeBrowseUrlState } from "../src/lib/browse-gallery";
+import { BROWSE_GAMES, parseBrowseUrlState, serializeBrowseUrlState } from "../src/lib/browse-gallery";
 
 test("views sort orders the whole result set, keeps ties stable and preserves the source", async () => {
   const items = [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }];
@@ -22,7 +22,7 @@ test("missing counts report failure instead of being treated as zero", async () 
 });
 
 test("every Browse game restores views sorting from its URL", () => {
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus"] as const) {
+  for (const game of BROWSE_GAMES) {
     const state = parseBrowseUrlState(game, "sort=views-desc", []);
     assert.equal(state.sort, "views-desc");
     assert.equal(serializeBrowseUrlState(state).get("sort"), "views-desc");
