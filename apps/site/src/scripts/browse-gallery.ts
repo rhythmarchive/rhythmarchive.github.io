@@ -18,6 +18,7 @@ import {
   BROWSE_PAGE_SIZE,
   browseDifficultyHistogram,
   type BrowseFacetOptions,
+  isBrowseGame,
   type BrowseGame,
   type BrowseGalleryData,
   type BrowseGalleryItem,
@@ -76,7 +77,7 @@ async function initializeBrowseGallery(root: HTMLElement): Promise<void> {
   const facetSelects = [...root.querySelectorAll<HTMLSelectElement>("[data-browse-filter-select]")];
   const filterControls = setupGalleryFilterControls(root, facetSelects, sort);
 
-  const game: BrowseGame = root.dataset.game === "infalsus" ? "infalsus" : root.dataset.game === "rizline" ? "rizline" : root.dataset.game === "phigros" ? "phigros" : "arcaea";
+  const game: BrowseGame = isBrowseGame(root.dataset.game) ? root.dataset.game : "arcaea";
   let items: BrowseGalleryItem[] = [];
   let state: BrowseUrlState = defaultBrowseUrlState(game);
   let histogramChart: string | undefined;

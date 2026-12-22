@@ -1,5 +1,5 @@
 import type { AssetObject, Catalog, Rendition, Resource, Variant } from "@rhythm-archive/domain/schema.js";
-import { categoryOrderIndex, displayVariantLabel, gameCategoryLabel, GAME_CONFIG, isMilthmStoryDifficulty, type GameId, type ResourceTypeId } from "./game-config";
+import { categoryOrderIndex, difficultyIndex, displayVariantLabel, gameCategoryLabel, GAME_CONFIG, isKnownGame, isMilthmStoryDifficulty, type GameId, type ResourceTypeId } from "./game-config";
 import { formatArcaeaAddedVersion, normalizePublicDisplay } from "./public-display";
 import { normalizeSearchText } from "./search";
 import { resourceSearchTerms } from "./search-terms";
@@ -194,6 +194,8 @@ export function projectCatalog(catalog: Catalog, rosBaseUrl: string): PublicSite
   const renditionsByVariant = groupBy(catalog.renditions, (rendition) => rendition.variantId);
   const phigrosAprilFoolsYear = inferPhigrosAprilFoolsYear(catalog);
   const publicCatalogResources = catalog.resources.filter(isPublicCatalogResource);
+  const unknown = publicCatalogResources.find((resource) => !isKnownGame(resource.game));
+  if (unknown) throw new Error(`${unknown.game}: no GAME_CONFIG entry, see docs/game-onboarding.md`);
 
   const resources = publicCatalogResources
     .map((resource) => projectResource(resource, variantsByResource.get(resource.id) ?? [], renditionsByVariant, objectsById, rosBaseUrl, phigrosAprilFoolsYear))
@@ -313,6 +315,8 @@ function projectResource(resource: Resource, variants: Variant[], renditionsByVa
   const charts = publicChartsFromMetadata(resource);
   const specialCharts = publicSpecialChartsFromMetadata(resource);
   const chartSearchTerms = [...new Set([...charts, ...specialCharts].flatMap((chart) => [chart.difficulty, chart.level, chart.constant, chart.title, chart.artist, chart.noter].filter((value): value is string => typeof value === "string" && value.trim().length > 0)))].sort((left, right) => normalizeSearchText(left).localeCompare(normalizeSearchText(right), "zh-CN"));
+  const searchTerms = CUSTOM_CHART_GAMES.has(resource.game) ? chartSearchTerms
+    : [...chartSearchTerms, ...resource.aliases.filter((alias) => alias.kind === "title").map((alias) => alias.value)];
   const dynamixPacks = Array.isArray(resource.metadata.packNames) ? resource.metadata.packNames.filter((v): v is string => typeof v === "string") : [];
   const facets = resource.game === "dynamix"
     ? {
@@ -333,13 +337,6 @@ function projectResource(resource: Resource, variants: Variant[], renditionsByVa
       ...(charts.length > 0 ? { chart: [...new Set(charts.map((chart) => chart.difficulty))] } : {}),
       ...(charts.some((chart) => chart.level) ? { level: [...new Set(charts.flatMap((chart) => chart.level ? [chart.level] : []))] } : {}),
     }
-    : (resource.game === "orzmic" || resource.game === "milthm" || resource.game === "berrymelody" || resource.game === "vividstasis") && resource.resourceType === "jacket"
-      ? {
-        ...(charts.length > 0 ? { chart: [...new Set(charts.map((chart) => chart.difficulty))] } : {}),
-        ...(typeof metadata.bpm === "string" && metadata.bpm ? { bpm: [metadata.bpm] } : {}),
-        ...((resource.game === "milthm" || resource.game === "berrymelody") && typeof metadata.pack === "string" && metadata.pack ? { pack: [metadata.pack] } : {}),
-        ...(charts.some((chart) => chart.constant) ? { constant: [...new Set(charts.flatMap((chart) => chart.constant ? [chart.constant] : []))] } : {}),
-      }
     : undefined;
   const promotedArcaeaStoryCg = isPromotedArcaeaStoryCg(resource);
   const compositionInput = resource.metadata.composition;
@@ -355,12 +352,12 @@ function projectResource(resource: Resource, variants: Variant[], renditionsByVa
     resourceType: resource.resourceType,
     category: promotedArcaeaStoryCg ? "story-cg" : publicCategorySlug(resource.game, resource.resourceType),
     categoryLabel: promotedArcaeaStoryCg ? "剧情 CG" : publicCategoryLabel(resource.game, resource.resourceType, metadata),
-    ...((resource.game === "dynamix" || resource.game === "milthm" || resource.game === "berrymelody" || resource.game === "vividstasis") && typeof resource.metadata.orderHint === "number" ? { sortOrder: resource.metadata.orderHint } : {}),
+    ...(typeof resource.metadata.orderHint === "number" ? { sortOrder: resource.metadata.orderHint } : {}),
     ...(resource.game === "dynamix" && metadata.contentKind === "段位封面" ? { badges: ["段位封面"] } : {}),
     ...(resource.game === "dynamix" && resource.resourceType === "character-portrait" ? { badges: [`${projectedVariants.length} 张图片`] } : {}),
     displayTitle: display.title || gameCategoryLabel(resource.game, resource.resourceType),
     ...(artist ? { artist } : {}),
-    ...(chartSearchTerms.length > 0 ? { searchTerms: [...chartSearchTerms, ...((resource.game === "milthm" || resource.game === "berrymelody") ? resource.aliases.map(alias => alias.value) : [])] } : {}),
+    ...(searchTerms.length > 0 ? { searchTerms } : {}),
     metadata,
     ...(facets && Object.keys(facets).length > 0 ? { facets } : {}),
     ...(resource.resourceType === "jacket" ? {
@@ -383,10 +380,12 @@ const INFALSUS_CHART_DIFFICULTIES: Record<string, string> = {
   "8": "FBD",
 };
 
-const ROTAENO_CHART_DIFFICULTIES = ["I", "II", "III", "IV", "IV_Alpha"] as const;
+// Games onboarded with their own extractor format, handled one by one below. Any
+// other game follows the standard chart contract: published difficulty names, levels
+// and title aliases. Rotaeno keeps internal IDs among its aliases, so they stay out.
+export const CUSTOM_CHART_GAMES: ReadonlySet<string> = new Set(["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "dynamix", "orzmic"]);
+
 const ROTAENO_CHART_SOURCES = ["apk", "wiki", "merged"] as const;
-const PARADIGM_CHART_DIFFICULTIES = ["DET", "IVD", "MSV", "RBT", "CTC"] as const;
-const PHIGROS_CHART_DIFFICULTIES = ["EZ", "HD", "IN", "AT", "Legacy"] as const;
 
 function supplementalChartFields(chart: Record<string, unknown>, game: string): Partial<PublicChart> {
   const constant = chart.constant;
@@ -406,16 +405,17 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
   if (resource.resourceType !== "jacket") return [];
   const rawCharts = resource.metadata.charts;
   if (!Array.isArray(rawCharts)) return [];
+  const { difficulties } = GAME_CONFIG[resource.game];
+  const byDifficulty = (left: PublicChart, right: PublicChart): number => difficultyIndex(resource.game, left.difficulty) - difficultyIndex(resource.game, right.difficulty);
   if (resource.game === "arcaea" || resource.game === "rizline") {
-    const order = resource.game === "arcaea" ? ["PST", "PRS", "FTR", "ETR", "BYD", "INSCRIBED"] : ["EZ", "HD", "IN", "AT"];
     return rawCharts.flatMap((candidate) => {
       if (!candidate || typeof candidate !== "object") return [];
       const chart = candidate as Record<string, unknown>;
-      if (typeof chart.difficulty !== "string" || !order.includes(chart.difficulty)) return [];
+      if (typeof chart.difficulty !== "string" || !difficulties.includes(chart.difficulty)) return [];
       const level = typeof chart.level === "string" || typeof chart.level === "number" ? String(chart.level) : undefined;
       const available = chart.available !== false;
       return [{ difficulty: chart.difficulty, ...(level ? { level } : {}), ...supplementalChartFields(chart, resource.game), available, status: available ? "available" as const : "unavailable" as const }];
-    }).sort((a, b) => order.indexOf(a.difficulty) - order.indexOf(b.difficulty));
+    }).sort(byDifficulty);
   }
   if (resource.game === "phigros") {
     const charters = parsePhigrosCharters(resource.metadata.charter);
@@ -424,7 +424,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
         if (!candidate || typeof candidate !== "object") return [];
         const chart = candidate as Record<string, unknown>;
         const difficulty = typeof chart.difficulty === "string" ? chart.difficulty.trim() : "";
-        if (!(PHIGROS_CHART_DIFFICULTIES as readonly string[]).includes(difficulty)) return [];
+        if (!difficulties.includes(difficulty)) return [];
         const available = typeof chart.available === "boolean" ? chart.available : true;
         if (!available) return [];
         const rawLevel = typeof chart.level === "number" || typeof chart.level === "string" ? String(chart.level).trim() : undefined;
@@ -434,7 +434,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
         const status = chart.status === "legacy" ? "legacy" as const : "available" as const;
         return [{ difficulty, ...(level ? { level } : {}), ...(noter ? { noter } : {}), source: "apk" as const, ...supplementalChartFields({ ...chart, constant }, resource.game), available: true, status } satisfies PublicChart];
       })
-      .sort((left, right) => PHIGROS_CHART_DIFFICULTIES.indexOf(left.difficulty as typeof PHIGROS_CHART_DIFFICULTIES[number]) - PHIGROS_CHART_DIFFICULTIES.indexOf(right.difficulty as typeof PHIGROS_CHART_DIFFICULTIES[number]));
+      .sort(byDifficulty);
   }
   if (resource.game === "paradigm-reboot") {
     return rawCharts
@@ -442,7 +442,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
         if (!candidate || typeof candidate !== "object") return [];
         const chart = candidate as Record<string, unknown>;
         const difficulty = typeof chart.difficulty === "string" ? chart.difficulty.trim().toUpperCase() : "";
-        if (!(PARADIGM_CHART_DIFFICULTIES as readonly string[]).includes(difficulty)) return [];
+        if (!difficulties.includes(difficulty)) return [];
         const level = typeof chart.level === "number" || typeof chart.level === "string" ? String(chart.level) : undefined;
         const notes = typeof chart.notes === "number" && Number.isInteger(chart.notes) && chart.notes >= 0 ? chart.notes : undefined;
         const constant = typeof chart.constant === "number" || typeof chart.constant === "string" ? String(chart.constant).trim() || undefined : undefined;
@@ -461,7 +461,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
           status: available ? "available" as const : "unavailable" as const,
         } satisfies PublicChart];
       })
-      .sort((left, right) => PARADIGM_CHART_DIFFICULTIES.indexOf(left.difficulty as typeof PARADIGM_CHART_DIFFICULTIES[number]) - PARADIGM_CHART_DIFFICULTIES.indexOf(right.difficulty as typeof PARADIGM_CHART_DIFFICULTIES[number]));
+      .sort(byDifficulty);
   }
   if (resource.game === "rotaeno") {
     return rawCharts
@@ -469,7 +469,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
         if (!candidate || typeof candidate !== "object") return [];
         const chart = candidate as Record<string, unknown>;
         const difficulty = typeof chart.difficulty === "string" ? chart.difficulty.trim() : "";
-        if (!(ROTAENO_CHART_DIFFICULTIES as readonly string[]).includes(difficulty)) return [];
+        if (!difficulties.includes(difficulty)) return [];
         const level = typeof chart.level === "number" || typeof chart.level === "string" ? String(chart.level) : undefined;
         const notes = typeof chart.notes === "number" && Number.isInteger(chart.notes) && chart.notes >= 0 ? chart.notes : undefined;
         const constant = typeof chart.constant === "number" || typeof chart.constant === "string" ? String(chart.constant).trim() || undefined : undefined;
@@ -480,27 +480,17 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
         const available = typeof chart.available === "boolean" ? chart.available : true;
         return [{ difficulty, ...(level ? { level } : {}), ...(notes !== undefined ? { notes } : {}), ...(constant ? { constant } : {}), ...(artist ? { artist } : {}), ...(source ? { source } : {}), ...supplementalChartFields(chart, resource.game), available, status: available ? "available" as const : "unavailable" as const } satisfies PublicChart];
       })
-      .sort((left, right) => (ROTAENO_CHART_DIFFICULTIES.indexOf(left.difficulty as typeof ROTAENO_CHART_DIFFICULTIES[number]) - ROTAENO_CHART_DIFFICULTIES.indexOf(right.difficulty as typeof ROTAENO_CHART_DIFFICULTIES[number])) || (left.level ?? "").localeCompare(right.level ?? "") || (left.constant ?? "").localeCompare(right.constant ?? ""));
+      .sort((left, right) => byDifficulty(left, right) || (left.level ?? "").localeCompare(right.level ?? "") || (left.constant ?? "").localeCompare(right.constant ?? ""));
   }
   if (resource.game === "dynamix") {
-    const order = ["BASIC", "NORMAL", "HARD", "MEGA", "GIGA", "TERA"];
     return rawCharts.flatMap(candidate => {
       if (!candidate || typeof candidate !== "object") return [];
       const c = candidate as Record<string, unknown>;
-      if (typeof c.difficulty !== "string" || !order.includes(c.difficulty) || c.isPlaceholder === true) return [];
+      if (typeof c.difficulty !== "string" || !difficulties.includes(c.difficulty) || c.isPlaceholder === true) return [];
       const level = Number(c.level);
       if (!Number.isInteger(level) || level < 1 || level > 15) return [];
       return [{ difficulty: c.difficulty, level: String(level), ...supplementalChartFields(c, resource.game), available: true, status: "available" as const }];
-    }).sort((a, b) => order.indexOf(a.difficulty) - order.indexOf(b.difficulty));
-  }
-  if (resource.game === "milthm" || resource.game === "berrymelody" || resource.game === "vividstasis") {
-    return rawCharts.flatMap(candidate => {
-      if (!candidate || typeof candidate !== "object") return [];
-      const chart = candidate as Record<string, unknown>;
-      if (typeof chart.difficulty !== "string" || typeof chart.level !== "string") return [];
-      if (resource.game === "milthm" && isMilthmStoryDifficulty(chart.difficulty)) return [];
-      return [{ difficulty: chart.difficulty, level: chart.level, ...supplementalChartFields(chart, resource.game), available: true, status: "available" as const }];
-    });
+    }).sort(byDifficulty);
   }
   if (resource.game === "orzmic") {
     return rawCharts
@@ -520,8 +510,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
         return [{ difficulty, level, ...(constant ? { constant } : {}), ...(notes !== undefined ? { notes } : {}), ...(noter ? { noter } : {}), ...(source ? { source } : {}), ...supplementalChartFields(chart, resource.game), available, status: available ? "available" as const : "unavailable" as const } satisfies PublicChart];
       });
   }
-  if (resource.game !== "infalsus") return [];
-  return rawCharts
+  if (resource.game === "infalsus") return rawCharts
     .flatMap((candidate) => {
       if (!candidate || typeof candidate !== "object") return [];
       const chart = candidate as Record<string, unknown>;
@@ -530,7 +519,7 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
         : typeof chart.difficulty === "string"
           ? chart.difficulty.trim().toUpperCase()
           : "";
-      const difficulty = INFALSUS_CHART_DIFFICULTIES[rawDifficulty] ?? (["MIN", "EVO", "ULT", "FBD"].includes(rawDifficulty) ? rawDifficulty : undefined);
+      const difficulty = INFALSUS_CHART_DIFFICULTIES[rawDifficulty] ?? (difficulties.includes(rawDifficulty) ? rawDifficulty : undefined);
       if (!difficulty) return [];
       const available = typeof chart.available === "boolean" ? chart.available : true;
       const rawLevel = chart.level ?? chart.rating;
@@ -543,7 +532,17 @@ function publicChartsFromMetadata(resource: Resource): PublicChart[] {
         status: available ? "available" as const : "unavailable" as const,
       } satisfies PublicChart];
     })
-    .sort((left, right) => (Object.values(INFALSUS_CHART_DIFFICULTIES).indexOf(left.difficulty) - Object.values(INFALSUS_CHART_DIFFICULTIES).indexOf(right.difficulty)) || left.difficulty.localeCompare(right.difficulty));
+    .sort(byDifficulty);
+  // Standard contract. Charts keep the game's own order from the Catalog.
+  return rawCharts.flatMap((candidate) => {
+    if (!candidate || typeof candidate !== "object") return [];
+    const chart = candidate as Record<string, unknown>;
+    if (typeof chart.difficulty !== "string" || !chart.difficulty.trim()) return [];
+    if (resource.game === "milthm" && isMilthmStoryDifficulty(chart.difficulty)) return [];
+    // An unknown level stays unknown; the rest of the chart is still published.
+    const level = typeof chart.level === "string" || Number.isFinite(chart.level) ? String(chart.level).trim() : "";
+    return [{ difficulty: chart.difficulty, ...(level ? { level } : {}), ...supplementalChartFields(chart, resource.game), available: true, status: "available" as const }];
+  });
 }
 
 function parsePhigrosCharters(value: unknown): Map<string, string> {
@@ -554,7 +553,7 @@ function parsePhigrosCharters(value: unknown): Map<string, string> {
     if (separator <= 0) continue;
     const difficulty = part.slice(0, separator).trim();
     const noter = part.slice(separator + 1).trim();
-    if ((PHIGROS_CHART_DIFFICULTIES as readonly string[]).includes(difficulty) && noter) charters.set(difficulty, noter);
+    if (GAME_CONFIG.phigros.difficulties.includes(difficulty) && noter) charters.set(difficulty, noter);
   }
   return charters;
 }

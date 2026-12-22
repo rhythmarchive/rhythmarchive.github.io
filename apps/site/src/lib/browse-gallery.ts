@@ -25,7 +25,10 @@ export type PhigrosDifficulty = (typeof PHIGROS_DIFFICULTIES)[number];
 export const INFALSUS_DIFFICULTIES = ["MIN", "EVO", "ULT", "FBD"] as const;
 export type InfalsusDifficulty = (typeof INFALSUS_DIFFICULTIES)[number];
 
-export type BrowseGame = "arcaea" | "phigros" | "rizline" | "infalsus";
+// Jackets of these games come from a formal Browse projection. Every other game uses the shared Gallery.
+export const BROWSE_GAMES = ["arcaea", "phigros", "rizline", "infalsus"] as const;
+export type BrowseGame = (typeof BROWSE_GAMES)[number];
+export const isBrowseGame = (game: string | undefined): game is BrowseGame => (BROWSE_GAMES as readonly (string | undefined)[]).includes(game);
 export type BrowseRecordKind = "song" | "track" | "special" | "archive-extra" | "unresolved-extra";
 export type BrowseBadge = string;
 export type BrowseArcaeaChart = ArcaeaSongRecordType["charts"][number] & Pick<PublicChart, "constant">;

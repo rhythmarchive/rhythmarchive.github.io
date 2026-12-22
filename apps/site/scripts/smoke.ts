@@ -1,10 +1,11 @@
 import { deepStrictEqual } from "node:assert";
-import { compactSearchEntry, searchCardShard } from "../src/lib/search-projection.js";
+import { compactSearchEntry, searchCardShard, searchIndexV1 } from "../src/lib/search-projection.js";
 import type { PublicSearchCard, PublicSearchEntry } from "../src/lib/types.js";
 import fs from "node:fs";
 import path from "node:path";
 import { findWorkspaceRoot, getSiteData, loadFormalCatalog } from "../src/lib/site-data.js";
 import { projectCatalog } from "../src/lib/catalog-projection.js";
+import { isBrowseGame } from "../src/lib/browse-gallery.js";
 import { REMOTE_GAME_ICONS } from "../src/lib/game-icon-source.js";
 import { ROS_BASE_URL } from "../src/lib/site-config.js";
 
@@ -20,22 +21,10 @@ const required = [
   "index.html",
   "404.html",
   "games/index.html",
-  "arcaea/index.html",
-  "phigros/index.html",
-  "rizline/index.html",
-  "infalsus/index.html",
-  "vividstasis/index.html",
-  "orzmic/index.html",
   "search/index.html",
   "ranking/index.html",
   "updates/index.html",
   "feedback/index.html",
-  "arcaea/jacket/index.html",
-  "phigros/jacket/index.html",
-  "rizline/jacket/index.html",
-  "infalsus/jacket/index.html",
-  "vividstasis/jacket/index.html",
-  "orzmic/jacket/index.html",
   "robots.txt",
   "sitemap.xml",
   "data/search-index.json",
@@ -45,9 +34,21 @@ const required = [
   "data/search-index-v2.json",
   "data/search-cards-v2.json",
   "data/ranking/00.json",
+  // Every published game: its entry, icon, and each category page with its gallery and batch data.
+  ...projection.games.flatMap((game) => [
+    `${game.slug}/index.html`,
+    ...(REMOTE_GAME_ICONS[game.slug] ? [] : ["webp", "png"].map((type) => `game-icons/${game.slug}.${type}`)),
+    ...game.categories.flatMap(({ slug }) => [`${game.slug}/${slug}/index.html`, `data/galleries/${game.slug}/${slug}.json`, `data/batch/${game.slug}/${slug}.json`]),
+  ]),
 ];
 const missing = required.filter((file) => !files.includes(file));
 if (missing.length > 0) throw new Error("Missing required dist files: " + missing.join(", "));
+
+for (const { slug, categories } of projection.games) {
+  if (!categories.some((category) => category.slug === "jacket")) continue;
+  const source = `/data/${isBrowseGame(slug) ? "browse" : "galleries"}/${slug}/jacket.json`;
+  if (!fs.readFileSync(path.join(dist, slug, "jacket", "index.html"), "utf8").includes(source)) throw new Error(`${slug}: the jacket page does not read ${source}`);
+}
 
 const updateHistory = getSiteData().updates;
 const updateDetailFiles = htmlFiles.filter((file) => /^updates\/[^/]+\/index\.html$/u.test(file));
@@ -121,9 +122,9 @@ if (/<(?:script|link)\b[^>]+(?:src|href)="[^"]*search-index(?:-v[0-9]+)?\.json/i
 
 const searchIndex = JSON.parse(fs.readFileSync(path.join(dist, "data", "search-index-v2.json"), "utf8")) as unknown;
 if (!Array.isArray(searchIndex) || searchIndex.length !== projection.searchIndex.length) throw new Error("Search index is missing or has the wrong entry count.");
-const legacyIndex = JSON.parse(fs.readFileSync(path.join(dist, "data/search-index.json"), "utf8")) as Array<{ game: string }>;
+const legacyIndex = JSON.parse(fs.readFileSync(path.join(dist, "data/search-index.json"), "utf8")) as unknown;
 const legacyCards = JSON.parse(fs.readFileSync(path.join(dist, "data/search-cards.json"), "utf8")) as Array<{ route?: string; displayTitle?: string }>;
-if (legacyIndex.some(entry => entry.game === "berrymelody" || entry.game === "vividstasis") || legacyIndex.length !== projection.searchIndex.filter(entry => entry.game !== "berrymelody" && entry.game !== "vividstasis").length) throw new Error("Legacy search index contains unsupported games.");
+deepStrictEqual(legacyIndex, searchIndexV1(searchIndex as PublicSearchEntry[]), "Legacy search index contains unsupported games or lost entries.");
 if (legacyCards.length !== projection.resources.length || legacyCards.some(card => !card.route || !card.displayTitle)) throw new Error("Legacy search cards lost required fields.");
 const compactCards = JSON.parse(fs.readFileSync(path.join(dist, "data/search-cards-v2.json"), "utf8")) as PublicSearchCard[];
 const indexedIds = new Set((searchIndex as Array<{ resourceId: string }>).map(entry => entry.resourceId));
