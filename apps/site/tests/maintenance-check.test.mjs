@@ -7,6 +7,10 @@ test('content and display changes stay FAST and do not deploy Worker', () => {
     assert.ok(!commandsFor(p).includes('npm run worker:check'));
   }
 });
+test('version source changes also run the onboarding check in content validation', () => {
+  const p = classifyChanges(['workers/stats/src/version-sources.ts']); assert.equal(p.mode, 'FAST'); assert.equal(p.deployWorker, true);
+  assert.ok(commandsFor(p).includes('npm run worker:check') && commandsFor(p).some(command => command.includes('check-content-fast.ts')));
+});
 test('registry only deployment does not test Worker logic', () => {
   const p = classifyChanges([registryPath]); assert.equal(p.deployWorker, true); assert.equal(p.worker, false); assert.equal(p.mode, 'FAST');
 });

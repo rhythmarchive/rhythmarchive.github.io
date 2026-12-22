@@ -5,7 +5,7 @@ import { InfalsusCategoryBrowseProjection } from "@rhythm-archive/domain/browse.
 import { validateCatalog } from "@rhythm-archive/domain/validation.js";
 import { catalogFileSignature, readCatalogPath } from "@rhythm-archive/domain/catalog-storage.mjs";
 import type { Catalog } from "@rhythm-archive/domain/schema.js";
-import { buildBrowseGalleryData } from "./browse-gallery";
+import { buildBrowseGalleryData, isBrowseGame } from "./browse-gallery";
 import { applyCategoryBrowseSemantics, publicSearchNamesByResource, type CategoryBrowseProjections } from "./category-browse";
 import { namePublicDownloads } from "./download-name";
 import { projectCatalog } from "./catalog-projection";
@@ -83,9 +83,7 @@ export function getSiteData(rosBaseUrl = ROS_BASE_URL): PublicSiteData {
   if (!cachedSiteData) {
     const catalog = loadFormalCatalog();
     const browse = loadFormalBrowseProjections();
-    const projected = enrichFormalBrowseMetadata(projectCatalog(catalog, rosBaseUrl), browse);
-    const publicData = applyCategoryBrowseSemantics(projected, loadCategoryBrowseProjections(), publicSearchNamesByResource(browse, catalog.resources));
-    publicData.resources.forEach(namePublicDownloads);
+    const publicData = projectPublicData(catalog, browse, loadCategoryBrowseProjections(), rosBaseUrl);
     const updates = projectUpdates(publicData, findWorkspaceRoot());
     const sourceVersions: Partial<Record<GameId, { sourceVersion: string } | undefined>> = cachedManifest?.games ?? {};
     const history = loadRawUpdateHistory(findWorkspaceRoot());
@@ -106,6 +104,15 @@ export function getSiteData(rosBaseUrl = ROS_BASE_URL): PublicSiteData {
   }
   return cachedSiteData;
 }
+
+/** The full public projection of a Catalog, before versions and the update timeline are attached. */
+export function projectPublicData(catalog: Catalog, browse: FormalBrowseProjections, categoryBrowse: CategoryBrowseProjections, rosBaseUrl: string): PublicSiteData {
+  const projected = enrichFormalBrowseMetadata(projectCatalog(catalog, rosBaseUrl), browse);
+  const publicData = applyCategoryBrowseSemantics(projected, categoryBrowse, publicSearchNamesByResource(browse, catalog.resources));
+  publicData.resources.forEach(namePublicDownloads);
+  return publicData;
+}
+
 function enrichFormalBrowseMetadata(siteData: PublicSiteData, browse: FormalBrowseProjections): PublicSiteData {
   type MetadataValue = string | number | boolean;
   const valuesByResource = new Map<string, Map<string, Set<MetadataValue>>>();
@@ -391,10 +398,7 @@ export function getPublicNavigationGames(): PublicGameIndex[] {
   const browseBuild = getBrowseGalleryBuild();
   const jacketCounts = Object.fromEntries(
     (Object.keys(GAME_CONFIG) as GameId[]).map((game) => {
-      const browseData = (browseBuild as unknown as Record<string, { items: unknown[] }>)[game];
-      const count = game === "rotaeno" || !browseData
-        ? siteData.galleries[game + "/jacket"]?.length ?? 0
-        : browseData.items.length;
+      const count = isBrowseGame(game) ? browseBuild[game].items.length : siteData.galleries[game + "/jacket"]?.length ?? 0;
       return [game, count];
     }),
   ) as Record<GameId, number>;

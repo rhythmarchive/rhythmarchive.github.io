@@ -39,3 +39,11 @@ export function searchCardShard(entry: PublicSearchEntry): string {
 }
 
 export type SearchIndex = CompactSearchEntry[];
+
+// Pages opened before search-index-v2 crash on a game outside their bundled config.
+// This list is closed: later games never join it, so onboarding one needs no edit here.
+const SEARCH_V1_GAMES: ReadonlySet<string> = new Set(["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic", "dynamix", "milthm"]);
+
+export function searchIndexV1(entries: readonly PublicSearchEntry[]): PublicSearchEntry[] {
+  return entries.filter((entry) => SEARCH_V1_GAMES.has(entry.game));
+}

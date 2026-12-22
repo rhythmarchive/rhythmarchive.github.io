@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import {
+  BROWSE_GAMES,
   BROWSE_PAGE_SIZE,
   browseDifficultyHistogram,
   compareDisplayLevels,
@@ -43,7 +44,7 @@ const publicIds = new Set(getSiteData().resources.map(resource => resource.resou
 
 test("all jacket menus share base options and verified Arcaea, Rizline and Rotaeno constants are sortable", () => {
   const expected = ["默认排序", "浏览量从多到少", "曲名 A-Z", "曲名 Z-A", "曲师 A-Z", "曲师 Z-A"];
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus"] as const) {
+  for (const game of BROWSE_GAMES) {
     assert.deepEqual(getBrowseSortOptions(formalBrowse[game]).slice(0, expected.length).map(option => option.label), expected);
   }
   const rotaeno = getSiteData().resources.filter(resource => resource.game === "rotaeno" && resource.category === "jacket");
@@ -167,7 +168,7 @@ test("Arcaea constant ranges select only a matching chart's artwork", () => {
 });
 
 test("all Browse games restore, normalize and clear the shared constant range", () => {
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus"] as const) {
+  for (const game of BROWSE_GAMES) {
     const data = formalBrowse[game];
     const range = getBrowseFacetOptions(data).difficultyRange;
     assert.ok(range, game);
@@ -185,7 +186,7 @@ test("all Browse games restore, normalize and clear the shared constant range", 
 });
 
 test("difficulty-linked Browse buckets count the same chart rows as the selected filters", () => {
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus"] as const) {
+  for (const game of BROWSE_GAMES) {
     const data = formalBrowse[game];
     const options = getBrowseFacetOptions(data);
     const range = options.difficultyRange!;
@@ -228,7 +229,7 @@ test("Arcaea covers every regular chart including low-level decimals", () => {
 });
 
 test("legacy Browse level URLs cannot silently narrow results or override constant ranges", () => {
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus"] as const) {
+  for (const game of BROWSE_GAMES) {
     const data = formalBrowse[game];
     const range = getBrowseFacetOptions(data).difficultyRange!;
     const params = new URLSearchParams({ level: "14", "difficulty-min": String(range.max), "difficulty-max": String(range.max) });
@@ -546,13 +547,8 @@ test("Rizline Browse groups one card per Song and preserves all artwork variants
   assert.deepEqual(parseBrowseUrlState("rizline", serialized, songs), seriesState);
 });
 
-test("jacket Gallery has its own browse path and no longer filters by Resource Variant difficulty", () => {
-  const page = fs.readFileSync(path.join(process.cwd(), "apps", "site", "src", "pages", "[game]", "[category]", "index.astro"), "utf8");
+test("jacket Gallery no longer filters by Resource Variant difficulty", () => {
   const browseScript = fs.readFileSync(path.join(process.cwd(), "apps", "site", "src", "scripts", "browse-gallery.ts"), "utf8");
-  assert.match(page, /BrowseGallery/u);
-  assert.match(page, /data\/browse\/\$\{game\.slug\}\/jacket\.json/u);
-  assert.match(page, /browseByGame\[game\.slug\]/u);
-  assert.doesNotMatch(page, /game\.slug === "arcaea" \? browseBuild\.arcaea : browseBuild\.phigros/u);
   assert.doesNotMatch(browseScript, /variant\.difficulty/u);
 });
 

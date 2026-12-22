@@ -1,13 +1,12 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { buildBrowseGalleryData } from "../src/lib/browse-gallery.js";
-import { GAME_CONFIG } from "../src/lib/game-config.js";
+import { BROWSE_GAMES, buildBrowseGalleryData } from "../src/lib/browse-gallery.js";
 import { batchDownloads, browserBrowseData, galleryCard } from "../src/lib/gallery-projection.js";
 import { selectCardPreview, cardImage } from "../src/lib/card-preview.js";
 import { projectStorySearch } from "../src/lib/story-search.js";
 import { storyDetail, storyDetailFile } from "../src/lib/story-detail.js";
 import { rankingShardKey } from "../src/lib/ranking.js";
-import { compactSearchEntry, searchCardShard } from "../src/lib/search-projection.js";
+import { compactSearchEntry, searchCardShard, searchIndexV1 } from "../src/lib/search-projection.js";
 import { publicSearchSuggestions } from "../src/lib/search-suggestions.js";
 import { findWorkspaceRoot, getSiteData, loadCategoryBrowseProjections, loadFormalBrowseProjections } from "../src/lib/site-data.js";
 
@@ -35,8 +34,7 @@ for (const category of hiddenArcaeaCategories) {
   await rm(path.join(galleryDir, "arcaea", `${category}.json`), { force: true });
 }
 await writeJson(path.join(publicDataDir, "game-index.json"), data.games);
-// Keep the v1 search bundle compatible with its original GameConfig.
-await writeJson(path.join(publicDataDir, "search-index.json"), data.searchIndex.filter(entry => entry.game !== "berrymelody" && entry.game !== "vividstasis"));
+await writeJson(path.join(publicDataDir, "search-index.json"), searchIndexV1(data.searchIndex));
 await writeJson(path.join(publicDataDir, "search-index-v2.json"), data.searchIndex);
 await writeJson(path.join(publicDataDir, "search-suggestions-v1.json"), publicSearchSuggestions(data.searchIndex, data.generatedAt));
 // Retain the unversioned contract for already-open predeployment search clients.
@@ -93,12 +91,9 @@ for (const [key, resources] of Object.entries(data.galleries)) {
   await writeJson(path.join(batchDir, game, `${category}.json`), batchDownloads(resources));
 }
 
-for (const game of Object.keys(GAME_CONFIG) as Array<keyof typeof GAME_CONFIG>) {
-  if (game === "rotaeno") continue;
-  const browseData = (browseBuild as unknown as Record<string, { items: unknown[] }>)[game];
-  if (!browseData) continue;
+for (const game of BROWSE_GAMES) {
   await mkdir(path.join(browseGalleryDir, game), { recursive: true });
-  await writeJson(path.join(browseGalleryDir, game, "jacket.json"), browserBrowseData(browseData as Parameters<typeof browserBrowseData>[0]));
+  await writeJson(path.join(browseGalleryDir, game, "jacket.json"), browserBrowseData(browseBuild[game]));
 }
 
 console.log(`Public data generated: ${data.resources.length} resources, ${data.searchIndex.length} search entries.`);

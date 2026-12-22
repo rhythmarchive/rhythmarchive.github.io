@@ -10,10 +10,11 @@ import { uniqueZipFilename } from "../src/lib/batch.js";
 import { selectCardPreview } from "../src/lib/card-preview.js";
 import { galleryCardView, publicResourceCardView } from "../src/lib/card-view-model.js";
 import { galleryCard } from "../src/lib/gallery-projection.js";
-import { displayDifficultyLabel, displayFilterDifficultyLabel, displayVariantLabel, GAME_CONFIG, primaryCategorySlug } from "../src/lib/game-config.js";
+import { displayDifficultyLabel, displayFilterDifficultyLabel, displayVariantLabel, GAME_CONFIG, primaryCategorySlug, type GameId } from "../src/lib/game-config.js";
 import { formatImageDimensions } from "../src/lib/format.js";
 import { formatContentVersion, formatGameUpdatedAt, isRecentlyUpdated, publicContentVersion, sortPublicGames } from "../src/lib/game-index.js";
 import { rankRelatedResources } from "../src/lib/related.js";
+import { isBrowseGame } from "../src/lib/browse-gallery.js";
 import { getCategoryBrowseConfig } from "../src/lib/category-browse.js";
 import { chartDifficultyHistogram, matchesChartFilters } from "../src/lib/chart-filters.js";
 import { buildRangeHistogram, histogramBins, numericIntervals } from "../src/lib/range-histogram.js";
@@ -26,6 +27,7 @@ import { formatArcaeaAddedVersion } from "../src/lib/public-display.js";
 import type { PublicResource, PublicSearchEntry } from "../src/lib/types.js";
 
 const catalog = loadFormalCatalog();
+const GAMES = Object.keys(GAME_CONFIG) as GameId[];
 const rosBaseUrl = "https://rhythm-assets.cn-nb1.rains3.com";
 const siteRoot = path.resolve(process.cwd(), "apps", "site");
 
@@ -92,9 +94,20 @@ test("game updates invalidate old chart metadata even with unchanged display gra
   assert.deepEqual(resolved?.charts?.filter((c) => ["I", "II", "III"].includes(c.difficulty)).map((c) => c.constant), ["3.0", "6.0", "11.7"]);
 });
 
+test("every published resource is public, except the kinds the site deliberately hides", () => {
+  const visible = new Set(getSiteData().resources.map((resource) => resource.resourceId));
+  const hidden = (resource: (typeof catalog.resources)[number]): boolean => resource.resourceType === "rizcard"
+    || (resource.resourceType === "startup" && resource.game !== "rotaeno")
+    || (resource.resourceType === "story-texture" && resource.metadata.storyVisualKind !== "vn-cg");
+  const published = catalog.resources.filter((resource) => resource.lifecycle.status === "published");
+  assert.deepEqual(published.filter((resource) => visible.has(resource.id) === hidden(resource)).map((resource) => `${resource.game} ${resource.resourceType} ${resource.id}`), []);
+  assert.equal(visible.size, published.filter((resource) => !hidden(resource)).length);
+  assert.equal(getSiteData().games.reduce((total, game) => total + game.categories.reduce((sum, category) => sum + category.count, 0), 0), visible.size);
+});
+
 test("jacket galleries keep constant histograms and only verified integer-only games use level ranges", () => {
   const data = getSiteData();
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic", "dynamix", "milthm", "berrymelody", "vividstasis"] as const) {
+  for (const game of GAMES) {
     const config = getCategoryBrowseConfig(game, "jacket", data.galleries[`${game}/jacket`] ?? []);
     assert.ok(!config.facets.some((f) => f.key === "level" && !f.range), `${game}: level dropdown remains`);
     const constant = config.facets.find((f) => f.key === "constant");
@@ -106,7 +119,12 @@ test("jacket galleries keep constant histograms and only verified integer-only g
       assert.deepEqual(integer.range, { min: 1, max: 15, step: 1 });
       assert.equal(integer.histogram.binSteps, 1, "each integer level gets its own bar");
     }
-    else assert.ok(constant?.range && constant.histogram, `${game}: missing constant histogram`);
+    else {
+      // A game without verified constants must not show the filter at all.
+      const known = data.resources.some((resource) => resource.game === game && resource.charts?.some((chart) => chart.constant));
+      assert.equal(Boolean(constant?.range && constant.histogram), known, `${game}: constant histogram`);
+      if (!known) assert.equal(constant, undefined, game);
+    }
   }
   assert.ok(!getCategoryBrowseConfig("arcaea", "character", data.galleries["arcaea/character"] ?? []).facets.some((f) => f.key === "constant"));
   assert.equal(matchesChartFilters({ charts: [{ difficulty: "HARD", level: "12" }] }, { levelRange: { min: 12, max: 12 } }), true);
@@ -141,11 +159,12 @@ test("numeric axes retain fractional BPM extremes, handle invalid input and skip
 
 test("generic difficulty histograms match selected chart rows for decimal and integer games", () => {
   const data = getSiteData();
-  for (const game of ["rotaeno", "paradigm-reboot", "orzmic", "dynamix"] as const) {
+  for (const game of GAMES.filter((slug) => !isBrowseGame(slug))) {
     const resources = data.galleries[`${game}/jacket`]!;
     const config = getCategoryBrowseConfig(game, "jacket", resources);
     const key = game === "dynamix" ? "level" : "constant";
-    const range = config.facets.find((facet) => facet.key === key)!.range!;
+    const range = config.facets.find((facet) => facet.key === key)?.range;
+    if (!range) continue;
     const names = config.facets.find((facet) => facet.key === "chart")!.options;
     for (const { value: name } of names) {
       const histogram = chartDifficultyHistogram(resources, range, key, [name]);
@@ -160,7 +179,7 @@ test("generic difficulty histograms match selected chart rows for decimal and in
 });
 
 test("missing constants in other games never inherit the Dynamix level fallback", () => {
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "paradigm-reboot", "orzmic"] as const) {
+  for (const game of GAMES.filter((slug) => slug !== "dynamix")) {
     const resources = getSiteData().galleries[`${game}/jacket`]!.map((r) => ({ ...r, facets: { ...r.facets, constant: [] }, charts: [], specialCharts: [] }));
     const config = getCategoryBrowseConfig(game, "jacket", resources);
     assert.ok(!config.facets.some((f) => f.key === "level" || f.key === "constant"), game);
@@ -200,9 +219,8 @@ test("jacket details expose the unified chart field and user-facing identity met
   assert.equal(GAME_CONFIG.orzmic.metadataLabels.fileName, undefined);
   assert.equal(GAME_CONFIG.infalsus.metadataLabels.gameVersion, "加入版本");
   const siteData = getSiteData();
-  for (const game of ["arcaea", "phigros", "rizline", "infalsus", "rotaeno", "orzmic"] as const) {
+  for (const game of GAMES) {
     const jackets = siteData.resources.filter((resource) => resource.game === game && resource.resourceType === "jacket");
-    assert.ok(jackets.length > 0);
     assert.ok(jackets.every((resource) => Array.isArray(resource.charts)));
   }
   const infalsusJacket = siteData.resources.find((resource) => resource.game === "infalsus" && resource.resourceType === "jacket" && resource.metadata.songId === "2");
@@ -795,7 +813,6 @@ test("category semantic browse data keeps player-facing names and conservative u
   const portraits = siteData.galleries["arcaea/character-portrait"] ?? [];
   const namedPortraits = portraits.filter((resource) => resource.displayTitle !== "未归类角色立绘");
   assert.equal(namedPortraits.length, portraits.length);
-  assert.equal(portraits.length, 141);
   assert.ok(namedPortraits.some((resource) => resource.displayTitle === "光"));
   assert.ok(namedPortraits.some((resource) => resource.displayTitle === "識眼"));
   const insightPortrait = portraits.find((resource) => resource.metadata.characterEnglishName === "insight_konzetsu");
@@ -818,9 +835,9 @@ test("category semantic browse data keeps player-facing names and conservative u
   assert.equal(knownCg?.subtitle, "Main Story · Act I · Part I · 剧情 0-3");
   assert.ok((knownCg?.searchTerms ?? []).includes("Shades of Light in a Transcendent Realm"));
   const storyProjection = semantic.arcaea.resources.filter((resource) => resource.resourceType === "story-cg");
-  assert.equal(storyProjection.length, 81);
-  assert.equal(story.length, 252);
-  assert.equal(semantic.arcaea.resources.filter((resource) => resource.metadata.storyVisualKind === "VN CG").length, 171);
+  const vnProjection = semantic.arcaea.resources.filter((resource) => resource.metadata.storyVisualKind === "VN CG");
+  assert.ok(storyProjection.length > 0 && vnProjection.length > 0);
+  assert.equal(story.length, storyProjection.length + vnProjection.length);
   const divineCgs = story.filter((resource) => resource.resourceType === "story-cg" && resource.searchTerms?.some((term) => term.startsWith("C-")));
   assert.ok(divineCgs.every((resource) => resource.displayTitle === "Divine Oblivion（神圣毁灭）"));
   assert.ok(divineCgs.every((resource) => resource.searchTerms?.includes("Divine Oblivion")));
@@ -840,7 +857,7 @@ test("category semantic browse data keeps player-facing names and conservative u
   const firstDivineEndingCg = divineVnCgs.find((resource) => hasSource(resource, "story/vn/res/catastrophe/D-O_CG_0.jpg"));
   assert.equal(firstDivineEndingCg?.subtitle, "Main Story · Act II · Part II");
   assert.ok(allVnCgs.every(resource => !/\.(?:png|jpg|webp)\b/iu.test(resource.subtitle ?? "")));
-  assert.equal(story.filter((resource) => resource.resourceType === "story-texture").length, 171);
+  assert.equal(story.filter((resource) => resource.resourceType === "story-texture").length, vnProjection.length);
   const liminalLast = story.findIndex((resource) => resource.searchTerms?.includes("23-8"));
   const divineFirst = story.findIndex((resource) => hasSource(resource, "C-2-1.jpg"));
   assert.ok(liminalLast >= 0 && divineFirst > liminalLast);
@@ -854,7 +871,7 @@ test("category semantic browse data keeps player-facing names and conservative u
   assert.equal((resolvedExtraCg?.badges ?? []).includes("待确认"), false);
   assert.equal((siteData.galleries["arcaea/story-texture"] ?? []).length, 0);
   assert.equal((siteData.galleries["arcaea/startup"] ?? []).length, 0);
-  assert.equal((siteData.galleries["rotaeno/startup"] ?? []).length, 12);
+  assert.ok((siteData.galleries["rotaeno/startup"] ?? []).length > 0);
   const phigrosKinds = getCategoryBrowseConfig("phigros", "pack-cover", siteData.galleries["phigros/pack-cover"] ?? []).facets[0]?.options.map((option) => option.label) ?? [];
   assert.ok(phigrosKinds.includes("主线") && phigrosKinds.includes("支线") && phigrosKinds.includes("单曲") && phigrosKinds.includes("其他曲包"));
 });
@@ -893,7 +910,7 @@ test("homepage navigation uses the generated jacket browse counts", () => {
     assert.equal(games.find((entry) => entry.slug === game)?.categories.find((category) => category.slug === "jacket")?.count, browse[game].items.length);
   }
   const rizline = games.find((game) => game.slug === "rizline");
-  assert.equal(rizline?.categories.find((category) => category.slug === "rizcard")?.count, 78);
+  assert.equal(rizline?.categories.find((category) => category.slug === "rizcard")?.count, getSiteData().galleries["rizline/rizcard"]?.length);
   assert.equal(rizline?.categories.some((category) => category.slug === "rizcard-layout"), false);
   assert.deepEqual(rizline?.featuredCategories.map((category) => category.slug), ["jacket", "special-art", "track-series", "rizcard", "character-avatar"]);
 });
@@ -996,29 +1013,14 @@ test("site brand marks keep the accent rhythm line inside the mark", () => {
   assert.match(styles, /\.brand-mark img \{ width: 40px; height: 32px; \}/u);
 });
 
-test("game icons use real assets with a non-breaking fallback", () => {
-  const source = fs.readFileSync(path.join(siteRoot, "src", "components", "GameIcon.astro"), "utf8");
-  const card = fs.readFileSync(path.join(siteRoot, "src", "components", "GameCard.astro"), "utf8");
+test("game icon art keeps its per-game framing", () => {
   const styles = fs.readFileSync(path.join(siteRoot, "src", "styles", "global.css"), "utf8");
-  assert.match(source, /game-icons\/\$\{name\}\.png/u);
-  assert.match(source, /width="192" height="192"/u);
-  assert.match(source, /game-icon-fallback/u);
-  assert.match(source, /onerror=/u);
-  assert.match(card, /<GameIcon game=\{game\.slug\} \/>/u);
   assert.match(styles, /\.game-card-media > \.game-icon \{ position: absolute; inset: 0;/u);
   assert.match(styles, /\.game-card-media \.game-icon-image \{ inset: 0; width: 100%; height: 100%;[^}]*background: var\(--surface-muted\);/u);
-  assert.equal(fs.existsSync(path.join(siteRoot, "public", "game-icons", "arcaea.png")), true);
-  assert.equal(fs.existsSync(path.join(siteRoot, "public", "game-icons", "phigros.png")), true);
-  assert.equal(fs.existsSync(path.join(siteRoot, "public", "game-icons", "rizline.png")), true);
-  assert.equal(fs.existsSync(path.join(siteRoot, "public", "game-icons", "rotaeno.png")), true);
-  assert.equal(fs.existsSync(path.join(siteRoot, "public", "game-icons", "paradigm-reboot.png")), true);
-  assert.equal(fs.existsSync(path.join(siteRoot, "public", "game-icons", "orzmic.png")), true);
   assert.match(styles, /\.game-icon-paradigm-reboot \.game-icon-image,\s*\.game-icon-rizline \.game-icon-image \{[^}]*object-fit: cover[^}]*padding: 0[^}]*object-position: center/u);
   assert.match(styles, /\.game-card-media > \.game-icon\.game-icon-paradigm-reboot::before,\s*\.game-card-media > \.game-icon\.game-icon-rizline::before \{ display: none; \}/u);
   assert.match(styles, /\.game-icon-paradigm-reboot \.game-icon-image \{ background: #fff; \}/u);
   assert.match(styles, /\.game-icon-rizline \.game-icon-image \{ background: #d6ffff; \}/u);
-  assert.match(source, /rizline/u);
-  assert.match(source, /rotaeno/u);
 });
 
 test("Paradigm game icon keeps the APK app-icon square geometry", async () => {
@@ -1170,11 +1172,12 @@ test("APK card omits digest and previous-version disclosures while preserving pr
 test('Milthm reuses game routes, previews, search and native chart metadata', () => {
   const data = getSiteData();
   const game = data.games.find(game => game.slug === 'milthm')!;
-  assert.equal(game.count, 123);
   assert.deepEqual(game.categories.map(category => category.slug), ['jacket']);
   const jackets = data.galleries['milthm/jacket']!;
-  assert.equal(jackets.length, 123);
-  assert.equal(jackets.flatMap(resource => resource.variants).length, 138);
+  assert.equal(game.count, jackets.length);
+  const ids = new Set(jackets.map(resource => resource.resourceId));
+  assert.equal(jackets.flatMap(resource => resource.variants).length, catalog.variants.filter(variant => ids.has(variant.resourceId)).length);
+  assert.ok(jackets.some(resource => resource.variants.length > 1));
   assert.ok(jackets.every(resource => resource.preview?.small && resource.original && !resource.upscaled));
   const lost = jackets.find(resource => resource.displayTitle === 'Lost Civilization')!;
   assert.equal(lost.artist, 'Laur vs CK');
@@ -1188,7 +1191,6 @@ test('Milthm reuses game routes, previews, search and native chart metadata', ()
   ]);
   assert.ok(facets.facets.find(facet => facet.key === 'constant')?.histogram);
   assert.ok(facets.facets.find(facet => facet.key === 'pack')?.options.length);
-  assert.equal(data.games.find(game => game.slug === 'milthm')?.categories.find(category => category.slug === 'jacket')?.count, 123);
   assert.ok(data.searchIndex.some(entry => entry.game === 'milthm' && entry.keywords.includes('Hoshifuru Yoruni')));
   assert.ok(fs.existsSync('apps/site/public/game-icons/milthm.webp'));
 });

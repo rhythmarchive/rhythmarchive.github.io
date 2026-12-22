@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { categoryLabel, gameCategoryLabel, GAME_CONFIG, type GameId, type ResourceTypeId } from "./game-config";
+import { categoryLabel, gameCategoryLabel, GAME_CONFIG, isKnownGame, type GameId, type ResourceTypeId } from "./game-config";
 import { publicContentVersion } from "./game-index";
 import type { PublicGameIndex, PublicResource, PublicSearchImage, PublicSiteData, PublicUpdate, PublicUpdateChange, PublicUpdateItem } from "./types";
 
@@ -47,7 +47,7 @@ function publicImage(resource: PublicResource): { image: PublicSearchImage | nul
 }
 
 function gameId(value: string): GameId | undefined {
-  return Object.prototype.hasOwnProperty.call(GAME_CONFIG, value) ? value as GameId : undefined;
+  return isKnownGame(value) ? value : undefined;
 }
 
 function mergeRawItems(record: RawUpdateRecord): Map<string, PublicUpdateChange> {

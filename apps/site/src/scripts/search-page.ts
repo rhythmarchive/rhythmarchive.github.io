@@ -7,7 +7,7 @@ import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
 import { compareNaturalText, rankSearchEntries } from "../lib/search";
 import { setupListNavigation } from "./list-navigation";
 import { sitePath } from "../lib/url";
-import { GAME_CONFIG } from "../lib/game-config";
+import { GAME_CONFIG, isKnownGame } from "../lib/game-config";
 import { updateResourceStatsInDom } from "../lib/stats-client";
 import { createCardReconciler, focusAppendedCard } from "./render-resource-card";
 import type { CardViewModel } from "../lib/card-view-model";
@@ -166,7 +166,7 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
 
   const loadSearchIndex = async (): Promise<PublicSearchEntry[]> => {
     if (!entriesPromise) {
-      entriesPromise = loadStaticData<SearchIndex>(resolveSitePath("data/search-index-v3.json")).then((index) => index.map(expandSearchEntry));
+      entriesPromise = loadStaticData<SearchIndex>(resolveSitePath("data/search-index-v3.json")).then((index) => index.filter((entry) => isKnownGame(entry.game)).map(expandSearchEntry));
     }
     try {
       return await entriesPromise;

@@ -6,6 +6,7 @@ import { loadFormalCatalog, getSiteData, findWorkspaceRoot } from '../src/lib/si
 import { loadRawUpdateHistory } from '../src/lib/update-history.js';
 import { validateBrowseFiles } from '../../../tools/validate-browse-projection.js';
 import { generateStatsResourceRegistry } from './generate-stats-resource-registry.js';
+import { checkGameOnboarding } from './game-onboarding.js';
 import { chartDataVersionIssues } from '../src/lib/catalog-projection.js';
 import { AssetObject, Resource } from '../../../packages/domain/src/schema.js';
 import { isUuidV7 } from '../../../packages/domain/src/identifiers.js';
@@ -71,6 +72,9 @@ try {
   throw new Error(`Cannot read historical Catalog at ${compareBase}:catalog/index.json`, { cause });
 }
 const changed = catalog.resources.filter(r => oldResources.get(r.id) !== JSON.stringify(r)).length;
+const removed = [...oldResources.keys()].filter(id => !resources.has(id)).length;
 const objects = catalog.objects.filter(o => !oldObjects.has(o.id)).length;
-await generateStatsResourceRegistry(!process.argv.includes('--update-registry'), publicIds);
-console.log(`FAST CONTENT PASS: ${changed} changed resources / ${objects} new objects / Catalog, Browse projection, Updates and target routes valid`);
+const update = process.argv.includes('--update-registry');
+await generateStatsResourceRegistry(!update, publicIds);
+await checkGameOnboarding(update);
+console.log(`FAST CONTENT PASS: ${changed} changed resources / ${removed ? `${removed} REMOVED resources / ` : ''}${objects} new objects / Catalog, Browse projection, Updates and target routes valid`);

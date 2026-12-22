@@ -63,6 +63,11 @@ export const VERSION_SOURCES: readonly Source[] = [
     url: 'https://milthm.com/wiki/hans/changelog/' },
 ];
 
+// Games without any source above. Their versions stay manual until a source is verified.
+export const UNMONITORED_GAMES: Partial<Record<PublicGameSlug, string>> = {
+  vividstasis: '尚未核实可稳定读取的公开版本来源。',
+};
+
 export const UNSUPPORTED_SOURCES = [
   { source: 'Google Play Arcaea / Berry Melody / Dynamix / Milthm / 范式国际 / Rizline国际', reason: '公开应用页尚未验证可用版本字段，暂停每日抓取；官方版本不可核实，616镜像不能替代官方确认。' },
   { source: '好游快爆其他游戏', reason: '已核实 Phigros 和范式：起源的公开版本日志，其他游戏尚未验证详情页身份。' },

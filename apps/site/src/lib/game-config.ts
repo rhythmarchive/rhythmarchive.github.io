@@ -4,15 +4,14 @@ export type GameId = Resource["game"];
 export type ResourceTypeId = Resource["resourceType"];
 
 export type GameConfig = {
-  slug: GameId;
   displayName: string;
+  /** Shown in place of the icon image while it is missing. */
+  iconLetter: string;
   searchAliases?: string[];
   categoryOrder: ResourceTypeId[];
   featuredCategories: ResourceTypeId[];
-  filters: {
-    difficulty: boolean;
-    upscale: boolean;
-  };
+  /** Chart difficulties in display order, as published on the site. Empty when the game has no charts. */
+  difficulties: readonly string[];
   metadataLabels: Record<string, string>;
 };
 
@@ -39,32 +38,32 @@ export const CATEGORY_LABELS: Record<ResourceTypeId, string> = {
 
 export const GAME_CONFIG: Record<GameId, GameConfig> = {
   vividstasis: {
-    slug: "vividstasis", displayName: "vivid/stasis", searchAliases: ["vividstasis"],
+    displayName: "vivid/stasis", iconLetter: "V", searchAliases: ["vividstasis"],
     categoryOrder: ["jacket"], featuredCategories: ["jacket"],
-    filters: { difficulty: true, upscale: false },
+    difficulties: ["OPENING", "MIDDLE", "FINALE", "ENCORE"],
     metadataLabels: { artist: "曲师", jacketIllustrator: "曲绘画师", bpm: "BPM" },
   },
   berrymelody: {
-    slug: "berrymelody", displayName: "Berry Melody",
+    displayName: "Berry Melody", iconLetter: "B",
     categoryOrder: ["jacket"], featuredCategories: ["jacket"],
-    filters: { difficulty: true, upscale: false },
+    difficulties: ["REALITY", "ILLUSION", "TWIST", "RUIN", "VOID", "DREAMY", "FOOL"],
     metadataLabels: { artist: "曲师", jacketIllustrator: "曲绘画师", pack: "曲包", bpm: "BPM" },
   },
   milthm: {
-    slug: "milthm", displayName: "Milthm",
+    displayName: "Milthm", iconLetter: "M",
     categoryOrder: ["jacket"], featuredCategories: ["jacket"],
-    filters: { difficulty: true, upscale: false },
+    difficulties: ["Drizzle", "Sprinkle", "Cloudburst", "Clear", "Special"],
     metadataLabels: { artist: "曲师", jacketIllustrator: "曲绘画师", pack: "曲包", bpm: "BPM" },
   },
   dynamix: {
-    slug: "dynamix", displayName: "Dynamix", searchAliases: ["炫光动感"],
+    displayName: "Dynamix", iconLetter: "D", searchAliases: ["炫光动感"],
     categoryOrder: ["jacket", "character-portrait"], featuredCategories: ["jacket", "character-portrait"],
-    filters: { difficulty: true, upscale: false },
+    difficulties: ["BASIC", "NORMAL", "HARD", "MEGA", "GIGA", "TERA"],
     metadataLabels: { artist: "曲师", pack: "曲包", bpm: "BPM", genre: "曲风", contentKind: "类型", skills: "技能类别", imageCount: "图片数量" },
   },
   arcaea: {
-    slug: "arcaea",
     displayName: "Arcaea",
+    iconLetter: "A",
     searchAliases: ["韵律源点"],
     categoryOrder: [
       "jacket",
@@ -79,7 +78,7 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
       "other",
     ],
     featuredCategories: ["jacket", "character-portrait", "story-cg", "background", "pack-cover"],
-    filters: { difficulty: true, upscale: true },
+    difficulties: ["PST", "PRS", "FTR", "ETR", "BYD", "INSCRIBED"],
     metadataLabels: {
       artist: "曲师",
       pack: "曲包",
@@ -108,11 +107,11 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
     },
   },
   phigros: {
-    slug: "phigros",
     displayName: "Phigros",
+    iconLetter: "P",
     categoryOrder: ["jacket", "story-cg", "video", "character-avatar", "pack-cover", "phigros-april-fools", "other"],
     featuredCategories: ["jacket", "story-cg", "pack-cover", "character-avatar", "phigros-april-fools"],
-    filters: { difficulty: true, upscale: false },
+    difficulties: ["EZ", "HD", "IN", "AT", "Legacy"],
     metadataLabels: {
       artist: "曲师",
       composer: "曲师",
@@ -131,11 +130,11 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
     },
   },
   rizline: {
-    slug: "rizline",
     displayName: "Rizline",
-    categoryOrder: ["jacket", "special-art", "track-series", "rizcard", "character-avatar"],
+    iconLetter: "R",
+    categoryOrder: ["jacket", "special-art", "track-series", "rizcard", "character-avatar", "video"],
     featuredCategories: ["jacket", "special-art", "track-series", "rizcard", "character-avatar"],
-    filters: { difficulty: false, upscale: false },
+    difficulties: ["EZ", "HD", "IN", "AT"],
     metadataLabels: {
       artist: "曲师",
       musicArtist: "曲师",
@@ -155,11 +154,11 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
     },
   },
   infalsus: {
-    slug: "infalsus",
     displayName: "In Falsus",
+    iconLetter: "F",
     categoryOrder: ["jacket"],
     featuredCategories: ["jacket"],
-    filters: { difficulty: true, upscale: false },
+    difficulties: ["MIN", "EVO", "ULT", "FBD"],
     metadataLabels: {
       artist: "曲师",
       jacketIllustrator: "曲绘画师",
@@ -167,12 +166,12 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
     },
   },
   rotaeno: {
-    slug: "rotaeno",
     displayName: "Rotaeno",
+    iconLetter: "R",
     searchAliases: ["旋转音律"],
     categoryOrder: ["jacket", "pack-cover", "character-portrait", "story-cg", "startup"],
     featuredCategories: ["jacket", "pack-cover", "character-portrait", "story-cg", "startup"],
-    filters: { difficulty: true, upscale: false },
+    difficulties: ["I", "II", "III", "IV", "IV_Alpha"],
     metadataLabels: {
       artist: "曲师",
       illustrator: "画师",
@@ -190,12 +189,12 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
     },
   },
   "paradigm-reboot": {
-    slug: "paradigm-reboot",
     displayName: "范式：起源",
+    iconLetter: "范",
     searchAliases: ["Paradigm Reboot", "范式起源"],
     categoryOrder: ["jacket", "pack-cover", "character-avatar", "background"],
     featuredCategories: ["jacket", "pack-cover", "character-avatar", "background"],
-    filters: { difficulty: true, upscale: true },
+    difficulties: ["DET", "IVD", "MSV", "RBT", "CTC"],
     metadataLabels: {
       artist: "曲师",
       illustrator: "曲绘师",
@@ -208,11 +207,11 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
     },
   },
   orzmic: {
-    slug: "orzmic",
     displayName: "Orzmic",
+    iconLetter: "O",
     categoryOrder: ["jacket"],
     featuredCategories: ["jacket"],
-    filters: { difficulty: true, upscale: false },
+    difficulties: ["EASY", "NORMAL", "HARD", "SPECIAL"],
     metadataLabels: {
       artist: "曲师",
       coverPainter: "曲绘画师",
@@ -220,6 +219,17 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
     },
   },
 };
+
+/** False for a game added after this code was loaded: open pages read newer data files. */
+export function isKnownGame(game: string): game is GameId {
+  return Object.hasOwn(GAME_CONFIG, game);
+}
+
+/** Position in a game's published difficulty order; unlisted names sort after listed ones. */
+export function difficultyIndex(game: GameId, difficulty: string): number {
+  const index = GAME_CONFIG[game].difficulties.indexOf(difficulty);
+  return index === -1 ? GAME_CONFIG[game].difficulties.length : index;
+}
 
 export function categoryLabel(resourceType: ResourceTypeId): string {
   return CATEGORY_LABELS[resourceType] ?? "其他";

@@ -1,12 +1,22 @@
 import { loadStaticData } from "./static-data";
 import { onPageLoad, onPageCleanup, pageSignal } from "./page-lifecycle";
 import { sitePath } from "../lib/url";
-import { GAME_CONFIG } from "../lib/game-config";
+import { GAME_CONFIG, isKnownGame } from "../lib/game-config";
 import { matchSearchSuggestions } from "../lib/search-suggestions";
 import type { PublicSearchSuggestions } from "../lib/types";
 import { setSurfaceVisible } from "./motion";
 
 const searchDataUrl = "data/search-suggestions-v1.json";
+
+// A page opened before a game was added reads the newer names file; skip what it cannot label.
+let loaded: PublicSearchSuggestions | undefined;
+let known: PublicSearchSuggestions | undefined;
+function knownSuggestions(data: PublicSearchSuggestions): PublicSearchSuggestions {
+  if (known && loaded === data) return known;
+  loaded = data;
+  return known = { ...data, songs: data.songs.filter(song => isKnownGame(song.game)),
+    artists: data.artists.map(artist => ({ ...artist, games: artist.games.filter(isKnownGame) })).filter(artist => artist.games.length) };
+}
 
 onPageLoad(() => {
   for (const form of document.querySelectorAll<HTMLFormElement>("[data-search-entry]")) {
@@ -118,7 +128,7 @@ function setupSearchEntry(form: HTMLFormElement): void {
       if (signal.aborted || current !== token || document.activeElement !== input) return;
       if (data.schemaVersion !== 1 || !Array.isArray(data.songs) || !Array.isArray(data.artists)) throw new Error("Invalid suggestions");
       const game = document.querySelector<HTMLSelectElement>("[data-search-game]")?.value ?? "";
-      const matches = matchSearchSuggestions(data, query, game);
+      const matches = matchSearchSuggestions(knownSuggestions(data), query, game);
       choices = [];
       fillList(songList, matches.songs.map(song => ({ name: song.title, context: [GAME_CONFIG[song.game].displayName, song.artist].filter(Boolean).join(" · ") })));
       fillList(artistList, matches.artists.map(artist => ({ name: artist.name, context: artist.games.map(game => GAME_CONFIG[game].displayName).join(" · "), field: "artist" })));

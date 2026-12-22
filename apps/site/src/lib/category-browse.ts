@@ -4,7 +4,7 @@ import type {
   RizlineCategoryBrowseProjectionType,
   InfalsusCategoryBrowseProjectionType,
 } from "@rhythm-archive/domain/browse.js";
-import { displayFilterDifficultyLabel, type GameId } from "./game-config";
+import { displayFilterDifficultyLabel, GAME_CONFIG, type GameId } from "./game-config";
 import { galleryKey } from "./catalog-projection";
 import { compareNaturalText, normalizeSearchText } from "./search";
 import { publicBrowseSearchTerms, resourceSearchTerms } from "./search-terms";
@@ -16,8 +16,6 @@ import { galleryBaseSortOptions, highestChartConstant } from "./gallery-sort";
 import type { FormalBrowseProjections } from "./site-data";
 import { arcaeaPackLabel, localizeArcaeaPackNames } from "./arcaea-pack-names";
 
-const ROTAENO_CHART_ORDER = ["I", "II", "III", "IV", "IV_Alpha"] as const;
-const PARADIGM_CHART_ORDER = ["DET", "IVD", "MSV", "RBT", "CTC"] as const;
 const PHIGROS_PACK_KIND_ORDER = ["主线", "支线", "单曲", "全部曲目", "其他曲包"] as const;
 
 export type CategoryBrowseFacetOption = { value: string; label: string };
@@ -256,14 +254,8 @@ function facetOptions(resources: PublicResource[], key: string, game?: GameId): 
 }
 
 function compareFacetValues(left: string, right: string, key: string, game?: GameId): number {
-  if (game === "dynamix" && key === "chart") return compareOrderedValues(left, right, ["BASIC", "NORMAL", "HARD", "MEGA", "GIGA", "TERA"]);
-  if (game === "orzmic" && key === "chart") return compareOrderedValues(left, right, ["EASY", "NORMAL", "HARD", "SPECIAL"]);
-  if (game === "milthm" && key === "chart") return compareOrderedValues(left, right, ["Drizzle", "Sprinkle", "Cloudburst", "Clear", "Special"]);
-  if (game === "berrymelody" && key === "chart") return compareOrderedValues(left, right, ["REALITY", "ILLUSION", "TWIST", "RUIN", "VOID", "DREAMY", "FOOL"]);
-  if (game === "vividstasis" && key === "chart") return compareOrderedValues(left, right, ["OPENING", "MIDDLE", "FINALE", "ENCORE"]);
+  if (game && key === "chart") return compareOrderedValues(left, right, GAME_CONFIG[game].difficulties);
   if (game === "dynamix" && key === "level") return compareNumericFacetValues(left, right);
-  if (game === "rotaeno" && key === "chart") return compareOrderedValues(left, right, ROTAENO_CHART_ORDER);
-  if (game === "paradigm-reboot" && key === "chart") return compareOrderedValues(left, right, PARADIGM_CHART_ORDER);
   if ((game === "rotaeno" || game === "paradigm-reboot") && key === "level") return compareRotaenoLevels(left, right);
   if (game === "rotaeno" && key === "constant") return compareNumericFacetValues(left, right);
   if (game === "phigros" && key === "kind") return compareOrderedValues(left, right, PHIGROS_PACK_KIND_ORDER);

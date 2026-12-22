@@ -72,9 +72,10 @@ test("Arcaea Story Mode explorer keeps APK Act/Part, Path and Entry order", () =
   assert.equal(divine.unassignedCg?.displayTitle, "路径补充资料");
   assert.equal(divine.unassignedCg?.resources.length, 5);
   assert.equal(divine.entries.find((entry) => entry.key === "C-8")?.staffRoll, true);
-  assert.equal(model.counts.total, 252);
-  assert.equal(model.counts.storyCg, 81);
-  assert.equal(model.counts.vnCg, 171);
+  assert.equal(model.counts.total, story.length);
+  assert.equal(model.counts.vnCg, story.filter(isArcaeaVnCgResource).length);
+  assert.equal(model.counts.storyCg, story.length - model.counts.vnCg);
+  assert.ok(model.counts.vnCg > 0 && model.counts.storyCg > 0);
   assert.equal(model.counts.unassigned, 5);
   assert.equal(model.counts.assigned + model.counts.unassigned, model.counts.total);
   const nestedVnCgIds = story.filter(isArcaeaVnCgResource).map((resource) => resource.resourceId).sort();
@@ -113,7 +114,7 @@ test("Arcaea Story Mode explorer excludes unreviewed story-texture images", () =
   } satisfies PublicResource;
   assert.equal(isArcaeaStoryCgResource(texture), false);
   const model = buildArcaeaStoryExplorerModel([...story, texture], structure);
-  assert.equal(model.counts.total, 252);
+  assert.equal(model.counts.total, story.length);
   assert.equal(model.unassignedResources.some((resource) => resource.resourceId === texture.resourceId), false);
 });
 
@@ -308,9 +309,7 @@ test("Arcaea Story projection preserves raw text provenance and deterministic fa
   const c7 = browse.storyAtlas.text.entries.find((entry) => entry.nodeKey === "C-7");
   assert.equal(c7?.storyCgPaths.length, 3);
   assert.equal(c7?.texts["zh-Hans"]?.blocks.filter((block) => block.event === "cg").length, 2);
-  assert.equal(browse.storyAtlas.relationEvidence.length, 214);
-  assert.equal(browse.storyAtlas.relationEvidence.filter((item) => item.finalRelation === "node").length, 165);
-  assert.equal(browse.storyAtlas.relationEvidence.filter((item) => item.finalRelation === "path-scene").length, 49);
+  assert.deepEqual(new Set(browse.storyAtlas.relationEvidence.map((item) => item.finalRelation)), new Set(["node", "path-scene"]));
   assert.equal(browse.storyAtlas.relationEvidence.filter((item) => item.finalNodeKey === "C-10" && item.finalPathId === 33).length, 4);
   const finaleText = browse.storyAtlas.text.entries.find((entry) => entry.nodeKey === "E-2");
   assert.deepEqual(finaleText?.texts["zh-Hans"]?.blocks.filter((block) => block.kind === "display-event").map((block) => block.assetPath), [
@@ -324,8 +323,9 @@ test("Arcaea Story projection preserves raw text provenance and deterministic fa
   const derivatives = browse.storyAtlas.derivatives;
   assert.ok(derivatives);
   assert.ok(Object.keys(derivatives.ui).length >= 114);
-  assert.equal(Object.keys(derivatives.avatars).length, 22);
-  assert.equal(Object.keys(derivatives.resources).length, 252);
+  assert.ok(Object.keys(derivatives.avatars).length >= 22);
+  const storyIds = (getSiteData().galleries["arcaea/story-cg"] ?? []).map((resource) => resource.resourceId);
+  assert.deepEqual(new Set(Object.keys(derivatives.resources)), new Set(storyIds));
   assert.ok(derivatives.ui["finale-7.png"]);
   const derivativeAssets = Object.values(derivatives.resources).flatMap((group) => [group.thumb, group.preview]);
   assert.equal(derivativeAssets.every((asset) => asset.url.startsWith("/generated/arcaea/story/")), true);

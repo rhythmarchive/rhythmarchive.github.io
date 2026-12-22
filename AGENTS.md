@@ -21,6 +21,7 @@ Catalog is public source of truth. ReleaseManifest is optional private productio
 On every game update, review existing chart constants as well as new charts against the adopted version, even when displayed levels are unchanged. Follow docs/chart-metadata.md; chartDataVersion must match the current Browse/Updates version. Never advance that marker without reviewing constants or removing unverified values. Keep original display levels, field sources, and unavailable values distinct.
 For authorized content publication, follow the workspace Git sequence. No gh/plugin/browser/PR for routine publish. If protection rejects push, report it; never bypass or silently create PR.
 
+To onboard a game, follow [docs/game-onboarding.md](docs/game-onboarding.md). Do not add its name to other lists: npm run update:fast -- --allow-full reports what is missing.
 When changing update records, read the [update-timeline Skill](.agents/skills/update-timeline/SKILL.md) if your harness has not loaded it.
 Arcaea APK updater is independent: tools/arcaea-apk-updater package and tools/arcaea-apk-update.ts remain public; its check-only mode is read-only. Credentials come from Workspace config/.dev.vars or CI Secrets, never public files.
 

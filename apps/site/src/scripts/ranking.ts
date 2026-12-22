@@ -2,7 +2,7 @@ import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { reconcileList } from "./motion";
 import { setupListNavigation } from "./list-navigation";
 import { observeImages } from "./viewport-images";
-import { GAME_CONFIG } from "../lib/game-config";
+import { GAME_CONFIG, isKnownGame } from "../lib/game-config";
 import { resourceImageAlt } from "../lib/format";
 import { sitePath } from "../lib/url";
 import { mapResourceRankingEntries, rankingShardKey, type ResourceRankingRow } from "../lib/ranking";
@@ -270,7 +270,7 @@ function createRankingRow(row: ResourceRankingRow, compact: boolean): HTMLAnchor
 }
 
 function isRankingCard(value: unknown): value is PublicRankingCard {
-  if (!isRecord(value) || !isValidResourceId(value.resourceId) || typeof value.route !== "string" || typeof value.displayTitle !== "string" || typeof value.categoryLabel !== "string" || typeof value.resourceType !== "string" || typeof value.game !== "string" || !Object.prototype.hasOwnProperty.call(GAME_CONFIG, value.game)) return false;
+  if (!isRecord(value) || !isValidResourceId(value.resourceId) || typeof value.route !== "string" || typeof value.displayTitle !== "string" || typeof value.categoryLabel !== "string" || typeof value.resourceType !== "string" || typeof value.game !== "string" || !isKnownGame(value.game)) return false;
   if (value.artist !== undefined && typeof value.artist !== "string") return false;
   return isRankingImage(value.image) && isRankingImage(value.fallback);
 }

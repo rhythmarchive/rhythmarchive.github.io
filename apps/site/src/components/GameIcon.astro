@@ -1,5 +1,5 @@
 ---
-import type { GameId } from "../lib/game-config";
+import { GAME_CONFIG, type GameId } from "../lib/game-config";
 import { REMOTE_GAME_ICONS } from "../lib/game-icon-source";
 
 import { urls } from "../lib/site-urls";
@@ -10,8 +10,7 @@ interface Props {
 }
 
 const { game, eager = false } = Astro.props;
-const labels: Record<GameId, string> = { arcaea: "A", phigros: "P", rizline: "R", infalsus: "F", rotaeno: "R", "paradigm-reboot": "范", orzmic: "O", dynamix: "D", milthm: "M", berrymelody: "B", vividstasis: "V" };
-const label = labels[game] ?? "R";
+const label = GAME_CONFIG[game].iconLetter;
 const name = game;
 const remoteIcon = REMOTE_GAME_ICONS[game];
 // The site CSP allows exactly this error handler. home.css shows the letter once the image is hidden.

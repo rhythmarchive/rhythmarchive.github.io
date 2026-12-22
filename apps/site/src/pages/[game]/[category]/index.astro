@@ -4,6 +4,7 @@ import ArcaeaStoryAtlas from "../../../components/ArcaeaStoryAtlas.astro";
 import BrowseGallery from "../../../components/BrowseGallery.astro";
 import Gallery from "../../../components/Gallery.astro";
 import type { GameId, ResourceTypeId } from "../../../lib/game-config";
+import { isBrowseGame } from "../../../lib/browse-gallery";
 import { getCategoryBrowseConfig } from "../../../lib/category-browse";
 import GalleryHeading from "../../../components/GalleryHeading.astro";
 
@@ -20,14 +21,13 @@ export function getStaticPaths() {
   const navigationGames = getPublicNavigationGames();
   const browseBuild = getBrowseGalleryBuild();
   const categoryBrowse = loadCategoryBrowseProjections();
-  const browseByGame: Partial<Record<GameId, typeof browseBuild.arcaea>> = { arcaea: browseBuild.arcaea, phigros: browseBuild.phigros, rizline: browseBuild.rizline, infalsus: browseBuild.infalsus };
   return navigationGames.flatMap((game) => game.categories.map((category) => ({
     params: { game: game.slug, category: category.slug },
     props: {
       game,
       category,
       resources: siteData.galleries[`${game.slug}/${category.slug}`] ?? [],
-      browseData: category.slug === "jacket" ? browseByGame[game.slug] : undefined,
+      browseData: category.slug === "jacket" && isBrowseGame(game.slug) ? browseBuild[game.slug] : undefined,
       storyStructure: game.slug === "arcaea" && category.slug === "story-cg" ? categoryBrowse.arcaea.storyStructure : undefined,
       storyAtlas: game.slug === "arcaea" && category.slug === "story-cg" ? categoryBrowse.arcaea.storyAtlas : undefined,
       storyUi: game.slug === "arcaea" && category.slug === "story-cg" ? siteData.storyUi.arcaea : undefined,
