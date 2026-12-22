@@ -41,11 +41,13 @@ Pages 工作流把本次检出的公开提交 URL 作为 `SOURCE_URL` 传给站�
 
 仅 `main` 的 push 在 Pages 构建和部署成功后执行 `resolve-reminders`。收尾脚本比较推送前后的 `catalog/updates/index.json`，按游戏处理新增 ID、`kind=update`、`items` 非空且 `publishedAt` 晚于该游戏已有时间线的记录。
 
-当前自动收尾范围为 `arcaea`、`phigros`、`orzmic`、`rotaeno`、`rizline`、`infalsus` 和 `paradigm-reboot`。其他游戏新增 `items` 非空的 `update` 记录时，收尾任务会在关闭任何周期前报错。范围以[收尾脚本](../../scripts/resolve-published-reminders.mjs)为准。
+收尾范围是 Stats Worker 接受的全部公开游戏，取自生成的 [registry](../../workers/stats/src/public-resource-registry.ts)，接入新游戏时无需另改名单。新增记录的游戏不在 registry 中，或缺少 ID、时间无效时，收尾任务会在关闭任何周期前报错。
 
-仅修改元数据、代码、样式、baseline 或旧记录不会关闭周期。名单内游戏补录较早的记录也不会关闭周期。失败部署、没有比较基线的推送和 `workflow_dispatch` 不自动收尾。
+仅修改元数据、代码、样式、baseline 或旧记录不会关闭周期。补录较早的记录也不会关闭周期。失败部署、没有比较基线的推送和 `workflow_dispatch` 不自动收尾。
 
-收尾以该次工作流所有尝试中首次成功部署 Pages 的完成时间为界，只关闭截至该时间已存在的周期。收尾失败会单独标记，已发布的 Pages 继续提供服务。修复发布或收尾失败后，重跑原来的 push 工作流。
+收尾以该次工作流所有尝试中首次成功部署 Pages 的完成时间为界，只结算截至该时间的提醒。同一周期内在此之后收到的提醒转入新周期，保持待处理并继续发送通知。收尾失败会单独标记，已发布的 Pages 继续提供服务。
+
+发布失败，或收尾因网络、凭据等临时原因失败时，修复后重跑原来的 push 工作流。重跑使用原提交的脚本，因此脚本自身有缺陷时，先发布修复，确认该次发布的 Pages 和 Stats Worker 任务（如有）都已成功，再手动运行 [Settle update reminders](../../.github/workflows/settle-reminders.yml)，填写原 Pages 运行的 ID。游戏、比较基线和截止时间都从该次运行读取。默认只报告将发生的变化，确认后勾选 `apply` 再执行。重复执行不会关闭之后的周期。
 
 关闭周期后，下一次有效提醒建立新周期，周期计数从 1 开始，游戏累计有效提醒数保留。Worker 配置与迁移见[运维说明](stats-operations.md)。
 

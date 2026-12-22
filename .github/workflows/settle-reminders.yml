@@ -1,0 +1,51 @@
+name: Settle update reminders
+
+# Manual recovery for a Pages push run that deployed but could not settle its
+# reminders. Re-running that run repeats the script from its own commit, so a
+# defect in the script needs the current one applied to the original run.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: ID of the Pages push run that already deployed
+        required: true
+        type: string
+      apply:
+        description: Settle the cycles (off only reports what would change)
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: settle-reminders
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: stats-production
+    steps:
+      - name: Checkout the current script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Settle the cycles of the given publication
+        env:
+          SETTLE_RUN_ID: ${{ inputs.run_id }}
+          SETTLE_APPLY: ${{ inputs.apply }}
+          PUBLIC_STATS_API_URL: ${{ vars.PUBLIC_STATS_API_URL }}
+          UPDATE_REMINDER_ADMIN_TOKEN: ${{ secrets.UPDATE_REMINDER_ADMIN_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/resolve-published-reminders.mjs
