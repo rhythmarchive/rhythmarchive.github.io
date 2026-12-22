@@ -72,25 +72,16 @@ test("Catalog cache invalidates when an Object shard changes without an index ed
   }
 });
 
-test("site versions follow adopted sources", () => {
-  const data = getSiteData();
-  const manifest = JSON.parse(fs.readFileSync("catalog/browse/manifest.json", "utf8"));
-  assert.equal(data.games.find((game) => game.slug === "arcaea")?.contentVersion, manifest.games.arcaea.sourceVersion);
-});
-
-test("all game cards expose adopted game versions, including baseline-only games", () => {
-  const data = getSiteData();
-  assert.deepEqual(Object.fromEntries(data.games.map((game) => [game.slug, game.contentVersion])), {
-    arcaea: "7.3.1c",
-    phigros: "4.2.0",
-    rizline: "2.8.0",
-    infalsus: "1.5",
-    "paradigm-reboot": "5.0",
-    rotaeno: "3.0.0",
-    orzmic: "3.18.0",
-    dynamix: "3.20.01",
-    milthm: "6.0.5",
-    berrymelody: "3.4.1",
-    vividstasis: "6.2.2.2",
-  });
+test("every game card shows the newest public version its adopted source declares", () => {
+  const read = (file: string) => JSON.parse(fs.readFileSync(`catalog/${file}`, "utf8"));
+  const sources = read("browse/manifest.json").games as Record<string, { sourceVersion: string } | undefined>;
+  const timeline = read("updates/index.json") as Record<"baselines" | "records", Array<{ game: string; contentVersion?: string; publishedAt: string }>>;
+  const dated = [...timeline.baselines, ...timeline.records].sort((left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt));
+  for (const game of getSiteData().games) {
+    // Build IDs such as v144_2_7_1_346654b724P are provenance, not a version visitors can recognize.
+    const declared = [sources[game.slug]?.sourceVersion, ...dated.filter((batch) => batch.game === game.slug).map((batch) => batch.contentVersion)]
+      .find((version) => /^\d+(?:\.\d+)+[a-z]?$/iu.test(version ?? ""));
+    // A game without a reliable version stays unlabelled instead of receiving a guess.
+    assert.equal(game.contentVersion, declared, game.slug);
+  }
 });
