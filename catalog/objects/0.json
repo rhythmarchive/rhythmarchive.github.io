@@ -72953,6 +72953,64 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:01f857734c7cc880f40c6f4c3c51666e36ad83c503cf2bc1594915d554d5fada",
+      "sha256": "01f857734c7cc880f40c6f4c3c51666e36ad83c503cf2bc1594915d554d5fada",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 74960,
+      "width": 640,
+      "height": 480,
+      "alpha": "translucent",
+      "objectKey": "objects/01f857734c7cc880f40c6f4c3c51666e36ad83c503cf2bc1594915d554d5fada/webp",
+      "createdAt": "2026-12-22T09:25:27.621Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20261222-berry342/published/thumbnails/2111feecb61cab586f001c640ba1e2cefb1c71937642ac3336719b22bf905499_640.webp",
+          "sourceFilename": "2111feecb61cab586f001c640ba1e2cefb1c71937642ac3336719b22bf905499_640.webp",
+          "sourceSha256": "01f857734c7cc880f40c6f4c3c51666e36ad83c503cf2bc1594915d554d5fada",
+          "gameVersion": "3.4.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Shared preview generator; original remains an explicit download.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:0fc0dafef276b5bd204b4bfc68a5b0f385d04cd2d97313ad9fcbe94562d91afe",
+      "sha256": "0fc0dafef276b5bd204b4bfc68a5b0f385d04cd2d97313ad9fcbe94562d91afe",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 172762,
+      "width": 1280,
+      "height": 960,
+      "alpha": "translucent",
+      "objectKey": "objects/0fc0dafef276b5bd204b4bfc68a5b0f385d04cd2d97313ad9fcbe94562d91afe/webp",
+      "createdAt": "2026-12-22T09:25:27.621Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20261222-berry342/published/thumbnails/90dc5efad1261493d021f21f8f47eb7032c32922fdc122f6b2ad23abc6b1f43c_1280.webp",
+          "sourceFilename": "90dc5efad1261493d021f21f8f47eb7032c32922fdc122f6b2ad23abc6b1f43c_1280.webp",
+          "sourceSha256": "0fc0dafef276b5bd204b4bfc68a5b0f385d04cd2d97313ad9fcbe94562d91afe",
+          "gameVersion": "3.4.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Shared preview generator; original remains an explicit download.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

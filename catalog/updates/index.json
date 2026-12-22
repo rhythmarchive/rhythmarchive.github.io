@@ -3956,6 +3956,46 @@
           "change": "added"
         }
       ]
+    },
+    {
+      "id": "berrymelody-3.4.2-20261222",
+      "game": "berrymelody",
+      "releaseIds": [
+        "3926434e-e9fb-7211-8ec5-892960e35d6a"
+      ],
+      "kind": "update",
+      "publishedAt": "2026-12-22T09:25:27.621Z",
+      "contentVersion": "3.4.2",
+      "items": [
+        {
+          "resourceId": "6979f519-73c6-748a-a078-2ba677f95f6a",
+          "change": "added"
+        },
+        {
+          "resourceId": "0fc99c85-839d-70a9-8e13-cfb7be2ba22c",
+          "change": "added"
+        },
+        {
+          "resourceId": "0de33722-b841-7e23-97fc-76889914cae7",
+          "change": "added"
+        },
+        {
+          "resourceId": "8f411bd4-b183-71cb-853d-c321172af984",
+          "change": "added"
+        },
+        {
+          "resourceId": "6dd3cd63-49ed-7fc1-8d53-5bb939baca4e",
+          "change": "added"
+        },
+        {
+          "resourceId": "ad73663f-e5bf-7c2c-8d5a-fd289b57d52b",
+          "change": "added"
+        },
+        {
+          "resourceId": "371e4b6e-52db-7511-bb7f-b5ae8775c8d8",
+          "change": "replaced"
+        }
+      ]
     }
   ]
 }

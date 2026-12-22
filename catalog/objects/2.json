@@ -73674,6 +73674,35 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:2111feecb61cab586f001c640ba1e2cefb1c71937642ac3336719b22bf905499",
+      "sha256": "2111feecb61cab586f001c640ba1e2cefb1c71937642ac3336719b22bf905499",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 4627867,
+      "width": 2048,
+      "height": 1536,
+      "alpha": "translucent",
+      "objectKey": "objects/2111feecb61cab586f001c640ba1e2cefb1c71937642ac3336719b22bf905499/png",
+      "createdAt": "2026-12-22T09:25:27.621Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20261222-berry342/images/20393073403cec40c21fa2e18051fc567587f9e14791bc9a70536ce07a085932.png",
+          "sourceFilename": "20393073403cec40c21fa2e18051fc567587f9e14791bc9a70536ce07a085932.png",
+          "sourceSha256": "2111feecb61cab586f001c640ba1e2cefb1c71937642ac3336719b22bf905499",
+          "gameVersion": "3.4.2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Native Header Texture2D decoded at its declared dimensions through exact Resources/Addressables references; no upscale.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
