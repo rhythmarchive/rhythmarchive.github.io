@@ -14,12 +14,13 @@ const labels: Record<GameId, string> = { arcaea: "A", phigros: "P", rizline: "R"
 const label = labels[game] ?? "R";
 const name = game;
 const remoteIcon = REMOTE_GAME_ICONS[game];
+// The site CSP allows exactly this error handler. home.css shows the letter once the image is hidden.
 
 ---
 
 <span class={`game-icon game-icon-${game}`} aria-hidden="true">
   {remoteIcon ? (
-    <img class="game-icon-image" src={remoteIcon} alt="" width="256" height="256" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'; this.closest('.game-icon').classList.add('game-icon-text')" />
+    <img class="game-icon-image" src={remoteIcon} alt="" width="256" height="256" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'" />
   ) : <picture>
     <source type="image/webp" srcset={urls.sitePath(`/game-icons/${name}.webp`)} />
     <img class="game-icon-image" src={urls.sitePath(`/game-icons/${name}.png`)} alt="" width="192" height="192" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'" />

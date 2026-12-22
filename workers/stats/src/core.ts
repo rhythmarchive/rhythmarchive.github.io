@@ -421,14 +421,53 @@ export class D1StatsStore implements StatsStore {
     const cycle = await this.getPendingUpdateReminderCycleV2(game);
     if (!cycle || cycle.first_reminded_at > createdBeforeMs) return undefined;
     const summary = await this.getUpdateReminderSummaryV2(game);
-    await this.db.batch([this.db.prepare(`
-      UPDATE update_reminder_cycles SET pending = 0, resolved_at = ?, next_notification_at = NULL
+    // The cycle may also hold reminders received after the publication. One
+    // transaction closes it and moves those into the next cycle, still open.
+    // The claim marks the row as closed by this call and is cleared before the
+    // transaction ends, so an overlapping resolve can never redo or undo it.
+    const claim = crypto.randomUUID();
+    const claimed = "EXISTS (SELECT 1 FROM update_reminder_cycles WHERE id = ? AND last_notification_error = ?)";
+    const openCycle = "FROM update_reminder_cycles WHERE game = ? AND pending = 1 AND resolved_at IS NULL";
+    const [closed] = await this.db.batch([this.db.prepare(`
+      UPDATE update_reminder_cycles
+      SET pending = 0, resolved_at = ?, next_notification_at = NULL, last_notification_error = ?
       WHERE id = ? AND pending = 1 AND resolved_at IS NULL AND first_reminded_at <= ?
-    `).bind(nowMs, cycle.id, createdBeforeMs), this.db.prepare(`
-      UPDATE update_reminder_games SET pending = CASE WHEN EXISTS (
-        SELECT 1 FROM update_reminder_cycles WHERE game = ? AND pending = 1 AND resolved_at IS NULL
-      ) THEN 1 ELSE 0 END WHERE game = ?
-    `).bind(game, game)]);
+    `).bind(nowMs, claim, cycle.id, createdBeforeMs), this.db.prepare(`
+      INSERT INTO update_reminder_cycles
+        (game, cycle_number, pending, first_reminded_at, last_reminded_at, effective_reminder_count,
+         last_notified_at, notification_status, notification_attempts, last_notification_attempt_at,
+         next_notification_at, last_notification_error)
+      SELECT c.game, c.cycle_number + 1, 1, MIN(n.reminded_at), latest.reminded_at, COUNT(*),
+             MAX(n.last_notified_at), latest.notification_status, latest.notification_attempts,
+             latest.last_notification_attempt_at, latest.next_notification_at, latest.last_notification_error
+      FROM update_reminder_cycles c
+      JOIN update_reminder_notifications n ON n.cycle_id = c.id AND n.reminded_at > ?
+      JOIN update_reminder_notifications latest ON latest.cycle_id = c.id AND latest.reminder_count = c.effective_reminder_count
+      WHERE c.id = ? AND c.last_notification_error = ? GROUP BY c.id
+    `).bind(createdBeforeMs, cycle.id, claim), this.db.prepare(`
+      UPDATE update_reminder_notifications
+      SET cycle_id = (SELECT id ${openCycle}),
+          reminder_count = reminder_count + (SELECT effective_reminder_count ${openCycle})
+            - (SELECT effective_reminder_count FROM update_reminder_cycles WHERE id = ?)
+      WHERE cycle_id = ? AND reminded_at > ? AND ${claimed}
+    `).bind(game, game, cycle.id, cycle.id, createdBeforeMs, cycle.id, claim), this.db.prepare(`
+      UPDATE update_reminder_cycle_visitors
+      SET cycle_id = COALESCE((SELECT id ${openCycle}), cycle_id),
+          first_reminded_at = CASE WHEN first_reminded_at > ? THEN first_reminded_at ELSE last_reminded_at END
+      WHERE cycle_id = ? AND last_reminded_at > ? AND ${claimed}
+    `).bind(game, createdBeforeMs, cycle.id, createdBeforeMs, cycle.id, claim), this.db.prepare(`
+      UPDATE update_reminder_cycles
+      SET last_notification_error = ?,
+          effective_reminder_count = effective_reminder_count - COALESCE((SELECT effective_reminder_count ${openCycle}), 0),
+          last_reminded_at = COALESCE((SELECT MAX(reminded_at) FROM update_reminder_notifications WHERE cycle_id = ?), MIN(last_reminded_at, ?))
+      WHERE id = ? AND last_notification_error = ?
+    `).bind(cycle.last_notification_error, game, cycle.id, createdBeforeMs, cycle.id, claim), this.db.prepare(`
+      UPDATE update_reminder_games
+      SET pending = EXISTS (SELECT 1 ${openCycle}),
+          first_reminded_at = COALESCE((SELECT first_reminded_at ${openCycle}), first_reminded_at)
+      WHERE game = ?
+    `).bind(game, game, game)]);
+    if (!closed || resultChanges(closed) <= 0) return undefined;
     return { ...summary, pending: false, resolvedAt: nowMs };
   }
 

@@ -512,6 +512,7 @@ test("publication resolve preserves history and reruns cannot close the next cyc
   assert.equal((await resolve(new Date(now + 100).toISOString(), now + 2)).status, 400);
   assert.equal((await resolve(cutoff, now + 2)).status, 200);
   assert.equal(db.sqlite.prepare("SELECT pending FROM update_reminder_games WHERE game='arcaea'").get()!.pending, 0);
+  assert.equal(db.sqlite.prepare("SELECT last_reminded_at AS last FROM update_reminder_cycles WHERE game='arcaea'").get()!.last, now);
   const next = await store.recordUpdateReminder(visitorId, "arcaea", now + 3);
   assert.equal(next.status, "accepted");
   if (next.status !== "accepted") throw new Error("expected next cycle");
@@ -524,6 +525,90 @@ test("publication resolve preserves history and reruns cannot close the next cyc
   assert.equal(pending.find(r => r.game === "phigros")!.cycleNumber, 1);
   assert.equal(db.sqlite.prepare("SELECT COUNT(*) AS n FROM update_reminder_cycles WHERE game='arcaea'").get()!.n, 2);
   assert.equal(db.sqlite.prepare("SELECT COUNT(*) AS n FROM update_reminder_notifications").get()!.n, 3);
+});
+
+test("publication resolve closes earlier reminders and keeps the ones received after the publication", async () => {
+  const db = new SqliteD1();
+  const store = new D1StatsStore(db);
+  const other = crypto.randomUUID();
+  const env = { DB: db, UPDATE_REMINDER_ADMIN_TOKEN: "test-token" };
+  const cutoff = now + 60_000;
+  const resolve = (at: number) => handleRequest(new Request("https://stats.example.test/v1/admin/update-reminders/berrymelody/resolve", {
+    method: "POST", headers: { Authorization: "Bearer test-token", "Content-Type": "application/json" },
+    body: JSON.stringify({ createdBefore: new Date(cutoff).toISOString() }),
+  }), env, { now: () => at });
+  await store.recordUpdateReminder(visitorId, "berrymelody", now, "before");
+  await store.recordUpdateReminder(crypto.randomUUID(), "berrymelody", cutoff, "at the cutoff");
+  await store.recordUpdateReminder(visitorId, "berrymelody", cutoff + 600_000, "after");
+  await store.recordUpdateReminder(other, "berrymelody", cutoff + 600_001, "after too");
+
+  const stale = await store["getPendingUpdateReminderCycleV2"]("berrymelody");
+  assert.equal((await resolve(cutoff + 86_400_000)).status, 200);
+  const pending = (await store.listPendingUpdateReminders())[0]!;
+  assert.deepEqual([pending.game, pending.cycleNumber, pending.cycleEffectiveReminderCount, pending.effectiveReminderCount], ["berrymelody", 2, 2, 4]);
+  assert.deepEqual([pending.firstReminderAt, pending.lastReminderAt], [cutoff + 600_000, cutoff + 600_001]);
+  const cycles = db.sqlite.prepare("SELECT cycle_number, pending, effective_reminder_count AS count, first_reminded_at AS first, last_reminded_at AS last FROM update_reminder_cycles ORDER BY cycle_number").all().map(row => ({ ...row }));
+  assert.deepEqual(cycles, [
+    { cycle_number: 1, pending: 0, count: 2, first: now, last: cutoff },
+    { cycle_number: 2, pending: 1, count: 2, first: cutoff + 600_000, last: cutoff + 600_001 },
+  ]);
+  const notes = db.sqlite.prepare("SELECT c.cycle_number AS cycle, n.reminder_count AS count, n.note FROM update_reminder_notifications n JOIN update_reminder_cycles c ON c.id = n.cycle_id ORDER BY n.reminded_at").all().map(row => ({ ...row }));
+  assert.deepEqual(notes, [
+    { cycle: 1, count: 1, note: "before" }, { cycle: 1, count: 2, note: "at the cutoff" },
+    { cycle: 2, count: 1, note: "after" }, { cycle: 2, count: 2, note: "after too" },
+  ]);
+
+  // Rerunning the same publication changes nothing and never closes the later reminders.
+  const readCycles = () => db.sqlite.prepare("SELECT * FROM update_reminder_cycles ORDER BY id").all().map(row => ({ ...row }));
+  const settled = readCycles();
+  assert.equal((await resolve(cutoff + 86_400_001)).status, 404);
+  // An overlapping request that still saw the old cycle must not move or count anything twice.
+  const overlapping = new D1StatsStore(db);
+  overlapping["getPendingUpdateReminderCycleV2"] = async () => stale;
+  assert.equal(await overlapping.resolveUpdateReminder("berrymelody", cutoff + 86_400_002, cutoff), undefined);
+  assert.deepEqual(readCycles(), settled);
+  assert.deepEqual((await store.listPendingUpdateReminders())[0], pending);
+  // The per-visitor window and the numbering continue inside the new cycle.
+  assert.equal((await store.recordUpdateReminder(other, "berrymelody", cutoff + 600_002)).status, "duplicate");
+  const next = await store.recordUpdateReminder(crypto.randomUUID(), "berrymelody", cutoff + 700_000);
+  assert.deepEqual([next.status, next.summary.cycleNumber, next.summary.cycleEffectiveReminderCount], ["accepted", 2, 3]);
+  // Only reminders that are still open can be mailed.
+  const mailed: string[] = [];
+  await processPendingUpdateReminderNotifications({ DB: db, ...emailConfig }, { store, now: cutoff + 700_001,
+    fetchImpl: async (_input, init) => { mailed.push(String(init!.body)); return new Response(null, { status: 204 }); } });
+  assert.equal(mailed.length, 3);
+  assert.ok(mailed.every(body => !body.includes("before") && !body.includes("at the cutoff")));
+  assert.equal((await store.listPendingUpdateReminders())[0]!.notificationStatus, "sent");
+});
+
+test("overlapping resolves with different cutoffs keep the first result, even in the same millisecond", async () => {
+  const tables = ["cycles", "notifications", "cycle_visitors", "games"];
+  for (const [first, second] of [[10, 2], [2, 10], [3, 2], [2, 3]] as const) for (const delay of [0, 1]) {
+    const db = new SqliteD1();
+    const store = new D1StatsStore(db);
+    for (const offset of [1, 3, 4]) await store.recordUpdateReminder(crypto.randomUUID(), "arcaea", now + offset);
+    db.sqlite.exec("UPDATE update_reminder_cycles SET last_notification_error = 'http_500'");
+    const stale = await store["getPendingUpdateReminderCycleV2"]("arcaea");
+    assert.ok(await store.resolveUpdateReminder("arcaea", now + 20, now + first));
+    const read = () => tables.map(table => db.sqlite.prepare(`SELECT * FROM update_reminder_${table}`).all().map(row => ({ ...row })));
+    const closed = read();
+    assert.equal(closed[0]![0]!.last_notification_error, "http_500", "the claim never outlives the transaction");
+    store["getPendingUpdateReminderCycleV2"] = async () => stale;
+    assert.equal(await store.resolveUpdateReminder("arcaea", now + 20 + delay, now + second), undefined);
+    assert.deepEqual(read(), closed, `cutoffs ${first} then ${second}`);
+  }
+});
+
+test("publication resolve handles a legacy cycle whose earlier reminders have no notification rows", async () => {
+  const db = new SqliteD1();
+  const store = new D1StatsStore(db);
+  await store.recordUpdateReminder(visitorId, "milthm", now);
+  db.sqlite.exec("DELETE FROM update_reminder_notifications; UPDATE update_reminder_cycles SET effective_reminder_count = 5");
+  await store.recordUpdateReminder(crypto.randomUUID(), "milthm", now + 10);
+  assert.ok(await store.resolveUpdateReminder("milthm", now + 20, now + 5));
+  assert.deepEqual(db.sqlite.prepare("SELECT cycle_number AS cycle, effective_reminder_count AS count, last_reminded_at AS last FROM update_reminder_cycles ORDER BY id").all().map(row => ({ ...row })),
+    [{ cycle: 1, count: 5, last: now + 5 }, { cycle: 2, count: 1, last: now + 10 }]);
+  assert.equal(db.sqlite.prepare("SELECT reminder_count AS n FROM update_reminder_notifications").get()!.n, 1);
 });
 
 test('resource reports validate only public resources, bounded manual text and detectable failures', () => {

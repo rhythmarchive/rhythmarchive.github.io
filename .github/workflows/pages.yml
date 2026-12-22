@@ -202,8 +202,4 @@ jobs:
           PUBLIC_STATS_API_URL: ${{ vars.PUBLIC_STATS_API_URL }}
           UPDATE_REMINDER_ADMIN_TOKEN: ${{ secrets.UPDATE_REMINDER_ADMIN_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          if [[ -n "$REMINDER_BASE" && ! "$REMINDER_BASE" =~ ^0+$ ]]; then
-            git fetch --no-tags --depth=1 origin "$REMINDER_BASE"
-          fi
-          node scripts/resolve-published-reminders.mjs
+        run: node scripts/resolve-published-reminders.mjs
