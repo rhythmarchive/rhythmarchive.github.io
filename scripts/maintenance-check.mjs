@@ -8,7 +8,8 @@ export function classifyChanges(files) {
   // Site build scripts own generation only; their own tests plus typecheck/site:check cover them.
   const full = files.filter(f => /^(packages\/domain\/|\.github\/(?:workflows|actions)\/|scripts\/|apps\/site\/src\/lib\/(?:catalog-projection|types)\.ts$|tools\/arcaea-apk-updat|package(?:-lock)?\.json$|.*(?:tsconfig[^/]*\.json|astro\.config\.[^/]+)$)/u.test(f));
   const worker = files.some(f => f.startsWith('workers/stats/') && f !== registryPath && !f.endsWith('.md'));
-  const content = files.some(f => f.startsWith('catalog/') || f === registryPath || f === 'apps/site/src/lib/site-data.ts');
+  const content = files.some(f => f.startsWith('catalog/') || f === registryPath || f === 'apps/site/src/lib/site-data.ts'
+    || f === 'workers/stats/src/version-sources.ts');
   const site = files.some(f => f.startsWith('apps/site/') && !f.endsWith('.md'));
   const gateway = files.some(f => f.startsWith('workers/download/') && !f.endsWith('.md') || f === 'catalog/r2-downloads.json');
   const docsOnly = files.length > 0 && files.every(f => /^(?:[^/]+|docs\/.+|workers\/stats\/[^/]+|\.agents\/skills\/.+)\.md$/u.test(f));
