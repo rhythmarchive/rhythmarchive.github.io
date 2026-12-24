@@ -71019,6 +71019,238 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:d833b6be4bff2d23bc621ee687a57fb84a40cba766c89136d4113774eb972989",
+      "sha256": "d833b6be4bff2d23bc621ee687a57fb84a40cba766c89136d4113774eb972989",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 321924,
+      "width": 768,
+      "height": 768,
+      "alpha": "unknown",
+      "objectKey": "objects/d833b6be4bff2d23bc621ee687a57fb84a40cba766c89136d4113774eb972989/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Everything.jpg",
+          "sourceFilename": "Everything.jpg",
+          "sourceSha256": "d833b6be4bff2d23bc621ee687a57fb84a40cba766c89136d4113774eb972989",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_everything/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:df075320b35ebef82afcf4451a4c76bf713be211c16c4402afd55764e42f1871",
+      "sha256": "df075320b35ebef82afcf4451a4c76bf713be211c16c4402afd55764e42f1871",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 1532394,
+      "width": 1800,
+      "height": 1800,
+      "alpha": "unknown",
+      "objectKey": "objects/df075320b35ebef82afcf4451a4c76bf713be211c16c4402afd55764e42f1871/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/野乃香（冬日）-立绘.png",
+          "sourceFilename": "野乃香（冬日）-立绘.png",
+          "sourceSha256": "df075320b35ebef82afcf4451a4c76bf713be211c16c4402afd55764e42f1871",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/char/1080/103.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:d4a079508c67af4aaaae89bd571527318f90cbea09114c739ba6d50a3a60090d",
+      "sha256": "d4a079508c67af4aaaae89bd571527318f90cbea09114c739ba6d50a3a60090d",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 26618,
+      "width": 320,
+      "height": 312,
+      "alpha": "unknown",
+      "objectKey": "objects/d4a079508c67af4aaaae89bd571527318f90cbea09114c739ba6d50a3a60090d/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/野乃香（冬日）-Link Play 预览_320.webp",
+          "sourceFilename": "野乃香（冬日）-Link Play 预览_320.webp",
+          "sourceSha256": "d4a079508c67af4aaaae89bd571527318f90cbea09114c739ba6d50a3a60090d",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/char/103_mp.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:dc93e5ca3b178e70a5f07b384cdc523ccdbb0d9c7653b50a5b67fa7355fa6c78",
+      "sha256": "dc93e5ca3b178e70a5f07b384cdc523ccdbb0d9c7653b50a5b67fa7355fa6c78",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 56812,
+      "width": 1000,
+      "height": 500,
+      "alpha": "unknown",
+      "objectKey": "objects/dc93e5ca3b178e70a5f07b384cdc523ccdbb0d9c7653b50a5b67fa7355fa6c78/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/collab-sano-back_1280.webp",
+          "sourceFilename": "collab-sano-back_1280.webp",
+          "sourceSha256": "dc93e5ca3b178e70a5f07b384cdc523ccdbb0d9c7653b50a5b67fa7355fa6c78",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Packs/collab-sano/collab-sano-back.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:da44fdf7aff84b4bb1cebff98071974ede5b0ed535410f883837f9a5c67d9c84",
+      "sha256": "da44fdf7aff84b4bb1cebff98071974ede5b0ed535410f883837f9a5c67d9c84",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 204876,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/da44fdf7aff84b4bb1cebff98071974ede5b0ed535410f883837f9a5c67d9c84/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - agitate-dnr_1280.webp",
+          "sourceFilename": "Cover Hd - agitate-dnr_1280.webp",
+          "sourceSha256": "da44fdf7aff84b4bb1cebff98071974ede5b0ed535410f883837f9a5c67d9c84",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/agitate-dnr/Cover Hd - agitate-dnr.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:d0a43ba8aa5fe53f9d2c612bc55cda64fda8ceafaa7555e7ad108dfe3f7ac268",
+      "sha256": "d0a43ba8aa5fe53f9d2c612bc55cda64fda8ceafaa7555e7ad108dfe3f7ac268",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 111880,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/d0a43ba8aa5fe53f9d2c612bc55cda64fda8ceafaa7555e7ad108dfe3f7ac268/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - lethal-cream_640.webp",
+          "sourceFilename": "Cover Hd - lethal-cream_640.webp",
+          "sourceSha256": "d0a43ba8aa5fe53f9d2c612bc55cda64fda8ceafaa7555e7ad108dfe3f7ac268",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/lethal-cream/Cover Hd - lethal-cream.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:dfa00577d776a3f65ee5a9f31b70d6ddf6460ec80bf866dc7211ffb36a419c8d",
+      "sha256": "dfa00577d776a3f65ee5a9f31b70d6ddf6460ec80bf866dc7211ffb36a419c8d",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 186242,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/dfa00577d776a3f65ee5a9f31b70d6ddf6460ec80bf866dc7211ffb36a419c8d/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - slash-emotional_1280.webp",
+          "sourceFilename": "Cover Hd - slash-emotional_1280.webp",
+          "sourceSha256": "dfa00577d776a3f65ee5a9f31b70d6ddf6460ec80bf866dc7211ffb36a419c8d",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/slash-emotional/Cover Hd - slash-emotional.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:d8ba8d2e57d0df6f1c42a087d4d03bafee45c6e6031cc578a6ff78d685cb0bc7",
+      "sha256": "d8ba8d2e57d0df6f1c42a087d4d03bafee45c6e6031cc578a6ff78d685cb0bc7",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 35398,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/d8ba8d2e57d0df6f1c42a087d4d03bafee45c6e6031cc578a6ff78d685cb0bc7/webp",
+      "createdAt": "2026-12-24T05:08:55.570Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/illustration.VirtualAvatar.硝酸生菜.0.HiRes_320.webp",
+          "sourceFilename": "illustration.VirtualAvatar.硝酸生菜.0.HiRes_320.webp",
+          "sourceSha256": "d8ba8d2e57d0df6f1c42a087d4d03bafee45c6e6031cc578a6ff78d685cb0bc7",
+          "gameVersion": "2.8.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "illustration.VirtualAvatar.硝酸生菜.0.HiRes",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

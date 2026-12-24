@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "game": "arcaea",
-  "generatedAt": "2026-11-17T11:15:00+08:00",
+  "generatedAt": "2026-12-24T04:39:56.075Z",
   "source": {
-    "snapshot": "Arcaea APK 7.3.0c",
-    "sha256": "65584d51d87ce6c2983d4703a1c520f3ccb472c7c05f6c015100bb6c7707f2dc"
+    "snapshot": "Arcaea APK 7.3.10c",
+    "sha256": "d9838ef7a88f267defde1a8bfed3a5d76a78208502056358a411e240169d839f"
   },
   "resources": [
     {
@@ -43499,6 +43499,78 @@
       "facets": {
         "release": [
           "7.3.0c"
+        ]
+      }
+    },
+    {
+      "resourceId": "d74a4540-b181-7d4d-a18f-ba03d9804d6a",
+      "resourceType": "character-avatar",
+      "displayTitle": "野乃香（冬日）",
+      "metadata": {
+        "characterName": "nonoka_winter",
+        "characterChineseName": "野乃香（冬日）",
+        "characterEnglishName": "Nonoka (Winter)",
+        "characterVariant": "base"
+      },
+      "badges": [],
+      "searchTerms": [
+        "野乃香（冬日）",
+        "野乃香冬日",
+        "Nonoka (Winter)",
+        "nonoka_winter"
+      ],
+      "sortOrder": 103430,
+      "facets": {
+        "character": [
+          "野乃香（冬日）"
+        ]
+      }
+    },
+    {
+      "resourceId": "16a46712-b61a-7f50-a1cf-19cf5684c933",
+      "resourceType": "character-portrait",
+      "displayTitle": "野乃香（冬日）",
+      "metadata": {
+        "characterName": "nonoka_winter",
+        "characterChineseName": "野乃香（冬日）",
+        "characterEnglishName": "Nonoka (Winter)",
+        "characterVariant": "base"
+      },
+      "badges": [],
+      "searchTerms": [
+        "野乃香（冬日）",
+        "野乃香冬日",
+        "Nonoka (Winter)",
+        "nonoka_winter"
+      ],
+      "sortOrder": 103431,
+      "facets": {
+        "character": [
+          "野乃香（冬日）"
+        ]
+      }
+    },
+    {
+      "resourceId": "af7f2b91-6058-7171-ac54-0b01081a4a1c",
+      "resourceType": "linkplay-preview",
+      "displayTitle": "野乃香（冬日）",
+      "metadata": {
+        "characterName": "nonoka_winter",
+        "characterChineseName": "野乃香（冬日）",
+        "characterEnglishName": "Nonoka (Winter)",
+        "characterVariant": "base"
+      },
+      "badges": [],
+      "searchTerms": [
+        "野乃香（冬日）",
+        "野乃香冬日",
+        "Nonoka (Winter)",
+        "nonoka_winter"
+      ],
+      "sortOrder": 103432,
+      "facets": {
+        "character": [
+          "野乃香（冬日）"
         ]
       }
     }

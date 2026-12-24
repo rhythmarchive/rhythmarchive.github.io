@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T12:23:56.593Z",
+  "generatedAt": "2026-12-24T04:39:56.075Z",
   "arcaea": {
     "ok": true,
-    "catalogResourceCount": 647,
-    "referencedResourceCount": 647,
+    "catalogResourceCount": 652,
+    "referencedResourceCount": 652,
     "unreferencedResourceIds": [],
     "danglingResourceIds": [],
     "warnings": [],
     "counts": {
-      "regularSongs": 569,
-      "currentArtworkSlots": 636,
-      "currentArtworkResourceReferences": 636,
+      "regularSongs": 574,
+      "currentArtworkSlots": 641,
+      "currentArtworkResourceReferences": 641,
       "missingCurrentArtwork": 0,
       "specialRecords": 9,
       "archiveExtras": 2,

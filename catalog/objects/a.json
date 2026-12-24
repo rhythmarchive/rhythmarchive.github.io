@@ -70332,6 +70332,180 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:a7d8fec82c5ef190ab173512402b9abbc286d4d4f350a940bdced2d52fc09fcd",
+      "sha256": "a7d8fec82c5ef190ab173512402b9abbc286d4d4f350a940bdced2d52fc09fcd",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 89184,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/a7d8fec82c5ef190ab173512402b9abbc286d4d4f350a940bdced2d52fc09fcd/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Bitter Times_640.webp",
+          "sourceFilename": "Bitter Times_640.webp",
+          "sourceSha256": "a7d8fec82c5ef190ab173512402b9abbc286d4d4f350a940bdced2d52fc09fcd",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_bittertimes/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:a6fa2ad452a1b3fcb78d061634197295800b676a5cd8b074b5a65654941cf14a",
+      "sha256": "a6fa2ad452a1b3fcb78d061634197295800b676a5cd8b074b5a65654941cf14a",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 2435094,
+      "width": 3072,
+      "height": 3072,
+      "alpha": "unknown",
+      "objectKey": "objects/a6fa2ad452a1b3fcb78d061634197295800b676a5cd8b074b5a65654941cf14a/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Dancing on the Moon-超分.jpg",
+          "sourceFilename": "Dancing on the Moon-超分.jpg",
+          "sourceSha256": "a6fa2ad452a1b3fcb78d061634197295800b676a5cd8b074b5a65654941cf14a",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_dancingmoon/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:a8c9e2699ba3f9b507ac378763e8c4cb4c908d4b7a83fb4d61f377684760bd55",
+      "sha256": "a8c9e2699ba3f9b507ac378763e8c4cb4c908d4b7a83fb4d61f377684760bd55",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 2716323,
+      "width": 3072,
+      "height": 3072,
+      "alpha": "unknown",
+      "objectKey": "objects/a8c9e2699ba3f9b507ac378763e8c4cb4c908d4b7a83fb4d61f377684760bd55/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Everything-超分.jpg",
+          "sourceFilename": "Everything-超分.jpg",
+          "sourceSha256": "a8c9e2699ba3f9b507ac378763e8c4cb4c908d4b7a83fb4d61f377684760bd55",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_everything/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:a74edbcf53d8d6bc6b18a355a9b66ec4b886e51d9e254bd5849c029510223cc0",
+      "sha256": "a74edbcf53d8d6bc6b18a355a9b66ec4b886e51d9e254bd5849c029510223cc0",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 25234,
+      "width": 640,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/a74edbcf53d8d6bc6b18a355a9b66ec4b886e51d9e254bd5849c029510223cc0/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/collab-sano-back_640.webp",
+          "sourceFilename": "collab-sano-back_640.webp",
+          "sourceSha256": "a74edbcf53d8d6bc6b18a355a9b66ec4b886e51d9e254bd5849c029510223cc0",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Packs/collab-sano/collab-sano-back.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:a12f48c1d8bdab3713a259025f9678d8758b2c38bb50413fdf66702152d003cd",
+      "sha256": "a12f48c1d8bdab3713a259025f9678d8758b2c38bb50413fdf66702152d003cd",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 18514,
+      "width": 299,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/a12f48c1d8bdab3713a259025f9678d8758b2c38bb50413fdf66702152d003cd/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Jolly - Initialization_320.webp",
+          "sourceFilename": "Jolly - Initialization_320.webp",
+          "sourceSha256": "a12f48c1d8bdab3713a259025f9678d8758b2c38bb50413fdf66702152d003cd",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Collectables/Character/jolly_capsule/character_jolly_capsule_default portrait.asset",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:a3d4e3fe28bafef473edab2c92614d43795445428cd266aa5a978febbe5744dd",
+      "sha256": "a3d4e3fe28bafef473edab2c92614d43795445428cd266aa5a978febbe5744dd",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 49178,
+      "width": 597,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/a3d4e3fe28bafef473edab2c92614d43795445428cd266aa5a978febbe5744dd/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Jolly - Initialization_640.webp",
+          "sourceFilename": "Jolly - Initialization_640.webp",
+          "sourceSha256": "a3d4e3fe28bafef473edab2c92614d43795445428cd266aa5a978febbe5744dd",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Collectables/Character/jolly_capsule/character_jolly_capsule_default portrait.asset",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

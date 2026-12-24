@@ -73007,6 +73007,93 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:50de34e331acaa5c48f1f6f87da239c7c64a5eed4d9cb3ebcb65c2876d83ac23",
+      "sha256": "50de34e331acaa5c48f1f6f87da239c7c64a5eed4d9cb3ebcb65c2876d83ac23",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 268092,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/50de34e331acaa5c48f1f6f87da239c7c64a5eed4d9cb3ebcb65c2876d83ac23/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Match to Doncho_1280.webp",
+          "sourceFilename": "Match to Doncho_1280.webp",
+          "sourceSha256": "50de34e331acaa5c48f1f6f87da239c7c64a5eed4d9cb3ebcb65c2876d83ac23",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_macchitodoncho/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:552be91add1f3fecc5ce6b8ba1e476de4a6dd940e89f9626b98cafd45d6843c2",
+      "sha256": "552be91add1f3fecc5ce6b8ba1e476de4a6dd940e89f9626b98cafd45d6843c2",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 30482,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/552be91add1f3fecc5ce6b8ba1e476de4a6dd940e89f9626b98cafd45d6843c2/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - blue-pill_320.webp",
+          "sourceFilename": "Cover Hd - blue-pill_320.webp",
+          "sourceSha256": "552be91add1f3fecc5ce6b8ba1e476de4a6dd940e89f9626b98cafd45d6843c2",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/blue-pill/Cover Hd - blue-pill.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:5e6465772c6f70f1016a35750a5469f803b1e866036c7bad254e4b9a89212cc5",
+      "sha256": "5e6465772c6f70f1016a35750a5469f803b1e866036c7bad254e4b9a89212cc5",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 160834,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/5e6465772c6f70f1016a35750a5469f803b1e866036c7bad254e4b9a89212cc5/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - i-slash-o_1280.webp",
+          "sourceFilename": "Cover Hd - i-slash-o_1280.webp",
+          "sourceSha256": "5e6465772c6f70f1016a35750a5469f803b1e866036c7bad254e4b9a89212cc5",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/i-slash-o/Cover Hd - i-slash-o.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -71573,6 +71573,209 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:1456dc61d2bb9d6d3d51379348654b10a51371ddfdb8e4e05b8a6599d484a162",
+      "sha256": "1456dc61d2bb9d6d3d51379348654b10a51371ddfdb8e4e05b8a6599d484a162",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 32328,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/1456dc61d2bb9d6d3d51379348654b10a51371ddfdb8e4e05b8a6599d484a162/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Match to Doncho_320.webp",
+          "sourceFilename": "Match to Doncho_320.webp",
+          "sourceSha256": "1456dc61d2bb9d6d3d51379348654b10a51371ddfdb8e4e05b8a6599d484a162",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_macchitodoncho/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:14d0fab48b0e598520af895b576c3bffff016df38adc552354f020fedd1cac26",
+      "sha256": "14d0fab48b0e598520af895b576c3bffff016df38adc552354f020fedd1cac26",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 74024,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/14d0fab48b0e598520af895b576c3bffff016df38adc552354f020fedd1cac26/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/野乃香（冬日）-立绘_640.webp",
+          "sourceFilename": "野乃香（冬日）-立绘_640.webp",
+          "sourceSha256": "14d0fab48b0e598520af895b576c3bffff016df38adc552354f020fedd1cac26",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/char/1080/103.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:1991dce1733365e904c5e8b5bced46c41efed781084dbeb40b042b8c6aadf90e",
+      "sha256": "1991dce1733365e904c5e8b5bced46c41efed781084dbeb40b042b8c6aadf90e",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 26004,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/1991dce1733365e904c5e8b5bced46c41efed781084dbeb40b042b8c6aadf90e/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - altair-sano_320.webp",
+          "sourceFilename": "Cover Hd - altair-sano_320.webp",
+          "sourceSha256": "1991dce1733365e904c5e8b5bced46c41efed781084dbeb40b042b8c6aadf90e",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/altair-sano/Cover Hd - altair-sano.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:13e3a006a97eb1f8c89093ac7d9fadd284d9c0e7e85b49093673570a38e76dca",
+      "sha256": "13e3a006a97eb1f8c89093ac7d9fadd284d9c0e7e85b49093673570a38e76dca",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 2078755,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/13e3a006a97eb1f8c89093ac7d9fadd284d9c0e7e85b49093673570a38e76dca/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - fading-embers.png",
+          "sourceFilename": "Cover Hd - fading-embers.png",
+          "sourceSha256": "13e3a006a97eb1f8c89093ac7d9fadd284d9c0e7e85b49093673570a38e76dca",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/fading-embers/Cover Hd - fading-embers.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:1920057d1c56a96b6b80d52f6fa733cc20dcbe7e508f661c8d5dce29fd96969e",
+      "sha256": "1920057d1c56a96b6b80d52f6fa733cc20dcbe7e508f661c8d5dce29fd96969e",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 90376,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/1920057d1c56a96b6b80d52f6fa733cc20dcbe7e508f661c8d5dce29fd96969e/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - fading-embers_640.webp",
+          "sourceFilename": "Cover Hd - fading-embers_640.webp",
+          "sourceSha256": "1920057d1c56a96b6b80d52f6fa733cc20dcbe7e508f661c8d5dce29fd96969e",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/fading-embers/Cover Hd - fading-embers.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:172b197444c4197a458031fe1210cf35f49636b27b40fe060b7ee2e58bda9582",
+      "sha256": "172b197444c4197a458031fe1210cf35f49636b27b40fe060b7ee2e58bda9582",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 252284,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/172b197444c4197a458031fe1210cf35f49636b27b40fe060b7ee2e58bda9582/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - fading-embers_1280.webp",
+          "sourceFilename": "Cover Hd - fading-embers_1280.webp",
+          "sourceSha256": "172b197444c4197a458031fe1210cf35f49636b27b40fe060b7ee2e58bda9582",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/fading-embers/Cover Hd - fading-embers.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:1ad47d1f2ccd44c7b47f0f4fab15135aef2296b3be37eecbff920d67a5ce225a",
+      "sha256": "1ad47d1f2ccd44c7b47f0f4fab15135aef2296b3be37eecbff920d67a5ce225a",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 36644,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/1ad47d1f2ccd44c7b47f0f4fab15135aef2296b3be37eecbff920d67a5ce225a/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - lethal-cream_320.webp",
+          "sourceFilename": "Cover Hd - lethal-cream_320.webp",
+          "sourceSha256": "1ad47d1f2ccd44c7b47f0f4fab15135aef2296b3be37eecbff920d67a5ce225a",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/lethal-cream/Cover Hd - lethal-cream.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

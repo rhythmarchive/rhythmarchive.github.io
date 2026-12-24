@@ -72833,6 +72833,122 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:6f928dd8de7078a4737a8f2f3ad9d8129c41f87c2e49ce871f8b5e6666c8a383",
+      "sha256": "6f928dd8de7078a4737a8f2f3ad9d8129c41f87c2e49ce871f8b5e6666c8a383",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 84886,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/6f928dd8de7078a4737a8f2f3ad9d8129c41f87c2e49ce871f8b5e6666c8a383/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Dancing on the Moon_640.webp",
+          "sourceFilename": "Dancing on the Moon_640.webp",
+          "sourceSha256": "6f928dd8de7078a4737a8f2f3ad9d8129c41f87c2e49ce871f8b5e6666c8a383",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_dancingmoon/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:65ea3908b3b6af25616823ff339de9e208c058655ecca8814bb7be9a4ce5fc43",
+      "sha256": "65ea3908b3b6af25616823ff339de9e208c058655ecca8814bb7be9a4ce5fc43",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 924002,
+      "width": 768,
+      "height": 768,
+      "alpha": "unknown",
+      "objectKey": "objects/65ea3908b3b6af25616823ff339de9e208c058655ecca8814bb7be9a4ce5fc43/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Rαiden.jpg",
+          "sourceFilename": "Rαiden.jpg",
+          "sourceSha256": "65ea3908b3b6af25616823ff339de9e208c058655ecca8814bb7be9a4ce5fc43",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_raiden/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:6165b83e75fc4f7db3d4bab37a8a2b00680109cda8b939f45e6d64b64769f60c",
+      "sha256": "6165b83e75fc4f7db3d4bab37a8a2b00680109cda8b939f45e6d64b64769f60c",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 409010,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/6165b83e75fc4f7db3d4bab37a8a2b00680109cda8b939f45e6d64b64769f60c/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - disconnected-sano_1280.webp",
+          "sourceFilename": "Cover Hd - disconnected-sano_1280.webp",
+          "sourceSha256": "6165b83e75fc4f7db3d4bab37a8a2b00680109cda8b939f45e6d64b64769f60c",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/disconnected-sano/Cover Hd - disconnected-sano.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:62a220bf73f3c9e5f878c7863229f4eb69a1b51cdf61b2d898b796e8d70f516a",
+      "sha256": "62a220bf73f3c9e5f878c7863229f4eb69a1b51cdf61b2d898b796e8d70f516a",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 31292,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/62a220bf73f3c9e5f878c7863229f4eb69a1b51cdf61b2d898b796e8d70f516a/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - fading-embers_320.webp",
+          "sourceFilename": "Cover Hd - fading-embers_320.webp",
+          "sourceSha256": "62a220bf73f3c9e5f878c7863229f4eb69a1b51cdf61b2d898b796e8d70f516a",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/fading-embers/Cover Hd - fading-embers.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -70308,6 +70308,180 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:9d9d25ca17fb2b6503a982db5d404d3d4e63e8e3377369b9cab935ab8b838557",
+      "sha256": "9d9d25ca17fb2b6503a982db5d404d3d4e63e8e3377369b9cab935ab8b838557",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 238944,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/9d9d25ca17fb2b6503a982db5d404d3d4e63e8e3377369b9cab935ab8b838557/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Everything_1280.webp",
+          "sourceFilename": "Everything_1280.webp",
+          "sourceSha256": "9d9d25ca17fb2b6503a982db5d404d3d4e63e8e3377369b9cab935ab8b838557",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_everything/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:9191045c5223ef7c4118c3c2328c4764c16765192065de805bff0df39d86548c",
+      "sha256": "9191045c5223ef7c4118c3c2328c4764c16765192065de805bff0df39d86548c",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 39828,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/9191045c5223ef7c4118c3c2328c4764c16765192065de805bff0df39d86548c/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Rαiden_320.webp",
+          "sourceFilename": "Rαiden_320.webp",
+          "sourceSha256": "9191045c5223ef7c4118c3c2328c4764c16765192065de805bff0df39d86548c",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_raiden/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:9d0804d2fd3412c6c44fd460f5c3f8943e42742f7fca11c0dfd8cd802a96f957",
+      "sha256": "9d0804d2fd3412c6c44fd460f5c3f8943e42742f7fca11c0dfd8cd802a96f957",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 123662,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/9d0804d2fd3412c6c44fd460f5c3f8943e42742f7fca11c0dfd8cd802a96f957/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Rαiden_640.webp",
+          "sourceFilename": "Rαiden_640.webp",
+          "sourceSha256": "9d0804d2fd3412c6c44fd460f5c3f8943e42742f7fca11c0dfd8cd802a96f957",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_raiden/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:9397f1040e9010e495fcec982ccab96eb82422314ca61905eff7af9d29d56974",
+      "sha256": "9397f1040e9010e495fcec982ccab96eb82422314ca61905eff7af9d29d56974",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 262530,
+      "width": 1000,
+      "height": 500,
+      "alpha": "unknown",
+      "objectKey": "objects/9397f1040e9010e495fcec982ccab96eb82422314ca61905eff7af9d29d56974/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/collab-sano-back.png",
+          "sourceFilename": "collab-sano-back.png",
+          "sourceSha256": "9397f1040e9010e495fcec982ccab96eb82422314ca61905eff7af9d29d56974",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Packs/collab-sano/collab-sano-back.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:94f33cddb0f10fd13788cdb89466048496add1b6ebddbe6ae36f16d41a0f7063",
+      "sha256": "94f33cddb0f10fd13788cdb89466048496add1b6ebddbe6ae36f16d41a0f7063",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 239666,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/94f33cddb0f10fd13788cdb89466048496add1b6ebddbe6ae36f16d41a0f7063/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - blue-pill_1280.webp",
+          "sourceFilename": "Cover Hd - blue-pill_1280.webp",
+          "sourceSha256": "94f33cddb0f10fd13788cdb89466048496add1b6ebddbe6ae36f16d41a0f7063",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/blue-pill/Cover Hd - blue-pill.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:9a0191135e1187928b07560ecb28bb65eb7c1a33f439871d5727119e0e204970",
+      "sha256": "9a0191135e1187928b07560ecb28bb65eb7c1a33f439871d5727119e0e204970",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 62378,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/9a0191135e1187928b07560ecb28bb65eb7c1a33f439871d5727119e0e204970/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - slash-emotional_640.webp",
+          "sourceFilename": "Cover Hd - slash-emotional_640.webp",
+          "sourceSha256": "9a0191135e1187928b07560ecb28bb65eb7c1a33f439871d5727119e0e204970",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/slash-emotional/Cover Hd - slash-emotional.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

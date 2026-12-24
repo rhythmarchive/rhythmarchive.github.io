@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "game": "arcaea",
-  "generatedAt": "2026-12-18T12:23:56.593Z",
+  "generatedAt": "2026-12-24T04:39:56.075Z",
   "source": {
-    "version": "7.3.1c",
-    "sha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc"
+    "version": "7.3.10c",
+    "sha256": "d9838ef7a88f267defde1a8bfed3a5d76a78208502056358a411e240169d839f"
   },
   "songs": [
     {
@@ -36495,6 +36495,352 @@
         "そむにおまんさーぬるせっと",
         "ぬるせっと"
       ]
+    },
+    {
+      "songId": "bittertimes",
+      "displayTitle": "Bitter Times",
+      "titleAliases": [
+        "Bitter Times",
+        "びたーたいむず",
+        "베터 타임즈"
+      ],
+      "artist": "celesti whispers & Patricia Taxxon",
+      "artistAliases": [
+        "せれすてぃ",
+        "うぃすぱーず",
+        "ぱとりしあ",
+        "たっくそん",
+        "셀레스티 위스퍼스",
+        "패트리시아 택손"
+      ],
+      "pack": {
+        "packId": "extend_4",
+        "displayName": "World Extend 4"
+      },
+      "version": "7.3",
+      "date": 1798070400,
+      "sideRaw": 1,
+      "bpm": "98-128",
+      "orderHint": 571,
+      "charts": [
+        {
+          "difficultyClass": "ETR",
+          "displayLevel": "9+"
+        },
+        {
+          "difficultyClass": "FTR",
+          "displayLevel": "8"
+        },
+        {
+          "difficultyClass": "PRS",
+          "displayLevel": "6"
+        },
+        {
+          "difficultyClass": "PST",
+          "displayLevel": "3"
+        }
+      ],
+      "artworks": [
+        {
+          "role": "default",
+          "resourceId": "a37c9362-0b5b-78bf-a1c6-2d1af0f242d9",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_bittertimes/1080_base.jpg"
+        }
+      ],
+      "relatedSongs": [],
+      "searchTerms": [
+        "bitter times",
+        "bittertimes",
+        "celesti whispers & patricia taxxon",
+        "extend_4",
+        "world extend 4",
+        "うぃすぱーず",
+        "せれすてぃ",
+        "たっくそん",
+        "ぱとりしあ",
+        "びたーたいむず",
+        "베터 타임즈",
+        "셀레스티 위스퍼스",
+        "패트리시아 택손"
+      ]
+    },
+    {
+      "songId": "dancingmoon",
+      "displayTitle": "Dancing on the Moon",
+      "titleAliases": [
+        "Dancing on the Moon",
+        "だんしんぐおんざむーん",
+        "댄싱 온 더 문"
+      ],
+      "artist": "roop",
+      "artistAliases": [
+        "るーぷ",
+        "루프"
+      ],
+      "pack": {
+        "packId": "extend_4",
+        "displayName": "World Extend 4"
+      },
+      "version": "7.3",
+      "date": 1798070401,
+      "sideRaw": 0,
+      "bpm": "130",
+      "orderHint": 572,
+      "charts": [
+        {
+          "difficultyClass": "ETR",
+          "displayLevel": "9"
+        },
+        {
+          "difficultyClass": "FTR",
+          "displayLevel": "8"
+        },
+        {
+          "difficultyClass": "PRS",
+          "displayLevel": "6"
+        },
+        {
+          "difficultyClass": "PST",
+          "displayLevel": "3"
+        }
+      ],
+      "artworks": [
+        {
+          "role": "default",
+          "resourceId": "63d01850-9f37-74a1-aa5e-b91b89ac7f14",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_dancingmoon/1080_base.jpg"
+        }
+      ],
+      "relatedSongs": [],
+      "searchTerms": [
+        "dancing on the moon",
+        "dancingmoon",
+        "extend_4",
+        "roop",
+        "world extend 4",
+        "だんしんぐおんざむーん",
+        "るーぷ",
+        "댄싱 온 더 문",
+        "루프"
+      ]
+    },
+    {
+      "songId": "macchitodoncho",
+      "displayTitle": "Match to Doncho",
+      "titleAliases": [
+        "Match to Doncho",
+        "燐寸と緞帳",
+        "macchi to donchou",
+        "まっちとどんちょう",
+        "맛치토 돈쵸",
+        "성냥과 장막"
+      ],
+      "artist": "Juka_Box feat. 綜花",
+      "artistAliases": [
+        "souka",
+        "じゅーかぼっくす",
+        "そうか",
+        "주카 박스",
+        "소우카"
+      ],
+      "pack": {
+        "packId": "extend_4",
+        "displayName": "World Extend 4"
+      },
+      "version": "7.3",
+      "date": 1798070402,
+      "sideRaw": 1,
+      "bpm": "152",
+      "orderHint": 573,
+      "charts": [
+        {
+          "difficultyClass": "ETR",
+          "displayLevel": "10"
+        },
+        {
+          "difficultyClass": "FTR",
+          "displayLevel": "9"
+        },
+        {
+          "difficultyClass": "PRS",
+          "displayLevel": "7+"
+        },
+        {
+          "difficultyClass": "PST",
+          "displayLevel": "4"
+        }
+      ],
+      "artworks": [
+        {
+          "role": "default",
+          "resourceId": "c80a32a5-dc4c-7911-a65b-60ffc32ab87e",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_macchitodoncho/1080_base.jpg"
+        }
+      ],
+      "relatedSongs": [],
+      "searchTerms": [
+        "extend_4",
+        "juka_box feat. 綜花",
+        "macchi to donchou",
+        "macchitodoncho",
+        "match to doncho",
+        "souka",
+        "world extend 4",
+        "じゅーかぼっくす",
+        "そうか",
+        "まっちとどんちょう",
+        "燐寸と緞帳",
+        "맛치토 돈쵸",
+        "성냥과 장막",
+        "소우카",
+        "주카 박스"
+      ]
+    },
+    {
+      "songId": "everything",
+      "displayTitle": "Everything",
+      "titleAliases": [
+        "Everything",
+        "えぶりしんぐ",
+        "에브리띵"
+      ],
+      "artist": "Avans",
+      "artistAliases": [
+        "あゔぁんす",
+        "あばんす",
+        "아반즈",
+        "아반스"
+      ],
+      "pack": {
+        "packId": "single",
+        "displayName": null
+      },
+      "version": "7.3",
+      "date": 1798070403,
+      "sideRaw": 0,
+      "bpm": "128",
+      "orderHint": 574,
+      "charts": [
+        {
+          "difficultyClass": "ETR",
+          "displayLevel": "10"
+        },
+        {
+          "difficultyClass": "FTR",
+          "displayLevel": "8+"
+        },
+        {
+          "difficultyClass": "PRS",
+          "displayLevel": "7"
+        },
+        {
+          "difficultyClass": "PST",
+          "displayLevel": "4"
+        }
+      ],
+      "artworks": [
+        {
+          "role": "default",
+          "resourceId": "e112b39b-37ea-7860-aceb-3f4ad3746294",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_everything/1080_base.jpg"
+        }
+      ],
+      "relatedSongs": [],
+      "searchTerms": [
+        "avans",
+        "everything",
+        "memory archive",
+        "single",
+        "あばんす",
+        "あゔぁんす",
+        "えぶりしんぐ",
+        "아반스",
+        "아반즈",
+        "에브리띵"
+      ]
+    },
+    {
+      "songId": "raiden",
+      "displayTitle": "Rαiden",
+      "titleAliases": [
+        "Rαiden",
+        "raiden",
+        "らいでん",
+        "라이덴"
+      ],
+      "artist": "WHITEFISTS feat. 相宮零",
+      "artistAliases": [
+        "aimiya zero",
+        "ほわいとふぃすと",
+        "ほわいとふぃすつ",
+        "あいみやぜろ",
+        "화이트피스트",
+        "화이트피스츠",
+        "아이미야 제로",
+        "아이미야 레이"
+      ],
+      "pack": {
+        "packId": "single",
+        "displayName": null
+      },
+      "version": "7.3",
+      "date": 1798070404,
+      "sideRaw": 1,
+      "bpm": "194",
+      "orderHint": 575,
+      "charts": [
+        {
+          "difficultyClass": "ETR",
+          "displayLevel": "10"
+        },
+        {
+          "difficultyClass": "FTR",
+          "displayLevel": "9"
+        },
+        {
+          "difficultyClass": "PRS",
+          "displayLevel": "7+"
+        },
+        {
+          "difficultyClass": "PST",
+          "displayLevel": "4"
+        }
+      ],
+      "artworks": [
+        {
+          "role": "default",
+          "resourceId": "401827d1-83e4-7cf3-a49b-0d279144758b",
+          "currentApkPresence": true,
+          "matchStatus": "confirmed",
+          "sourcePath": "assets/songs/dl_raiden/1080_base.jpg"
+        }
+      ],
+      "relatedSongs": [],
+      "searchTerms": [
+        "aimiya zero",
+        "memory archive",
+        "raiden",
+        "rαiden",
+        "single",
+        "whitefists feat. 相宮零",
+        "あいみやぜろ",
+        "ほわいとふぃすつ",
+        "ほわいとふぃすと",
+        "らいでん",
+        "라이덴",
+        "아이미야 레이",
+        "아이미야 제로",
+        "화이트피스츠",
+        "화이트피스트"
+      ]
     }
   ],
   "specials": [
@@ -36779,9 +37125,9 @@
   ],
   "unresolvedExtras": [],
   "recordCounts": {
-    "regularSongs": 569,
-    "currentArtworkSlots": 636,
-    "currentArtworkResourceReferences": 636,
+    "regularSongs": 574,
+    "currentArtworkSlots": 641,
+    "currentArtworkResourceReferences": 641,
     "missingCurrentArtwork": 0,
     "specialRecords": 9,
     "archiveExtras": 2,

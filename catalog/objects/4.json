@@ -70262,6 +70262,209 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:4db25dbbe08597e4c0d6889d3987b086a1edd7b62e19b987225d353a4d1f4e6d",
+      "sha256": "4db25dbbe08597e4c0d6889d3987b086a1edd7b62e19b987225d353a4d1f4e6d",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 579785,
+      "width": 768,
+      "height": 768,
+      "alpha": "unknown",
+      "objectKey": "objects/4db25dbbe08597e4c0d6889d3987b086a1edd7b62e19b987225d353a4d1f4e6d/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Dancing on the Moon.jpg",
+          "sourceFilename": "Dancing on the Moon.jpg",
+          "sourceSha256": "4db25dbbe08597e4c0d6889d3987b086a1edd7b62e19b987225d353a4d1f4e6d",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_dancingmoon/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:46d16bae5b5cba3e50342cf64ab0ae3688d2b59a988ed4a3e1a610c37697d245",
+      "sha256": "46d16bae5b5cba3e50342cf64ab0ae3688d2b59a988ed4a3e1a610c37697d245",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 78914,
+      "width": 170,
+      "height": 170,
+      "alpha": "unknown",
+      "objectKey": "objects/46d16bae5b5cba3e50342cf64ab0ae3688d2b59a988ed4a3e1a610c37697d245/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/野乃香（冬日）-头像.png",
+          "sourceFilename": "野乃香（冬日）-头像.png",
+          "sourceSha256": "46d16bae5b5cba3e50342cf64ab0ae3688d2b59a988ed4a3e1a610c37697d245",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/char/103_icon.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:4483beff887f1c087c5ff2c8503c71026c3cb12beb68ee1af49acf322f691ab3",
+      "sha256": "4483beff887f1c087c5ff2c8503c71026c3cb12beb68ee1af49acf322f691ab3",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 9496,
+      "width": 320,
+      "height": 91,
+      "alpha": "unknown",
+      "objectKey": "objects/4483beff887f1c087c5ff2c8503c71026c3cb12beb68ee1af49acf322f691ab3/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/collab-sano-banner_320.webp",
+          "sourceFilename": "collab-sano-banner_320.webp",
+          "sourceSha256": "4483beff887f1c087c5ff2c8503c71026c3cb12beb68ee1af49acf322f691ab3",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Packs/collab-sano/collab-sano-banner.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:4f8235aefa5f1cee4260bc017ddf67496f26e6f231c22ac75b86f0b4c472285d",
+      "sha256": "4f8235aefa5f1cee4260bc017ddf67496f26e6f231c22ac75b86f0b4c472285d",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 3276883,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/4f8235aefa5f1cee4260bc017ddf67496f26e6f231c22ac75b86f0b4c472285d/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - disconnected-sano.png",
+          "sourceFilename": "Cover Hd - disconnected-sano.png",
+          "sourceSha256": "4f8235aefa5f1cee4260bc017ddf67496f26e6f231c22ac75b86f0b4c472285d",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/disconnected-sano/Cover Hd - disconnected-sano.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:402fd9ca870cf13fb4171b5dcbdc80be0365cb3be16841d2770706c113d8351a",
+      "sha256": "402fd9ca870cf13fb4171b5dcbdc80be0365cb3be16841d2770706c113d8351a",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 1184193,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/402fd9ca870cf13fb4171b5dcbdc80be0365cb3be16841d2770706c113d8351a/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - i-slash-o.png",
+          "sourceFilename": "Cover Hd - i-slash-o.png",
+          "sourceSha256": "402fd9ca870cf13fb4171b5dcbdc80be0365cb3be16841d2770706c113d8351a",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/i-slash-o/Cover Hd - i-slash-o.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:40952b52e608b304b9f85603221a0695bdc8a8a9d4057362f65b2a918560af78",
+      "sha256": "40952b52e608b304b9f85603221a0695bdc8a8a9d4057362f65b2a918560af78",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 1735799,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/40952b52e608b304b9f85603221a0695bdc8a8a9d4057362f65b2a918560af78/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - lethal-cream.png",
+          "sourceFilename": "Cover Hd - lethal-cream.png",
+          "sourceSha256": "40952b52e608b304b9f85603221a0695bdc8a8a9d4057362f65b2a918560af78",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/lethal-cream/Cover Hd - lethal-cream.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:47ebb9b8610f7d1ef897fa2b1fcf81d9ea09a13187623ef8b296803c871ed4cd",
+      "sha256": "47ebb9b8610f7d1ef897fa2b1fcf81d9ea09a13187623ef8b296803c871ed4cd",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 325506,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/47ebb9b8610f7d1ef897fa2b1fcf81d9ea09a13187623ef8b296803c871ed4cd/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - lethal-cream_1280.webp",
+          "sourceFilename": "Cover Hd - lethal-cream_1280.webp",
+          "sourceSha256": "47ebb9b8610f7d1ef897fa2b1fcf81d9ea09a13187623ef8b296803c871ed4cd",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/lethal-cream/Cover Hd - lethal-cream.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

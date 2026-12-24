@@ -71773,6 +71773,122 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:bc8075e6c6880bede148934c3237128b1190651887254dd656c06bec3da715da",
+      "sha256": "bc8075e6c6880bede148934c3237128b1190651887254dd656c06bec3da715da",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 607946,
+      "width": 768,
+      "height": 768,
+      "alpha": "unknown",
+      "objectKey": "objects/bc8075e6c6880bede148934c3237128b1190651887254dd656c06bec3da715da/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Bitter Times.jpg",
+          "sourceFilename": "Bitter Times.jpg",
+          "sourceSha256": "bc8075e6c6880bede148934c3237128b1190651887254dd656c06bec3da715da",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_bittertimes/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:b10f0eb8cffbc7701673a6221b2c0e22c9da5ba074f7859b5dfe779d4b59a3d1",
+      "sha256": "b10f0eb8cffbc7701673a6221b2c0e22c9da5ba074f7859b5dfe779d4b59a3d1",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 33184,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/b10f0eb8cffbc7701673a6221b2c0e22c9da5ba074f7859b5dfe779d4b59a3d1/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Bitter Times_320.webp",
+          "sourceFilename": "Bitter Times_320.webp",
+          "sourceSha256": "b10f0eb8cffbc7701673a6221b2c0e22c9da5ba074f7859b5dfe779d4b59a3d1",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_bittertimes/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:b8afb18a245980daa699fe76fa20a085a3b791dd37aa807ff4a67768d3fc0858",
+      "sha256": "b8afb18a245980daa699fe76fa20a085a3b791dd37aa807ff4a67768d3fc0858",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 211322,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/b8afb18a245980daa699fe76fa20a085a3b791dd37aa807ff4a67768d3fc0858/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Dancing on the Moon_1280.webp",
+          "sourceFilename": "Dancing on the Moon_1280.webp",
+          "sourceSha256": "b8afb18a245980daa699fe76fa20a085a3b791dd37aa807ff4a67768d3fc0858",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_dancingmoon/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:be494dd5cf1c015219c68422aa160ecb5301f477d8295e0185e59b426bc218d8",
+      "sha256": "be494dd5cf1c015219c68422aa160ecb5301f477d8295e0185e59b426bc218d8",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 3688745,
+      "width": 3072,
+      "height": 3072,
+      "alpha": "unknown",
+      "objectKey": "objects/be494dd5cf1c015219c68422aa160ecb5301f477d8295e0185e59b426bc218d8/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Rαiden-超分.jpg",
+          "sourceFilename": "Rαiden-超分.jpg",
+          "sourceSha256": "be494dd5cf1c015219c68422aa160ecb5301f477d8295e0185e59b426bc218d8",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_raiden/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

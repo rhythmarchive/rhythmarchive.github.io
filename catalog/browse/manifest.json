@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T12:23:56.593Z",
+  "generatedAt": "2026-12-24T04:39:56.075Z",
   "games": {
     "arcaea": {
-      "sourceVersion": "7.3.1c",
-      "sourceSha256": "93ec16cac536f484ecc37f810d3d95a74976f7f3fc0bdd43d37a04ef84687acc",
-      "fileSha256": "33fd39526dcb5b0fcd90f7a9868c5ffcba314f9f422ca13e67cadf9831d92caf",
+      "sourceVersion": "7.3.10c",
+      "sourceSha256": "d9838ef7a88f267defde1a8bfed3a5d76a78208502056358a411e240169d839f",
+      "fileSha256": "b0563e33b812a061362ef74754b14a1720a2b87b06f5df379fec932a89dfbe2b",
       "recordCounts": {
-        "regularSongs": 569,
-        "currentArtworkSlots": 636,
-        "currentArtworkResourceReferences": 636,
+        "regularSongs": 574,
+        "currentArtworkSlots": 641,
+        "currentArtworkResourceReferences": 641,
         "missingCurrentArtwork": 0,
         "specialRecords": 9,
         "archiveExtras": 2,
@@ -19,7 +19,7 @@
     "phigros": {
       "sourceVersion": "4.2.0",
       "sourceSha256": "98bab52feb8ecf4f990c0faa5df9d590cf4f436a26ad695995026e3103ee5a87",
-      "fileSha256": "2b41b85e1aef77ab145dd8d614346ae44cbc8ce635142473dc2bb684bfd3d0f0",
+      "fileSha256": "731489a0c8f871b3db5900cb71768eca7388f1c318b11ccfd091bc7d3f802295",
       "recordCounts": {
         "sourceTrackRecords": 339,
         "currentTrackArtworkEntries": 333,
@@ -29,12 +29,12 @@
       }
     },
     "rizline": {
-      "sourceVersion": "v146_2_8_0_fda1c11c76P",
-      "sourceSha256": "15515bb3d743b39558c3dfb3930fae91157204e5723a5711b55a739436616250",
-      "fileSha256": "c76d149f28ee6aa15d42d1f60353440eb6f65fbc2101da7a7a449e92d302e6a1",
+      "sourceVersion": "v149_2_8_0_19a5b2c72eP",
+      "sourceSha256": "edd0f9aef9727f87d768251d980fd54fd6573cbf382a5512d362275e2bb78e86",
+      "fileSha256": "758735291e4f2d2101920c682f3648057fc57aad899949762514e23849064071",
       "recordCounts": {
-        "songs": 157,
-        "artworks": 161
+        "songs": 158,
+        "artworks": 162
       }
     },
     "infalsus": {
@@ -58,8 +58,8 @@
   },
   "catalog": {
     "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-    "catalogSha256": "4102887248b9d540a80de66a8a457bd79e94a926f49ba0a17d936af8d40e39ee",
-    "catalogGeneratedAt": "2026-12-22T09:25:27.621Z"
+    "catalogSha256": "266fc729f60eba9975e585b73d303343e829e147221cebc2ab6328b1f6796148",
+    "catalogGeneratedAt": "2026-12-24T05:08:55.570Z"
   },
   "files": {
     "arcaea": "arcaea.json",

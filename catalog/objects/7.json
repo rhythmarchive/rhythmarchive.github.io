@@ -72259,6 +72259,93 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:7a09bc6c802dbcfed1b1c14e28267d505af0eea6991e2613feeed34d49c08d4f",
+      "sha256": "7a09bc6c802dbcfed1b1c14e28267d505af0eea6991e2613feeed34d49c08d4f",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 32718,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/7a09bc6c802dbcfed1b1c14e28267d505af0eea6991e2613feeed34d49c08d4f/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Dancing on the Moon_320.webp",
+          "sourceFilename": "Dancing on the Moon_320.webp",
+          "sourceSha256": "7a09bc6c802dbcfed1b1c14e28267d505af0eea6991e2613feeed34d49c08d4f",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_dancingmoon/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:7fec6bbe962ec230e97b4854c8f6552d20df62a9b0ecf331a903b607bb453ced",
+      "sha256": "7fec6bbe962ec230e97b4854c8f6552d20df62a9b0ecf331a903b607bb453ced",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 9666,
+      "width": 170,
+      "height": 170,
+      "alpha": "unknown",
+      "objectKey": "objects/7fec6bbe962ec230e97b4854c8f6552d20df62a9b0ecf331a903b607bb453ced/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/野乃香（冬日）-头像_320.webp",
+          "sourceFilename": "野乃香（冬日）-头像_320.webp",
+          "sourceSha256": "7fec6bbe962ec230e97b4854c8f6552d20df62a9b0ecf331a903b607bb453ced",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/char/103_icon.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:751dc7dcf8ae48a61f98bb127f6fcaed1051639edc9b16c762eabad1d1c63f65",
+      "sha256": "751dc7dcf8ae48a61f98bb127f6fcaed1051639edc9b16c762eabad1d1c63f65",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 81278,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/751dc7dcf8ae48a61f98bb127f6fcaed1051639edc9b16c762eabad1d1c63f65/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - agitate-dnr_640.webp",
+          "sourceFilename": "Cover Hd - agitate-dnr_640.webp",
+          "sourceSha256": "751dc7dcf8ae48a61f98bb127f6fcaed1051639edc9b16c762eabad1d1c63f65",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/agitate-dnr/Cover Hd - agitate-dnr.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

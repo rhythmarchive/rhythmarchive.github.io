@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "game": "rizline",
-  "generatedAt": "2026-11-28T08:12:32.164Z",
+  "generatedAt": "2026-12-24T05:08:55.570Z",
   "source": {
-    "version": "v146_2_8_0_fda1c11c76P",
-    "sha256": "15515bb3d743b39558c3dfb3930fae91157204e5723a5711b55a739436616250"
+    "version": "v149_2_8_0_19a5b2c72eP",
+    "sha256": "edd0f9aef9727f87d768251d980fd54fd6573cbf382a5512d362275e2bb78e86"
   },
   "songs": [
     {
@@ -4207,10 +4207,34 @@
         "Disc Δ",
         "篇章 - 边际线"
       ]
+    },
+    {
+      "songId": "VirtualAvatar.硝酸生菜.0",
+      "displayTitle": "Virtual Avatar",
+      "musicArtist": "硝酸生菜",
+      "illustrator": "圆规compasses",
+      "disc": "EX - Single",
+      "trackSeries": [],
+      "artworks": [
+        {
+          "artworkId": "rizline:illustration:VirtualAvatar.硝酸生菜.0__hires",
+          "resourceId": "d49f63cb-c099-765e-a8c3-f21a81c1bfc5",
+          "variantId": "0c80de0b-84e9-7560-a2ec-6f5ba423e93c",
+          "variantKey": "default",
+          "preferred": true
+        }
+      ],
+      "searchTerms": [
+        "Virtual Avatar",
+        "VirtualAvatar.硝酸生菜.0",
+        "硝酸生菜",
+        "圆规compasses",
+        "EX - Single"
+      ]
     }
   ],
   "recordCounts": {
-    "songs": 157,
-    "artworks": 161
+    "songs": 158,
+    "artworks": 162
   }
 }

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "game": "rizline",
-  "generatedAt": "2026-11-28T08:34:33.966Z",
+  "generatedAt": "2026-12-24T05:08:55.570Z",
   "source": {
-    "snapshot": "rizline.remote-canonical:v146_2_8_0_fda1c11c76P",
-    "sha256": "15515bb3d743b39558c3dfb3930fae91157204e5723a5711b55a739436616250"
+    "snapshot": "rizline.remote-canonical:v149_2_8_0_19a5b2c72eP",
+    "sha256": "edd0f9aef9727f87d768251d980fd54fd6573cbf382a5512d362275e2bb78e86"
   },
   "resources": [
     {
@@ -7127,6 +7127,29 @@
         "unlock"
       ],
       "sortOrder": 299,
+      "facets": {}
+    },
+    {
+      "resourceId": "d49f63cb-c099-765e-a8c3-f21a81c1bfc5",
+      "resourceType": "jacket",
+      "displayTitle": "Virtual Avatar",
+      "subtitle": "硝酸生菜",
+      "metadata": {
+        "gameVersion": "2.8.0",
+        "songId": "VirtualAvatar.硝酸生菜.0",
+        "musicArtist": "硝酸生菜",
+        "illustrator": "圆规compasses",
+        "disc": "EX - Single"
+      },
+      "badges": [],
+      "searchTerms": [
+        "Virtual Avatar",
+        "VirtualAvatar.硝酸生菜.0",
+        "硝酸生菜",
+        "圆规compasses",
+        "EX - Single"
+      ],
+      "sortOrder": 300,
       "facets": {}
     }
   ]

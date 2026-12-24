@@ -73011,6 +73011,180 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:0b8d7e958d075e2adb768a4d5d9b891814af6f210bb705197b010e267d151cb3",
+      "sha256": "0b8d7e958d075e2adb768a4d5d9b891814af6f210bb705197b010e267d151cb3",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 3281623,
+      "width": 3072,
+      "height": 3072,
+      "alpha": "unknown",
+      "objectKey": "objects/0b8d7e958d075e2adb768a4d5d9b891814af6f210bb705197b010e267d151cb3/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Match to Doncho-超分.jpg",
+          "sourceFilename": "Match to Doncho-超分.jpg",
+          "sourceSha256": "0b8d7e958d075e2adb768a4d5d9b891814af6f210bb705197b010e267d151cb3",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_macchitodoncho/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:0dcb56c1f5b50af7fc5881babc99e08459079495a1455d63a8ab2740858a836a",
+      "sha256": "0dcb56c1f5b50af7fc5881babc99e08459079495a1455d63a8ab2740858a836a",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 29386,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/0dcb56c1f5b50af7fc5881babc99e08459079495a1455d63a8ab2740858a836a/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Everything_320.webp",
+          "sourceFilename": "Everything_320.webp",
+          "sourceSha256": "0dcb56c1f5b50af7fc5881babc99e08459079495a1455d63a8ab2740858a836a",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_everything/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:0d33b8aeb90326db5929410cdc187f6734f70053ffbf38da94bd65f7f5b4ba5f",
+      "sha256": "0d33b8aeb90326db5929410cdc187f6734f70053ffbf38da94bd65f7f5b4ba5f",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 202506,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/0d33b8aeb90326db5929410cdc187f6734f70053ffbf38da94bd65f7f5b4ba5f/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/野乃香（冬日）-立绘_1280.webp",
+          "sourceFilename": "野乃香（冬日）-立绘_1280.webp",
+          "sourceSha256": "0d33b8aeb90326db5929410cdc187f6734f70053ffbf38da94bd65f7f5b4ba5f",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/char/1080/103.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:012355c1d75f7a360360e8a089339286c629e2450464db4fd3d7d721fbdd1a57",
+      "sha256": "012355c1d75f7a360360e8a089339286c629e2450464db4fd3d7d721fbdd1a57",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 8484,
+      "width": 320,
+      "height": 160,
+      "alpha": "unknown",
+      "objectKey": "objects/012355c1d75f7a360360e8a089339286c629e2450464db4fd3d7d721fbdd1a57/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/collab-sano-back_320.webp",
+          "sourceFilename": "collab-sano-back_320.webp",
+          "sourceSha256": "012355c1d75f7a360360e8a089339286c629e2450464db4fd3d7d721fbdd1a57",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Packs/collab-sano/collab-sano-back.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:015644385de61620a9947d254fea7ce2e0d8abef41db0ab501d5f6fecbd60d75",
+      "sha256": "015644385de61620a9947d254fea7ce2e0d8abef41db0ab501d5f6fecbd60d75",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 29878,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/015644385de61620a9947d254fea7ce2e0d8abef41db0ab501d5f6fecbd60d75/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - agitate-dnr_320.webp",
+          "sourceFilename": "Cover Hd - agitate-dnr_320.webp",
+          "sourceSha256": "015644385de61620a9947d254fea7ce2e0d8abef41db0ab501d5f6fecbd60d75",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/agitate-dnr/Cover Hd - agitate-dnr.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:05924c94d5697f145c4795a3fd492a264882203df29b2140ff32a147d032a081",
+      "sha256": "05924c94d5697f145c4795a3fd492a264882203df29b2140ff32a147d032a081",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 958609,
+      "width": 1912,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/05924c94d5697f145c4795a3fd492a264882203df29b2140ff32a147d032a081/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Jolly - Initialization.png",
+          "sourceFilename": "Jolly - Initialization.png",
+          "sourceSha256": "05924c94d5697f145c4795a3fd492a264882203df29b2140ff32a147d032a081",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Collectables/Character/jolly_capsule/character_jolly_capsule_default portrait.asset",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

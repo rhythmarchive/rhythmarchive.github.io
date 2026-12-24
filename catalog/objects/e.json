@@ -71435,6 +71435,151 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:e936406570acdaa489991b33d654f450158bf07424aa0ecd0b34509f5e8f2259",
+      "sha256": "e936406570acdaa489991b33d654f450158bf07424aa0ecd0b34509f5e8f2259",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 27434,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/e936406570acdaa489991b33d654f450158bf07424aa0ecd0b34509f5e8f2259/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/野乃香（冬日）-立绘_320.webp",
+          "sourceFilename": "野乃香（冬日）-立绘_320.webp",
+          "sourceSha256": "e936406570acdaa489991b33d654f450158bf07424aa0ecd0b34509f5e8f2259",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/char/1080/103.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:e322de2a4aa84a1bb05e936d32118c8c170ae195023f4b6e5c54451680e420fe",
+      "sha256": "e322de2a4aa84a1bb05e936d32118c8c170ae195023f4b6e5c54451680e420fe",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 76174,
+      "width": 640,
+      "height": 624,
+      "alpha": "unknown",
+      "objectKey": "objects/e322de2a4aa84a1bb05e936d32118c8c170ae195023f4b6e5c54451680e420fe/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/野乃香（冬日）-Link Play 预览_640.webp",
+          "sourceFilename": "野乃香（冬日）-Link Play 预览_640.webp",
+          "sourceSha256": "e322de2a4aa84a1bb05e936d32118c8c170ae195023f4b6e5c54451680e420fe",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/char/103_mp.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:efd602c527f3e02935017d222145934425a817c0af6500a8455683ffaf26a7f6",
+      "sha256": "efd602c527f3e02935017d222145934425a817c0af6500a8455683ffaf26a7f6",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 1801761,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/efd602c527f3e02935017d222145934425a817c0af6500a8455683ffaf26a7f6/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - altair-sano.png",
+          "sourceFilename": "Cover Hd - altair-sano.png",
+          "sourceSha256": "efd602c527f3e02935017d222145934425a817c0af6500a8455683ffaf26a7f6",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/altair-sano/Cover Hd - altair-sano.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:e32d0bed7b43f00720847ec2d7fed0890b4e352a8113469c05fc850ba3e11309",
+      "sha256": "e32d0bed7b43f00720847ec2d7fed0890b4e352a8113469c05fc850ba3e11309",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 92314,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/e32d0bed7b43f00720847ec2d7fed0890b4e352a8113469c05fc850ba3e11309/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - disconnected-sano_640.webp",
+          "sourceFilename": "Cover Hd - disconnected-sano_640.webp",
+          "sourceSha256": "e32d0bed7b43f00720847ec2d7fed0890b4e352a8113469c05fc850ba3e11309",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/disconnected-sano/Cover Hd - disconnected-sano.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:e31f3dceaf2d09d5c7ee3917d614ee0316151a1078f18348de4b02eca44ce1da",
+      "sha256": "e31f3dceaf2d09d5c7ee3917d614ee0316151a1078f18348de4b02eca44ce1da",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 3008543,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/e31f3dceaf2d09d5c7ee3917d614ee0316151a1078f18348de4b02eca44ce1da/png",
+      "createdAt": "2026-12-24T05:08:55.570Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/illustration.VirtualAvatar.硝酸生菜.0.HiRes.png",
+          "sourceFilename": "illustration.VirtualAvatar.硝酸生菜.0.HiRes.png",
+          "sourceSha256": "e31f3dceaf2d09d5c7ee3917d614ee0316151a1078f18348de4b02eca44ce1da",
+          "gameVersion": "2.8.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "illustration.VirtualAvatar.硝酸生菜.0.HiRes",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

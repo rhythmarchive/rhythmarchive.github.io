@@ -68204,6 +68204,122 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:f9f45e9ef23f505040411917fe7b27f190a125ea0917a3dc8ca8f2c804969587",
+      "sha256": "f9f45e9ef23f505040411917fe7b27f190a125ea0917a3dc8ca8f2c804969587",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 2454849,
+      "width": 3072,
+      "height": 3072,
+      "alpha": "unknown",
+      "objectKey": "objects/f9f45e9ef23f505040411917fe7b27f190a125ea0917a3dc8ca8f2c804969587/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Bitter Times-超分.jpg",
+          "sourceFilename": "Bitter Times-超分.jpg",
+          "sourceSha256": "f9f45e9ef23f505040411917fe7b27f190a125ea0917a3dc8ca8f2c804969587",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_bittertimes/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:f09ea03c127d8a051f8e929a17deca1f226905bf88775a4dff5aa83d6111b787",
+      "sha256": "f09ea03c127d8a051f8e929a17deca1f226905bf88775a4dff5aa83d6111b787",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 218026,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/f09ea03c127d8a051f8e929a17deca1f226905bf88775a4dff5aa83d6111b787/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Bitter Times_1280.webp",
+          "sourceFilename": "Bitter Times_1280.webp",
+          "sourceSha256": "f09ea03c127d8a051f8e929a17deca1f226905bf88775a4dff5aa83d6111b787",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_bittertimes/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:fc07dc57c025b839b626037a84a63b85b0e602e8f81debc1f4c97afe89bd1d8a",
+      "sha256": "fc07dc57c025b839b626037a84a63b85b0e602e8f81debc1f4c97afe89bd1d8a",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 98118,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/fc07dc57c025b839b626037a84a63b85b0e602e8f81debc1f4c97afe89bd1d8a/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Match to Doncho_640.webp",
+          "sourceFilename": "Match to Doncho_640.webp",
+          "sourceSha256": "fc07dc57c025b839b626037a84a63b85b0e602e8f81debc1f4c97afe89bd1d8a",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_macchitodoncho/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:f5f363d9e8953d4e9a599537a0b7cf3c06ba4fb0b28ceb32013b22bb23479ef5",
+      "sha256": "f5f363d9e8953d4e9a599537a0b7cf3c06ba4fb0b28ceb32013b22bb23479ef5",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 372927,
+      "width": 1420,
+      "height": 404,
+      "alpha": "unknown",
+      "objectKey": "objects/f5f363d9e8953d4e9a599537a0b7cf3c06ba4fb0b28ceb32013b22bb23479ef5/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/collab-sano-banner.png",
+          "sourceFilename": "collab-sano-banner.png",
+          "sourceSha256": "f5f363d9e8953d4e9a599537a0b7cf3c06ba4fb0b28ceb32013b22bb23479ef5",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Packs/collab-sano/collab-sano-banner.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

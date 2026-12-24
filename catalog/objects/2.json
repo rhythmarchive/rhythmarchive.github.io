@@ -73703,6 +73703,35 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:26e93d89e2c17ee5de6e758285bb3acb24e41912062ce98207bed4fb851c5400",
+      "sha256": "26e93d89e2c17ee5de6e758285bb3acb24e41912062ce98207bed4fb851c5400",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 84116,
+      "width": 1280,
+      "height": 364,
+      "alpha": "unknown",
+      "objectKey": "objects/26e93d89e2c17ee5de6e758285bb3acb24e41912062ce98207bed4fb851c5400/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/collab-sano-banner_1280.webp",
+          "sourceFilename": "collab-sano-banner_1280.webp",
+          "sourceSha256": "26e93d89e2c17ee5de6e758285bb3acb24e41912062ce98207bed4fb851c5400",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Packs/collab-sano/collab-sano-banner.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

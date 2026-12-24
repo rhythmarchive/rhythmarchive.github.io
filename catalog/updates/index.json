@@ -103,6 +103,122 @@
   ],
   "records": [
     {
+      "id": "7906b2df-c7f2-7878-a9cd-759f69791e1c",
+      "game": "rizline",
+      "releaseIds": [
+        "dc534b46-b037-7d83-a8b6-adbf85cfb13f"
+      ],
+      "publishedAt": "2026-12-24T05:08:55.570Z",
+      "contentVersion": "2.8.0",
+      "kind": "update",
+      "items": [
+        {
+          "resourceId": "d49f63cb-c099-765e-a8c3-f21a81c1bfc5",
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "id": "bf5f969c-9b53-7720-a48c-f4effc4df30a",
+      "game": "arcaea",
+      "releaseIds": [
+        "da7415d7-39d3-73a7-a694-10673a8db5eb"
+      ],
+      "publishedAt": "2026-12-24T04:39:56.075Z",
+      "contentVersion": "7.3.10c",
+      "kind": "update",
+      "items": [
+        {
+          "resourceId": "a37c9362-0b5b-78bf-a1c6-2d1af0f242d9",
+          "change": "added"
+        },
+        {
+          "resourceId": "63d01850-9f37-74a1-aa5e-b91b89ac7f14",
+          "change": "added"
+        },
+        {
+          "resourceId": "c80a32a5-dc4c-7911-a65b-60ffc32ab87e",
+          "change": "added"
+        },
+        {
+          "resourceId": "e112b39b-37ea-7860-aceb-3f4ad3746294",
+          "change": "added"
+        },
+        {
+          "resourceId": "401827d1-83e4-7cf3-a49b-0d279144758b",
+          "change": "added"
+        },
+        {
+          "resourceId": "d74a4540-b181-7d4d-a18f-ba03d9804d6a",
+          "change": "added"
+        },
+        {
+          "resourceId": "16a46712-b61a-7f50-a1cf-19cf5684c933",
+          "change": "added"
+        },
+        {
+          "resourceId": "af7f2b91-6058-7171-ac54-0b01081a4a1c",
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "id": "40a65ae4-742e-7eef-a0bc-0b3053072417",
+      "game": "rotaeno",
+      "releaseIds": [
+        "a49c66f9-ad8e-7bc2-aefb-fede7bdd5757"
+      ],
+      "publishedAt": "2026-12-24T04:39:56.075Z",
+      "contentVersion": "3.1.0",
+      "kind": "update",
+      "items": [
+        {
+          "resourceId": "6e554f8c-39a4-78bd-a484-2307405e1ef3",
+          "change": "added"
+        },
+        {
+          "resourceId": "001c9e03-2116-734a-ae35-5411ad2bc790",
+          "change": "added"
+        },
+        {
+          "resourceId": "8d5d9ba1-37ce-7a13-aeb8-d7c2ea639065",
+          "change": "added"
+        },
+        {
+          "resourceId": "d21e6e40-4cf8-7399-a1a7-0743a6b915ce",
+          "change": "added"
+        },
+        {
+          "resourceId": "e0220b2b-c8fc-7ab0-aa93-9ca922e46f46",
+          "change": "added"
+        },
+        {
+          "resourceId": "31cd9fff-1323-7b14-ab0d-064738d46489",
+          "change": "added"
+        },
+        {
+          "resourceId": "5741340e-d060-7361-aa09-562c12c0ab81",
+          "change": "added"
+        },
+        {
+          "resourceId": "042176de-2e05-7be7-aafd-352809096975",
+          "change": "added"
+        },
+        {
+          "resourceId": "acb89052-7359-73d4-aab6-9730d36b7e41",
+          "change": "added"
+        },
+        {
+          "resourceId": "7e5d06cd-7afd-7f89-ae5e-28bc2fb8a2a3",
+          "change": "added"
+        },
+        {
+          "resourceId": "b0915862-16e3-7f75-a116-80de998545da",
+          "change": "added"
+        }
+      ]
+    },
+    {
       "id": "infalsus-1.5",
       "game": "infalsus",
       "releaseIds": [

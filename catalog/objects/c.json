@@ -69446,6 +69446,209 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c03b1bea977f981c1cff71ef62f919200999e48d3cb76ab4752078260c3dda91",
+      "sha256": "c03b1bea977f981c1cff71ef62f919200999e48d3cb76ab4752078260c3dda91",
+      "mime": "image/jpeg",
+      "extension": "jpg",
+      "sizeBytes": 454814,
+      "width": 768,
+      "height": 768,
+      "alpha": "unknown",
+      "objectKey": "objects/c03b1bea977f981c1cff71ef62f919200999e48d3cb76ab4752078260c3dda91/jpg",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "arcaea_apk",
+          "sourceRelativePath": "input/source/20261224-games/arcaea/Match to Doncho.jpg",
+          "sourceFilename": "Match to Doncho.jpg",
+          "sourceSha256": "c03b1bea977f981c1cff71ef62f919200999e48d3cb76ab4752078260c3dda91",
+          "gameVersion": "7.3.10c",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "assets/songs/dl_macchitodoncho/1080_base.jpg",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:ce243acdde4d10e17567cf53b61fbc20f59ce18456a93b5cfed9aac8bbb3d843",
+      "sha256": "ce243acdde4d10e17567cf53b61fbc20f59ce18456a93b5cfed9aac8bbb3d843",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 1551819,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/ce243acdde4d10e17567cf53b61fbc20f59ce18456a93b5cfed9aac8bbb3d843/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - agitate-dnr.png",
+          "sourceFilename": "Cover Hd - agitate-dnr.png",
+          "sourceSha256": "ce243acdde4d10e17567cf53b61fbc20f59ce18456a93b5cfed9aac8bbb3d843",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/agitate-dnr/Cover Hd - agitate-dnr.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cff3383fa879802bb71e37bee82817873e67d29bf4a8197dd153dbcb969082a4",
+      "sha256": "cff3383fa879802bb71e37bee82817873e67d29bf4a8197dd153dbcb969082a4",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 1743711,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/cff3383fa879802bb71e37bee82817873e67d29bf4a8197dd153dbcb969082a4/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - blue-pill.png",
+          "sourceFilename": "Cover Hd - blue-pill.png",
+          "sourceSha256": "cff3383fa879802bb71e37bee82817873e67d29bf4a8197dd153dbcb969082a4",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/blue-pill/Cover Hd - blue-pill.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:cbe24dfd6d7d229773efb53620576b1aef0921aa1c3b0cbbd3745b7cc1c4ec4a",
+      "sha256": "cbe24dfd6d7d229773efb53620576b1aef0921aa1c3b0cbbd3745b7cc1c4ec4a",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 27268,
+      "width": 320,
+      "height": 320,
+      "alpha": "unknown",
+      "objectKey": "objects/cbe24dfd6d7d229773efb53620576b1aef0921aa1c3b0cbbd3745b7cc1c4ec4a/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - disconnected-sano_320.webp",
+          "sourceFilename": "Cover Hd - disconnected-sano_320.webp",
+          "sourceSha256": "cbe24dfd6d7d229773efb53620576b1aef0921aa1c3b0cbbd3745b7cc1c4ec4a",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/disconnected-sano/Cover Hd - disconnected-sano.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c87f04979c6fea2de27f4e32dad4c444543df03211a20d6dd2c4560807d43850",
+      "sha256": "c87f04979c6fea2de27f4e32dad4c444543df03211a20d6dd2c4560807d43850",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 54632,
+      "width": 640,
+      "height": 640,
+      "alpha": "unknown",
+      "objectKey": "objects/c87f04979c6fea2de27f4e32dad4c444543df03211a20d6dd2c4560807d43850/webp",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - i-slash-o_640.webp",
+          "sourceFilename": "Cover Hd - i-slash-o_640.webp",
+          "sourceSha256": "c87f04979c6fea2de27f4e32dad4c444543df03211a20d6dd2c4560807d43850",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/i-slash-o/Cover Hd - i-slash-o.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:ca4bb4f672a73a7db7dd6da5d6c229a4782134c447762dc0728e287e22532f6e",
+      "sha256": "ca4bb4f672a73a7db7dd6da5d6c229a4782134c447762dc0728e287e22532f6e",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 1640569,
+      "width": 2048,
+      "height": 2048,
+      "alpha": "unknown",
+      "objectKey": "objects/ca4bb4f672a73a7db7dd6da5d6c229a4782134c447762dc0728e287e22532f6e/png",
+      "createdAt": "2026-12-24T04:39:56.075Z",
+      "provenance": [
+        {
+          "sourceType": "rotaeno_apk",
+          "sourceRelativePath": "input/source/20261224-games/rotaeno/Cover Hd - slash-emotional.png",
+          "sourceFilename": "Cover Hd - slash-emotional.png",
+          "sourceSha256": "ca4bb4f672a73a7db7dd6da5d6c229a4782134c447762dc0728e287e22532f6e",
+          "gameVersion": "3.1.0",
+          "evidence": [
+            {
+              "kind": "apk-relative-path",
+              "detail": "Assets/!Rotaeno/_Scriptable Objects/Songs/slash-emotional/Cover Hd - slash-emotional.png",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:c64c81ac524a365878bdd9112d469b1ce351ebb1391e6bb56c7d0f3c19d18b0c",
+      "sha256": "c64c81ac524a365878bdd9112d469b1ce351ebb1391e6bb56c7d0f3c19d18b0c",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 280626,
+      "width": 1280,
+      "height": 1280,
+      "alpha": "unknown",
+      "objectKey": "objects/c64c81ac524a365878bdd9112d469b1ce351ebb1391e6bb56c7d0f3c19d18b0c/webp",
+      "createdAt": "2026-12-24T05:08:55.570Z",
+      "provenance": [
+        {
+          "sourceType": "manual",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/illustration.VirtualAvatar.硝酸生菜.0.HiRes_1280.webp",
+          "sourceFilename": "illustration.VirtualAvatar.硝酸生菜.0.HiRes_1280.webp",
+          "sourceSha256": "c64c81ac524a365878bdd9112d469b1ce351ebb1391e6bb56c7d0f3c19d18b0c",
+          "gameVersion": "2.8.0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "illustration.VirtualAvatar.硝酸生菜.0.HiRes",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
