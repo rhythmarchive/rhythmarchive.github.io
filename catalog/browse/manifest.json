@@ -58,8 +58,8 @@
   },
   "catalog": {
     "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-    "catalogSha256": "266fc729f60eba9975e585b73d303343e829e147221cebc2ab6328b1f6796148",
-    "catalogGeneratedAt": "2026-12-24T05:08:55.570Z"
+    "catalogSha256": "7563b2d940618cfbde11b7a83beaacc182a111ed41230d219982d516d87c7002",
+    "catalogGeneratedAt": "2026-12-24T05:18:47.833Z"
   },
   "files": {
     "arcaea": "arcaea.json",

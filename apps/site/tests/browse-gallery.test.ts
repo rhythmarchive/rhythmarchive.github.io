@@ -213,10 +213,29 @@ test("a single constant has a selectable bin and unknown constants keep the fall
   assert.deepEqual([future.min, future.max], [1, 12]);
 });
 
-test("Arcaea covers every regular chart including low-level decimals", () => {
+test("Arcaea exposes verified constants and preserves levels for pending World Extend charts", () => {
   const songs = formalBrowse.arcaea.items.filter((item) => item.recordKind === "song");
-  const unknown = songs.flatMap((song) => song.charts.filter((c) => !c.constant).map((c) => `${song.songId}:${"difficultyClass" in c ? c.difficultyClass : ""}`));
-  assert.deepEqual(unknown, []);
+  // 7.3.10c, 2026-12-24. Template:ChartConstant.json lacks these three songs.
+  // The APK supplies display levels only. Keep every other chart covered.
+  const pending = new Map([
+    ["bittertimes", ["3", "6", "8", "9+"]],
+    ["dancingmoon", ["3", "6", "8", "9"]],
+    ["macchitodoncho", ["4", "7+", "9", "10"]],
+  ]);
+  for (const song of songs) {
+    const levels = song.songId && pending.get(song.songId);
+    if (levels) assert.equal(song.charts.length, levels.length);
+    for (const chart of song.charts) {
+      const difficulty = "difficultyClass" in chart ? chart.difficultyClass : "";
+      if (!levels) assert.ok(chart.constant, `${song.songId}:${difficulty}`);
+      else {
+        assert.ok("displayLevel" in chart);
+        assert.equal(chart.displayLevel, levels[["PST", "PRS", "FTR", "ETR"].indexOf(difficulty ?? "")]);
+      }
+    }
+  }
+  const raiden = songs.find((song) => song.songId === "raiden")!;
+  assert.equal(raiden.charts.find((c) => "difficultyClass" in c && c.difficultyClass === "ETR")?.constant, "10.4");
   const chateau = songs.find((song) => song.songId === "chateaudecartes")!;
   assert.equal(chateau.charts.find((c) => "difficultyClass" in c && c.difficultyClass === "PST")?.constant, "4.5");
   const range = getBrowseFacetOptions(formalBrowse.arcaea).difficultyRange!;

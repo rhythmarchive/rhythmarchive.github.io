@@ -1,5 +1,5 @@
 /* GENERATED FILE. Run npm run stats:registry after a public Catalog change. */
-export const PUBLIC_RESOURCE_CATALOG_GENERATED_AT = "2026-12-24T05:08:55.570Z" as const;
+export const PUBLIC_RESOURCE_CATALOG_GENERATED_AT = "2026-12-24T05:18:47.833Z" as const;
 export const PUBLIC_RESOURCE_REGISTRY_SHA256 = "7a82012edf69d22d7b6414b2f23db941da7a73fee2e44d10431a3f58391f6cea" as const;
 export const PUBLIC_RESOURCE_ID_LIST = [
   "0008cc8e-0f13-798c-9e3a-93168d5f8d6e",

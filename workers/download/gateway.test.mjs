@@ -14,6 +14,19 @@ function storage(size, type, onGet) {
   return { head() { return meta; }, get(key, options) { onGet?.(key, options); return { ...meta, body: new Uint8Array(options?.range?.length ?? 1) }; } };
 }
 
+test('mirrored artwork and previews expose their exact sizes without fetching image bodies', async () => {
+  for (const [extension, mime] of [['jpg', 'image/jpeg'], ['png', 'image/png'], ['webp', 'image/webp']]) {
+    const key = Object.keys(copies).find(k => k.endsWith('/' + extension));
+    assert.ok(key, extension);
+    const env = { FILES: storage(copies[key], mime, () => assert.fail('unexpected body read')) };
+    const response = await send(key, env, { Origin: site }, 'HEAD');
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Content-Type'), mime);
+    assert.equal(response.headers.get('Content-Length'), String(copies[key]));
+    assert.equal(response.body, null);
+  }
+});
+
 test('APK and MP4 accept native byte ranges without a budget database', async () => {
   const large = { FILES: storage(3_000_000_000, 'application/vnd.android.package-archive') };
   assert.equal((await send(apk, large, undefined, 'HEAD')).headers.get('Content-Length'), '3000000000');

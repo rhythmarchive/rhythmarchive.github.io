@@ -150922,11 +150922,13 @@
             "available": true,
             "status": "available",
             "noter": "Nitro",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 765
           },
           {
             "difficulty": "PRS",
@@ -150934,11 +150936,13 @@
             "available": true,
             "status": "available",
             "noter": "Nitro",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 861
           },
           {
             "difficulty": "FTR",
@@ -150946,11 +150950,13 @@
             "available": true,
             "status": "available",
             "noter": "Nitro",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 1013
           },
           {
             "difficulty": "ETR",
@@ -150958,11 +150964,13 @@
             "available": true,
             "status": "available",
             "noter": "Nitro",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 1172
           }
         ],
         "gameVersion": "7.3.10c",
@@ -150990,7 +150998,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-24T04:39:56.075Z",
-        "updatedAt": "2026-12-24T04:39:56.075Z",
+        "updatedAt": "2026-12-24T05:18:47.833Z",
         "publishedAt": "2026-12-24T04:39:56.075Z"
       }
     },
@@ -151028,11 +151036,13 @@
             "available": true,
             "status": "available",
             "noter": "obj:moonquay",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 370
           },
           {
             "difficulty": "PRS",
@@ -151040,11 +151050,13 @@
             "available": true,
             "status": "available",
             "noter": "obj:moonquay",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 482
           },
           {
             "difficulty": "FTR",
@@ -151052,11 +151064,13 @@
             "available": true,
             "status": "available",
             "noter": "obj:moonquay",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 621
           },
           {
             "difficulty": "ETR",
@@ -151064,11 +151078,13 @@
             "available": true,
             "status": "available",
             "noter": "obj:moonquay",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 693
           }
         ],
         "gameVersion": "7.3.10c",
@@ -151097,7 +151113,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-24T04:39:56.075Z",
-        "updatedAt": "2026-12-24T04:39:56.075Z",
+        "updatedAt": "2026-12-24T05:18:47.833Z",
         "publishedAt": "2026-12-24T04:39:56.075Z"
       }
     },
@@ -151135,11 +151151,13 @@
             "available": true,
             "status": "available",
             "noter": "antymis",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 565
           },
           {
             "difficulty": "PRS",
@@ -151147,11 +151165,13 @@
             "available": true,
             "status": "available",
             "noter": "antymis",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 708
           },
           {
             "difficulty": "FTR",
@@ -151159,11 +151179,13 @@
             "available": true,
             "status": "available",
             "noter": "antymis",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 859
           },
           {
             "difficulty": "ETR",
@@ -151171,11 +151193,13 @@
             "available": true,
             "status": "available",
             "noter": "KLMNOP + M理論",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json"
+            },
+            "notes": 1123
           }
         ],
         "gameVersion": "7.3.10c",
@@ -151204,7 +151228,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-24T04:39:56.075Z",
-        "updatedAt": "2026-12-24T04:39:56.075Z",
+        "updatedAt": "2026-12-24T05:18:47.833Z",
         "publishedAt": "2026-12-24T04:39:56.075Z"
       }
     },
@@ -151242,11 +151266,15 @@
             "available": true,
             "status": "available",
             "noter": "Exschwasion",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
+            },
+            "notes": 388,
+            "constant": "4.5"
           },
           {
             "difficulty": "PRS",
@@ -151254,11 +151282,15 @@
             "available": true,
             "status": "available",
             "noter": "Exschwasion",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
+            },
+            "notes": 635,
+            "constant": "7.0"
           },
           {
             "difficulty": "FTR",
@@ -151266,11 +151298,15 @@
             "available": true,
             "status": "available",
             "noter": "Exschwasion",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
+            },
+            "notes": 824,
+            "constant": "8.9"
           },
           {
             "difficulty": "ETR",
@@ -151278,11 +151314,15 @@
             "available": true,
             "status": "available",
             "noter": "raycast",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
+            },
+            "notes": 1013,
+            "constant": "10.2"
           }
         ],
         "gameVersion": "7.3.10c",
@@ -151311,7 +151351,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-24T04:39:56.075Z",
-        "updatedAt": "2026-12-24T04:39:56.075Z",
+        "updatedAt": "2026-12-24T05:18:47.833Z",
         "publishedAt": "2026-12-24T04:39:56.075Z"
       }
     },
@@ -151349,11 +151389,15 @@
             "available": true,
             "status": "available",
             "noter": "rαycast",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
+            },
+            "notes": 716,
+            "constant": "4.5"
           },
           {
             "difficulty": "PRS",
@@ -151361,11 +151405,15 @@
             "available": true,
             "status": "available",
             "noter": "rαycast",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
+            },
+            "notes": 890,
+            "constant": "7.8"
           },
           {
             "difficulty": "FTR",
@@ -151373,11 +151421,15 @@
             "available": true,
             "status": "available",
             "noter": "rαycast",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
+            },
+            "notes": 1166,
+            "constant": "9.6"
           },
           {
             "difficulty": "ETR",
@@ -151385,11 +151437,15 @@
             "available": true,
             "status": "available",
             "noter": "Exschwαsion",
-            "source": "apk",
+            "source": "merged",
             "fieldSources": {
               "level": "apk:7.3.10c/assets/songs/songlist",
-              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner"
-            }
+              "noter": "apk:7.3.10c/assets/songs/songlist/difficulties.chartDesigner",
+              "notes": "https://wiki.arcaea.cn/Template:ChartNotes.json",
+              "constant": "https://wiki.arcaea.cn/Template:ChartConstant.json"
+            },
+            "notes": 1259,
+            "constant": "10.4"
           }
         ],
         "gameVersion": "7.3.10c",
@@ -151418,7 +151474,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-12-24T04:39:56.075Z",
-        "updatedAt": "2026-12-24T04:39:56.075Z",
+        "updatedAt": "2026-12-24T05:18:47.833Z",
         "publishedAt": "2026-12-24T04:39:56.075Z"
       }
     },
