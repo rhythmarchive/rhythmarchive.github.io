@@ -356,3 +356,32 @@ test("a user can cancel an in-progress single download without a fallback, a sav
   assert.equal(ui.anchors.length, 0);
   assert.deepEqual(ui.tracked, []);
 });
+
+for (const mixed of [false, true]) {
+  test(`one resource with three successful ZIP entries reports once (${mixed ? "mixed" : "same"} source)`, async t => {
+    const realFetch = globalThis.fetch;
+    const ui = browser(t), tracked: unknown[] = [];
+    let retry: readonly string[] = [];
+    window.__rhythmArchiveStatsClient!.trackResourceDownload = async (id, delivery) => {
+      tracked.push([id, delivery]);
+      return undefined;
+    };
+    t.mock.method(globalThis, "fetch", async (input: string) => {
+      const size = Number(new URL(input).pathname.slice(1));
+      return size === 4 ? new Response(null, { status: 404 }) : new Response(new Uint8Array(size));
+    });
+    await downloadSelectedBatch({
+      selectedIds: ["1", "2", "3", "4"], preferUpscaled: false, filename: "images.zip", setStatus() {},
+      keepFailed(ids) { retry = ids; },
+      getResource: id => ({
+        resourceId: "shared", route: "/", displayTitle: id, preview: { small: null, medium: null, large: null },
+        original: { url: (mixed && id === "2" ? "https://dl.rhythmarchive.top/" : "https://assets.test/") + id,
+          downloadFilename: id + ".png", mime: "image/png", sizeBytes: Number(id) },
+      }),
+    });
+    const files = unzipSync(new Uint8Array(await (await realFetch(ui.archiveUrl())).arrayBuffer()));
+    assert.deepEqual(Object.keys(files), ["1.png", "2.png", "3.png"]);
+    assert.deepEqual(retry, ["4"]);
+    assert.deepEqual(tracked, [["shared", mixed ? undefined : { source: "ros", bytes: 6, automatic: false }]]);
+  });
+}

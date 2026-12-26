@@ -128,6 +128,9 @@ function chartDifficultyLabel(difficulty: string): string {
 const resourceSubject = `${GAME_CONFIG[resource.game].displayName} ${resource.categoryLabel}`;
 const hasOriginal = variants.some((variant) => variant.original || variant.originals?.length);
 const hasUpscaled = variants.some((variant) => variant.upscaled);
+// An upscale replaces the first original in the picker, not a separate choice.
+const canPickImages = variants.reduce((count, variant) =>
+  count + (variant.originals?.length || (variant.original || variant.upscaled ? 1 : 0)), 0) > 1;
 const canDownload = hasOriginal || hasUpscaled;
 const downloadSummary = hasOriginal ? (hasUpscaled ? "提供原图和超分版下载。" : "提供原图下载。") : (hasUpscaled ? "提供超分版下载。" : "");
 const description = resource.resourceType === "video"
@@ -182,7 +185,7 @@ const description = resource.resourceType === "video"
           <div class="detail-resource-actions">
             <button class="button button-secondary" type="button" data-favorite-toggle aria-pressed="false" hidden>收藏</button>
             <ResourceFeedback resourceId={resource.resourceId} name={resource.displayTitle} />
-            {!resource.composition && <ImageTools multiple={variants.length > 1} transparent={resource.resourceType === "character-portrait" || resource.resourceType === "sticker"} compare={hasOriginal && hasUpscaled} />}
+            {!resource.composition && <ImageTools multiple={variants.length > 1} canPickImages={canPickImages} transparent={resource.resourceType === "character-portrait" || resource.resourceType === "sticker"} compare={hasOriginal && hasUpscaled} />}
           </div>
         </div>
         <p class="detail-note detail-library-status" data-library-status role="status"></p>

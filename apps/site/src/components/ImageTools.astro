@@ -1,8 +1,8 @@
 ---
 import "../styles/image-tools.css";
 import { MAX_BATCH_FILES, MAX_BATCH_BYTES } from "../lib/batch";
-interface Props { multiple: boolean; transparent: boolean; compare: boolean }
-const { multiple, transparent, compare } = Astro.props;
+interface Props { multiple: boolean; canPickImages: boolean; transparent: boolean; compare: boolean }
+const { multiple, canPickImages, transparent, compare } = Astro.props;
 ---
 <div class="image-tools" data-image-tools hidden>
   {multiple && <div class="image-step">
@@ -10,7 +10,7 @@ const { multiple, transparent, compare } = Astro.props;
     <span data-image-position aria-live="polite"></span>
     <button type="button" class="text-link" data-image-step="1" aria-label="下一张图片">›</button>
   </div>}
-  {multiple && <button class="text-link" type="button" data-image-choose aria-haspopup="dialog">选图打包</button>}
+  {canPickImages && <button class="text-link" type="button" data-image-choose aria-haspopup="dialog">选图打包</button>}
   {compare && <button class="text-link" type="button" data-image-compare aria-haspopup="dialog">原图与超分对比</button>}
   <button class="button button-secondary" type="button" data-image-copy>复制链接</button>
   {transparent && <label class="sort-control">底色
@@ -20,7 +20,7 @@ const { multiple, transparent, compare } = Astro.props;
   </label>}
   <span class="detail-note" role="status" data-image-copy-state></span>
 </div>
-{multiple && <dialog class="image-dialog" data-picker aria-labelledby="picker-heading">
+{canPickImages && <dialog class="image-dialog" data-picker aria-labelledby="picker-heading">
   <header><h2 id="picker-heading">选择图片</h2><button type="button" data-dialog-close aria-label="关闭选图">×</button></header>
   <p>点缩略图查看，勾选图片后打包。每次最多 {MAX_BATCH_FILES} 张、{MAX_BATCH_BYTES / 1048576} MiB。</p>
   <div class="image-choices" data-image-choices></div>

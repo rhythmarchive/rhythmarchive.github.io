@@ -155,6 +155,19 @@ export function setupZoom(lightbox: HTMLElement, image: HTMLImageElement) {
     render();
     if (button.disabled) controls.querySelector<HTMLButtonElement>('[data-zoom="0"]')?.focus();
   });
+  // While enlarged, arrows move the viewport. At 100% they navigate the list.
+  lightbox.addEventListener("keydown", event => {
+    if (scale === 1 || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    switch (event.key) {
+      case "ArrowLeft": x += image.clientWidth / 8; break;
+      case "ArrowRight": x -= image.clientWidth / 8; break;
+      case "ArrowUp": y += image.clientHeight / 8; break;
+      case "ArrowDown": y -= image.clientHeight / 8; break;
+      default: return;
+    }
+    event.preventDefault();
+    render();
+  });
   image.draggable = false;
   image.addEventListener("pointerdown", event => {
     if (scale === 1 || !event.isPrimary || event.button !== 0) return;

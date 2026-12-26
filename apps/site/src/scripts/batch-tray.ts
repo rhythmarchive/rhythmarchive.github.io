@@ -598,14 +598,26 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
     const { packBatchZip } = await import("../lib/batch-zip");
     const usedNames = new Set<string>();
     const entries: [string, Blob][] = [];
-    const stats = [];
+    // Several selected files can belong to one resource. Mixed sources can only
+    // be counted, since a single download event cannot divide bytes across lines.
+    const stats = new Map<string, { source: DownloadLine; bytes: number; automatic: boolean; manual?: boolean } | undefined>();
     for (const { resource, download } of items) {
       const delivery = await objects.get(download.url)!;
       if (!delivery) continue;
       const { data, source, automatic } = delivery;
       entries.push([uniqueZipFilename(usedNames, download.downloadFilename), data]);
       const manual = chosenLine === "ros" && Boolean(download.fallbackUrl) && !automatic;
-      stats.push({ resourceId: resource.resourceId, source, automatic, bytes: data.size, ...(manual ? { manual } : {}) });
+      const id = resource.resourceId;
+      const previous = stats.get(id);
+      if (!stats.has(id)) {
+        stats.set(id, { source, automatic, bytes: data.size, ...(manual ? { manual } : {}) });
+      } else if (previous?.source === source) {
+        previous.bytes += data.size;
+        previous.automatic &&= automatic;
+        if (!manual) delete previous.manual;
+      } else {
+        stats.set(id, undefined);
+      }
     }
     objects.clear();
     const archive = await packBatchZip(entries, signal);
@@ -624,7 +636,7 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
       options.setStatus("已开始下载");
     }
     const statsClient = getBrowserStatsClient();
-    for (const { resourceId, ...delivery } of stats) void statsClient.trackResourceDownload(resourceId, delivery);
+    for (const [resourceId, delivery] of stats) void statsClient.trackResourceDownload(resourceId, delivery);
   } catch (error) {
     if (page.aborted) return;
     if (options.signal?.aborted) { options.setStatus("下载已取消"); return; }

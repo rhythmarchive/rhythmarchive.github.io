@@ -28,7 +28,6 @@ export function openPicker(root: HTMLElement, tabs: HTMLButtonElement[], select:
   const line = dialog.querySelector<HTMLSelectElement>("[data-picker-line] select")!;
   const selected = new Set<string>();
   const items = new Map<string, BatchResource>();
-  const panels = new Map([...root.querySelectorAll<HTMLElement>("[data-download-variant]")].map(panel => [panel.dataset.downloadVariant, panel]));
   let active: AbortController | undefined;
   const fileFor = (id: string) => {
     const item = items.get(id);
@@ -48,28 +47,30 @@ export function openPicker(root: HTMLElement, tabs: HTMLButtonElement[], select:
   }
   if (!dialog.dataset.initialized) {
     dialog.dataset.initialized = "true";
-    for (const tab of tabs) {
-      const id = tab.dataset.variantSelect!;
-      const panel = panels.get(id);
-      const originals = [...(panel?.querySelectorAll<HTMLElement>('[data-download-kind="original"]') ?? [])].map(fileFrom);
-      const upscaled = fileFrom(panel?.querySelector('[data-download-kind="upscaled"]'));
-      const name = tab.textContent!.trim();
+    const tabsById = new Map(tabs.map(tab => [tab.dataset.variantSelect, tab]));
+    for (const panel of root.querySelectorAll<HTMLElement>("[data-download-variant]")) {
+      const id = panel.dataset.downloadVariant!;
+      const tab = tabsById.get(id);
+      const originals = [...panel.querySelectorAll<HTMLElement>('[data-download-kind="original"]')].map(fileFrom);
+      const upscaled = fileFrom(panel.querySelector<HTMLElement>('[data-download-kind="upscaled"]'));
+      const name = tab?.textContent?.trim() ?? "";
       const cell = document.createElement("div");
       const view = document.createElement("button");
       view.type = "button";
       view.dataset.imageId = id;
-      view.setAttribute("aria-label", "查看" + name);
+      view.setAttribute("aria-label", "查看" + (name || root.dataset.resourceTitle));
       view.addEventListener("click", () => {
         if (active) return;
         dialog.close();
-        select(tab);
+        if (tab) select(tab);
         // The picker trigger moved to another download panel. Show the requested preview.
         const panel = root.querySelector<HTMLElement>("[data-variant-panel]:not([hidden])");
         const preview = panel?.querySelector<HTMLElement>("[data-lightbox-open]:not([hidden] *)") ?? panel;
         preview?.focus({ preventScroll: true });
         preview?.scrollIntoView({ block: "center", behavior: "instant" });
       });
-      const thumb = tab.dataset.variantThumb ?? tab.querySelector("img")?.src;
+      const thumb = tab ? tab.dataset.variantThumb ?? tab.querySelector("img")?.src
+        : root.querySelector<HTMLImageElement>("[data-variant-panel] [data-detail-image]")?.currentSrc;
       if (thumb) {
         const img = new Image();
         img.alt = name;
@@ -81,7 +82,7 @@ export function openPicker(root: HTMLElement, tabs: HTMLButtonElement[], select:
       if (!originals.length) originals.push(undefined);
       for (const [index, original] of originals.entries()) {
         const key = `${id}:${index}`;
-        const title = originals.length > 1 ? `${name} · 原图 ${index + 1}` : name;
+        const title = originals.length > 1 ? `${name ? name + " · " : ""}原图 ${index + 1}` : name;
         items.set(key, { resourceId: root.dataset.resourceId!, route: location.pathname, displayTitle: `${root.dataset.resourceTitle} · ${title}`,
           preview: { small: null, medium: null, large: null }, ...(original ? { original } : {}), ...(index === 0 && upscaled ? { upscaled } : {}) });
         const label = document.createElement("label");
@@ -123,7 +124,7 @@ export function openPicker(root: HTMLElement, tabs: HTMLButtonElement[], select:
     window.addEventListener(downloadLineChange, syncLine, { signal: pageSignal() });
     dialog.addEventListener("picker:show", () => {
       syncLine();
-      const current = tabs.find(tab => tab.ariaSelected === "true")?.dataset.variantSelect;
+      const current = root.querySelector<HTMLElement>("[data-download-variant]:not([hidden])")?.dataset.downloadVariant;
       for (const button of grid.querySelectorAll<HTMLButtonElement>("button")) {
         button.setAttribute("aria-current", String(button.dataset.imageId === current));
       }
