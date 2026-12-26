@@ -67,6 +67,7 @@ function bindHeader() {
   const settingsToggle = settings?.querySelector<HTMLButtonElement>("[data-settings-toggle]");
   const settingsPanel = settings?.querySelector<HTMLElement>("[data-settings-panel]");
   if (!nav || !toggle) return;
+  if (settingsPanel) setupInterfaceLanguage(settingsPanel);
   const lineOptions = settingsPanel?.querySelectorAll<HTMLInputElement>("[data-download-line-option]");
   const currentLine = settingsPanel?.querySelector<HTMLElement>("[data-download-line-current]");
   const checkLines = settingsPanel?.querySelector<HTMLButtonElement>("[data-check-download-lines]");
@@ -137,13 +138,13 @@ function bindHeader() {
   };
   nav.hidden = mobile.matches;
   nav.inert = mobile.matches;
-  const setOpen = (open: boolean) => {
+  const setOpen = (open: boolean, instant = false) => {
     nav.dataset.mobileOpen = String(open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
     if (open) { setSettingsOpen(false); announcements?.close(); }
     if (mobile.matches) {
-      void setSurfaceVisible(nav, open).then((settled) => {
+      void setSurfaceVisible(nav, open, instant ? "instant" : "surface").then((settled) => {
         if (settled && !open) setLibraryOpen(false);
       });
     } else {
@@ -183,9 +184,14 @@ function bindHeader() {
   nav.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
   });
-  nav.addEventListener("focusout", (event) => {
-    if (mobile.matches && event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) setOpen(false);
-  });
+  // A second tap focuses the toggle before its click. Closing here would make
+  // that click open the menu again. Treat the trigger and menu as one region.
+  const leaveMenu = (event: FocusEvent) => {
+    const target = event.relatedTarget;
+    if (mobile.matches && target instanceof Node && !nav.contains(target) && !toggle.contains(target)) setOpen(false);
+  };
+  nav.addEventListener("focusout", leaveMenu);
+  toggle.addEventListener("focusout", leaveMenu);
   library?.addEventListener("focusout", (event) => {
     if (!mobile.matches && event.relatedTarget instanceof Node && !library?.contains(event.relatedTarget)) setLibraryOpen(false);
   });
@@ -212,7 +218,11 @@ function bindHeader() {
   settings?.addEventListener("focusout", (event) => {
     if (settingsOpen && event.relatedTarget instanceof Node && !settings?.contains(event.relatedTarget)) setSettingsOpen(false);
   });
-  mobile.addEventListener("change", () => setOpen(false));
+  mobile.addEventListener("change", () => {
+    const focusWasInNav = nav.contains(document.activeElement);
+    setOpen(false, true);
+    if (mobile.matches && focusWasInNav) toggle.focus({ preventScroll: true });
+  });
   document.addEventListener("astro:after-swap", () => {
     announcements?.close();
     applyMotion(root.dataset.motion);
@@ -221,6 +231,49 @@ function bindHeader() {
     setSettingsOpen(false);
     applyTheme(root.dataset.theme ?? "system");
   });
+}
+
+function setupInterfaceLanguage(panel: HTMLElement): void {
+  const key = "rhythm-archive-ui-language";
+  const radios = panel.querySelectorAll<HTMLInputElement>("[data-ui-language-option]");
+  const error = panel.querySelector<HTMLElement>("[data-ui-language-error]");
+  let preference = "zh-CN";
+  try { if (localStorage.getItem(key) === "en") preference = "en"; } catch { /* Session only. */ }
+  let reset: (() => void) | undefined;
+  let revision = 0;
+
+  const apply = async () => {
+    const request = ++revision;
+    reset?.();
+    reset = undefined;
+    delete root.dataset.uiLanguage;
+    for (const radio of radios) radio.checked = radio.value === preference;
+    if (error) error.hidden = true;
+    if (preference !== "en") return;
+    try {
+      // Default Chinese pages have no dictionary request or translation work.
+      const { localizeControls } = await import("./interface-english");
+      if (request !== revision) return;
+      reset = localizeControls();
+      root.dataset.uiLanguage = "en";
+    } catch {
+      if (request !== revision) return;
+      for (const radio of radios) radio.checked = radio.value === "zh-CN";
+      if (error) error.hidden = false;
+    }
+  };
+  for (const radio of radios) radio.addEventListener("change", () => {
+    if (!radio.checked) return;
+    preference = radio.value;
+    try { localStorage.setItem(key, preference); } catch { /* Keep this tab functional. */ }
+    void apply();
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== key && event.key !== null) return;
+    preference = event.newValue === "en" ? "en" : "zh-CN";
+    void apply();
+  });
+  document.addEventListener("astro:page-load", apply);
 }
 
 bindHeader();
