@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { MAX_BATCH_BYTES } from "../src/lib/batch";
 import { setDownloadLine } from "../src/lib/download-preference";
-import { chooseAutomaticLine, reportProbeResult } from "../src/lib/download-routing";
+import { chooseAutomaticLine, chooseDownloadRoute, lineForTransfer, reportProbeResult } from "../src/lib/download-routing";
 import { readDownload } from "../src/lib/download-source";
 import { DownloadHttpError } from "../src/lib/resource-reports-client";
 
@@ -67,15 +67,42 @@ test("a refusal suppresses equal and larger files for 30 seconds but allows smal
   assert.equal(fetch.callCount(), 3);
 });
 
-test("malformed decisions and unsuccessful responses never grant a mirror download", async t => {
+for (const first of [10, 100]) {
+  test(`concurrent refusals expire independently when ${first} bytes is rejected first`, async t => {
+    const { fetch } = setup(t);
+    const pending = new Map<number, (response: Response) => void>();
+    fetch.mockImplementation((_input, init) => new Promise<Response>(resolve => {
+      pending.set(JSON.parse(init!.body as string).bytes, resolve);
+    }));
+    const decisions = new Map([10, 100].map(bytes => [bytes, choose(bytes)]));
+    fetch.mockImplementation(grant);
+    const last = first === 10 ? 100 : 10;
+    pending.get(first)!(Response.json({ line: "r2" }));
+    assert.equal(await decisions.get(first), "r2");
+    t.mock.timers.tick(500);
+    pending.get(last)!(Response.json({ line: "r2" }));
+    assert.equal(await decisions.get(last), "r2");
+    assert.equal(await choose(20), "r2");
+    assert.equal(fetch.callCount(), 2);
+    t.mock.timers.tick(29_500);
+    assert.equal(await choose(20), last === 10 ? "r2" : "ros");
+    assert.equal(await choose(100), "r2");
+    t.mock.timers.tick(500);
+    assert.equal(await choose(100), "ros");
+  });
+}
+
+test("malformed decisions and unsuccessful responses pause routing even for smaller files", async t => {
   const { fetch } = setup(t);
   const replies = [
     Response.json(null), Response.json("ros"), Response.json({}), Response.json({ line: "ROS" }),
     Response.json({ line: ["ros"] }), Response.json({ line: "ros" }, { status: 503 }), new Response("{"),
   ];
-  for (const response of replies) {
+  for (const [index, response] of replies.entries()) {
     fetch.mockImplementationOnce(async () => response);
     assert.equal(await choose(42), "r2");
+    assert.equal(await choose(1), "r2");
+    assert.equal(fetch.callCount(), index + 1);
     t.mock.timers.tick(30_000);
   }
   assert.equal(fetch.callCount(), replies.length);
@@ -130,6 +157,16 @@ test("a manual preference bypasses routing and takes precedence over an in-fligh
   const pending = choose(512);
   setDownloadLine("r2", false);
   assert.equal(await pending, "r2");
+  assert.equal(fetch.callCount(), 1);
+});
+
+test("a newly reselected manual preference still wins if it matches the one before the dialog choice", async t => {
+  const { fetch } = setup(t);
+  setDownloadLine("r2", false);
+  const pending = chooseDownloadRoute(512, new AbortController().signal, true);
+  setDownloadLine("auto", false);
+  setDownloadLine("r2", false);
+  assert.equal(lineForTransfer(await pending), "r2");
   assert.equal(fetch.callCount(), 1);
 });
 

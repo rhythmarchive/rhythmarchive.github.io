@@ -3,8 +3,8 @@ import { observeImage } from "./viewport-images";
 import { reconcileList, setSurfaceVisible } from "./motion";
 import { saveDownloadBlob } from "./save-download";
 import { reportDownloadFailure } from "../lib/resource-reports-client";
-import { downloadLineNames, getDownloadLine, getDownloadLineMode, type DownloadLine, type DownloadLineMode } from "../lib/download-preference";
-import { chooseAutomaticLine } from "../lib/download-routing";
+import { downloadLineNames, getDownloadLineMode, type DownloadLine, type DownloadLineMode } from "../lib/download-preference";
+import { chooseDownloadRoute, lineForTransfer, type DownloadRoute } from "../lib/download-routing";
 import { DownloadTimeoutError, monitorDownloadBody, orderDownloadSources, readDownload, readDownloadBlob, readDownloadResponse } from "../lib/download-source";
 import { DOWNLOAD_CONCURRENCY, MAX_BATCH_BYTES, MAX_BATCH_FILES, toggleBatchSelection, uniqueZipFilename, type BatchResource } from "../lib/batch";
 import { getBrowserStatsClient } from "../lib/stats-client";
@@ -528,19 +528,19 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
   type Delivery = Awaited<ReturnType<typeof readDownload<Blob>>>;
   const objects = new Map<string, Promise<Delivery | undefined>>();
   try {
-    let chosenLine = options.line;
+    let chosenLine: DownloadLineMode | undefined = options.line;
     if (dual.length && !chosenLine && options.chooseLine) {
       options.setStatus("");
-      const chosen = await options.chooseLine(dual.length, items.length, signal);
-      if (!chosen) { if (!page.aborted) options.setStatus("下载已取消"); return; }
-      if (chosen !== "auto") chosenLine = chosen;
+      chosenLine = await options.chooseLine(dual.length, items.length, signal);
+      if (!chosenLine) { if (!page.aborted) options.setStatus("下载已取消"); return; }
     }
-    let line = chosenLine ?? getDownloadLine();
-    if (dual.length && !chosenLine && getDownloadLineMode() === "auto") {
+    const mode = chosenLine ?? getDownloadLineMode();
+    let route: DownloadRoute = mode === "auto" ? "r2" : mode;
+    if (dual.length && mode === "auto") {
       const bytes = dualTransferBytes(dual);
       if (bytes > 0) {
         options.setStatus("正在选择下载线路…");
-        line = await chooseAutomaticLine(bytes, signal);
+        route = await chooseDownloadRoute(bytes, signal, chosenLine === "auto");
         throwIfAborted(signal);
       }
     }
@@ -549,7 +549,7 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
       throwIfAborted(signal);
       let delivery = objects.get(download.url);
       if (!delivery) {
-        const [primary, backup] = orderDownloadSources(download.url, download.fallbackUrl, line);
+        const [primary, backup] = orderDownloadSources(download.url, download.fallbackUrl, lineForTransfer(route));
         const copies = multiplicity.get(download.url)!;
         delivery = readDownload(primary, backup, signal, async (url, attemptSignal) => {
           let received = 0;

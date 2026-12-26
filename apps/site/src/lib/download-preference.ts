@@ -15,9 +15,14 @@ function savedMode(): DownloadLineMode {
 }
 
 let mode = savedMode();
+let revision = 0;
 
 export function getDownloadLineMode(): DownloadLineMode {
   return mode;
+}
+
+export function getDownloadLineRevision(): number {
+  return revision;
 }
 
 export function getDownloadLine(): DownloadLine {
@@ -32,6 +37,7 @@ export function setDownloadLine(value: unknown, persist = true): void {
   }
   if (next === mode) return;
   mode = next;
+  revision++;
   announceChange();
 }
 

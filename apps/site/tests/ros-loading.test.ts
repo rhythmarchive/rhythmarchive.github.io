@@ -3,6 +3,8 @@ import test, { type TestContext } from "node:test";
 import { loadSelectedDetailImages, observeImage } from "../src/scripts/viewport-images.js";
 import { downloadRendition } from "../src/scripts/download.js";
 import { downloadSelectedBatch, downloadSelectedBatchFromManifest } from "../src/scripts/batch-tray.js";
+import { setDownloadLine } from "../src/lib/download-preference.js";
+import { reportProbeResult } from "../src/lib/download-routing.js";
 import { unzipSync } from "fflate";
 import { classifyDownloadFailure, DownloadHttpError } from '../src/lib/resource-reports-client.js';
 
@@ -77,7 +79,7 @@ function browser(t: TestContext, statsApiUrl?: string) {
     const previous = Object.getOwnPropertyDescriptor(globalThis, key);
     t.after(() => { if (previous) Object.defineProperty(globalThis, key, previous); else Reflect.deleteProperty(globalThis, key); });
   }
-  Object.defineProperty(globalThis, "window", { configurable: true, value: { setTimeout: () => undefined, __rhythmArchiveStatsClient: { trackResourceDownload: async (id: string) => { tracked.push(id); } } } });
+  Object.defineProperty(globalThis, "window", { configurable: true, value: { dispatchEvent: () => true, setTimeout: () => undefined, __rhythmArchiveStatsClient: { trackResourceDownload: async (id: string) => { tracked.push(id); } } } });
   Object.defineProperty(globalThis, "document", { configurable: true, value: {
     documentElement: { dataset: { statsApiUrl } },
     body: { append: () => undefined },
@@ -147,6 +149,65 @@ test("ZIP with an invalid dual-source size skips automatic routing, explicit cho
   await download(-1, "auto");
   await download(4, "ros");
   assert.deepEqual(requests, [url + "a", url + "b", fallbackUrl + "a", fallbackUrl + "b"]);
+});
+
+const pairedZip = {
+  selectedIds: ["a", "b", "c", "d", "e", "f"], preferUpscaled: false, filename: "batch.zip", setStatus: () => undefined,
+  getResource: (id: string) => ({
+    resourceId: id, route: "/", displayTitle: id, preview: { small: null, medium: null, large: null },
+    original: { url: "https://dl.rhythmarchive.top/" + id, fallbackUrl: "https://assets.test/" + id,
+      downloadFilename: id + ".png", mime: "image/png", sizeBytes: 10 },
+  }),
+};
+
+test("a ZIP avoids a failing mirror for queued transfers only, never for a manual choice or an isolated 404", async t => {
+  const ui = browser(t, "https://api.test");
+  t.after(() => reportProbeResult("reachable"));
+  let status = 404, routes = 0, mirrors = 0, primaries = 0;
+  t.mock.method(globalThis, "fetch", async (input: string) => {
+    if (input.endsWith("/download-route")) { routes++; return Response.json({ line: "ros" }); }
+    if (input.startsWith("https://assets.test/")) { mirrors++; return new Response(null, { status }); }
+    primaries++;
+    return new Response(new Uint8Array([1]));
+  });
+  await downloadSelectedBatch(pairedZip);
+  assert.deepEqual([routes, mirrors, primaries], [1, 6, 6]);
+  status = 429;
+  mirrors = primaries = 0;
+  await downloadSelectedBatch({ ...pairedZip, chooseLine: async () => "auto" as const });
+  assert.deepEqual([routes, mirrors, primaries], [2, 3, 6]);
+  mirrors = primaries = 0;
+  await downloadSelectedBatch({ ...pairedZip, line: "ros" });
+  assert.deepEqual([routes, mirrors, primaries], [2, 6, 6]);
+  assert.equal(ui.tracked.length, 18);
+});
+
+test("a ZIP dialog's automatic choice supersedes an earlier preference but respects a later change", async t => {
+  browser(t, "https://api.test");
+  t.after(() => setDownloadLine("auto", false));
+  const requests: string[] = [];
+  let changeDuringRequest = false;
+  t.mock.method(globalThis, "fetch", async (input: string) => {
+    requests.push(input);
+    if (input.endsWith("/download-route")) {
+      if (changeDuringRequest) setDownloadLine("r2", false);
+      return Response.json({ line: changeDuringRequest ? "ros" : "r2" });
+    }
+    return new Response(new Uint8Array([1]));
+  });
+  const zip = { ...pairedZip, selectedIds: ["a"] };
+  const fromDialog = (selectedIds: string[]) => downloadSelectedBatch({ ...zip, selectedIds, chooseLine: async () => {
+    setDownloadLine("ros", false);
+    return "auto" as const;
+  } });
+  await fromDialog(["a", "b"]);
+  assert.deepEqual(requests.splice(0), ["https://api.test/v1/download-route", "https://dl.rhythmarchive.top/a", "https://dl.rhythmarchive.top/b"]);
+  await downloadSelectedBatch(zip);
+  assert.deepEqual(requests.splice(0), ["https://assets.test/a"]);
+  setDownloadLine("auto", false);
+  changeDuringRequest = true;
+  await fromDialog(["a"]);
+  assert.deepEqual(requests, ["https://api.test/v1/download-route", "https://dl.rhythmarchive.top/a"]);
 });
 
 test("batch fetches a shared ROS object once while preserving both ZIP filenames", async (t) => {
