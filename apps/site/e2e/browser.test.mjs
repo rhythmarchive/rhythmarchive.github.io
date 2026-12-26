@@ -422,7 +422,8 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     const ids = await cards.evaluateAll(nodes => nodes
       .sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft).map(node => node.dataset.resourceId));
     assert.ok(ids.length > 1);
-    await page.locator('[data-image-filters-toggle]').click();
+    // The square filter from the URL already expands the image controls.
+    assert.equal(await page.locator('[data-image-filters-toggle]').getAttribute('aria-expanded'), 'true');
     await page.locator('[data-color-open]').click();
     const preview = page.locator('[data-color-results] a').first();
     await preview.waitFor();
