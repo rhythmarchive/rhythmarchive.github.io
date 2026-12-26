@@ -52,6 +52,7 @@ const games = getPublicNavigationGames().map(game => ({
   button { min-height: 44px; }
 </style>
 <script>
+  import { createFollowedGames, FOLLOWING_KEY } from "../lib/followed-games";
   import { onPageLoad, pageSignal } from "../scripts/page-lifecycle";
   onPageLoad(() => {
     const root = document.querySelector<HTMLElement>("[data-following]");
@@ -61,54 +62,32 @@ const games = getPublicNavigationGames().map(game => ({
     const nav = root.querySelector("nav")!;
     const status = root.querySelector<HTMLElement>('[role="status"]')!;
     const boxes = [...dialog.querySelectorAll("input")];
-    const key = "rhythm-archive-following-v1";
-    const read = (): Set<string> | undefined => {
-      try {
-        const data: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-        if (Array.isArray(data)) return new Set(boxes.filter(box => data.includes(box.value)).map(box => box.value));
-      } catch { /* Storage can be unavailable. */ }
-    };
-    let saved = read() ?? new Set<string>();
-    let initial = saved;
+    const selection = createFollowedGames(boxes.map(box => box.value));
     function render() {
       for (const link of nav.querySelectorAll<HTMLAnchorElement>("[data-follow-game]")) {
-        link.hidden = !saved.has(link.dataset.followGame!);
+        link.hidden = !selection.follows(link.dataset.followGame!);
       }
       nav.hidden = !nav.querySelector("a:not([hidden])");
+      for (const box of boxes) box.checked = selection.checked(box.value);
     }
     root.hidden = false;
     render();
     trigger.hidden = false;
     trigger.addEventListener("click", () => {
-      initial = saved;
-      for (const box of boxes) box.checked = initial.has(box.value);
+      selection.discard();
+      selection.sync();
+      render();
       dialog.showModal();
     });
+    for (const box of boxes) box.addEventListener("change", () => selection.edit(box.value, box.checked));
     dialog.querySelector("[data-follow-cancel]")!.addEventListener("click", () => dialog.close());
     dialog.querySelector("form")!.addEventListener("submit", () => {
-      // Another tab may have changed the list during editing. Only apply the
-      // toggles made in this dialog to the latest saved selection.
-      const latest = read() ?? new Set(saved);
-      for (const box of boxes) {
-        if (box.checked === initial.has(box.value)) continue;
-        if (box.checked) latest.add(box.value);
-        else latest.delete(box.value);
-      }
-      saved = latest;
-      status.textContent = "";
-      try { localStorage.setItem(key, JSON.stringify([...saved])); }
-      catch { status.textContent = "无法保存，选择仅在本页生效。"; }
+      status.textContent = selection.save() ? "" : "无法保存，选择仅在本页生效。";
       render();
     });
     window.addEventListener("storage", event => {
-      if (event.key !== null && event.key !== key) return;
-      saved = read() ?? new Set<string>();
-      if (dialog.open) {
-        for (const box of boxes) {
-          if (box.checked === initial.has(box.value)) box.checked = saved.has(box.value);
-        }
-        initial = saved;
-      }
+      if (event.key !== null && event.key !== FOLLOWING_KEY) return;
+      selection.sync();
       render();
     }, { signal: pageSignal() });
   });

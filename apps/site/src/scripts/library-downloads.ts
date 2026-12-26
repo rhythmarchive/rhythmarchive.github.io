@@ -38,6 +38,11 @@ export function setupDownloadHistory(root: HTMLElement, base: string): void {
     close.focus();
     render();
   });
+  // Storage events reach other tabs only. A ZIP can finish while this
+  // dialog is already open in the tab that wrote the history.
+  root.addEventListener("batch:busy-change", () => {
+    if (dialog.open) render();
+  }, { signal: pageSignal() });
   window.addEventListener("storage", (event) => {
     if (dialog.open && (event.key === DOWNLOAD_HISTORY_KEY || event.key === null)) render();
   }, { signal: pageSignal() });
