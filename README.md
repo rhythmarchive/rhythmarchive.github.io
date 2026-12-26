@@ -33,7 +33,7 @@ npm ci
 npm run site:dev
 ```
 
-[贡献指南](CONTRIBUTING.md) · [开发文档](docs/README.md) · [网站版本记录](CHANGELOG.md)
+[贡献指南](CONTRIBUTING.md) · [前端维护入门](FRONTEND_MAINTENANCE.md) · [开发文档](docs/README.md) · [网站版本记录](CHANGELOG.md)
 
 ## 权利说明
 
