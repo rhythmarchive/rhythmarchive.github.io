@@ -100,6 +100,7 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     const backup = page.locator('[data-download-kind="backup"]:visible').first();
     const bytes = Number(await main.getAttribute('data-file-bytes'));
     assert.ok(Number.isSafeInteger(bytes) && bytes > 0);
+    assert.equal(await backup.getAttribute('data-file-bytes'), String(bytes));
     const checkRequests = (...urls) => {
       assert.deepEqual(requests.map(request => request.url()), urls);
       for (const request of requests.splice(0)) {
