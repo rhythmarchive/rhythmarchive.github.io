@@ -2,7 +2,7 @@ import { MAX_BATCH_FILES, type BatchResource } from "../lib/batch";
 import { selectionInfo } from "../lib/image-tools";
 import { formatBytes } from "../lib/format";
 import type { PublicDownload } from "../lib/types";
-import { getDownloadLine } from "../lib/download-preference";
+import { downloadLineChange, getDownloadLineMode } from "../lib/download-preference";
 import { downloadSelectedBatch } from "./batch-tray";
 import { observeImage } from "./viewport-images";
 import { pageSignal } from "./page-lifecycle";
@@ -113,8 +113,16 @@ export function openPicker(root: HTMLElement, tabs: HTMLButtonElement[], select:
       cancel.hidden = !value;
       update();
     };
+    const syncLine = () => {
+      const mode = getDownloadLineMode();
+      const automatic = line.querySelector<HTMLOptionElement>('option[value="auto"]')!;
+      // Omitting a line follows the global mode. Only offer Auto when it can take effect.
+      automatic.hidden = automatic.disabled = mode !== "auto";
+      line.value = mode;
+    };
+    window.addEventListener(downloadLineChange, syncLine, { signal: pageSignal() });
     dialog.addEventListener("picker:show", () => {
-      line.value = getDownloadLine();
+      syncLine();
       const current = tabs.find(tab => tab.ariaSelected === "true")?.dataset.variantSelect;
       for (const button of grid.querySelectorAll<HTMLButtonElement>("button")) {
         button.setAttribute("aria-current", String(button.dataset.imageId === current));
@@ -131,7 +139,8 @@ export function openPicker(root: HTMLElement, tabs: HTMLButtonElement[], select:
       try {
         await downloadSelectedBatch({
           selectedIds: [...selected], getResource: id => items.get(id), preferUpscaled: version.value === "upscaled",
-          filename: "rhythm-archive-images.zip", signal: active.signal, line: line.value === "ros" ? "ros" : "r2",
+          filename: "rhythm-archive-images.zip", signal: active.signal,
+          ...(line.value === "ros" || line.value === "r2" ? { line: line.value } : {}),
           setStatus(value) { status.textContent = feedback = value; },
           keepFailed(ids) { selected.clear(); for (const id of ids) selected.add(id); },
         });

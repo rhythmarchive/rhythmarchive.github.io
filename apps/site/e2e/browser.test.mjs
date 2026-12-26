@@ -184,10 +184,21 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     await page.locator('html.has-js').waitFor();
     await page.locator('[data-settings-toggle]').click();
     const language = value => page.locator('label:has([data-ui-language-option][value="' + value + '"])');
+    const source = value => page.locator('label:has([data-download-line-option][value="' + value + '"])');
+    const current = page.locator('[data-download-line-current]');
+    const auto = await current.innerText();
     await language('en').click();
     await page.locator('html[data-ui-language=en] #home-heading:text-is("Rhythm game art")').waitFor();
+    const hint = page.locator('fieldset:has([data-download-line-option]) .settings-hint');
+    assert.match(await hint.innerText(), /Cloudflare/);
+    assert.doesNotMatch(await hint.innerText(), /\p{Script=Han}/u);
+    await source('ros').click();
+    assert.equal(await current.innerText(), 'Preferred: RainYun');
+    await source('auto').click();
+    assert.equal(await current.innerText(), auto === '下载时自动选择' ? 'Auto at download time' : 'Preferred: Cloudflare');
     await language('zh-CN').click();
     await page.locator('#home-heading:text-is("音游图片下载站")').waitFor();
+    assert.equal(await current.innerText(), auto);
   });
 
   await t.test('song suggestion keeps its credit across reload, free text remains broader', async () => {
@@ -378,6 +389,65 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     const files = unzipSync(await readFile(await zip.path()));
     assert.deepEqual(Object.keys(files).sort(), originals.sort());
     for (const bytes of Object.values(files)) assert.deepEqual(Buffer.from(bytes), fixture);
+    await page.keyboard.press('Escape');
+  });
+
+  await t.test('the image picker follows the saved mode and routes both files as one ZIP', async t => {
+    await page.goto(host + '/r/11743082-897f-7efe-9056-a69519a55dd7/');
+    // Support both the original automatic preference and the optional per-ZIP routing service.
+    const adaptive = await page.locator('[data-download-line-current]').textContent() === '下载时自动选择';
+    const decisions = [], files = [];
+    const intercept = route => {
+      const request = route.request();
+      if (request.url().endsWith('/v1/download-route')) {
+        decisions.push(request.postDataJSON());
+        return route.fulfill({ json: { line: 'ros' } });
+      }
+      files.push(new URL(request.url()).pathname);
+      return route.fulfill({ body: fixture, contentType: 'image/png', headers: { 'Access-Control-Allow-Origin': host } });
+    };
+    await page.route('**/__picker__/**', intercept);
+    t.after(async () => {
+      await page.unroute('**/__picker__/**', intercept);
+      await page.evaluate(() => localStorage.removeItem('rhythm-archive-download-line'));
+    });
+    const indices = [0, 3];
+    const bytes = await page.locator('[data-download-kind=original]').evaluateAll((buttons, indices) => {
+      document.documentElement.dataset.statsApiUrl = location.origin + '/__picker__';
+      return indices.reduce((sum, index) => {
+        const data = buttons[index].dataset;
+        data.downloadUrl = 'https://dl.rhythmarchive.top/__picker__/r2/' + index;
+        data.backupUrl = 'https://rhythm-assets.cn-nb1.rains3.com/__picker__/ros/' + index;
+        return sum + Number(data.fileBytes);
+      }, 0);
+    }, indices);
+    assert.ok(Number.isSafeInteger(bytes) && bytes > 0);
+    const open = page.locator('[data-image-choose]');
+    const line = page.locator('[data-picker-line] select');
+    await open.click();
+    for (const index of indices) await page.locator('[data-image-choices] input').nth(index).check();
+    assert.equal(await line.inputValue(), 'auto');
+    const download = async expected => {
+      const [zip] = await Promise.all([page.waitForEvent('download'), page.locator('[data-pick-zip]').click()]);
+      const entries = Object.values(unzipSync(await readFile(await zip.path())));
+      assert.equal(entries.length, 2);
+      for (const entry of entries) assert.deepEqual(Buffer.from(entry), fixture);
+      assert.deepEqual(files.splice(0).sort(), indices.map(index => '/__picker__/' + expected + '/' + index));
+    };
+    await download(adaptive ? 'ros' : 'r2');
+    assert.deepEqual(decisions.splice(0), adaptive ? [{ bytes }] : []);
+    for (const source of ['ros', 'r2']) {
+      await line.selectOption(source);
+      await download(source);
+      assert.deepEqual(decisions, []);
+    }
+    await page.keyboard.press('Escape');
+    await page.locator('[data-settings-toggle]').click();
+    await page.locator('label:has([data-download-line-option][value="ros"])').click();
+    await page.keyboard.press('Escape');
+    await open.click();
+    assert.equal(await line.inputValue(), 'ros');
+    assert.ok(await line.locator('[value=auto]').isDisabled());
     await page.keyboard.press('Escape');
   });
 

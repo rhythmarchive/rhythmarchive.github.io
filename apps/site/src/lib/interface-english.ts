@@ -9,6 +9,16 @@ const labels = new Map<string, string>(Object.entries({
   "主题": "Theme", "跟随系统": "System", "浅色": "Light", "深色": "Dark", "动效": "Motion",
   "精简": "Reduced", "标准": "Standard", "丰富": "Rich", "下载线路": "Download source", "自动": "Auto",
   "仅适用于有备用线路的 Arcaea、Phigros 图片和部分视频。自动模式默认优先 Cloudflare，检测只判断能否连接，不测速。": "For supported Arcaea and Phigros images and selected videos. Auto prefers Cloudflare. The test checks connectivity, not speed.",
+  "双线路文件在中国大陆按大小和雨云余量自动选线，其他地区或信息不足时优先 Cloudflare。仅检测连通性，不测速。": "In mainland China, Auto chooses between two sources using file size and RainYun’s remaining quota. It prefers Cloudflare elsewhere or when data is missing. Tests check connectivity only.",
+  "下载时自动选择": "Auto at download time", "雨云": "RainYun", "首选线路": "Preferred source",
+  "选择下载线路": "Choose a download source", "自动选择": "Auto", "优先超分版": "Prefer upscaled",
+  "优先使用所选线路，失败时自动切换。": "If the selected source fails, the download switches to the other source.",
+  "正在选择下载线路…": "Choosing a download source…", "正在读取下载信息…": "Loading file details…",
+  "正在打包 ZIP…": "Creating ZIP…", "已开始下载": "Download started", "下载已取消": "Download canceled",
+  "正在取消…": "Canceling…", "全部下载失败，请重试。": "All downloads failed. Try again.",
+  "下载失败，请重试": "Download failed. Try again.", "下载超时，请重试": "Download timed out. Try again.",
+  "线路": "Source", "视频线路": "Video source", "下载视频": "Download video",
+  "关闭选图": "Close image picker", "请勾选需要打包的图片。": "Select images for the ZIP.",
   "按 / 键聚焦本页搜索框": "Press / to focus search", "检测线路": "Test sources", "检测中…": "Testing…",
   "只保留简短的淡入淡出与状态反馈。": "Short fades and feedback only.",
   "自然的过渡与轻微位移。": "Subtle transitions and movement.",
@@ -104,6 +114,21 @@ export function englishControlLabel(value: string): string | undefined {
   const indexed = /^(备用下载|下载)?原图 ([0-9]+)$/u.exec(value);
   if (indexed) return (indexed[1] === "备用下载" ? "Backup " : "Original ") + indexed[2];
   const source = /^当前首选 (.+)$/u.exec(value);
-  if (source) return "Preferred: " + source[1];
+  if (source) return "Preferred: " + (source[1] === "雨云" ? "RainYun" : source[1]);
+  const preferred = /^(Cloudflare|雨云)（首选）$/u.exec(value);
+  if (preferred) return (preferred[1] === "雨云" ? "RainYun" : "Cloudflare") + " (preferred)";
+  const video = /^自动（(播放 )?(Cloudflare|雨云)）$/u.exec(value);
+  if (video) return "Auto (" + (video[1] ? "play via " : "") + (video[2] === "雨云" ? "RainYun" : "Cloudflare") + ")";
+  const probe = /^Cloudflare (可连接|不可用|无法确认|超时) · 雨云 (可连接|不可用|无法确认|超时)(。未切换线路，可稍后重试。)?$/u.exec(value);
+  if (probe) {
+    const status: Record<string, string> = { "可连接": "reachable", "不可用": "unavailable", "无法确认": "unknown", "超时": "timed out" };
+    return "Cloudflare " + status[probe[1]!] + " · RainYun " + status[probe[2]!] + (probe[3] ? ". Source unchanged. Try again later." : "");
+  }
+  const mixed = /^(\d+) 项可选择线路，其余 (\d+) 项使用各自可用的线路。$/u.exec(value);
+  if (mixed) return "Files with a choice of source: " + mixed[1] + ". Files with one source: " + mixed[2] + ".";
+  const downloads = /^正在下载 (\d+) \/ (\d+)$/u.exec(value);
+  if (downloads) return "Downloading " + downloads[1] + " / " + downloads[2];
+  const picked = /^已选 (\d+) 张 · (.+)$/u.exec(value);
+  if (picked) return picked[1] + " selected · " + picked[2];
   return undefined;
 }

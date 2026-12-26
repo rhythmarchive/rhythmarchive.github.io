@@ -32,12 +32,15 @@ const controls = [
   "[data-image-filters-toggle]", "[data-result-download] > span",
   "[data-result-cancel]", "[data-result-dialog] header h2", "[data-result-dialog] .filter-control > span",
   "[data-result-version]", "[data-result-version] option", "[data-result-close]", "[data-result-confirm]",
+  "#batch-line-heading", "[data-batch-line-dialog] button[value=cancel]", "[data-batch-cancel]",
+  "[data-video-gallery] [data-source-label]", "[data-video-gallery] [data-source]", "[data-video-gallery] [data-download]",
   ".detail-breadcrumb > a:first-child", ".detail-breadcrumb > span:last-of-type", "[data-detail-source-select]",
   "[data-detail-download-entry]", "[data-feedback-open]", "[data-detail-previous]",
   "[data-detail-next]", "[data-detail-return]", "[data-detail-download-heading]", ".download-file-info > strong",
   ".detail-file-download", ".detail-file-download > span", "#detail-facts-title", "#detail-chart-heading",
   "[data-image-tools] > label", "[data-image-mat]", "[data-image-mat] option", "[data-image-step]", "[data-image-choose]",
   "[data-image-compare]", "[data-image-copy]", "#picker-heading", "#compare-heading", ".compare-slider span",
+  "[data-picker] [data-dialog-close]", "[data-picker-line]", "[data-picker-source]", "[data-picker] footer option",
   "[data-pick-clear]", "[data-pick-zip]", "[data-pick-cancel]", ".library-heading h1", "[data-download-history-open]",
   ".library-tabs", "[data-library-tab] > span:first-child", "[data-library-reset]",
   ".library-options label > span", "[data-library-retry]", "[data-library-export]",
@@ -52,6 +55,8 @@ const controls = [
 // These specific controls rewrite their own label during an interaction.
 const changing = [
   "[data-menu-toggle]", "[data-motion-hint]", "[data-check-download-lines]", "[data-download-line-current]",
+  "[data-download-line-results]", "[data-batch-pick-line]", "[data-batch-line-note]", "[data-video-gallery] [data-source] option",
+  "[data-batch-status]", "[data-result-status]", "[data-picker-status]",
   "[data-filter-apply]", "[data-search-status]", "[data-gallery-result-count]", "[data-library-count]", "[data-favorite-toggle]",
   "[data-library-empty-copy]", "[data-result-limit]", "[data-library-filter-toggle]", "[data-history-delete]", "[data-history-match]",
 ].join(",");

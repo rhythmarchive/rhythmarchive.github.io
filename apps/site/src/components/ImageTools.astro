@@ -26,7 +26,7 @@ const { multiple, transparent, compare } = Astro.props;
   <div class="image-choices" data-image-choices></div>
   <footer>
     <label hidden data-picker-source>下载版本 <select><option value="">原图</option><option value="upscaled">优先超分版</option></select></label>
-    <label hidden data-picker-line>首选线路 <select><option value="r2">Cloudflare</option><option value="ros">雨云</option></select></label>
+    <label hidden data-picker-line>首选线路 <select><option value="auto">自动</option><option value="r2">Cloudflare</option><option value="ros">雨云</option></select></label>
     <button class="text-link" type="button" data-pick-clear>清空选择</button>
     <button class="button button-primary" type="button" data-pick-zip disabled>打包下载</button>
     <button class="button button-secondary" type="button" data-pick-cancel hidden>取消下载</button>

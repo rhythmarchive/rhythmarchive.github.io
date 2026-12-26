@@ -2,6 +2,24 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { englishControlLabel } from "../src/lib/interface-english.js";
 
+test("English download controls cover both the original and adaptive source selection flows", () => {
+  const original = "仅适用于有备用线路的 Arcaea、Phigros 图片和部分视频。自动模式默认优先 Cloudflare，检测只判断能否连接，不测速。";
+  const adaptive = "双线路文件在中国大陆按大小和雨云余量自动选线，其他地区或信息不足时优先 Cloudflare。仅检测连通性，不测速。";
+  assert.match(englishControlLabel(original)!, /Auto prefers Cloudflare/);
+  assert.match(englishControlLabel(adaptive)!, /mainland China.*file size.*RainYun.*Cloudflare/i);
+  assert.equal(englishControlLabel("下载时自动选择"), "Auto at download time");
+  assert.equal(englishControlLabel("当前首选 雨云"), "Preferred: RainYun");
+  assert.equal(englishControlLabel("当前首选 Cloudflare"), "Preferred: Cloudflare");
+  assert.equal(englishControlLabel("雨云（首选）"), "RainYun (preferred)");
+  assert.equal(englishControlLabel("自动选择"), "Auto");
+  assert.equal(englishControlLabel("正在选择下载线路…"), "Choosing a download source…");
+  assert.equal(englishControlLabel("自动（播放 Cloudflare）"), "Auto (play via Cloudflare)");
+  assert.equal(englishControlLabel("自动（雨云）"), "Auto (RainYun)");
+  assert.equal(englishControlLabel("Cloudflare 不可用 · 雨云 可连接"), "Cloudflare unavailable · RainYun reachable");
+  assert.equal(englishControlLabel("Cloudflare 超时 · 雨云 无法确认。未切换线路，可稍后重试。"), "Cloudflare timed out · RainYun unknown. Source unchanged. Try again later.");
+  assert.equal(englishControlLabel("下载 · 雨云"), "Download · 雨云");
+});
+
 test("English controls preserve formatted counts and distinguish the singular", () => {
   for (const n of [0, 1, 2, 30, 999, 1_000, 1_001, 99_999, 1_000_000]) {
     const count = n.toLocaleString("zh-CN");
