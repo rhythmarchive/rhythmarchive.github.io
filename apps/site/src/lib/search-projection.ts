@@ -1,6 +1,11 @@
 import type { PublicSearchCard, PublicSearchEntry } from "./types";
 
-type CompactSearchEntry = Omit<PublicSearchEntry, "route" | "song"> & {
+export type SearchEntry = PublicSearchEntry & {
+  /** Original size, independent of the preview width/height used to frame cards. */
+  dims?: [number, number];
+};
+
+type CompactSearchEntry = Omit<SearchEntry, "route" | "song"> & {
   route?: string;
   song?: true | NonNullable<PublicSearchEntry["song"]>;
 };
@@ -11,7 +16,7 @@ function defaultRoute(id: string): string {
 
 // Preserve numeric keywords, distinct music credits and aliases. Names already
 // covered by a higher-priority search field need not recur in the keyword list.
-export function compactSearchEntry(entry: PublicSearchEntry, card: PublicSearchCard): CompactSearchEntry {
+export function compactSearchEntry(entry: PublicSearchEntry, card: PublicSearchCard, original?: { width?: number; height?: number }): CompactSearchEntry {
   const { route, song, keywords, ...fields } = entry;
   const names = new Set([entry.title, entry.artist, ...entry.titleAliases ?? [], ...entry.artistAliases ?? []]);
   const preview = card.image ?? card.fallback;
@@ -21,11 +26,14 @@ export function compactSearchEntry(entry: PublicSearchEntry, card: PublicSearchC
     ...(song ? { song: song.key === entry.resourceId && song.title === entry.title && song.artist === entry.artist ? true : song } : {}),
     keywords: keywords.filter((keyword) => !names.has(keyword)),
     ...(preview?.width && preview.height ? { width: preview.width, height: preview.height } : {}),
+    ...(entry.category !== "video" && original?.width && original.height
+      && [original.width, original.height].every(value => value > 0 && Number.isSafeInteger(value))
+      ? { dims: [original.width, original.height] as [number, number] } : {}),
     ...(card.upscaled ? { upscaled: true } : {}),
   };
 }
 
-export function expandSearchEntry({ route, song, ...fields }: CompactSearchEntry): PublicSearchEntry {
+export function expandSearchEntry({ route, song, ...fields }: CompactSearchEntry): SearchEntry {
   return {
     ...fields,
     route: route ?? defaultRoute(fields.resourceId),
@@ -34,7 +42,7 @@ export function expandSearchEntry({ route, song, ...fields }: CompactSearchEntry
   };
 }
 
-export function searchCardShard(entry: PublicSearchEntry): string {
+export function searchCardShard(entry: Pick<PublicSearchEntry, "game" | "category">): string {
   return `${entry.game}/${entry.category}.json`;
 }
 

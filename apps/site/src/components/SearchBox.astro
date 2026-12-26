@@ -21,11 +21,18 @@ const suggestionsId = `${inputId}-suggestions`;
   <svg class="search-box-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
   <input id={inputId} name="q" type="search" value={initialQuery} placeholder={placeholder} autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls={suggestionsId} aria-expanded="false" />
   <input type="hidden" name="field" value="artist" data-search-field disabled />
+  <input type="hidden" name="songGame" disabled />
+  <input type="hidden" name="credit" disabled />
   <button type="submit">搜索</button>
 </form>
 <div class="search-suggestions" data-search-suggestions hidden>
   <p class="search-suggestion-status" data-search-suggestion-status role="status" hidden></p>
+  <button class="text-link" type="button" data-search-history-clear hidden>清空记录</button>
   <div id={suggestionsId} role="listbox" aria-label="搜索联想" data-search-suggestion-groups>
+    <div role="group" aria-labelledby={`${suggestionsId}-history`} hidden>
+      <span class="search-group-title" id={`${suggestionsId}-history`}>最近搜索 · 当前标签页</span>
+      <div class="search-suggestion-options" data-search-history></div>
+    </div>
     <div role="group" aria-labelledby={`${suggestionsId}-songs`}>
       <span class="search-group-title" aria-hidden="true" id={`${suggestionsId}-songs`}>曲名</span>
       <div class="search-suggestion-options" data-search-songs></div>
@@ -40,3 +47,9 @@ const suggestionsId = `${inputId}-suggestions`;
 </div>
 
 <script src="../scripts/search-entry.ts"></script>
+
+<style>
+  [data-search-history-clear] { float: right; font-size: var(--type-meta); }
+  [data-search-history] { clear: both; }
+  [data-search-history] :global(.search-suggestion) { align-content: center; }
+</style>

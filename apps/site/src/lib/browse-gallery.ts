@@ -7,7 +7,7 @@ import type {
 } from "@rhythm-archive/domain/browse.js";
 import type { GameId, ResourceTypeId } from "./game-config";
 import type { CategoryBrowseProjectionType } from "@rhythm-archive/domain/browse.js";
-import { compareNaturalText, normalizeSearchText } from "./search";
+import { compareNaturalText, matchesGalleryQuery, normalizeSearchText } from "./search";
 import { buildRangeHistogram, type RangeHistogram } from "./range-histogram";
 import { formatRangeValue, numericRange, parseRangeValue, snapRangeValue, type NumericRange } from "./numeric-range";
 import { galleryBaseSortOptions, highestChartConstant, compareGalleryHighestConstant, compareGalleryHighestLevel, compareNullableText } from "./gallery-sort";
@@ -765,8 +765,13 @@ export function displayBrowseItem(item: BrowseGalleryItem, selectedDifficulties:
 
 export function filterBrowseItems(items: BrowseGalleryItem[], state: BrowseUrlState): BrowseGalleryItem[] {
   const query = normalizeSearchText(state.q);
+  const ranks = new Map<BrowseGalleryItem, number>();
   const filtered = items.filter((item) => {
-    if (query && searchRank(item, query) === undefined) return false;
+    if (query) {
+      const rank = searchRank(item, query);
+      if (rank === undefined) return false;
+      if (state.sort === "default") ranks.set(item, rank);
+    }
     if (state.game === "arcaea") {
       if (item.pack !== undefined && state.pack.length > 0 && !state.pack.includes(item.pack ?? "")) return false;
       if (item.pack === undefined && state.pack.length > 0) return false;
@@ -789,8 +794,8 @@ export function filterBrowseItems(items: BrowseGalleryItem[], state: BrowseUrlSt
   return filtered.sort((left, right) => {
     const tailDifference = compareBrowseTail(left, right);
     if (tailDifference !== 0) return tailDifference;
-    if (query) {
-      const rankDifference = (searchRank(left, query) ?? Number.POSITIVE_INFINITY) - (searchRank(right, query) ?? Number.POSITIVE_INFINITY);
+    if (query && state.sort === "default") {
+      const rankDifference = ranks.get(left)! - ranks.get(right)!;
       if (rankDifference !== 0) return rankDifference;
     }
     return compareBrowseItems(left, right, state.sort);
@@ -907,6 +912,7 @@ export function searchRank(item: BrowseGalleryItem, query: string): number | und
   if (artists.some((value) => value.startsWith(normalizedQuery))) return 6;
 
   if (item.searchTerms.some((value) => normalizeSearchText(value).includes(normalizedQuery))) return 7;
+  if (matchesGalleryQuery(normalizedQuery, [title, ...aliases, ...artists], item.searchTerms)) return 8;
   return undefined;
 }
 

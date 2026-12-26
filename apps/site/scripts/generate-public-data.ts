@@ -1,7 +1,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { BROWSE_GAMES, buildBrowseGalleryData } from "../src/lib/browse-gallery.js";
-import { batchDownloads, browserBrowseData, galleryCard } from "../src/lib/gallery-projection.js";
+import { batchDownloads, browserBrowseData, defaultImageNote, galleryCard } from "../src/lib/gallery-projection.js";
 import { selectCardPreview, cardImage } from "../src/lib/card-preview.js";
 import { projectStorySearch } from "../src/lib/story-search.js";
 import { storyDetail, storyDetailFile } from "../src/lib/story-detail.js";
@@ -44,6 +44,7 @@ await writeJson(path.join(publicDataDir, "search-cards-v2.json"), searchCards);
 // Unlike ranking previews, these retain search-specific fallback and variant
 // labels. Group related results together instead of scattering them by UUID.
 const cardsById = new Map(searchCards.map(card => [card.resourceId, card]));
+const originalsById = new Map(data.resources.map(resource => [resource.resourceId, resource.original]));
 const searchShards = new Map<string, typeof searchCards>();
 const searchIndex = data.searchIndex.map((entry) => {
   const card = cardsById.get(entry.resourceId);
@@ -52,7 +53,7 @@ const searchIndex = data.searchIndex.map((entry) => {
   const shard = searchShards.get(key) ?? [];
   shard.push(card);
   searchShards.set(key, shard);
-  return compactSearchEntry(entry, card);
+  return compactSearchEntry(entry, card, originalsById.get(entry.resourceId));
 });
 await writeJson(path.join(publicDataDir, "search-index-v3.json"), searchIndex);
 for (const [key, cards] of searchShards) {
@@ -120,6 +121,7 @@ function toSearchCard(resource: ReturnType<typeof getSiteData>["resources"][numb
     image,
     fallback: fallbackImage,
     ...(resource.upscaled ? { upscaled: true } : {}),
+    ...defaultImageNote(resource),
     ...(variantLabels.length > 0 ? { variantLabels } : {}),
   };
 }

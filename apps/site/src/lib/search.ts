@@ -1,5 +1,5 @@
 import type { PublicSearchEntry } from "./types";
-import { GAME_CONFIG } from "./game-config";
+import { GAME_CONFIG, type GameId } from "./game-config";
 
 const naturalTextCollators = new Map<string, Intl.Collator>([
   ["zh-CN", new Intl.Collator("zh-CN", { numeric: true, sensitivity: "variant" })],
@@ -42,17 +42,46 @@ export function foldSearchName(value: string): string {
   return normalizeSearchText(value).replace(/[^\p{L}\p{N}]/gu, "");
 }
 
+// Galleries retain their own ordering, metadata and grouping. A query may span
+// several fields just as it does in the resource library. Never strip symbols
+// from arbitrary metadata (e.g. a chart constant or a version).
+export function matchesGalleryQuery(query: string, names: string[], metadata: string[]): boolean {
+  const terms = splitSearchQuery(query);
+  if (!terms.length) return true;
+  const all = [...names, ...metadata].map(normalizeSearchText);
+  const missing = terms.filter(term => !all.some(value => value.includes(term)));
+  if (!missing.length) return true;
+  const folded = foldSearchName(query);
+  if (folded.length < 3) return false;
+  const foldedNames = names.map(foldSearchName);
+  return foldedNames.includes(folded) || missing.every(term => {
+    const compact = foldSearchName(term);
+    return compact.length >= 3 && foldedNames.includes(compact);
+  });
+}
+
 type SearchFields = { title: string; titles: string[]; artists: string[]; musicArtists: string[]; foldedTitles: string[]; foldedArtists: string[]; keywords: string[] };
 const searchFields = new WeakMap<PublicSearchEntry, SearchFields>();
 
-export function rankSearchEntries(entries: PublicSearchEntry[], query: string, scope: { game?: string; category?: string; field?: "artist" } = {}): PublicSearchEntry[] {
+export type SearchIdentity = { field: "artist" } | { field: "song"; songGame: GameId; credit: string };
+export type SearchScope = { game?: string; category?: string; hasImageFilter?: boolean } & (SearchIdentity | { field?: undefined });
+export function rankSearchEntries(entries: PublicSearchEntry[], query: string, scope: SearchScope = {}): PublicSearchEntry[] {
   const terms = splitSearchQuery(query);
   const normalizedQuery = normalizeSearchText(query);
   const foldedQuery = foldSearchName(query);
-  if (terms.length === 0 && !scope.game && !scope.category) return [];
+  if (terms.length === 0 && !scope.game && !scope.category && !scope.hasImageFilter && scope.field !== "song") return [];
+  if (terms.length === 0 && query.trim() && scope.field !== "song") return [];
 
   const scored = entries.flatMap((entry) => {
     if ((scope.game && scope.game !== entry.game) || (scope.category && scope.category !== entry.category)) return [];
+    if (scope.field === "song") {
+      // Only public names are present in the suggestions file. Preserve every
+      // jacket of the chosen work, including difficulty-specific artwork.
+      const song = entry.song;
+      return song && entry.category === "jacket" && entry.game === scope.songGame
+        && song.title.trim() === query.trim() && (song.artist ?? "") === scope.credit
+        ? [{ entry, score: 1 }] : [];
+    }
     let fields = searchFields.get(entry);
     if (!fields) {
       const game = GAME_CONFIG[entry.game];
@@ -92,7 +121,12 @@ function scoreEntry(fields: SearchFields, query: string, folded: string, terms: 
     else if (titles.some(name => name.includes(term))) total += 450;
     else if (artists.some(name => name.includes(term))) total += 300;
     else if (keywords.some((keyword) => keyword.includes(term))) total += 100;
-    else return foldedArtistScore;
+    else {
+      const compact = foldSearchName(term);
+      if (compact.length >= 3 && fields.foldedTitles.includes(compact)) total += 450;
+      else if (compact.length >= 3 && fields.foldedArtists.includes(compact)) total += 300;
+      else return foldedArtistScore;
+    }
   }
   return Math.max(total, foldedArtistScore);
 }

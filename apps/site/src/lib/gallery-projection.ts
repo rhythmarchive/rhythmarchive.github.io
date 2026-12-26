@@ -11,6 +11,19 @@ function browserPreview(preview: PublicPreview): PublicPreview {
   return { small: preview.small, medium: preview.medium, large: preview.small && preview.medium ? null : preview.large };
 }
 
+export function defaultImageNote(resource: PublicResource): { batchNote?: string } {
+  if (!resource.original || resource.resourceType === "video") return {};
+  const count = resource.variants.reduce((sum, variant) =>
+    sum + (variant.originals?.length ?? Number(Boolean(variant.original))), 0);
+  if (count < 2) return {};
+  const current = resource.variants.find(variant => variant.original?.url === resource.original?.url);
+  if (!current) return { batchNote: `仅下载默认图片（共 ${count} 张）` };
+  const siblings = resource.variants.filter(variant => variant.label === current.label);
+  const label = siblings.length > 1 ? current.label + " " + (siblings.indexOf(current) + 1) : current.label;
+  const suffix = (current.originals?.length ?? 0) > 1 ? " · 原图 1" : "";
+  return { batchNote: `仅下载${label}${suffix}（共 ${count} 张）` };
+}
+
 /** Only fields read by the browser's card, filter, sort and selection paths. */
 export function galleryCard(resource: PublicResource) {
   const metadata = Object.fromEntries(["updateDate", "updateVersion"].flatMap((key) => resource.metadata[key] === undefined ? [] : [[key, resource.metadata[key]]]));
@@ -20,6 +33,7 @@ export function galleryCard(resource: PublicResource) {
     game: resource.game,
     resourceType: resource.resourceType,
     displayTitle: resource.displayTitle,
+    ...defaultImageNote(resource),
     ...(resource.subtitle ? { subtitle: resource.subtitle } : {}),
     ...(resource.badges?.length ? { badges: resource.badges } : {}),
     ...(resource.searchTerms?.length ? { searchTerms: resource.searchTerms } : {}),

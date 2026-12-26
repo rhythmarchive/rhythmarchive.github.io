@@ -1,4 +1,5 @@
 import { deepStrictEqual } from "node:assert";
+import { publicCredits } from "../src/lib/credits.js";
 import { compactSearchEntry, searchCardShard, searchIndexV1 } from "../src/lib/search-projection.js";
 import type { PublicSearchCard, PublicSearchEntry } from "../src/lib/types.js";
 import fs from "node:fs";
@@ -22,6 +23,8 @@ const required = [
   "404.html",
   "games/index.html",
   "search/index.html",
+  "credits/index.html",
+  "data/credits.json",
   "ranking/index.html",
   "updates/index.html",
   "feedback/index.html",
@@ -132,6 +135,7 @@ if (compactCards.length !== projection.resources.length || compactCards.some(car
 
 // Check every shard, including categories not covered by the representative pages.
 const available = new Map(compactCards.map((card) => [card.resourceId, card]));
+const originalsById = new Map(projection.resources.map(resource => [resource.resourceId, resource.original]));
 const expectedShards = new Map<string, PublicSearchCard[]>();
 const expectedIndex = (searchIndex as PublicSearchEntry[]).map((entry) => {
   const card = available.get(entry.resourceId);
@@ -140,9 +144,19 @@ const expectedIndex = (searchIndex as PublicSearchEntry[]).map((entry) => {
   const shard = expectedShards.get(key) ?? [];
   shard.push(card);
   expectedShards.set(key, shard);
-  return compactSearchEntry(entry, card);
+  return compactSearchEntry(entry, card, originalsById.get(entry.resourceId));
 });
 const readData = (file: string): unknown => JSON.parse(fs.readFileSync(path.join(dist, "data", file), "utf8"));
+// Song credits come from the Browse-enriched projection. Cross-check the
+// identity of every row against the published catalog and search index too.
+const credits = readData("credits.json");
+const expectedCredits = publicCredits(getSiteData());
+if (!Array.isArray(credits) || credits.length !== expectedCredits.length) throw new Error("Unexpected public credit count");
+const catalogIds = new Set(projection.resources.map(item => item.resourceId));
+for (const [index, entry] of expectedCredits.entries()) {
+  if (!catalogIds.has(entry.resourceId) || !indexedIds.has(entry.resourceId)) throw new Error("Unknown credit identity: " + entry.resourceId);
+  deepStrictEqual(credits[index], entry, "Incorrect published credit for " + entry.resourceId);
+}
 deepStrictEqual(readData("search-index-v3.json"), expectedIndex, "Search index lost display or ranking data");
 for (const [key, cards] of expectedShards) deepStrictEqual(readData("search-cards-v3/" + key), cards, key);
 

@@ -49,10 +49,23 @@ export function matchSearchSuggestions(data: PublicSearchSuggestions, query: str
     if (folded.length >= 3 && values.some(value => foldSearchName(value).includes(folded))) return 3;
     return 4;
   };
-  const take = <T>(items: T[], names: (item: T) => string[]) => items.map(item => ({ item, rank: rank(names(item)) })).filter(item => item.rank < 4).sort((a, b) => a.rank - b.rank).slice(0, limit).map(item => item.item);
+  const take = <T>(items: T[], names: (item: T) => string[], identity?: (item: T) => string) => {
+    const seen = new Set<string>();
+    return items.map(item => ({ item, rank: rank(names(item)) })).filter(item => item.rank < 4)
+      .sort((a, b) => a.rank - b.rank).filter(({ item }) => {
+        if (!identity) return true;
+        const key = identity(item);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      }).slice(0, limit).map(item => item.item);
+  };
   if (!normalized) return { songs: [], artists: [] };
   return {
-    songs: take(data.songs.filter(song => !game || song.game === game), song => [song.title, ...song.aliases]),
+    // Some games expose several jackets for the same public work. They share
+    // one choice, but each artwork stays in the resulting resource list.
+    songs: take(data.songs.filter(song => !game || song.game === game), song => [song.title, ...song.aliases],
+      song => JSON.stringify([song.game, song.title, song.artist ?? ""])),
     artists: take(data.artists.filter(artist => !game || artist.games.includes(game as typeof artist.games[number])), artist => [artist.name, ...artist.aliases]),
   };
 }
