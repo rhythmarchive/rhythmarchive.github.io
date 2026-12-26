@@ -1,5 +1,5 @@
 import { unlock } from "./achievements";
-import { createLocalLibrary, LIBRARY_KEY } from "../lib/local-library";
+import { createLocalLibrary, LIBRARY_CHANGE, LIBRARY_KEY, type LibraryEntry } from "../lib/local-library";
 import { revealContent } from "./motion";
 import { pageSignal } from "./page-lifecycle";
 
@@ -9,7 +9,9 @@ export function setupDetailLibrary(root: HTMLElement): void {
   const { resourceId: id, game, category, resourceTitle: title } = root.dataset;
   if (!button || !status || !id || !game || !category || !title) return;
   const library = createLocalLibrary();
-  const entry = { id, game, category, title: title.slice(0, 240) };
+  const entry: Omit<LibraryEntry, "at"> = { id, game, category, title: title.slice(0, 240) };
+  const initial = root.querySelector<HTMLElement>('[data-variant-select][aria-selected="true"]')?.dataset.variantSelect;
+  if (initial) entry.variantId = initial;
   // Confirmations are announced only; the button text and heart already show the
   // change, so the title never shifts. Storage warnings remain visible.
   const sync = (warning = "", confirmation = "") => {
@@ -23,6 +25,15 @@ export function setupDetailLibrary(root: HTMLElement): void {
     status.dataset.tone = warning || state.warning ? "warning" : "confirm";
   };
   sync(library.visit(entry));
+  root.addEventListener("rhythm-variant-change", (event) => {
+    const id = (event as CustomEvent<{ variantId?: string }>).detail?.variantId;
+    if (!id || entry.variantId === id) return;
+    entry.variantId = id;
+    sync(library.visit(entry));
+  });
+  window.addEventListener(LIBRARY_CHANGE, (event) => {
+    if ((event as CustomEvent).detail?.kind === "favorites") sync();
+  }, { signal: pageSignal() });
   button.addEventListener("click", () => {
     const wasFavorite = button.getAttribute("aria-pressed") === "true";
     const warning = library.toggleFavorite(entry);

@@ -1,3 +1,4 @@
+import { setupImageTools, setupZoom } from "./image-tools";
 import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
 import { navigate } from "astro:transitions/client";
 import { loadSelectedDetailImages, prepareImage } from "./viewport-images";
@@ -16,7 +17,7 @@ onPageLoad(() => {
     const signal = pageSignal();
     onPageCleanup(() => document.body.classList.remove("detail-lightbox-open"));
     setupDetailNavigation(root);
-    setupDetailLibrary(root);
+
     if (root.dataset.category === "jacket") {
       try {
         const earned = jacketAwards(root.dataset.game ?? "", root.dataset.resourceTitle ?? "", sessionStorage);
@@ -43,10 +44,12 @@ onPageLoad(() => {
     const compositionStage = root.querySelector<HTMLElement>("[data-cg-stage]");
     const compositionWorkspace = root.querySelector<HTMLElement>("[data-cg-workspace]");
     const compositionParent = compositionWorkspace?.parentElement;
+    const zoom = lightbox && lightboxImage && !compositionStage ? setupZoom(lightbox, lightboxImage) : undefined;
     let lastLightboxTrigger: HTMLButtonElement | null = null;
 
     const closeLightbox = (): void => {
       if (!lightbox || lightbox.hidden || lightbox.inert) return;
+      zoom?.reset();
       const trigger = lastLightboxTrigger;
       if (lightboxImage && trigger && !compositionStage) animateLightboxImage(lightboxImage, trigger, false);
       void setSurfaceVisible(lightbox, false, "fade").then((closed) => {
@@ -70,7 +73,11 @@ onPageLoad(() => {
         // Do not retry the same failed object when opening the viewer. A smaller
         // inline rendition can fail independently of the full-size image.
         if (failed.href === fullSize.href ||
-          (failed.pathname.startsWith("/objects/") && failed.pathname === fullSize.pathname)) return;
+          (failed.pathname.startsWith("/objects/") && failed.pathname === fullSize.pathname)) {
+          failedPreview.dataset.imageState = "loading";
+          failedPreview.src = fullSize.href;
+          return;
+        }
       }
       lastLightboxTrigger = trigger;
       if (compositionWorkspace && trigger.hasAttribute("data-lightbox-composition")) {
@@ -104,7 +111,7 @@ onPageLoad(() => {
       const button = variantButtons.find(b => b.dataset.variantSelect === variantDropdown.value);
       if (button) selectVariant(button);
     });
-    const selectVariant = (button: HTMLButtonElement): void => {
+    const selectVariant = (button: HTMLButtonElement, restore = false): void => {
       const variantId = button.dataset.variantSelect;
       if (!variantId || button.getAttribute("aria-selected") === "true") return;
       closeLightbox();
@@ -120,8 +127,21 @@ onPageLoad(() => {
       }
       loadSelectedDetailImages(root);
       const preview = root.querySelector<HTMLElement>('[data-variant-panel]:not([hidden])');
-      if (preview) revealContent(preview);
+      if (preview && !restore) revealContent(preview);
+      if (!restore) {
+        const url = new URL(location.href);
+        url.searchParams.set("variant", variantId);
+        history.replaceState(history.state, "", url);
+        root.dispatchEvent(new CustomEvent("rhythm-variant-change", { detail: { variantId } }));
+      }
     };
+    if (!compositionStage) {
+      const requested = new URL(location.href).searchParams.get("variant");
+      const initial = variantButtons.find(button => button.dataset.variantSelect === requested);
+      if (initial) selectVariant(initial, true);
+      setupImageTools(root, variantButtons, selectVariant);
+    }
+    setupDetailLibrary(root);
     for (const [index, button] of variantButtons.entries()) {
       button.addEventListener("click", () => selectVariant(button));
       button.addEventListener("keydown", (event) => {
@@ -259,7 +279,7 @@ onPageLoad(() => {
       if (touchStart && touch) {
         const x = touch.clientX - touchStart.x;
         const y = touch.clientY - touchStart.y;
-        if (Math.abs(x) >= 60 && Math.abs(x) > Math.abs(y) * 1.5 && (window.visualViewport?.scale ?? 1) <= 1) stepDetail(x > 0 ? "previous" : "next", true);
+        if (!zoom?.enlarged() && Math.abs(x) >= 60 && Math.abs(x) > Math.abs(y) * 1.5 && (window.visualViewport?.scale ?? 1) <= 1) stepDetail(x > 0 ? "previous" : "next", true);
       }
       touchStart = undefined;
     }, { passive: true });

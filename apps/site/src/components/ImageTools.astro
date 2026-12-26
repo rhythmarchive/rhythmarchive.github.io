@@ -1,0 +1,43 @@
+---
+import "../styles/image-tools.css";
+import { MAX_BATCH_FILES, MAX_BATCH_BYTES } from "../lib/batch";
+interface Props { multiple: boolean; transparent: boolean; compare: boolean }
+const { multiple, transparent, compare } = Astro.props;
+---
+<div class="image-tools" data-image-tools hidden>
+  {multiple && <div class="image-step">
+    <button type="button" class="text-link" data-image-step="-1" aria-label="上一张图片">‹</button>
+    <span data-image-position aria-live="polite"></span>
+    <button type="button" class="text-link" data-image-step="1" aria-label="下一张图片">›</button>
+  </div>}
+  {multiple && <button class="text-link" type="button" data-image-choose aria-haspopup="dialog">选图打包</button>}
+  {compare && <button class="text-link" type="button" data-image-compare aria-haspopup="dialog">原图与超分对比</button>}
+  <button class="button button-secondary" type="button" data-image-copy>复制链接</button>
+  {transparent && <label class="sort-control">底色
+    <select data-image-mat aria-label="图片预览底色">
+      <option value="">默认</option><option value="checker">棋盘格</option><option value="white">白色</option><option value="black">深色</option>
+    </select>
+  </label>}
+  <span class="detail-note" role="status" data-image-copy-state></span>
+</div>
+{multiple && <dialog class="image-dialog" data-picker aria-labelledby="picker-heading">
+  <header><h2 id="picker-heading">选择图片</h2><button type="button" data-dialog-close aria-label="关闭选图">×</button></header>
+  <p>点缩略图查看，勾选图片后打包。每次最多 {MAX_BATCH_FILES} 张、{MAX_BATCH_BYTES / 1048576} MiB。</p>
+  <div class="image-choices" data-image-choices></div>
+  <footer>
+    <label hidden data-picker-source>下载版本 <select><option value="">原图</option><option value="upscaled">优先超分版</option></select></label>
+    <label hidden data-picker-line>首选线路 <select><option value="r2">Cloudflare</option><option value="ros">雨云</option></select></label>
+    <button class="text-link" type="button" data-pick-clear>清空选择</button>
+    <button class="button button-primary" type="button" data-pick-zip disabled>打包下载</button>
+    <button class="button button-secondary" type="button" data-pick-cancel hidden>取消下载</button>
+    <span role="status" data-picker-status></span>
+  </footer>
+</dialog>}
+{compare && <dialog class="image-dialog compare-dialog" data-compare-dialog aria-labelledby="compare-heading">
+  <header><h2 id="compare-heading">原图与超分对比</h2><button type="button" data-dialog-close aria-label="关闭对比">×</button></header>
+  <div class="compare-stage" data-compare-stage hidden>
+    <img alt="原图" decoding="async" /><img alt="超分版" decoding="async" />
+  </div>
+  <div class="compare-slider"><span>原图</span><input type="range" data-divider aria-label="原图所占比例" min="0" max="100" value="50" /><span>超分版</span></div>
+  <p data-compare-status role="status"></p>
+</dialog>}
