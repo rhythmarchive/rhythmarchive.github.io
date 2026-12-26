@@ -1,5 +1,6 @@
 import { abortScope, throwIfAborted } from "./abort";
 import { getDownloadLine, type DownloadLine } from "./download-preference";
+import { reportProbeResult } from "./download-routing";
 import { DownloadHttpError } from "./resource-reports-client";
 
 export const r2DownloadHost = "dl.rhythmarchive.top";
@@ -77,11 +78,17 @@ export async function readDownload<T>(
   signal: AbortSignal,
   read: (url: string, signal: AbortSignal) => Promise<T>,
 ): Promise<{ data: T; source: DownloadLine; automatic: boolean }> {
+  throwIfAborted(signal);
   try {
     return { data: await read(primary, signal), source: downloadLineOf(primary), automatic: false };
   } catch (error) {
     throwIfAborted(signal);
     if (!backup || backup === primary || !(error instanceof TypeError || error instanceof DownloadHttpError)) throw error;
+    // A missing object need not imply that the entire mirror is down.
+    if (downloadLineOf(primary) === "ros" &&
+        (!(error instanceof DownloadHttpError) || error.status === 403 || error.status === 429 || error.status >= 500)) {
+      reportProbeResult("unavailable");
+    }
     return { data: await read(backup, signal), source: downloadLineOf(backup), automatic: true };
   }
 }

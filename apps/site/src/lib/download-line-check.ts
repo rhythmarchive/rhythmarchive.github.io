@@ -1,4 +1,3 @@
-import type { DownloadLine } from "./download-preference";
 import { r2DownloadHost } from "./download-source";
 
 export type DownloadLineStatus = "reachable" | "unavailable" | "unknown" | "timeout";
@@ -26,6 +25,5 @@ async function probe(url: string): Promise<DownloadLineStatus> {
 
 export async function checkDownloadLines(rosBaseUrl: string) {
   const [r2, ros] = await Promise.all([probe(`https://${r2DownloadHost}/${probeKey}`), probe(`${rosBaseUrl}/${probeKey}`)]);
-  const preferred: DownloadLine | undefined = r2 === "reachable" ? "r2" : ros === "reachable" ? "ros" : undefined;
-  return { r2, ros, preferred };
+  return { r2, ros };
 }

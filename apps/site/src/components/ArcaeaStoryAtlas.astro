@@ -170,6 +170,7 @@ function compactResource(resource: PublicResource): CompactResource {
     previewHeight: preview?.height,
     download: resource.original?.url,
     downloadBackup: resource.original?.fallbackUrl,
+    ...(resource.original?.fallbackUrl ? { downloadBytes: resource.original.sizeBytes } : {}),
     downloadFilename: resource.original?.downloadFilename ?? resource.downloadFilename,
     assetPaths: sourcePathsByResource.get(resource.resourceId) ?? [],
   };

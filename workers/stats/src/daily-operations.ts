@@ -12,8 +12,6 @@ export type OperationsEnv = Env & {
   DAILY_REPORT_ENABLED?: string; VERSION_MONITOR_ENABLED?: string;
   DAILY_REPORT_EMAIL_TO?: string; DAILY_REPORT_EMAIL_FROM?: string;
   QUOTA_SNAPSHOT_TOKEN?: string;
-  INFRASTRUCTURE_DB?: D1Database;
-  OPERATOR_ROS?: { snapshot(): Promise<RosReport> };
 };
 export type RosReport = { state: 'ok' | 'degraded' | 'unavailable'; observedAt: string; reason?: string;
   data?: { definition: string; truncatedInstances: boolean; instances: {
@@ -104,6 +102,20 @@ export async function runVersionMonitor(env: OperationsEnv, now = Date.now(), fe
   }
 }
 
+export async function readRosSnapshot(operatorRos: OperationsEnv['OPERATOR_ROS'], now: number): Promise<RosReport> {
+  let ros: RosReport = { state: 'unavailable', observedAt: new Date(now).toISOString(), reason: 'service_not_configured' };
+  if (operatorRos) {
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    try {
+      ros = await Promise.race([operatorRos.snapshot(), new Promise<never>((_,reject) => {timeout=setTimeout(()=>reject(new Error('timeout')),20_000);})]);
+      if (!ros || !['ok','degraded','unavailable'].includes(ros.state) || (ros.data && (!Array.isArray(ros.data.instances) || ros.data.instances.length>10)))
+        throw new Error('invalid_ros_snapshot');
+    } catch { ros={state:'unavailable',observedAt:new Date(now).toISOString(),reason:'provider_failed'}; }
+    finally { if(timeout)clearTimeout(timeout); }
+  }
+  return ros;
+}
+
 export async function collectReport(db: D1Database, day: string, now: number, fetchImpl: NotificationFetch = fetch, operatorRos?: OperationsEnv['OPERATOR_ROS'], infrastructureDb?: D1Database): Promise<Snapshot> {
   const [start, end] = bounds(day), detectDay = beijingDate(end), issues: string[] = [];
   async function read(label: string, sql: string, values: unknown[] = []): Promise<Row[] | null> {
@@ -174,16 +186,7 @@ export async function collectReport(db: D1Database, day: string, now: number, fe
       lastUpdatedAt: g.lastUpdatedAt ?? null, count: g.count, categories: g.categories}));
     for (const game of PUBLIC_GAME_SLUGS) if (!games.some(g => g.slug === game)) issues.push(`网站游戏索引缺少 ${game}`);
   } catch { issues.push('网站当前版本查询失败，无法与外部版本对比'); }
-  let ros: RosReport = { state: 'unavailable', observedAt: new Date(now).toISOString(), reason: 'service_not_configured' };
-  if (operatorRos) {
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    try {
-      ros = await Promise.race([operatorRos.snapshot(), new Promise<never>((_,reject) => {timeout=setTimeout(()=>reject(new Error('timeout')),20_000);})]);
-      if (!ros || !['ok','degraded','unavailable'].includes(ros.state) || (ros.data && (!Array.isArray(ros.data.instances) || ros.data.instances.length>10)))
-        throw new Error('invalid_ros_snapshot');
-    } catch { ros={state:'unavailable',observedAt:new Date(now).toISOString(),reason:'provider_failed'}; }
-    finally { if(timeout)clearTimeout(timeout); }
-  }
+  const ros = await readRosSnapshot(operatorRos, now);
   if (ros.state !== 'ok') issues.push(`ROS 现状不可完整确认：${ros.reason ?? ros.state}`);
   for (const instance of ros.data?.instances ?? []) {
     if (instance.monitorAvailable === false) issues.push('ROS 监控查询失败，容量/流量/请求量无法确认');

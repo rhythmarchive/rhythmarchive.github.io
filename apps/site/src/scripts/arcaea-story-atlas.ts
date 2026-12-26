@@ -567,6 +567,7 @@ async function initialize(root: HTMLElement): Promise<void> {
       download.dataset.resourceId = resource.resourceId;
       download.dataset.downloadUrl = resource.download;
       download.dataset.backupUrl = resource.downloadBackup;
+      if (resource.downloadBytes !== undefined) download.dataset.fileBytes = String(resource.downloadBytes);
       download.dataset.downloadFilename = resource.downloadFilename;
       download.textContent = "下载原图";
       download.setAttribute("aria-label", "下载原图 " + visualName(resource));

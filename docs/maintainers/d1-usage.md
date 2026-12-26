@@ -12,6 +12,12 @@
 
 有效浏览或下载同时写入 `resource_stats` 和 `resource_daily_stats`。带线路标记的计数下载多执行一次 `download_source_daily` 的 UPSERT，记录逻辑字节数和备用线路计数。累计计数保留。5 分钟 Cron 清理资源和线路日统计、事件去重记录、限流桶及过期的提醒去重记录。
 
+## 自动下载选线
+
+[自动选线](../../workers/stats/README.md#自动下载选线)使用独立的 `download-route` 限流窗口。非大陆、无法确认地区、开关关闭或缺少绑定时不访问 D1。大陆自动双源请求在原生限流通过后会执行一次统计库的限流计数，再对 `INFRASTRUCTURE_DB` 的单行预算执行一次条件 UPDATE，余额足够且有效才扣款。限流或数据库异常时客户端可照常使用 R2。每个 ZIP 至多申请一次，预留不会增加下载统计。
+
+每半小时定时任务在现有基础设施库按需建表并读取、更新 `download_route_budget` 的唯一一行。刷新时从统计库最多读取 7 份日报的雨云字段。正常调度每日额外调用只读快照最多 48 次，下载请求不会直接调用私有服务。余额跟随实时扣减，刷新版本冲突时放弃过时写入。
+
 ## 榜单缓存
 
 `ranking-cache.ts` 使用 Workers Cache API 缓存 60 秒。键包含 host、registry hash、日期、period 和 limit；各 limit 独立缓存，保留 SQL LIMIT 后过滤公开 registry 的结果。缓存内部 `expiresAt` 控制 TTL，同 isolate 同键并发 miss 合并。
