@@ -135,7 +135,7 @@ if (compactCards.length !== projection.resources.length || compactCards.some(car
 
 // Check every shard, including categories not covered by the representative pages.
 const available = new Map(compactCards.map((card) => [card.resourceId, card]));
-const originalsById = new Map(projection.resources.map(resource => [resource.resourceId, resource.original]));
+const resourcesById = new Map(projection.resources.map(resource => [resource.resourceId, resource]));
 const expectedShards = new Map<string, PublicSearchCard[]>();
 const expectedIndex = (searchIndex as PublicSearchEntry[]).map((entry) => {
   const card = available.get(entry.resourceId);
@@ -144,7 +144,8 @@ const expectedIndex = (searchIndex as PublicSearchEntry[]).map((entry) => {
   const shard = expectedShards.get(key) ?? [];
   shard.push(card);
   expectedShards.set(key, shard);
-  return compactSearchEntry(entry, card, originalsById.get(entry.resourceId));
+  const resource = resourcesById.get(entry.resourceId)!;
+  return compactSearchEntry(entry, card, resource.original, resource.variants);
 });
 const readData = (file: string): unknown => JSON.parse(fs.readFileSync(path.join(dist, "data", file), "utf8"));
 // Song credits come from the Browse-enriched projection. Cross-check the

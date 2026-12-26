@@ -11,6 +11,13 @@ export function readSearchIdentity(params: URLSearchParams): SearchIdentity | un
   if (field === "song" && isKnownGame(songGame) && credit !== null) return { field, songGame, credit };
 }
 
+export function identityForScope(identity: SearchIdentity | undefined, game?: string, category?: string): SearchIdentity | undefined {
+  // Only a specific song belongs to one game's jacket category. Keep a selected
+  // credit active even when a narrower category currently contains no matches.
+  if (identity?.field === "song" && (category && category !== "jacket" || game && game !== identity.songGame)) return;
+  return identity;
+}
+
 export const IMAGE_SHAPES = [
   { value: "landscape", label: "横图" },
   { value: "portrait", label: "竖图" },
@@ -23,7 +30,13 @@ export const IMAGE_LENGTHS = [512, 1024, 1920, 2560, 3840];
 export function matchesOriginalSize(entry: SearchEntry, shape: string, minEdge: number): boolean {
   if (!shape && !minEdge) return true;
   if (!entry.dims) return false;
-  const [w, h] = entry.dims;
+  for (let i = 0; i + 1 < entry.dims.length; i += 2) {
+    if (matchesDimensions(entry.dims[i]!, entry.dims[i + 1]!, shape, minEdge)) return true;
+  }
+  return false;
+}
+
+function matchesDimensions(w: number, h: number, shape: string, minEdge: number): boolean {
   if (!(w > 0 && h > 0) || Math.max(w, h) < minEdge) return false;
   if (shape === "square") return w === h;
   if (shape === "landscape") return w > h;

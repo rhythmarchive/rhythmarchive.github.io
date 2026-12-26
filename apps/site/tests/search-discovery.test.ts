@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { compactSearchEntry, expandSearchEntry } from "../src/lib/search-projection";
-import { alternativeTitles, matchesOriginalSize, readSearchIdentity } from "../src/lib/search-criteria";
+import { alternativeTitles, identityForScope, matchesOriginalSize, readSearchIdentity } from "../src/lib/search-criteria";
+import { galleryCard } from "../src/lib/gallery-projection";
 import { clearSearches, recentSearches, rememberSearch } from "../src/lib/search-history";
-import { matchesGalleryQuery, rankSearchEntries } from "../src/lib/search";
+import { matchesGalleryCardQuery, matchesGalleryQuery, rankSearchEntries } from "../src/lib/search";
 import { defaultBrowseUrlState, filterBrowseItems, type BrowseGalleryItem } from "../src/lib/browse-gallery";
 import { getBrowseGalleryBuild, getSiteData } from "../src/lib/site-data";
 import { creditPath, matchesCredit, parseCreditQuery, publicCredits, relatedCreditLinks, type CreditQuery } from "../src/lib/credits";
@@ -109,6 +110,41 @@ test("grouped, ordinary and global galleries match compact names and split title
   assert.equal(matchesGalleryQuery("[]", ["X"], []), false);
 });
 
+test("ordinary gallery cards fold public names and aliases but preserve punctuation in chart constants", () => {
+  const data = getSiteData();
+  const card = (id: string) => galleryCard(data.resources.find(r => r.resourceId === id)!, data.searchIndex.find(e => e.resourceId === id));
+  const rotaeno = card("fd01e126-4969-7952-9a6a-8b580532b7cf");
+  assert.equal(rotaeno.displayTitle, "9876734123");
+  assert.ok(rotaeno.searchTerms?.includes("11.5"));
+  assert.equal(matchesGalleryCardQuery("115", rotaeno), false);
+  assert.equal(matchesGalleryCardQuery("11.5 Silentroom", rotaeno), true);
+  const milthm = card("2a456db6-78cd-737e-ae61-ee2ae3fb1aef");
+  assert.ok(matchesGalleryCardQuery("houenranka", milthm));
+  assert.equal(matchesGalleryCardQuery("119", milthm), false);
+});
+
+test("switching categories and reopening a URL keep the exact composer until canceled", () => {
+  const { searchIndex } = getSiteData();
+  const params = new URLSearchParams("q=-45&field=artist");
+  const artist = readSearchIdentity(params);
+  assert.deepEqual(artist, { field: "artist" });
+  const selected = identityForScope(artist, "", "rizcard");
+  assert.deepEqual(selected, artist);
+  params.set("category", "rizcard");
+  const reloaded = readSearchIdentity(new URLSearchParams(params.toString()));
+  assert.deepEqual(reloaded, selected);
+  assert.equal(rankSearchEntries(searchIndex, "-45", { ...reloaded, category: "rizcard" }).length, 0);
+  const jackets = rankSearchEntries(searchIndex, "-45", { ...identityForScope(reloaded, "", "jacket"), category: "jacket" });
+  assert.ok(jackets.some(entry => entry.song?.artist === "-45"));
+  params.delete("field");
+  const free = rankSearchEntries(searchIndex, "-45", { ...readSearchIdentity(params), category: "rizcard" });
+  assert.ok(free.some(entry => entry.title === "Layout 00045"));
+  const song = { field: "song", songGame: "arcaea", credit: "-45" } as const;
+  assert.equal(identityForScope(song, "", "rizcard"), undefined);
+  assert.equal(identityForScope(song, "milthm", "jacket"), undefined);
+  assert.equal(identityForScope(song, "arcaea", "jacket"), song);
+});
+
 test("an explicit sort is not overridden by the query's relevance buckets", () => {
   const gallery = getBrowseGalleryBuild().arcaea;
   const state = defaultBrowseUrlState("arcaea");
@@ -119,6 +155,29 @@ test("an explicit sort is not overridden by the query's relevance buckets", () =
     assert.ok(filtered.length > 1);
     assert.deepEqual(filtered.map(item => item.key), expected.map(item => item.key));
   }
+});
+
+test("one downloadable original must satisfy both filters across variants and multi-file versions", () => {
+  const data = getSiteData();
+  const resource = data.resources.find(item => item.resourceId === "2a456db6-78cd-737e-ae61-ee2ae3fb1aef")!;
+  const entry = data.searchIndex.find(item => item.resourceId === resource.resourceId)!;
+  const row = compactSearchEntry(entry, preview, resource.original, resource.variants);
+  assert.deepEqual(row.dims, [1920, 1080, 1080, 1080]);
+  const expanded = expandSearchEntry(JSON.parse(JSON.stringify(row)));
+  assert.ok(matchesOriginalSize(expanded, "square", 0));
+  assert.ok(matchesOriginalSize(expanded, "square", 1080));
+  assert.ok(!matchesOriginalSize(expanded, "square", 1920));
+  assert.ok(matchesOriginalSize(expanded, "16x9", 1920));
+
+  const original = resource.original!;
+  const portrait = { ...original, width: 720, height: 1280 };
+  const version = { ...resource.variants[0]!, originals: [original, portrait, portrait, { ...original, width: 0 }], upscaled: { ...original, width: 4096, height: 4096 } };
+  const multi = compactSearchEntry(base, preview, original, [version, version]);
+  assert.deepEqual(multi.dims, [1920, 1080, 720, 1280]);
+  assert.ok(matchesOriginalSize(expandSearchEntry(multi), "portrait", 1280));
+  assert.ok(!matchesOriginalSize(expandSearchEntry(multi), "portrait", 1281));
+  assert.deepEqual(Object.keys(multi), Object.keys(compactSearchEntry(base, preview, original)));
+  assert.ok(!JSON.stringify(multi).includes(original.url));
 });
 
 test("original dimensions are optional; previews and video frames never qualify as originals", () => {

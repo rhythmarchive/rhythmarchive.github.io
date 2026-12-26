@@ -75,6 +75,16 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   const defaultDirectory = incomingMode === "type" || (incomingMode !== "game" && history.state?.discoveryMode === "type") ? "type" : "game";
   let initialModeFocus = typeof history.state?.discoveryModeFocus === "string" ? history.state.discoveryModeFocus : "";
   const navigation = setupListNavigation(results, "search");
+  // The color dialog is outside the grid. Capture the original result order
+  // and scroll position when following a preview, not when grouping colors.
+  const colorResults = page.querySelector<HTMLElement>("[data-color-results]");
+  const captureColorLink = (event: MouseEvent) => {
+    if (event.defaultPrevented || (event.button !== 0 && event.button !== 1)) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-resource-id]") : null;
+    if (link && colorResults?.contains(link)) navigation.captureLink(link);
+  };
+  colorResults?.addEventListener("click", captureColorLink, { signal });
+  colorResults?.addEventListener("auxclick", captureColorLink, { signal });
   const reconcile = createCardReconciler(results);
   let initialRun = true;
 
@@ -245,6 +255,7 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     }));
     if (emptyCopy) emptyCopy.textContent = invalidCategory ? "清除分类后可继续搜索。"
       : (shape.value || size.value) && !loadedEntries?.some(entry => entry.dims) ? "当前索引缺少原图尺寸。请清除筛选或刷新页面。"
+      : identity?.field === "artist" ? "当前条件下没有这位曲师的作品。取消曲师限定后可按关键词搜索。"
       : selectedFilters() ? "没有符合当前条件的资源。" : input.value.trim()
       ? identity ? "没有找到对应的曲绘。取消精确搜索后可查看更多资源。" : "没有找到匹配的资源。试试其他关键词。"
       : "没有符合筛选条件的资源。";

@@ -16,7 +16,7 @@ import type { GalleryCard } from "../lib/gallery-projection";
 import { GALLERY_IMAGE_SIZES, SIDEBAR_IMAGE_SIZES } from "../lib/card-preview";
 import { chartDifficultyHistogram, matchesChartFilters } from "../lib/chart-filters";
 import { compareGalleryBpm, compareGalleryHighestConstant, compareGalleryHighestLevel, compareNullableNumber, compareNullableText } from "../lib/gallery-sort";
-import { compareNaturalText, matchesGalleryQuery, normalizeSearchText } from "../lib/search";
+import { compareNaturalText, matchesGalleryCardQuery, normalizeSearchText } from "../lib/search";
 import { updateResourceStatsInDom } from "../lib/stats-client";
 import { chipKey, reconcileList, setSurfaceVisible } from "./motion";
 import { enhanceRangeHistograms, updateRangeHistogram } from "./range-histogram";
@@ -271,10 +271,7 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
         ? { levelRange: { min: readRangeValue(levelRange, "min"), max: readRangeValue(levelRange, "max") } } : {}),
     };
     const filtered = resources.filter((resource) => {
-      if (query && !matchesGalleryQuery(query,
-        [resource.displayTitle, resource.artist ?? "", ...(resource.searchTerms ?? [])],
-        [resource.subtitle ?? "", ...(resource.badges ?? []), ...Object.values(resource.facets ?? {}).flat(), ...Object.values(resource.metadata).map(String)],
-      )) return false;
+      if (query && !matchesGalleryCardQuery(query, resource)) return false;
       const resourceFacetsMatch = facets
         .filter((facet) => !["chart", "level", "constant"].includes(facet.dataset.galleryFacet ?? ""))
         .every((facet) => {

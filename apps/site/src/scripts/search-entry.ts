@@ -3,7 +3,7 @@ import { onPageLoad, onPageCleanup, pageSignal } from "./page-lifecycle";
 import { sitePath } from "../lib/url";
 import { GAME_CONFIG, isKnownGame } from "../lib/game-config";
 import { matchSearchSuggestions } from "../lib/search-suggestions";
-import { readSearchIdentity } from "../lib/search-criteria";
+import { identityForScope, readSearchIdentity } from "../lib/search-criteria";
 import { clearSearches, recentSearches, rememberSearch } from "../lib/search-history";
 import type { SearchIdentity } from "../lib/search";
 import type { PublicSearchSuggestions } from "../lib/types";
@@ -65,9 +65,11 @@ function setupSearchEntry(form: HTMLFormElement): void {
   let active = -1;
   let choices: Choice[] = [];
   let selectedQuery: string | undefined;
+  let selectedIdentity: SearchIdentity | undefined;
   const params = new URLSearchParams(location.search);
   input.value = params.get("q") ?? input.value;
   function setIdentity(selection?: SearchIdentity): void {
+    selectedIdentity = selection;
     selectedQuery = selection ? input.value : undefined;
     field.disabled = identity.hidden = !selection;
     field.value = selection?.field ?? "";
@@ -80,7 +82,7 @@ function setupSearchEntry(form: HTMLFormElement): void {
   }
   setIdentity(readSearchIdentity(params));
   for (const select of [game, category]) select?.addEventListener("change", () => {
-    if (category?.value && category.value !== "jacket" || songGame.value && game?.value && songGame.value !== game.value) setIdentity();
+    if (selectedIdentity && !identityForScope(selectedIdentity, game?.value, category?.value)) setIdentity();
     close();
   }, { capture: true, signal });
   function setActive(index: number): void {

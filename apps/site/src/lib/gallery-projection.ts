@@ -1,5 +1,5 @@
 import type { BrowseGalleryData, BrowseGalleryItem, BrowseArtwork } from "./browse-gallery";
-import type { PublicChart, PublicDownload, PublicPreview, PublicResource } from "./types";
+import type { PublicChart, PublicDownload, PublicPreview, PublicResource, PublicSearchEntry } from "./types";
 
 const CHART_FIELDS = ["difficulty", "difficultyClass", "displayLevel", "level", "constant", "title", "artist", "available", "status", "structurallyPresent", "errorVariant"] as const;
 
@@ -25,8 +25,9 @@ export function defaultImageNote(resource: PublicResource): { batchNote?: string
 }
 
 /** Only fields read by the browser's card, filter, sort and selection paths. */
-export function galleryCard(resource: PublicResource) {
+export function galleryCard(resource: PublicResource, names?: Pick<PublicSearchEntry, "titleAliases" | "artistAliases">) {
   const metadata = Object.fromEntries(["updateDate", "updateVersion"].flatMap((key) => resource.metadata[key] === undefined ? [] : [[key, resource.metadata[key]]]));
+  const aliases = [...new Set([...(names?.titleAliases ?? []), ...(names?.artistAliases ?? [])])];
   return {
     resourceId: resource.resourceId,
     route: resource.route,
@@ -37,6 +38,7 @@ export function galleryCard(resource: PublicResource) {
     ...(resource.subtitle ? { subtitle: resource.subtitle } : {}),
     ...(resource.badges?.length ? { badges: resource.badges } : {}),
     ...(resource.searchTerms?.length ? { searchTerms: resource.searchTerms } : {}),
+    ...(aliases.length ? { searchAliases: aliases } : {}),
     ...(resource.sortOrder !== undefined ? { sortOrder: resource.sortOrder } : {}),
     ...(resource.facets ? { facets: resource.facets } : {}),
     ...(resource.artist ? { artist: resource.artist } : {}),

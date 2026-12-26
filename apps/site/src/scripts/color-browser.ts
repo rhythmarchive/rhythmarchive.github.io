@@ -49,6 +49,8 @@ export async function groupByColor(dialog: HTMLDialogElement) {
         if (tone === undefined || signal.aborted) continue;
         const link = document.createElement("a");
         link.href = parent.href;
+        const id = parent.closest<HTMLElement>("[data-resource-card]")?.dataset.resourceId;
+        if (id) link.dataset.resourceId = id;
         const preview = new Image();
         preview.alt = "";
         preview.src = image.currentSrc;

@@ -1,4 +1,5 @@
 import type { PublicSearchEntry } from "./types";
+import type { GalleryCard } from "./gallery-projection";
 import { GAME_CONFIG, type GameId } from "./game-config";
 
 const naturalTextCollators = new Map<string, Intl.Collator>([
@@ -45,6 +46,13 @@ export function foldSearchName(value: string): string {
 // Galleries retain their own ordering, metadata and grouping. A query may span
 // several fields just as it does in the resource library. Never strip symbols
 // from arbitrary metadata (e.g. a chart constant or a version).
+export function matchesGalleryCardQuery(query: string, card: GalleryCard): boolean {
+  return matchesGalleryQuery(query,
+    [card.displayTitle, card.artist ?? "", ...(card.searchAliases ?? [])],
+    [card.subtitle ?? "", ...(card.searchTerms ?? []), ...(card.badges ?? []), ...Object.values(card.facets ?? {}).flat(), ...Object.values(card.metadata).map(String)],
+  );
+}
+
 export function matchesGalleryQuery(query: string, names: string[], metadata: string[]): boolean {
   const terms = splitSearchQuery(query);
   if (!terms.length) return true;
