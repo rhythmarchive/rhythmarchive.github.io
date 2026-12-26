@@ -1,4 +1,4 @@
-import type { D1Database } from "./core.js";
+import type { D1Database, D1PreparedStatement } from "./core.js";
 import { beijingDate, readRosSnapshot, type OperationsEnv, type RosReport } from "./daily-operations.js";
 import { readRosHistory, rosData, rosForecast, stamp } from "./infrastructure.js";
 
@@ -11,9 +11,13 @@ const SAFETY_FACTOR = 2;
 
 type Point = NonNullable<ReturnType<typeof rosData>>;
 type Previous = {
-  refreshed: number; period: number; reset: number;
-  sampled: number; used: number; total: number; anchor_at: number; anchor_used: number; short_rate: number;
+  refreshed: number; status: string; period: number; reset: number;
+  sampled: number; used: number; total: number | null; anchor_at: number; anchor_used: number; short_rate: number;
 };
+
+async function writeBudget(statement: D1PreparedStatement) {
+  if ((await statement.run()).success === false) throw new Error("download_budget_write_failed");
+}
 
 // Only the cron calls the private read-only binding. A provider observation is
 // different from the time when the RPC returned, and from client-reported bytes.
@@ -46,22 +50,24 @@ function dailyAllowance(point: Point, history: Point[], now: number, short: numb
 export async function refreshDownloadBudget(env: OperationsEnv, scheduled: number, clock = () => scheduled): Promise<void> {
   const db = env.INFRASTRUCTURE_DB;
   if (env.AUTO_ROS_ROUTING !== "true" || !db || !env.OPERATOR_ROS) return;
-  // One bounded row in the existing infrastructure database. No instance
-  // identifiers, browsing history, IP addresses or per-download records.
-  await db.prepare(`CREATE TABLE IF NOT EXISTS download_route_budget (
-    id INTEGER PRIMARY KEY CHECK(id=1), refreshed INTEGER NOT NULL, valid_until INTEGER NOT NULL, status TEXT NOT NULL,
-    period INTEGER, reset INTEGER, sampled INTEGER, used INTEGER, total INTEGER,
-    anchor_at INTEGER, anchor_used INTEGER, short_rate REAL, balance INTEGER NOT NULL CHECK(balance>=0)
-  )`).run();
-  const previous = await db.prepare("SELECT * FROM download_route_budget WHERE id=1").first<Previous>();
-  if (previous && scheduled - previous.refreshed < INTERVAL) return;
-
-  // A failed first observation must also fence out a delayed older refresh.
-  const pause = (reason: string) => db.prepare(`INSERT INTO download_route_budget (id,refreshed,valid_until,balance,status)
+  // Invalidate an interrupted plan confirmation, retaining the sample and
+  // usage high-water marks. A delayed failure cannot erase a newer refresh.
+  const pause = (reason: string) => writeBudget(db.prepare(`INSERT INTO download_route_budget (id,refreshed,valid_until,balance,status)
     VALUES (1,?,0,0,?) ON CONFLICT(id) DO UPDATE SET balance=0, valid_until=0,
+      total=CASE WHEN status='plan_pending' THEN NULL ELSE total END,
       refreshed=excluded.refreshed, status=excluded.status
-    WHERE refreshed<excluded.refreshed`).bind(scheduled, reason).run();
+    WHERE refreshed<excluded.refreshed`).bind(scheduled, reason));
   try {
+    // One bounded row in the existing infrastructure database. No instance
+    // identifiers, browsing history, IP addresses or per-download records.
+    await writeBudget(db.prepare(`CREATE TABLE IF NOT EXISTS download_route_budget (
+      id INTEGER PRIMARY KEY CHECK(id=1), refreshed INTEGER NOT NULL, valid_until INTEGER NOT NULL, status TEXT NOT NULL,
+      period INTEGER, reset INTEGER, sampled INTEGER, used INTEGER, total INTEGER,
+      anchor_at INTEGER, anchor_used INTEGER, short_rate REAL, balance INTEGER NOT NULL CHECK(balance>=0)
+    )`));
+    const previous = await db.prepare("SELECT * FROM download_route_budget WHERE id=1").first<Previous>();
+    if (previous && scheduled - previous.refreshed < INTERVAL) return;
+
     const report = await readRosSnapshot(env.OPERATOR_ROS, scheduled);
     // The provider can sample during the RPC. Judge freshness on receipt,
     // but keep the cron slot as the version and never replay old slots.
@@ -72,26 +78,32 @@ export async function refreshDownloadBudget(env: OperationsEnv, scheduled: numbe
     const { point, validUntil } = live;
     const { at, start, reset, total, used } = point;
     const last = previous?.sampled != null ? previous : null;
-    const same = last && start === last.period && reset === last.reset && total === last.total;
-    if (last && (at < last.sampled || (same && used < last.used) ||
-        (!same && start < last.reset))) {
+    const cycle = last && start === last.period && reset === last.reset ? last : null;
+    const confirming = cycle?.status === "plan_pending";
+    const changed = cycle !== null && total !== cycle.total;
+    const repeatedPlanSample = cycle && at === cycle.sampled && (confirming || changed);
+    if ((last && at < last.sampled) || (!cycle && last && start < last.reset) ||
+        (cycle && used < cycle.used) || repeatedPlanSample) {
       await pause("out_of_order");
       return;
     }
-    const history = await readRosHistory(env.DB, beijingDate(now));
-    const anchor = same ? { at: last.anchor_at, used: last.anchor_used } : point;
-    // After rotating the anchor, keep the last measured rate until there is
-    // at least an hour of new data. A repeated sample cannot end a spike.
+    // Reuse the existing nullable total for the candidate. Only adjacent
+    // slots with distinct samples and matching totals can start a new plan.
+    const pending = changed || (confirming && scheduled - cycle.refreshed !== INTERVAL);
+    const anchor = cycle ? { at: cycle.anchor_at, used: cycle.anchor_used } : point;
+    // A long gap cannot establish that a spike is over. Rotate the anchor
+    // but retain the measured rate until a new 1–4 hour window is available.
     const elapsed = at - anchor.at;
-    const short = elapsed >= HOUR ? (used - anchor.used) * DAY / elapsed : same ? last.short_rate : 0;
-    const daily = dailyAllowance(point, history, now, short);
-    const next = at - anchor.at >= 4 * HOUR ? point : anchor;
+    const short = elapsed >= HOUR && elapsed <= 4 * HOUR
+      ? (used - anchor.used) * DAY / elapsed : cycle?.short_rate ?? 0;
+    const next = elapsed >= 4 * HOUR || (confirming && !pending) ? point : anchor;
+    const daily = pending ? 0 : dailyAllowance(point, await readRosHistory(env.DB, beijingDate(now)), now, short);
     const credit = Math.floor(daily * INTERVAL / DAY);
     const capacity = Math.floor(daily / 4);
     // No catch-up after downtime or reset. Add one half-hour of credit at
     // most, keep up to six hours for bursts. Use the live SQL balance so a
     // concurrent download cannot be overwritten by a stale read from cron.
-    await db.prepare(`INSERT INTO download_route_budget
+    await writeBudget(db.prepare(`INSERT INTO download_route_budget
       (id,refreshed,valid_until,period,reset,sampled,used,total,anchor_at,anchor_used,short_rate,balance,status)
       VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET
@@ -99,13 +111,16 @@ export async function refreshDownloadBudget(env: OperationsEnv, scheduled: numbe
         period=excluded.period, reset=excluded.reset, sampled=excluded.sampled,
         used=excluded.used, total=excluded.total, anchor_at=excluded.anchor_at, anchor_used=excluded.anchor_used,
         short_rate=excluded.short_rate,
-        balance=min(?,excluded.balance + CASE WHEN period=excluded.period AND valid_until>?
+        balance=min(?,excluded.balance + CASE WHEN period=excluded.period AND reset=excluded.reset
+          AND total=excluded.total AND valid_until>?
           THEN balance ELSE 0 END)
       WHERE refreshed = ?`)
-      .bind(scheduled, Math.min(validUntil, scheduled + HOUR), start, reset, at, used, total,
-        next.at, next.used, short, credit, credit > 0 ? "ready" : "limited", capacity, now, previous?.refreshed ?? null).run();
+      .bind(scheduled, pending ? 0 : Math.min(validUntil, scheduled + HOUR), start, reset, at, used, total,
+        next.at, next.used, short, credit, pending ? "plan_pending" : credit > 0 ? "ready" : "limited",
+        capacity, now, previous?.refreshed ?? null));
   } catch {
-    await pause("refresh_failed");
+    try { await pause("refresh_failed"); }
+    catch { throw new Error("download_budget_pause_failed"); }
   }
 }
 

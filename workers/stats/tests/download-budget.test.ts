@@ -114,6 +114,127 @@ test('actual recent usage supersedes a quiet cycle and a sustained spike survive
   }
 });
 
+test('a long sampling gap cannot average away a spike before a new short window exists', async () => {
+  const r = rig();
+  await r.refresh(now);
+  await r.refresh(now + hour, snapshot(now + hour, 8.5 * GiB));
+  assert.equal(r.row().short_rate, 12 * GiB);
+  assert.equal(r.row().status, 'limited');
+  for (const elapsed of [day, day + step]) {
+    await r.refresh(now + elapsed, snapshot(now + elapsed, 11.5 * GiB));
+    assert.equal(r.row().balance, 0);
+    assert.equal(r.row().short_rate, 12 * GiB);
+    assert.equal(r.row().anchor_at, now + day);
+    assert.equal(await r.take(1, now + elapsed), false);
+  }
+  await r.refresh(now + day + hour, snapshot(now + day + hour, 11.5 * GiB));
+  assert.equal(r.row().short_rate, 0);
+  assert.ok(await r.take(1, now + day + hour));
+
+  const boundary = rig();
+  await boundary.refresh(now);
+  await boundary.refresh(now + 4 * hour, snapshot(now + 4 * hour, 8.5 * GiB));
+  assert.equal(boundary.row().short_rate, 3 * GiB);
+});
+
+test('a changed plan needs two fresh observations and starts with one credit on the existing D1 schema', async () => {
+  for (const plan of [100, 64]) {
+    const r = rig(), fresh = rig();
+    r.db.sqlite.exec(`CREATE TABLE download_route_budget (
+      id INTEGER PRIMARY KEY CHECK(id=1), refreshed INTEGER NOT NULL, valid_until INTEGER NOT NULL, status TEXT NOT NULL,
+      period INTEGER, reset INTEGER, sampled INTEGER, used INTEGER, total INTEGER,
+      anchor_at INTEGER, anchor_used INTEGER, short_rate REAL, balance INTEGER NOT NULL CHECK(balance>=0)
+    )`);
+    await r.refresh(now);
+    assert.ok(await r.take(1));
+    await r.refresh(now + step, snapshot(now + step, 8 * GiB + MiB, start, reset, plan));
+    assert.equal(r.row().balance, 0);
+    assert.equal(await r.take(1, now + step), false);
+    const confirmed = snapshot(now + hour, 8 * GiB + 2 * MiB, start, reset, plan);
+    await r.refresh(now + hour, confirmed);
+    await fresh.refresh(now + hour, confirmed);
+    assert.equal(r.row().total, plan * GiB);
+    assert.equal(r.row().balance, fresh.row().balance);
+    assert.equal(r.row().anchor_at, now + hour);
+    assert.ok(await r.take(1, now + hour));
+    await r.refresh(now + hour + step, snapshot(now + hour + step, 8 * GiB + 3 * MiB, start, reset, plan));
+    assert.equal(r.row().status, 'ready');
+  }
+});
+
+test('a plan change never confirms from repeated, interrupted, regressing or overlapping reports', async () => {
+  const candidate = (slot: number, plan = 100, size = slot) =>
+    snapshot(now + slot * step, 8 * GiB + size * MiB, start, reset, plan);
+  for (const interruption of [candidate(1), candidate(2, 100, 0), candidate(2, 96),
+    snapshot(now + hour, 8 * GiB + 2 * MiB, start, reset + day, 100),
+    { ...candidate(2), state: 'degraded' as const }, undefined]) {
+    const r = rig();
+    await r.refresh(now);
+    await r.refresh(now + step, candidate(1));
+    assert.equal(r.row().status, 'plan_pending');
+    if (interruption) await r.refresh(now + hour, interruption);
+    assert.equal(await r.take(1, now + hour), false);
+    await r.refresh(now + 3 * step, candidate(3));
+    assert.equal(r.row().status, 'plan_pending');
+    assert.equal(await r.take(1, now + 3 * step), false);
+    await r.refresh(now + 4 * step, candidate(4));
+    assert.ok(await r.take(1, now + 4 * step));
+  }
+  const r = rig();
+  await r.refresh(now);
+  await r.refresh(now + step, candidate(1, 100, -1));
+  assert.equal(r.row().status, 'out_of_order');
+  await r.refresh(now + hour, candidate(2));
+  assert.equal(r.row().status, 'plan_pending');
+  await r.refresh(now + 3 * step, candidate(3, 100, 1));
+  assert.equal(r.row().status, 'out_of_order');
+  assert.equal(await r.take(1, now + 3 * step), false);
+});
+
+test('a confirmed plan still respects a spike spanning the change', async () => {
+  const r = rig();
+  await r.refresh(now);
+  await r.refresh(now + step, snapshot(now + step, 8.5 * GiB, start, reset, 100));
+  await r.refresh(now + hour, snapshot(now + hour, 8.5 * GiB, start, reset, 100));
+  assert.equal(r.row().total, 100 * GiB);
+  assert.equal(r.row().status, 'limited');
+  assert.equal(await r.take(1, now + hour), false);
+  await r.refresh(now + 2 * hour, snapshot(now + 2 * hour, 8.5 * GiB, start, reset, 100));
+  assert.ok(await r.take(1, now + 2 * hour));
+});
+
+test('a failed budget read or initialization pauses still-valid credit and cannot erase a newer refresh', async () => {
+  for (const fault of ['SELECT * FROM download_route_budget', 'CREATE TABLE IF NOT EXISTS download_route_budget']) {
+    const r = rig();
+    await r.refresh(now);
+    r.db.failOn = fault;
+    await r.refresh(now + step);
+    r.db.failOn = '';
+    assert.equal(r.row().status, 'refresh_failed');
+    assert.equal(await r.take(1, now + step), false);
+    await r.refresh(now + hour);
+    assert.ok(await r.take(1, now + hour));
+    const latest = r.row();
+    r.db.failOn = fault;
+    await r.refresh(now + step);
+    assert.deepEqual(r.row(), latest);
+  }
+});
+
+test('cron reports an unwritable pause, while other scheduled work can complete', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now });
+  const r = rig(), pending: Promise<unknown>[] = [];
+  const stats = new Database();
+  r.env.DB = stats;
+  r.db.failOn = 'download_route_budget';
+  worker.scheduled({ scheduledTime: now }, r.env, { waitUntil: p => { pending.push(p); } });
+  const results = await Promise.allSettled(pending);
+  const failures = results.filter(result => result.status === 'rejected');
+  assert.equal(failures.length, 1);
+  assert.match(String(failures[0]!.reason), /download_budget_pause_failed/);
+  assert.ok(stats.queries.some(sql => sql.includes('DELETE FROM request_rate_limits')));
+});
+
 test('bad observations invalidate existing credits even with a fresh RPC timestamp', async () => {
   const t = now + step;
   const stale = snapshot(t - 2 * hour);
