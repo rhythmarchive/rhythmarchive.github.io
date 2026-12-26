@@ -1,6 +1,8 @@
 import { adminStatus, rateLimitClientKey } from "./request-identity.js";
 import { achievementIds, isAchievementId } from "../../../packages/domain/src/achievement-ids.js";
 import { syncAchievements } from "./achievements.js";
+import { reserveDownloadBytes } from "./download-budget.js";
+import type { RosReport } from "./daily-operations.js";
 import { ARCAEA_APK_STATS_ID } from "../../../packages/domain/src/apk-download.js";
 import { isUuidV7, normalizeUuid } from "../../../packages/domain/src/identifiers.js";
 import { getResourceRankingWithCache, type RankingCache } from "./ranking-cache.js";
@@ -145,6 +147,9 @@ export interface D1Database {
 
 export interface Env {
   DB?: D1Database;
+  INFRASTRUCTURE_DB?: D1Database;
+  AUTO_ROS_ROUTING?: string;
+  OPERATOR_ROS?: { snapshot(): Promise<RosReport> };
   ALLOWED_ORIGINS?: string;
   SITE_TIME_ZONE?: string;
   RATE_LIMITER?: RateLimitBinding;
@@ -762,6 +767,9 @@ type RequestRateLimitConfig = {
 };
 
 const localRateLimitBuckets = new Map<string, { windowStartedAt: number; requestCount: number }>();
+const downloadRouteLimit: RequestRateLimitConfig = {
+  scope: "download-route", windowMs: PUBLIC_EVENT_RATE_LIMIT_WINDOW_MS, maxRequests: PUBLIC_EVENT_RATE_LIMIT_MAX_REQUESTS,
+};
 
 function requestRateLimitConfig(path: string, method: string): RequestRateLimitConfig | undefined {
   if (method === "POST" && path === "/v1/achievements") return { scope: "achievements", windowMs: PUBLIC_EVENT_RATE_LIMIT_WINDOW_MS, maxRequests: 30 };
@@ -790,6 +798,34 @@ async function checkRequestRateLimit(request: Request, env: Env, store: StatsSto
   if (bucket.requestCount <= config.maxRequests) return { allowed: true, retryAfterSeconds: 0 };
   return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((bucket.windowStartedAt + config.windowMs - nowMs) / 1000)) };
 }
+
+async function downloadRoute(request: Request & { cf?: { country?: unknown } }, env: Env, options: HandlerOptions, headers: Headers): Promise<Response> {
+  const fallback = () => json({ line: "r2" }, 200, headers);
+  try {
+    const body = await readJsonBody(request);
+    if (!isRecord(body) || Object.keys(body).length !== 1 || !Object.hasOwn(body, "bytes") ||
+        typeof body.bytes !== "number" || !Number.isSafeInteger(body.bytes) || body.bytes < 1 || body.bytes > 300 * 2 ** 20) {
+      return json({ error: "invalid_body" }, 400, headers);
+    }
+    // Edge metadata only. Other regions and disabled deployments need no limiter or budget writes.
+    if (request.cf?.country !== "CN" || env.AUTO_ROS_ROUTING !== "true" || !env.OPERATOR_ROS || !env.INFRASTRUCTURE_DB) return fallback();
+    const store = options.store ?? (env.DB ? new D1StatsStore(env.DB) : undefined);
+    if (!store) return fallback();
+    const nowMs = options.now?.() ?? Date.now();
+    const limit = await checkRequestRateLimit(request, env, store, downloadRouteLimit, nowMs);
+    if (!limit.allowed) {
+      headers.set("Retry-After", String(limit.retryAfterSeconds));
+      return json({ error: "rate_limited", retryAfterSeconds: limit.retryAfterSeconds }, 429, headers);
+    }
+    if (request.signal.aborted) return fallback();
+    const granted = await reserveDownloadBytes(env.INFRASTRUCTURE_DB, body.bytes, options.now?.() ?? Date.now());
+    return json({ line: granted ? "ros" : "r2" }, 200, headers);
+  } catch (error) {
+    if (error instanceof HttpError) return json({ error: error.code }, error.status, headers);
+    return fallback();
+  }
+}
+
 export async function handleRequest(request: Request, env: Env, options: HandlerOptions = {}): Promise<Response> {
   const origin = request.headers.get("Origin");
   const allowedOrigins = parseAllowedOrigins(env.ALLOWED_ORIGINS);
@@ -801,6 +837,15 @@ export async function handleRequest(request: Request, env: Env, options: Handler
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/u, "") || "/";
   if (path === "/health" && request.method === "GET") return json({ ok: true, catalogGeneratedAt: PUBLIC_RESOURCE_CATALOG_GENERATED_AT, registryHash: PUBLIC_RESOURCE_REGISTRY_SHA256 }, 200, corsHeaders);
+  if (path === "/v1/download-route") {
+    if (request.method !== "POST") {
+      corsHeaders.set("Allow", "POST");
+      return json({ error: "method_not_allowed" }, 405, corsHeaders);
+    }
+    if (!origin) return json({ error: "origin_required" }, 403, corsHeaders);
+    if (url.search) return json({ error: "invalid_body" }, 400, corsHeaders);
+    return downloadRoute(request, env, options, corsHeaders);
+  }
 
   const store = options.store ?? (env.DB ? new D1StatsStore(env.DB) : undefined);
   if (!store) return json({ error: "stats_unavailable" }, 503, corsHeaders);

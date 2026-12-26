@@ -3,7 +3,8 @@ import { observeImage } from "./viewport-images";
 import { reconcileList, setSurfaceVisible } from "./motion";
 import { saveDownloadBlob } from "./save-download";
 import { reportDownloadFailure } from "../lib/resource-reports-client";
-import { downloadLineNames, getDownloadLine, type DownloadLine } from "../lib/download-preference";
+import { downloadLineNames, getDownloadLine, getDownloadLineMode, type DownloadLine, type DownloadLineMode } from "../lib/download-preference";
+import { chooseAutomaticLine } from "../lib/download-routing";
 import { DownloadTimeoutError, monitorDownloadBody, orderDownloadSources, readDownload, readDownloadBlob, readDownloadResponse } from "../lib/download-source";
 import { DOWNLOAD_CONCURRENCY, MAX_BATCH_BYTES, MAX_BATCH_FILES, toggleBatchSelection, uniqueZipFilename, type BatchResource } from "../lib/batch";
 import { getBrowserStatsClient } from "../lib/stats-client";
@@ -15,7 +16,7 @@ type BatchDownloadPreference = {
   preferUpscaled: boolean;
   keepFailed?: (ids: readonly string[]) => void;
   line?: DownloadLine | undefined;
-  chooseLine?: (dual: number, total: number, signal: AbortSignal) => Promise<DownloadLine | undefined>;
+  chooseLine?: (dual: number, total: number, signal: AbortSignal) => Promise<DownloadLineMode | undefined>;
 };
 
 type BatchTrayOptions = {
@@ -352,16 +353,17 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     }
   }
 
-  function chooseLine(dual: number, total: number, signal: AbortSignal): Promise<DownloadLine | undefined> {
+  function chooseLine(dual: number, total: number, signal: AbortSignal): Promise<DownloadLineMode | undefined> {
     if (!lineDialog || signal.aborted) return Promise.resolve(undefined);
     const dialog = lineDialog;
-    const preferred = getDownloadLine();
-    const alternate = preferred === "r2" ? "ros" : "r2";
+    const mode = getDownloadLineMode();
+    const lines: DownloadLineMode[] = mode === "auto" ? ["auto", "r2", "ros"] : [mode, mode === "r2" ? "ros" : "r2"];
     const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("[data-batch-pick-line]")];
-    for (const [index, line] of ([preferred, alternate] as const).entries()) {
-      const button = buttons[index]!;
-      button.value = line;
-      button.textContent = index === 0 ? `${downloadLineNames[line]}（首选）` : downloadLineNames[line];
+    for (const [index, button] of buttons.entries()) {
+      const line = lines[index];
+      button.hidden = !line;
+      button.value = line ?? "";
+      if (line) button.textContent = line === "auto" ? "自动选择" : downloadLineNames[line] + (line === mode ? "（首选）" : "");
     }
     dialog.querySelector<HTMLElement>("[data-batch-line-note]")!.textContent = dual < total
       ? `${dual} 项可选择线路，其余 ${total - dual} 项使用各自可用的线路。`
@@ -373,8 +375,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       signal.addEventListener("abort", abort, { once: true });
       dialog.addEventListener("close", () => {
         signal.removeEventListener("abort", abort);
-        const line = dialog.returnValue;
-        resolve(!signal.aborted && (line === "r2" || line === "ros") ? line : undefined);
+        resolve(signal.aborted ? undefined : lines.find(line => line === dialog.returnValue));
       }, { once: true });
     });
   }
@@ -509,7 +510,8 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
     if (resource && download) items.push({ resource, download });
     else failed.add(id);
   }
-  const totalBytes = items.reduce((sum, item) => sum + item.download.sizeBytes, 0);
+  const totalBytes = items.reduce((sum, { download: { sizeBytes } }) =>
+    sum + (Number.isSafeInteger(sizeBytes) && sizeBytes > 0 ? sizeBytes : 0), 0);
   if (totalBytes > MAX_BATCH_BYTES) {
     options.setStatus("所选文件总大小超过 " + MAX_BATCH_BYTES / (1024 * 1024) + " MiB，请减少选择。");
     return;
@@ -522,18 +524,25 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
   const controller = new AbortController();
   const page = pageSignal();
   const { signal, dispose } = abortScope([controller.signal, page, ...(options.signal ? [options.signal] : [])]);
-  let line = options.line ?? getDownloadLine();
-  const dual = items.filter(({ download }) => download.fallbackUrl && download.fallbackUrl !== download.url).length;
+  const dual = items.filter(({ download }) => download.fallbackUrl && download.fallbackUrl !== download.url);
   type Delivery = Awaited<ReturnType<typeof readDownload<Blob>>>;
   const objects = new Map<string, Promise<Delivery | undefined>>();
   try {
     let chosenLine = options.line;
-    if (dual > 0 && options.chooseLine) {
+    if (dual.length && !chosenLine && options.chooseLine) {
       options.setStatus("");
-      const chosen = await options.chooseLine(dual, items.length, signal);
+      const chosen = await options.chooseLine(dual.length, items.length, signal);
       if (!chosen) { if (!page.aborted) options.setStatus("下载已取消"); return; }
-      line = chosen;
-      chosenLine = chosen;
+      if (chosen !== "auto") chosenLine = chosen;
+    }
+    let line = chosenLine ?? getDownloadLine();
+    if (dual.length && !chosenLine && getDownloadLineMode() === "auto") {
+      const bytes = dualTransferBytes(dual);
+      if (bytes > 0) {
+        options.setStatus("正在选择下载线路…");
+        line = await chooseAutomaticLine(bytes, signal);
+        throwIfAborted(signal);
+      }
     }
     options.setStatus("正在下载 " + completed + " / " + options.selectedIds.length);
     await runWithConcurrency(items, DOWNLOAD_CONCURRENCY, async ({ download, resource }) => {
@@ -620,6 +629,23 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
 }
 
 class BatchSizeError extends Error {}
+
+// The ZIP size limit counts every entry, but a shared URL is transferred only once.
+function dualTransferBytes(items: readonly { download: PublicDownload }[]): number {
+  const sizes = new Map<string, number>();
+  let bytes = 0;
+  for (const { download: { url, sizeBytes } } of items) {
+    if (!Number.isSafeInteger(sizeBytes) || sizeBytes <= 0) return 0;
+    const previous = sizes.get(url);
+    if (previous !== undefined) {
+      if (previous !== sizeBytes) return 0;
+      continue;
+    }
+    sizes.set(url, sizeBytes);
+    bytes += sizeBytes;
+  }
+  return Number.isSafeInteger(bytes) ? bytes : 0;
+}
 
 function downloadFailureMessage(error: unknown): string {
   if (error instanceof BatchSizeError) return `文件总大小超过 ${MAX_BATCH_BYTES / (1024 * 1024)} MiB，请减少选择。`;

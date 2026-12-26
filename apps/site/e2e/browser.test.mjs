@@ -54,6 +54,97 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     const [file] = await Promise.all([page.waitForEvent('download'), page.locator('[data-download-kind]:visible').first().click()]);
     assert.deepEqual(await readFile(await file.path()), fixture);
   });
+  await t.test('automatic downloads use one grant per file, reverse the backup and respect manual choices and cancellation', async t => {
+    // The default build has no API or mirror. Use origins allowed by its real CSP,
+    // and add the optional backup before the detail module binds the row.
+    const api = 'https://dl.rhythmarchive.top/__routing__';
+    const endpoint = api + '/v1/download-route';
+    const r2 = api + '/r2';
+    const ros = 'https://rhythm-assets.cn-nb1.rains3.com/__routing__/ros';
+    await page.addInitScript(({ r2, ros }) => {
+      if (location.search !== '?routing-fixture') return;
+      document.addEventListener('readystatechange', () => {
+        if (document.readyState !== 'interactive') return;
+        const main = document.querySelector('[data-download-panel]:not([hidden]) [data-download-kind="original"]');
+        const backup = main.parentElement.querySelector('[data-download-kind="backup"]') ?? main.cloneNode(true);
+        for (const button of [main, backup]) Object.assign(button.dataset, { downloadUrl: r2, backupUrl: ros });
+        backup.dataset.downloadKind = 'backup';
+        backup.className = 'button detail-file-download download-file-backup';
+        backup.textContent = '备用下载';
+        main.after(backup);
+      });
+    }, { r2, ros });
+    const headers = { 'Access-Control-Allow-Origin': host };
+    const requests = [];
+    const resume = Promise.withResolvers();
+    let mirror = 'ok';
+    const intercept = async route => {
+      const request = route.request();
+      const url = request.url();
+      if (![endpoint, r2, ros].includes(url)) return route.fallback();
+      requests.push(request);
+      if (url === endpoint) return route.fulfill({ json: { line: 'ros' }, headers });
+      if (url === ros && mirror === 'paused') await resume.promise;
+      if (url === ros && mirror === 'failed') return route.fulfill({ status: 429, headers });
+      return route.fulfill({ body: fixture, contentType: 'image/png', headers });
+    };
+    await page.route('**/__routing__/**', intercept);
+    t.after(async () => {
+      resume.resolve();
+      await page.unroute('**/__routing__/**', intercept);
+      await page.evaluate(() => localStorage.removeItem('rhythm-archive-download-line'));
+    });
+    await page.goto(host + '/r/01a00093-08e4-7c10-9ad6-3e0c53af9c7e/?routing-fixture');
+    await page.evaluate(url => { document.documentElement.dataset.statsApiUrl = url; }, api);
+    const main = page.locator('[data-download-kind="original"]:visible').first();
+    const backup = page.locator('[data-download-kind="backup"]:visible').first();
+    const bytes = Number(await main.getAttribute('data-file-bytes'));
+    assert.ok(Number.isSafeInteger(bytes) && bytes > 0);
+    const checkRequests = (...urls) => {
+      assert.deepEqual(requests.map(request => request.url()), urls);
+      for (const request of requests.splice(0)) {
+        if (request.url() !== endpoint) {
+          assert.equal(request.resourceType(), 'xhr');
+          continue;
+        }
+        assert.equal(request.method(), 'POST');
+        assert.match(request.headers()['content-type'], /^text\/plain\b/iu);
+        assert.equal(request.headers().referer, undefined);
+        assert.deepEqual(request.postDataJSON(), { bytes });
+      }
+    };
+    const download = async (button, ...urls) => {
+      const [file] = await Promise.all([page.waitForEvent('download'), button.click()]);
+      assert.deepEqual(await readFile(await file.path()), fixture);
+      checkRequests(...urls);
+    };
+    const select = async line => {
+      await page.locator('[data-settings-toggle]').click();
+      await page.locator(`label:has([data-download-line-option][value="${line}"])`).click();
+      await page.keyboard.press('Escape');
+    };
+    await download(main, endpoint, ros);
+    await download(backup, r2);
+    await select('r2');
+    await download(main, r2);
+    await download(backup, ros);
+    await select('auto');
+
+    mirror = 'paused';
+    await Promise.all([page.waitForRequest(ros), main.click()]);
+    assert.ok(await backup.isDisabled());
+    const cancel = page.locator('.download-cancel');
+    await Promise.all([page.waitForEvent('requestfailed', { predicate: request => request.url() === ros }), cancel.click()]);
+    await cancel.waitFor({ state: 'detached' });
+    resume.resolve();
+    assert.ok(await main.evaluate(button => button === document.activeElement));
+    assert.ok(await backup.isEnabled());
+    checkRequests(endpoint, ros);
+
+    mirror = 'failed';
+    await download(main, endpoint, ros, r2);
+    await download(main, r2);
+  });
   await t.test('sticky navigation remains available on the updates page', async () => {
     await page.goto(host + '/updates/');
     await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
