@@ -1,6 +1,7 @@
 import { abortScope, throwIfAborted } from "../lib/abort";
 import { beginButtonTask } from "./button-task";
 import { saveDownloadBlob } from "./save-download";
+import { createDownloadHistory } from "../lib/download-history";
 import { pageSignal } from "./page-lifecycle";
 import { DownloadTimeoutError, orderDownloadSources, readDownload, readDownloadBlob } from "../lib/download-source";
 import { getBrowserStatsClient } from "../lib/stats-client";
@@ -59,6 +60,9 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
     throwIfAborted(signal);
     fetched = true;
     saveDownloadBlob(blob, filename);
+    if (resourceId) createDownloadHistory().record([{
+      id: resourceId, title: button.closest<HTMLElement>("[data-detail-root]")?.dataset?.resourceTitle || filename,
+    }], false);
     if (resourceId) void getBrowserStatsClient().trackResourceDownload(resourceId, { source, bytes: blob.size, automatic, manual: manual && !automatic });
     if (status) status.textContent = automatic && detailAction ? "已通过备用线路开始下载" : "已开始下载";
   } catch (error) {

@@ -2,6 +2,9 @@ import { archiveDate as activityDate, archiveTime as activityTime } from "../lib
 import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal } from "./page-lifecycle";
 import { createLocalLibrary, LIBRARY_KEY, matchesHistoryFilter, type HistoryFilter, type LibraryEntry, type LibraryTab } from "../lib/local-library";
+import { historyCutoff, sameEntries, type FavoriteFilters } from "../lib/library-view";
+import { setupFavoriteTools } from "./library-favorites";
+import { setupDownloadHistory } from "./library-downloads";
 import { galleryCardView } from "../lib/card-view-model";
 import type { GalleryCard } from "../lib/gallery-projection";
 import { GAME_CONFIG, CATEGORY_LABELS, type GameId, type ResourceTypeId } from "../lib/game-config";
@@ -15,6 +18,12 @@ onPageLoad(() => {
   const root = document.querySelector<HTMLElement>("[data-library-root]");
   if (root) initialize(root);
 });
+
+type LibrarySnapshot = {
+  selected: string[];
+  filters: FavoriteFilters;
+  historyOrder?: [string, number][];
+};
 
 function initialize(root: HTMLElement): void {
   const signal = pageSignal();
@@ -40,18 +49,31 @@ function initialize(root: HTMLElement): void {
   const categories = new Set<string>(JSON.parse(root.dataset.categories ?? "[]"));
   const library = createLocalLibrary();
   const base = document.documentElement.dataset.basePath ?? "/";
+  setupDownloadHistory(root, base);
   let tab: LibraryTab = new URL(location.href).searchParams.get("tab") === "history" ? "history" : "favorites";
   let historyOrder = new Map<string, number>();
   const navigation = setupListNavigation(grid, "local-library", undefined,
     () => grid.querySelectorAll(".library-entry").length,
-    () => tab === "history" ? [...historyOrder] : undefined);
-  const snapshot = navigation.returnPosition?.snapshot;
-  if (tab === "history" && Array.isArray(snapshot)) historyOrder = new Map(snapshot);
+    (): LibrarySnapshot => ({
+      selected: tray.selectedIds(),
+      filters: favorites.snapshot(),
+      ...(tab === "history" ? { historyOrder: [...historyOrder] } : {}),
+    }));
+  const snapshot = navigation.returnPosition?.snapshot as LibrarySnapshot | undefined;
+  if (tab === "history") {
+    const order = Array.isArray(snapshot) ? snapshot : snapshot?.historyOrder;
+    if (Array.isArray(order)) historyOrder = new Map(order);
+  }
+  let restoreSelection = Array.isArray(snapshot?.selected) ? snapshot.selected : [];
+  const favorites = setupFavoriteTools(root, library, snapshot?.filters,
+    (message, focusGroup) => { void refresh(message, undefined, undefined, focusGroup); },
+    () => { if (!busy && tab === "favorites") { visibleCount = 48; void refresh(); } });
   let visibleCount = Math.min(500, navigation.visibleCount(48));
   let data = library.read().data;
-  let cards = new Map<string, GalleryCard>();
-  let loaded = new Set<string>();
-  let pending = new Map<string, Promise<void>>();
+  let reusable: { data: typeof data; count: number } | undefined;
+  const cards = new Map<string, GalleryCard>();
+  const loaded = new Set<string>();
+  const pending = new Map<string, Promise<void>>();
   let runToken = 0;
   let busy = false;
   let writable = true;
@@ -62,18 +84,17 @@ function initialize(root: HTMLElement): void {
     onDetailLink: navigation.captureLink,
     getResource: (id) => cards.get(id),
     onDownload: async (preference, selectedIds, setStatus, taskSignal) => {
-      busy = true;
-      setControls();
-      try {
-        const manifestUrl = [...new Set(selectedIds.map((id) => {
-          const entry = [...data.favorites, ...data.history].find((item) => item.id === id)!;
-          return sitePath(`/data/batch/${categoryKey(entry)}.json`, base);
-        }))];
-        await downloadSelectedBatchFromManifest({ selectedIds, manifestUrl, getResource: (id) => cards.get(id), ...preference, filename: "rhythm-archive-collection.zip", setStatus, ...(taskSignal ? { signal: taskSignal } : {}) });
-      } finally {
-        busy = false;
-        if (reloadPending) reload(); else void refresh();
+      const keys = new Set<string>();
+      for (const id of selectedIds) {
+        const entry = data[tab].find((item) => item.id === id);
+        if (!entry || !categories.has(categoryKey(entry)) || !cards.has(id)) {
+          setStatus("所选资源已变化，请重新选择。");
+          return;
+        }
+        keys.add(categoryKey(entry));
       }
+      const manifestUrl = [...keys].map((key) => sitePath(`/data/batch/${key}.json`, base));
+      await downloadSelectedBatchFromManifest({ selectedIds, manifestUrl, getResource: (id) => cards.get(id), ...preference, filename: "rhythm-archive-collection.zip", setStatus, ...(taskSignal ? { signal: taskSignal } : {}) });
     },
   });
 
@@ -83,44 +104,51 @@ function initialize(root: HTMLElement): void {
     if (loaded.has(key) || !categories.has(key)) return;
     let request = pending.get(key);
     if (!request) {
-      const targetCards = cards;
-      const targetLoaded = loaded;
-      const targetPending = pending;
-      const wanted = new Set([...data.favorites, ...data.history].filter((entry) => categoryKey(entry) === key).map((entry) => entry.id));
       request = (async () => {
         const resources = await loadStaticData<GalleryCard[]>(sitePath(`/data/galleries/${key}.json`, base));
         if (signal.aborted) return;
         if (!Array.isArray(resources)) throw new Error("Invalid gallery data");
-        for (const resource of resources) if (wanted.has(resource.resourceId)) targetCards.set(resource.resourceId, resource);
-        targetLoaded.add(key);
-      })().finally(() => targetPending.delete(key));
+        const wanted = new Set([...data.favorites, ...data.history].filter((entry) => categoryKey(entry) === key).map((entry) => entry.id));
+        for (const resource of resources) if (wanted.has(resource.resourceId)) cards.set(resource.resourceId, resource);
+        loaded.add(key);
+      })().finally(() => pending.delete(key));
       pending.set(key, request);
     }
     await request;
   }
 
-  async function refresh(message = "", focusAfterRemove?: { origin: HTMLButtonElement; id?: string }, firstAdded?: number): Promise<void> {
+  async function refresh(message = "", focusAfterRemove?: { origin: HTMLButtonElement; id?: string }, loadMore?: { offset: number; keyboard: boolean }, focusGroup?: string): Promise<void> {
     if (signal.aborted) return;
     const token = ++runToken;
     const state = library.read();
+    // Cached categories only contain cards that were saved at the time.
+    // Re-read just the category with a new entry, and only when it is visible.
+    const previous = new Set([...data.favorites, ...data.history].map((entry) => categoryKey(entry) + "/" + entry.id));
     data = state.data;
     writable = state.writable;
-    const retained = new Set([...data.favorites, ...data.history].map((entry) => entry.id));
-    if (!busy && tray.selectedIds().some((id) => !retained.has(id))) tray.clearSelection();
+    for (const entry of [...data.favorites, ...data.history]) {
+      if (!previous.has(categoryKey(entry) + "/" + entry.id)) loaded.delete(categoryKey(entry));
+    }
+    const retained = new Set(data[tab].map((entry) => entry.id));
+    const selected = tray.selectedIds();
+    if (!busy && selected.some((id) => !retained.has(id))) tray.replaceSelection(selected.filter((id) => retained.has(id)));
     warning.textContent = message || state.warning;
-    let entries = data[tab];
+    let entries = favorites.update(data[tab], tab);
     if (tab === "history") {
       const byId = new Map(entries.map((entry) => [entry.id, entry]));
       const previous: LibraryEntry[] = [];
       for (const [id, at] of historyOrder) {
         const entry = byId.get(id);
-        if (!entry) continue;
-        previous.push({ ...entry, at });
+        if (!entry || !Number.isSafeInteger(at) || at < 1 || at > Date.now() || activityDate.format(entry.at) !== activityDate.format(at)) continue;
+        previous.push(entry);
         byId.delete(id);
       }
-      // Keep day groups and cards stable for this visit. The library itself
-      // still records the latest timestamps, including new items from other tabs.
-      entries = [...previous, ...byId.values()];
+      // Preserve the previous order within a day, but a revisit across midnight
+      // must move to the same day used by the deletion preview.
+      const days = new Map<string, LibraryEntry[]>();
+      for (const entry of entries) days.set(activityDate.format(entry.at), []);
+      for (const entry of [...previous, ...byId.values()]) days.get(activityDate.format(entry.at))!.push(entry);
+      entries = [...days.values()].flat();
       historyOrder = new Map(entries.map(({ id, at }) => [id, at]));
     }
     for (const button of tabs) {
@@ -147,10 +175,13 @@ function initialize(root: HTMLElement): void {
     game.replaceChildren(new Option("全部游戏", ""), ...[...games].map((id) => new Option(GAME_CONFIG[id as GameId]?.displayName ?? id, id)));
     game.value = selectedGame;
     empty.hidden = entries.length > 0;
+    const filtered = data[tab].length !== entries.length;
     const hasRecent = tab === "favorites" && data.history.length > 0;
-    viewHistory.hidden = !hasRecent;
-    emptyGames.hidden = hasRecent;
-    root.querySelector<HTMLElement>("[data-library-empty-copy]")!.textContent = tab === "favorites"
+    viewHistory.hidden = filtered || !hasRecent;
+    emptyGames.hidden = filtered || hasRecent;
+    root.querySelector<HTMLElement>("[data-library-empty-copy]")!.textContent = filtered
+      ? "没有符合条件的收藏，请调整或清除筛选。"
+      : tab === "favorites"
       ? hasRecent ? "暂无收藏。可以从最近浏览中打开资源详情并收藏。" : "暂无收藏。在资源详情页点击“收藏”即可添加。"
       : "暂无最近浏览。打开资源详情后会自动记录。";
     retry.hidden = true;
@@ -158,7 +189,8 @@ function initialize(root: HTMLElement): void {
     const visible = entries.slice(0, visibleCount);
     if (loading) loading.hidden = !visible.length || grid.childElementCount > 0;
     grid.setAttribute("aria-busy", "true");
-    const keys = [...new Set(visible.map(categoryKey))];
+    const restoring = data[tab].filter((entry) => restoreSelection.includes(entry.id));
+    const keys = [...new Set([...visible, ...restoring].map(categoryKey))];
     const failed = new Set<string>();
     let next = 0;
     await Promise.all(Array.from({ length: Math.min(3, keys.length) }, async () => {
@@ -171,7 +203,30 @@ function initialize(root: HTMLElement): void {
     if (loading) loading.hidden = true;
     grid.removeAttribute("aria-busy");
     const restoreRemoveFocus = focusAfterRemove && document.activeElement === focusAfterRemove.origin;
-    renderEntries(visible, failed);
+    if (restoreSelection.length) {
+      tray.replaceSelection(restoreSelection.filter((id) => retained.has(id) && cards.has(id)));
+      restoreSelection = [];
+    }
+    const restoreGroupFocus = focusGroup && document.activeElement instanceof HTMLElement &&
+      document.activeElement.dataset.librarySetGroup === focusGroup;
+    // Reuse only a complete, unfiltered favorites prefix from the same saved
+    // library. A storage event may still be queued when "more" is clicked.
+    const filters = favorites.snapshot();
+    const complete = tab === "favorites" && !failed.size && !state.warning && !restoring.length
+      && !filters.query && !filters.game && !filters.category && !filters.group
+      && visible.every((entry) => cards.has(entry.id));
+    if (loadMore && complete && reusable && reusable.count === loadMore.offset
+      && grid.childElementCount === loadMore.offset && visible.length > loadMore.offset
+      && sameEntries(reusable.data.favorites, data.favorites) && sameEntries(reusable.data.history, data.history)) {
+      grid.append(...visible.slice(loadMore.offset).map((entry, index) => renderEntry(entry, loadMore.offset + index, false)));
+    } else {
+      renderEntries(visible, failed);
+    }
+    reusable = complete ? { data, count: visible.length } : undefined;
+    if (restoreGroupFocus) {
+      const groupButton = [...grid.querySelectorAll<HTMLButtonElement>("[data-library-set-group]")].find((button) => button.dataset.librarySetGroup === focusGroup);
+      (groupButton ?? root.querySelector<HTMLElement>("[data-library-query]"))?.focus({ preventScroll: true });
+    }
     if (restoreRemoveFocus) {
       const next = [...grid.querySelectorAll<HTMLButtonElement>("[data-library-remove]")]
         .find((button) => button.dataset.libraryRemove === focusAfterRemove.id);
@@ -179,14 +234,14 @@ function initialize(root: HTMLElement): void {
     }
     navigation.remember(visibleCount);
     revealContent(grid);
-    count.textContent = `${entries.length} 项资源`;
+    count.textContent = filtered ? `匹配 ${entries.length} / ${data[tab].length} 项` : `${entries.length} 项资源`;
     retry.hidden = failed.size === 0;
     if (failed.size) warning.textContent = [warning.textContent, "部分资源加载失败，请重试。"].filter(Boolean).join(" ");
     more.hidden = visible.length >= entries.length;
     tray.syncCards();
     setControls();
     navigation.restore();
-    if (firstAdded !== undefined) focusAppendedCard(grid, firstAdded, more, ".library-entry");
+    if (loadMore?.keyboard) focusAppendedCard(grid, loadMore.offset, more, ".library-entry");
   }
 
   function renderEntries(entries: LibraryEntry[], failed: ReadonlySet<string>): void {
@@ -227,6 +282,7 @@ function initialize(root: HTMLElement): void {
     if (resource) {
       const view = galleryCardView(resource);
       delete view.subtitle;
+      if (entry.variantId) view.route += "?variant=" + encodeURIComponent(entry.variantId);
       view.context = `${GAME_CONFIG[entry.game as GameId]?.displayName ?? entry.game} · ${CATEGORY_LABELS[entry.category as ResourceTypeId] ?? entry.category}`;
       row.append(renderResourceCard(view, {
         basePath: base, index, isSelected: tray.isSelected(entry.id), showViews: false,
@@ -238,7 +294,7 @@ function initialize(root: HTMLElement): void {
       const title = document.createElement("h3");
       title.textContent = entry.title || "资源";
       const note = document.createElement("p");
-      note.textContent = failed ? "加载失败，请重试" : "资源已下架或暂不可用";
+      note.textContent = failed ? "加载失败，请重试" : "资源暂不可用，仍保留此记录。";
       placeholder.append(title, note);
       row.append(placeholder);
     }
@@ -249,7 +305,17 @@ function initialize(root: HTMLElement): void {
     if (tab === "history") {
       time.className = "library-entry-time";
       time.textContent = activityTime.format(entry.at);
-    } else time.textContent = activityDate.format(entry.at);
+    } else {
+      time.textContent = activityDate.format(entry.at);
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "text-link";
+      edit.dataset.librarySetGroup = entry.id;
+      edit.textContent = entry.group || "设置分组";
+      edit.setAttribute("aria-label", `设置分组 ${entry.title}${entry.group ? "，当前为" + entry.group : ""}`);
+      edit.setAttribute("aria-haspopup", "dialog");
+      footer.append(edit);
+    }
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "text-link";
@@ -262,6 +328,7 @@ function initialize(root: HTMLElement): void {
   }
   function setControls(): void {
     for (const button of root.querySelectorAll<HTMLButtonElement>("[data-library-tab], [data-library-remove], [data-clear-history], [data-history-tools-toggle], [data-library-more], [data-library-retry], [data-select-resource]")) button.disabled = busy;
+    favorites.setBusy(busy, writable);
     before.disabled = game.disabled = busy || !writable;
     updateHistoryMatch();
     if (!writable) {
@@ -270,10 +337,7 @@ function initialize(root: HTMLElement): void {
     }
   }
   function historyFilter(): HistoryFilter {
-    // Date inputs use calendar dates; interpret the cutoff in the browser's local
-    // timezone, matching the dates displayed on the records (not UTC parsing).
-    const parts = before.value.split("-").map(Number);
-    const cutoff = before.value ? new Date(parts[0]!, parts[1]! - 1, parts[2]!).getTime() : undefined;
+    const cutoff = before.value ? historyCutoff(before.value) : undefined;
     return { ...(game.value ? { game: game.value } : {}), ...(cutoff === undefined ? {} : { before: cutoff }) };
   }
   function updateHistoryMatch(): void {
@@ -292,6 +356,7 @@ function initialize(root: HTMLElement): void {
     if (busy || next === tab) return;
     tab = next;
     historyOrder.clear();
+    restoreSelection = [];
     tray.clearSelection();
     visibleCount = 48;
     const url = new URL(location.href);
@@ -310,6 +375,8 @@ function initialize(root: HTMLElement): void {
     });
   });
   grid.addEventListener("click", (event) => {
+    const edit = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("[data-library-set-group]") : null;
+    if (edit && !busy && writable) { favorites.editGroup(edit.dataset.librarySetGroup!); return; }
     const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("[data-library-remove]") : null;
     if (!button || busy) return;
     const id = button.dataset.libraryRemove!;
@@ -355,19 +422,31 @@ function initialize(root: HTMLElement): void {
   });
   more.addEventListener("click", (event) => {
     if (busy || grid.getAttribute("aria-busy") === "true") return;
-    const firstAdded = event.detail === 0 ? grid.querySelectorAll(".library-entry").length : undefined;
+    const offset = grid.querySelectorAll(".library-entry").length;
     visibleCount += 48;
-    void refresh("", undefined, firstAdded);
+    void refresh("", undefined, { offset, keyboard: event.detail === 0 });
   });
   retry.addEventListener("click", () => { if (!busy) void refresh(); });
   const reload = () => {
     if (busy) { reloadPending = true; return; }
     reloadPending = false;
-    tray.clearSelection();
-    cards = new Map(); loaded = new Set(); pending = new Map();
+    const state = library.read();
+    if (!state.warning && state.writable === writable && data[tab].length && sameEntries(data[tab], state.data[tab])) {
+      const other = tab === "history" ? "favorites" : "history";
+      const counter = root.querySelector<HTMLElement>(`[data-library-tab="${other}"] [data-library-tab-count]`);
+      if (counter) counter.textContent = String(state.data[other].length);
+      return;
+    }
     void refresh();
   };
   window.addEventListener("storage", (event) => { if (event.key === LIBRARY_KEY || event.key === null) reload(); }, { signal });
   window.addEventListener("pageshow", (event) => { if (event.persisted) reload(); }, { signal });
+  // Apply pending cross-tab changes only after the tray can accept a revised
+  // selection. A history-only change must still re-enable the controls.
+  root.addEventListener("batch:busy-change", () => {
+    busy = tray.isBusy();
+    setControls();
+    if (!busy && reloadPending) reload();
+  });
   void refresh();
 }
