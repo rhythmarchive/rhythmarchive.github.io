@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import CardSkeleton from "../../components/CardSkeleton.astro";
 import BatchTray from "../../components/BatchTray.astro";
 import { getPublicNavigationGames } from "../../lib/site-data";
+import { GROUP_NAME_LIMIT } from "../../lib/local-library";
 import { urls } from "../../lib/site-urls";
 import "../../styles/local-library.css";
 
@@ -12,6 +13,7 @@ const categories = getPublicNavigationGames().flatMap((game) => game.categories.
   <section class="page-container gallery-shell library-shell" data-library-root data-categories={JSON.stringify(categories)}>
     <div class="page-heading library-heading">
       <h1>收藏与历史</h1>
+      <button class="text-link" type="button" data-download-history-open aria-haspopup="dialog" hidden>下载记录</button>
     </div>
     <div class="variant-tabs library-tabs" role="tablist" aria-label="收藏与历史">
       <button type="button" role="tab" id="favorites-tab" data-library-tab="favorites" aria-controls="library-panel" aria-selected="true"><span>收藏夹</span><span class="library-tab-count" data-library-tab-count>0</span></button>
@@ -26,7 +28,27 @@ const categories = getPublicNavigationGames().flatMap((game) => game.categories.
         </div>
         <div class="gallery-toolbar-actions">
           <button type="button" class="text-link" data-library-retry hidden>重试</button>
+          <button type="button" class="text-link" data-library-filter-toggle aria-expanded="false" aria-controls="library-options" hidden>管理收藏</button>
+          <button type="button" class="text-link" data-library-import hidden>导入收藏</button>
+          <input type="file" data-library-file accept="application/json,.json" aria-label="选择收藏备份" hidden />
           <button type="button" class="button button-secondary" data-history-tools-toggle aria-expanded="false" aria-controls="library-history-tools" hidden>管理历史</button>
+        </div>
+      </div>
+      <div class="library-history-tools library-filters" id="library-options" data-library-filters hidden>
+        <div class="library-options">
+          <label class="gallery-search">
+            <span class="sr-only">搜索收藏标题</span>
+            <svg class="gallery-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" data-library-query placeholder="搜索收藏标题" maxlength="240" autocomplete="off" />
+          </label>
+          <label class="filter-control"><span class="sr-only">游戏</span><select data-library-game><option value="">全部游戏</option></select></label>
+          <label class="filter-control"><span class="sr-only">资源类型</span><select data-library-category><option value="">全部类型</option></select></label>
+          <label class="filter-control"><span class="sr-only">收藏分组</span><select data-library-group><option value="">全部分组</option></select></label>
+          <button class="text-link" type="button" data-library-reset>清除筛选</button>
+        </div>
+        <div class="library-backup-actions" data-library-backup-actions>
+          <button type="button" class="text-link" data-library-offline data-resource-root={urls.absoluteUrl("/r/")} aria-label="保存离线清单">离线清单</button>
+          <button type="button" class="text-link" data-library-export>导出全部收藏</button>
         </div>
       </div>
       <form id="library-history-tools" class="library-history-tools" data-history-tools aria-label="批量删除浏览记录" hidden>
@@ -35,7 +57,7 @@ const categories = getPublicNavigationGames().flatMap((game) => game.categories.
           <label class="filter-control"><span>删除此日期之前的记录</span><input type="date" data-history-before aria-describedby="library-history-note" /></label>
           <label class="filter-control"><span>游戏</span><select data-history-game><option value="">全部游戏</option></select></label>
         </div>
-        <p class="detail-note" id="library-history-note">不含所选日期当天；同时选择日期和游戏时，只删除符合两项条件的记录。收藏夹不受影响。</p>
+        <p class="detail-note" id="library-history-note">按北京时间计算，不含所选日期当天。选择游戏后只删除该游戏的记录。收藏夹不受影响。</p>
         <p class="detail-note" data-history-match role="status"></p>
         <div class="library-history-actions">
           <button type="button" class="button button-secondary" data-history-tools-close>收起</button>
@@ -55,6 +77,34 @@ const categories = getPublicNavigationGames().flatMap((game) => game.categories.
       <div data-library-loading hidden><CardSkeleton /></div>
       <div class="gallery-more"><button class="button button-secondary" type="button" data-library-more hidden>加载更多</button></div>
     </div>
+    <dialog class="gallery-filter-dialog gallery-pack-dialog" data-library-group-editor aria-labelledby="library-group-title">
+      <header><h2 id="library-group-title">设置收藏分组</h2></header>
+      <form class="gallery-filter-mount">
+        <p class="detail-note" data-library-group-title></p>
+        <label class="filter-control"><span>分组</span><select data-library-group-choice></select></label>
+        <label class="filter-control" data-library-new-group hidden>
+          <span>新分组名称</span>
+          <input class="popover-search" data-library-group-name type="text" maxlength={GROUP_NAME_LIMIT} autocomplete="off" />
+        </label>
+        <p class="detail-note" data-library-group-error role="status"></p>
+        <div class="library-history-actions">
+          <button type="button" class="button button-secondary" data-library-group-cancel>取消</button>
+          <button type="submit" class="button button-primary">保存</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="gallery-filter-dialog gallery-pack-dialog" data-download-history aria-labelledby="library-download-title">
+      <header>
+        <h2 id="library-download-title">下载记录</h2>
+        <button type="button" class="text-link" data-download-history-close aria-label="关闭下载记录" autofocus>×</button>
+      </header>
+      <div class="gallery-filter-mount">
+        <p class="detail-note">仅记录本站交给浏览器下载的资源，ZIP 按文件列出。是否保存成功请查看浏览器下载列表。</p>
+        <p class="detail-note" role="status"></p>
+        <ol class="library-download-list"></ol>
+      </div>
+      <footer><button type="button" class="text-link" data-download-history-clear>清空下载记录</button></footer>
+    </dialog>
     <BatchTray />
     <noscript><p>请启用 JavaScript 以查看收藏和浏览历史。</p></noscript>
   </section>

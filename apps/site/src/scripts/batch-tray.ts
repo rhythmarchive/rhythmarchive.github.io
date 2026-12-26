@@ -1,7 +1,9 @@
+import { setupCardTools } from "./card-tools";
 import { abortScope, throwIfAborted } from "../lib/abort";
 import { observeImage } from "./viewport-images";
 import { reconcileList, setSurfaceVisible } from "./motion";
 import { saveDownloadBlob } from "./save-download";
+import { createDownloadHistory } from "../lib/download-history";
 import { reportDownloadFailure } from "../lib/resource-reports-client";
 import { downloadLineNames, getDownloadLine, type DownloadLine } from "../lib/download-preference";
 import { DownloadTimeoutError, monitorDownloadBody, orderDownloadSources, readDownload, readDownloadBlob, readDownloadResponse } from "../lib/download-source";
@@ -30,6 +32,7 @@ type BatchTrayOptions = {
 
 export type BatchTrayController = {
   clearSelection(): void;
+  replaceSelection(ids: readonly string[]): void;
   isSelected(resourceId: string): boolean;
   selectedIds(): string[];
   syncCards(): void;
@@ -76,6 +79,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   if (!tray || !panel || !list || !thumbs || !count) {
     return {
       clearSelection: () => undefined,
+      replaceSelection: () => undefined,
       isSelected: () => false,
       selectedIds: () => [],
       syncCards: () => undefined,
@@ -86,8 +90,19 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
     };
   }
 
+  const cardTools = setupCardTools(options.root, options.grid, options.getResource, signal);
   const controller: BatchTrayController = {
     clearSelection,
+    replaceSelection(ids) {
+      if (busy) return;
+      const next = [...new Set(ids)].filter(id => options.getResource(id)).slice(0, MAX_BATCH_FILES);
+      if (!next.length) { clearSelection(); return; }
+      selected.clear();
+      for (const id of next) selected.add(id);
+      controller.setStatus("");
+      renderTray();
+      options.onSelectionChange?.(next);
+    },
     isSelected: (resourceId) => selected.has(resourceId),
     selectedIds: () => [...selected],
     syncCards,
@@ -324,7 +339,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       const image = createThumbnail(resource, "batch-selected-image");
       image.alt = "";
       const title = document.createElement("span");
-      title.textContent = resource.displayTitle;
+      title.textContent = resource.batchNote ? `${resource.displayTitle} · ${resource.batchNote}` : resource.displayTitle;
       link.append(image, title);
       const remove = document.createElement("button");
       remove.className = "batch-selected-remove";
@@ -340,6 +355,7 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
   }
 
   function syncCards(): void {
+    cardTools?.sync();
     for (const button of options.grid.querySelectorAll<HTMLButtonElement>("[data-select-resource]")) {
       const resourceId = button.dataset.selectResource;
       if (!resourceId) continue;
@@ -502,11 +518,11 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
     return;
   }
   const failed = new Set<string>();
-  const items: { resource: BatchResource; download: PublicDownload }[] = [];
+  const items: { id: string; resource: BatchResource; download: PublicDownload }[] = [];
   for (const id of options.selectedIds) {
     const resource = options.getResource(id);
     const download = resource && chooseDownload(resource, options.preferUpscaled);
-    if (resource && download) items.push({ resource, download });
+    if (resource && download) items.push({ id, resource, download });
     else failed.add(id);
   }
   const totalBytes = items.reduce((sum, item) => sum + item.download.sizeBytes, 0);
@@ -536,7 +552,7 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
       chosenLine = chosen;
     }
     options.setStatus("正在下载 " + completed + " / " + options.selectedIds.length);
-    await runWithConcurrency(items, DOWNLOAD_CONCURRENCY, async ({ download, resource }) => {
+    await runWithConcurrency(items, DOWNLOAD_CONCURRENCY, async ({ id, download, resource }) => {
       throwIfAborted(signal);
       let delivery = objects.get(download.url);
       if (!delivery) {
@@ -569,7 +585,7 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
         });
         objects.set(download.url, delivery);
       }
-      if (!(await delivery)) failed.add(resource.resourceId);
+      if (!(await delivery)) failed.add(id);
       throwIfAborted(signal);
       options.setStatus("正在下载 " + ++completed + " / " + options.selectedIds.length);
     });
@@ -582,19 +598,33 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
     const { packBatchZip } = await import("../lib/batch-zip");
     const usedNames = new Set<string>();
     const entries: [string, Blob][] = [];
-    const stats = [];
+    // Several selected files can belong to one resource. Mixed sources can only
+    // be counted, since a single download event cannot divide bytes across lines.
+    const stats = new Map<string, { source: DownloadLine; bytes: number; automatic: boolean; manual?: boolean } | undefined>();
     for (const { resource, download } of items) {
       const delivery = await objects.get(download.url)!;
       if (!delivery) continue;
       const { data, source, automatic } = delivery;
       entries.push([uniqueZipFilename(usedNames, download.downloadFilename), data]);
       const manual = chosenLine === "ros" && Boolean(download.fallbackUrl) && !automatic;
-      stats.push({ resourceId: resource.resourceId, source, automatic, bytes: data.size, ...(manual ? { manual } : {}) });
+      const id = resource.resourceId;
+      const previous = stats.get(id);
+      if (!stats.has(id)) {
+        stats.set(id, { source, automatic, bytes: data.size, ...(manual ? { manual } : {}) });
+      } else if (previous?.source === source) {
+        previous.bytes += data.size;
+        previous.automatic &&= automatic;
+        if (!manual) delete previous.manual;
+      } else {
+        stats.set(id, undefined);
+      }
     }
     objects.clear();
     const archive = await packBatchZip(entries, signal);
     throwIfAborted(signal);
     saveDownloadBlob(archive, options.filename);
+    createDownloadHistory().record(items.filter(({ id }) => !failed.has(id))
+      .map(({ resource }) => ({ id: resource.resourceId, title: resource.displayTitle })), true);
     if (failed.size) {
       const ids = options.selectedIds.filter(id => failed.has(id));
       const names = ids.map(id => options.getResource(id)?.displayTitle || `第 ${options.selectedIds.indexOf(id) + 1} 项`);
@@ -606,7 +636,7 @@ export async function downloadSelectedBatch(options: BatchDownloadPreference & {
       options.setStatus("已开始下载");
     }
     const statsClient = getBrowserStatsClient();
-    for (const { resourceId, ...delivery } of stats) void statsClient.trackResourceDownload(resourceId, delivery);
+    for (const [resourceId, delivery] of stats) void statsClient.trackResourceDownload(resourceId, delivery);
   } catch (error) {
     if (page.aborted) return;
     if (options.signal?.aborted) { options.setStatus("下载已取消"); return; }

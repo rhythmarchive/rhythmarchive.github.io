@@ -28,12 +28,12 @@ const canToggleSource = useOriginalSource && Boolean(variant.upscaled);
     <>
       {canToggleSource ? (
         <div class="variant-tabs detail-source-tabs" role="tablist" aria-label="预览版本">
-          <button type="button" class="is-active" data-detail-source-select="original" role="tab" aria-selected="true" aria-controls={`detail-source-${variant.variantId}-original`}>原图</button>
-          <button type="button" data-detail-source-select="upscaled" role="tab" aria-selected="false" aria-controls={`detail-source-${variant.variantId}-upscaled`}>超分版</button>
+          <button type="button" class="is-active" id={`detail-source-tab-${variant.variantId}-original`} data-detail-source-select="original" role="tab" aria-selected="true" aria-controls={`detail-source-${variant.variantId}-original`}>原图</button>
+          <button type="button" id={`detail-source-tab-${variant.variantId}-upscaled`} data-detail-source-select="upscaled" role="tab" aria-selected="false" aria-controls={`detail-source-${variant.variantId}-upscaled`}>超分版</button>
         </div>
       ) : null}
       <div class="detail-source-panels">
-        <div class="detail-source-panel" id={`detail-source-${variant.variantId}-original`} data-detail-source-panel="original" role="tabpanel">
+        <div class="detail-source-panel" id={`detail-source-${variant.variantId}-original`} data-detail-source-panel="original" role={canToggleSource ? "tabpanel" : undefined} aria-labelledby={canToggleSource ? `detail-source-tab-${variant.variantId}-original` : undefined}>
           {canToggleSource && <div class="detail-preview-recovery" data-preview-recovery hidden>
             <span role="status" data-preview-recovery-message></span>
             <button type="button" class="button button-secondary" data-preview-retry>重试超分预览</button>
@@ -46,7 +46,7 @@ const canToggleSource = useOriginalSource && Boolean(variant.upscaled);
           </div>
         </div>
         {canToggleSource ? (
-          <div class="detail-source-panel" id={`detail-source-${variant.variantId}-upscaled`} data-detail-source-panel="upscaled" role="tabpanel" hidden>
+          <div class="detail-source-panel" id={`detail-source-${variant.variantId}-upscaled`} data-detail-source-panel="upscaled" role="tabpanel" aria-labelledby={`detail-source-tab-${variant.variantId}-upscaled`} hidden>
             <div class="detail-preview-frame">
               <button class="detail-preview-trigger" type="button" data-lightbox-open data-lightbox-preview-alt={alt} aria-label={alt + " 点击查看大图（超分版）"} aria-disabled="true">
                 <img data-detail-image data-upscale-src={variant.upscaled!.url} data-upscale-mirror={variant.upscaled!.fallbackUrl} sizes="(max-width: 760px) 100vw, 66vw" alt={alt} width={variant.upscaled!.width} height={variant.upscaled!.height} decoding="async" />

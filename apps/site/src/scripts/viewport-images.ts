@@ -26,7 +26,14 @@ async function recoverMirror(image: HTMLImageElement, src: string) {
 
 export function settleImage(image: HTMLImageElement, loaded: boolean): void {
   if (image.hasAttribute("data-upscale-src")) return;
+  const preview = image.closest?.<HTMLButtonElement>(".detail-preview-trigger");
   if (loaded) {
+    if (preview?.dataset.retryLabel) {
+      preview.setAttribute("aria-label", preview.dataset.retryLabel);
+      delete preview.dataset.retryLabel;
+      const hint = preview.querySelector(".detail-preview-hint");
+      if (hint) hint.textContent = "点击查看大图";
+    }
     if (image.dataset.imageState) image.dataset.imageState = "ready";
     if (image.hasAttribute("data-detail-image") && image.dataset.fallbackApplied === "true") {
       const trigger = image.closest<HTMLElement>("[data-lightbox-open]");
@@ -54,7 +61,19 @@ export function settleImage(image: HTMLImageElement, loaded: boolean): void {
       if (image.dataset.fallbackWidth) trigger.dataset.lightboxPreviewWidth = image.dataset.fallbackWidth;
       if (image.dataset.fallbackHeight) trigger.dataset.lightboxPreviewHeight = image.dataset.fallbackHeight;
     }
-  } else if (image.dataset.imageState) image.dataset.imageState = "error";
+  } else if (image.dataset.imageState) {
+    image.dataset.imageState = "error";
+    if (preview?.dataset.lightboxPreviewUrl && image.ownerDocument?.baseURI) {
+      const target = new URL(preview.dataset.lightboxPreviewUrl, image.ownerDocument.baseURI);
+      const failed = new URL(src, image.ownerDocument.baseURI);
+      if (target.href === failed.href || target.pathname.startsWith("/objects/") && target.pathname === failed.pathname) {
+        preview.dataset.retryLabel ??= preview.getAttribute("aria-label") ?? "点击查看大图";
+        preview.setAttribute("aria-label", image.alt + " 重试预览");
+        const hint = preview.querySelector(".detail-preview-hint");
+        if (hint) hint.textContent = "重试预览";
+      }
+    }
+  }
 }
 
 export function loadImage(image: HTMLImageElement): void {

@@ -95,6 +95,25 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
             </div>
             <p class="settings-hint" data-motion-hint></p>
           </fieldset>
+          <fieldset class="settings-group" data-card-density hidden>
+            <legend>卡片大小</legend>
+            <div class="segmented" style="--segments: 3">
+              <span class="segmented-thumb" aria-hidden="true"></span>
+              <label><input type="radio" name="site-card-density" value="compact" /><span>紧凑</span></label>
+              <label><input type="radio" name="site-card-density" value="normal" checked /><span>标准</span></label>
+              <label><input type="radio" name="site-card-density" value="large" /><span>大图</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>界面语言 · Language</legend>
+            <div class="segmented" style="--segments: 2">
+              <span class="segmented-thumb" aria-hidden="true"></span>
+              <label><input type="radio" name="site-interface-language" value="zh-CN" data-ui-language-option checked /><span lang="zh-CN">简体中文</span></label>
+              <label><input type="radio" name="site-interface-language" value="en" data-ui-language-option /><span lang="en">English</span></label>
+            </div>
+            <p class="settings-hint" data-ui-language-note>英文覆盖主要导航和常用操作，作品名与剧情保留原文。</p>
+            <p role="status" class="settings-hint" data-ui-language-error hidden lang="en">English could not load. Select English to try again.</p>
+          </fieldset>
           <fieldset class="settings-group">
             <legend>下载线路</legend>
             <p class="settings-hint">仅适用于有备用线路的 Arcaea、Phigros 图片和部分视频。自动模式默认优先 Cloudflare，检测只判断能否连接，不测速。</p>
@@ -160,6 +179,11 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
 <script src="../scripts/site-header.ts"></script>
 
 <style>
+  @media (min-width: 761px) and (max-width: 960px) {
+    :global(html[data-ui-language="en"]) .site-header-brand :global(.brand-wordmark) { display: none; }
+  }
+  :global(html[data-ui-language="en"]) .site-nav > a { white-space: nowrap; }
+  :global(html[data-ui-language="en"]) .settings-group .segmented label { overflow-wrap: anywhere; }
   .site-announcement-notice { border-bottom: 1px solid var(--line); background: var(--surface-muted); }
   .announcement-notice-inner { display: flex; min-height: 48px; align-items: center; gap: clamp(6px, 2vw, 14px); }
   .announcement-notice-title { flex: 1; min-width: 0; padding-block: 6px; color: var(--text); font-size: var(--type-control); overflow-wrap: anywhere; }

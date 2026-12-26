@@ -1,16 +1,16 @@
 import { navigate } from "astro:transitions/client";
 import { sortResourcesByViews } from "../lib/resource-views-sort";
-import { createSearchCardStore } from "./search-card-store";
-import { expandSearchEntry, type SearchIndex } from "../lib/search-projection";
+import { createSearchCardStore, resultCardView } from "./search-card-store";
+import { expandSearchEntry, type SearchEntry, type SearchIndex } from "../lib/search-projection";
+import { alternativeTitles, matchesOriginalSize, readSearchIdentity } from "../lib/search-criteria";
 import { loadStaticData } from "./static-data";
 import { onPageLoad, pageSignal, onPageCleanup } from "./page-lifecycle";
 import { compareNaturalText, rankSearchEntries } from "../lib/search";
 import { setupListNavigation } from "./list-navigation";
 import { sitePath } from "../lib/url";
-import { GAME_CONFIG, isKnownGame } from "../lib/game-config";
+import { isKnownGame } from "../lib/game-config";
 import { updateResourceStatsInDom } from "../lib/stats-client";
 import { createCardReconciler, focusAppendedCard } from "./render-resource-card";
-import type { CardViewModel } from "../lib/card-view-model";
 import { cardFrameFor } from "../lib/card-frame";
 import type { PublicSearchCard, PublicSearchEntry } from "../lib/types";
 import type { BatchResource } from "../lib/batch";
@@ -35,12 +35,16 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   const more = root.querySelector<HTMLButtonElement>("[data-search-more]");
   const game = document.querySelector<HTMLSelectElement>("[data-search-game]");
   const category = document.querySelector<HTMLSelectElement>("[data-search-category]");
+  const shape = document.querySelector<HTMLSelectElement>("[data-search-shape]");
+  const size = document.querySelector<HTMLSelectElement>("[data-search-size]");
+  const alternatives = root.querySelector<HTMLElement>("[data-search-alternatives]");
+  const titles = root.querySelector<HTMLElement>("[data-search-titles]");
   const sort = document.querySelector<HTMLSelectElement>("[data-search-sort]");
   const filterNote = document.querySelector<HTMLElement>("[data-search-filter-note]");
   const emptyCopy = root.querySelector<HTMLElement>("[data-search-empty-copy]");
   const clearCategory = root.querySelector<HTMLButtonElement>("[data-search-clear-category]");
   const clearFilters = root.querySelector<HTMLButtonElement>("[data-search-clear-filters]");
-  if (!input || !results || !status || !more || !game || !category || !sort) return;
+  if (!input || !results || !status || !more || !game || !category || !sort || !shape || !size) return;
   const disclosures = [...page.querySelectorAll<HTMLDetailsElement>("[data-discovery-game]")];
   const expandedGames = new Set<string>(Array.isArray(history.state?.discoveryOpenGames) ? history.state.discoveryOpenGames : []);
   for (const disclosure of disclosures) {
@@ -71,26 +75,62 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   const defaultDirectory = incomingMode === "type" || (incomingMode !== "game" && history.state?.discoveryMode === "type") ? "type" : "game";
   let initialModeFocus = typeof history.state?.discoveryModeFocus === "string" ? history.state.discoveryModeFocus : "";
   const navigation = setupListNavigation(results, "search");
+  // The color dialog is outside the grid. Capture the original result order
+  // and scroll position when following a preview, not when grouping colors.
+  const colorResults = page.querySelector<HTMLElement>("[data-color-results]");
+  const captureColorLink = (event: MouseEvent) => {
+    if (event.defaultPrevented || (event.button !== 0 && event.button !== 1)) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-resource-id]") : null;
+    if (link && colorResults?.contains(link)) navigation.captureLink(link);
+  };
+  colorResults?.addEventListener("click", captureColorLink, { signal });
+  colorResults?.addEventListener("auxclick", captureColorLink, { signal });
   const reconcile = createCardReconciler(results);
   let initialRun = true;
 
   const queryFromUrl = new URLSearchParams(window.location.search).get("q");
   if (queryFromUrl !== null) input.value = queryFromUrl;
   const params = new URLSearchParams(window.location.search);
-  const field = input.closest("form")?.querySelector<HTMLInputElement>("[data-search-field]");
-  if (field) field.disabled = params.get("field") !== "artist" || !input.value.trim();
-  game.value = params.get("game") ?? "";
-  category.value = params.get("category") ?? "";
+  const filters = { game, category, shape, minEdge: size };
+  const selectedFilters = () => Object.values(filters).filter(control => control.value).length;
+  for (const [key, control] of Object.entries(filters)) {
+    control.value = params.get(key) ?? "";
+    if (control.selectedIndex === -1) control.value = "";
+  }
+  const imageToggle = page.querySelector<HTMLButtonElement>("[data-image-filters-toggle]");
+  const imagePanel = page.querySelector<HTMLElement>("#image-criteria");
+  const imageCount = imageToggle?.querySelector<HTMLElement>("[data-image-count]");
+  let expanded = Boolean(shape.value || size.value);
+  const syncImagePanel = (inResults: boolean) => {
+    if (!imageToggle || !imagePanel) return;
+    imagePanel.hidden = inResults && !expanded;
+    imageToggle.setAttribute("aria-expanded", String(!imagePanel.hidden));
+    if (imageCount) {
+      const count = Number(Boolean(shape.value)) + Number(Boolean(size.value));
+      imageCount.hidden = count === 0;
+      imageCount.textContent = count ? String(count) : "";
+    }
+  };
+  imageToggle?.addEventListener("click", () => {
+    expanded = !expanded;
+    syncImagePanel(true);
+  }, { signal });
+  imagePanel?.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !page.classList.contains("has-search-query") || imagePanel.querySelector("dialog[open]")) return;
+    expanded = false;
+    syncImagePanel(true);
+    imageToggle?.focus();
+  }, { signal });
   sort.value = ["views-desc", "title-asc", "title-desc"].includes(params.get("sort") ?? "") ? params.get("sort")! : "relevance";
 
-  let entriesPromise: Promise<PublicSearchEntry[]> | undefined;
+  let entriesPromise: Promise<SearchEntry[]> | undefined;
   const store = createSearchCardStore(resolveSitePath("data/search-cards-v3/"), signal);
   let runToken = 0;
   let matches: PublicSearchEntry[] = [];
   let visibleCount = 48;
   let timer: number | undefined;
   let composing = false;
-  let loadedEntries: PublicSearchEntry[] | undefined;
+  let loadedEntries: SearchEntry[] | undefined;
   let tray: ReturnType<typeof createBatchTray> | undefined;
   let resultDownload: ReturnType<typeof setupGalleryDownload> | undefined;
 
@@ -104,7 +144,8 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
       const card = cards.get(id);
       const entry = byId.get(id);
       return card && entry ? {
-        resourceId: id, route: card.route ?? entry.route, displayTitle: card.displayTitle ?? entry.title,
+        resourceId: id, category: entry.category, route: card.route ?? entry.route, displayTitle: card.displayTitle ?? entry.title,
+        ...(card.batchNote ? { batchNote: card.batchNote } : {}),
         preview: { small: card.image, medium: card.fallback, large: null }, hasUpscaled: Boolean(card.upscaled),
       } : undefined;
     };
@@ -155,16 +196,22 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
       url.hash = "";
     }
     const query = value.trim();
-    if (!keepBrowse && !query && !game.value && !category.value && defaultDirectory === "type") url.searchParams.set("browse", "type");
+    if (!keepBrowse && !query && !selectedFilters() && defaultDirectory === "type") url.searchParams.set("browse", "type");
     if (query) url.searchParams.set("q", query); else url.searchParams.delete("q");
-    if (query && field && !field.disabled) url.searchParams.set("field", "artist"); else url.searchParams.delete("field");
-    for (const [key, value] of [["game", game.value], ["category", category.value], ["sort", sort.value === "relevance" ? "" : sort.value]]) {
-      if (value) url.searchParams.set(key!, value); else url.searchParams.delete(key!);
+    const values = initialRun || !input.form ? params : new FormData(input.form);
+    for (const key of ["field", "songGame", "credit"]) {
+      const value = values.get(key);
+      if (query && typeof value === "string") url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
     }
+    for (const [key, control] of Object.entries(filters)) {
+      if (control.value) url.searchParams.set(key, control.value); else url.searchParams.delete(key);
+    }
+    if (sort.value === "relevance") url.searchParams.delete("sort"); else url.searchParams.set("sort", sort.value);
     return url;
   };
 
-  const loadSearchIndex = async (): Promise<PublicSearchEntry[]> => {
+  const loadSearchIndex = async (): Promise<SearchEntry[]> => {
     if (!entriesPromise) {
       entriesPromise = loadStaticData<SearchIndex>(resolveSitePath("data/search-index-v3.json")).then((index) => index.filter((entry) => isKnownGame(entry.game)).map(expandSearchEntry));
     }
@@ -185,29 +232,50 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     if (filterNote) filterNote.hidden = !invalid;
     return invalid;
   };
-  const showEmpty = (invalidCategory: boolean): void => {
+  const showEmpty = (invalidCategory: boolean, candidates: SearchEntry[] = []): void => {
     results.replaceChildren();
     status.textContent = "找到 0 项资源";
     if (empty) empty.hidden = false;
     if (clearCategory) clearCategory.hidden = !invalidCategory;
-    if (clearFilters) clearFilters.hidden = invalidCategory || !(game.value || category.value);
-    if (emptyCopy) emptyCopy.textContent = invalidCategory ? "清除分类后可继续搜索。" : game.value || category.value ? "没有符合当前条件的资源。" : input.value.trim()
-      ? field && !field.disabled ? "没有找到该曲师的资源。" : "没有找到匹配的资源。试试其他关键词。"
+    if (clearFilters) clearFilters.hidden = invalidCategory || !selectedFilters();
+    const identity = readSearchIdentity(new URLSearchParams(location.search));
+    const choices = identity ? [] : alternativeTitles(candidates, input.value);
+    if (alternatives) alternatives.hidden = choices.length === 0;
+    titles?.replaceChildren(...choices.map(title => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "text-link";
+      button.textContent = title;
+      button.addEventListener("click", () => {
+        input.value = title;
+        input.focus();
+        input.form?.requestSubmit();
+      });
+      return button;
+    }));
+    if (emptyCopy) emptyCopy.textContent = invalidCategory ? "清除分类后可继续搜索。"
+      : (shape.value || size.value) && !loadedEntries?.some(entry => entry.dims) ? "当前索引缺少原图尺寸。请清除筛选或刷新页面。"
+      : identity?.field === "artist" ? "当前条件下没有这位曲师的作品。取消曲师限定后可按关键词搜索。"
+      : selectedFilters() ? "没有符合当前条件的资源。" : input.value.trim()
+      ? identity ? "没有找到对应的曲绘。取消精确搜索后可查看更多资源。" : "没有找到匹配的资源。试试其他关键词。"
       : "没有符合筛选条件的资源。";
   };
 
   const updateView = (url: URL): boolean => {
     const browse = url.searchParams.get("browse");
-    const hasCriteria = Boolean(url.searchParams.get("q") || game.value || category.value);
+    const hasCriteria = Boolean(url.searchParams.get("q") || selectedFilters());
     const directory = browse === "game" || browse === "type" ? browse : undefined;
     const viewing = !directory && hasCriteria ? "results" : directory ?? defaultDirectory;
     const showResults = viewing === "results";
     const wasShowingResults = page.classList.contains("has-search-query");
+    if (wasShowingResults && !showResults && scope?.contains(document.activeElement)) input.focus();
     page.classList.toggle("has-search-query", showResults);
+    if (!wasShowingResults && (shape.value || size.value)) expanded = true;
+    syncImagePanel(showResults);
     for (const panel of directories) panel.hidden = panel.dataset.directoryMode !== viewing;
     if (scope && (showResults || wasShowingResults)) scope.open = showResults;
     if (scopeCount) {
-      const count = Number(Boolean(game.value)) + Number(Boolean(category.value));
+      const count = selectedFilters();
       scopeCount.hidden = count === 0;
       scopeCount.textContent = count ? String(count) : "";
     }
@@ -246,7 +314,6 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     timer = undefined;
     const token = ++runToken;
     visibleCount = initialRun ? navigation.visibleCount(48) : 48;
-    initialRun = false;
     more.hidden = true;
     more.removeAttribute("aria-disabled");
     matches = [];
@@ -257,6 +324,7 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     if (loading) loading.hidden = true;
     results.removeAttribute("aria-busy");
     const url = readQueryUrl(rawQuery, keepBrowse);
+    initialRun = false;
     window.history.replaceState({ ...history.state, discoveryMode: defaultDirectory }, "", url);
     const showResults = updateView(url);
     if (!showResults) {
@@ -285,7 +353,9 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
       const entries = loadedEntries ?? await loadSearchIndex();
       if (signal.aborted || token !== runToken) return;
       loadedEntries = entries;
-      let ranked = rankSearchEntries(entries, query, { game: game.value, category: category.value, ...(field && !field.disabled ? { field: "artist" as const } : {}) });
+      const hasImageFilter = Boolean(shape.value || size.value);
+      const scoped = hasImageFilter ? entries.filter(entry => matchesOriginalSize(entry, shape.value, Number(size.value))) : entries;
+      let ranked = rankSearchEntries(scoped, query, { game: game.value, category: category.value, hasImageFilter, ...readSearchIdentity(url.searchParams) });
       if (sort.value === "views-desc") {
         ranked = await sortResourcesByViews(ranked, (entry) => entry.resourceId);
         if (signal.aborted || token !== runToken) return;
@@ -303,7 +373,10 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
       if (signal.aborted || token !== runToken) return;
       setupBatch(entries, store.cards);
       matches = ranked;
-      if (!matches.length) { showEmpty(false); return; }
+      if (!matches.length) {
+        showEmpty(false, scoped.filter(entry => (!game.value || entry.game === game.value) && (!category.value || entry.category === category.value)));
+        return;
+      }
       // One frame per result set (not per batch), so "load more" never reshapes rows.
       results.dataset.cardFrame = cardFrameFor(matches);
       render();
@@ -348,11 +421,20 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
     history.replaceState({ ...history.state, discoveryMode: defaultDirectory }, "", url);
     updateView(url);
   };
-  game.addEventListener("change", updateScope, { signal });
-  category.addEventListener("change", updateScope, { signal });
+  for (const control of Object.values(filters)) control.addEventListener("change", updateScope, { signal });
   sort.addEventListener("change", () => void run());
-  clearCategory?.addEventListener("click", () => { category.value = ""; void run(); });
-  clearFilters?.addEventListener("click", () => { game.value = category.value = ""; sort.value = "relevance"; void run(); });
+  clearCategory?.addEventListener("click", () => {
+    category.value = "";
+    category.focus();
+    void run();
+  });
+  clearFilters?.addEventListener("click", () => {
+    for (const control of Object.values(filters)) control.value = "";
+    sort.value = "relevance";
+    // Clearing the last criterion closes the filters and returns to the directory.
+    (input.value.trim() ? game : input).focus();
+    void run();
+  });
   more.addEventListener("click", async (event) => {
     if (timer !== undefined || composing || more.hasAttribute("aria-disabled")) return;
     const token = runToken;
@@ -416,15 +498,6 @@ async function initializeSearch(root: HTMLElement): Promise<void> {
   void run(true);
 }
 
-function resultCardView(card: PublicSearchCard): CardViewModel {
-  return {
-    resourceId: card.resourceId, route: card.route ?? `/r/${encodeURIComponent(card.resourceId)}/`, game: card.game, resourceType: card.resourceType,
-    displayTitle: card.displayTitle ?? "", ...(card.artist ? { artist: card.artist } : {}),
-    context: `${GAME_CONFIG[card.game].displayName} · ${card.categoryLabel}`,
-    preview: { primary: card.image, fallback: card.fallback, srcset: "" },
-    hasUpscaled: Boolean(card.upscaled), labels: card.variantLabels ?? [],
-  };
-}
 function resolveSitePath(path: string): string {
   const base = document.documentElement.dataset.basePath ?? "/";
   return sitePath(path, base);
