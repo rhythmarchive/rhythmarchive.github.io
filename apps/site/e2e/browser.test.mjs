@@ -326,6 +326,76 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     assert.ok(await page.locator('[data-search-entry] input[name=q]').evaluate(input => input === document.activeElement));
   });
 
+  await t.test('Rotaeno gallery keeps decimal chart constants distinct from compact numeric names', async () => {
+    await page.goto(host + '/rotaeno/jacket/?q=11.5+Silentroom');
+    await page.locator('[data-gallery-root][data-gallery-initialized]').waitFor();
+    const card = page.locator('[data-resource-card]').filter({ hasText: '9876734123' });
+    await card.waitFor();
+    const input = page.locator('[data-gallery-search]');
+    await input.fill('115');
+    await page.waitForURL(url => url.searchParams.get('q') === '115');
+    assert.equal(await card.count(), 0);
+    await input.fill('11.5 Silentroom');
+    await card.waitFor();
+  });
+
+  await t.test('Milthm filters use the same original for both shape and long edge across variants', async () => {
+    await page.goto(host + '/search/?q=Houen+Ranka&shape=square');
+    const card = page.locator('[data-search-results] [data-resource-id="2a456db6-78cd-737e-ae61-ee2ae3fb1aef"][data-resource-card]');
+    const size = page.locator('[data-search-size]');
+    const empty = page.locator('[data-search-empty]');
+    // Its square original is 1080×1080. Only the landscape version reaches 1920.
+    await card.waitFor();
+    await size.selectOption('1920');
+    await empty.waitFor();
+    assert.equal(await card.count(), 0);
+    const params = new URL(page.url()).searchParams;
+    assert.equal(params.get('shape'), 'square');
+    assert.equal(params.get('minEdge'), '1920');
+    await page.reload();
+    await empty.waitFor();
+    await size.selectOption('1024');
+    await card.waitFor();
+  });
+
+  await t.test('an exact artist survives category changes and reload until explicitly cleared', async () => {
+    await page.goto(host + '/search/');
+    await page.locator('[data-search-entry] input[name=q]').fill('-45');
+    await page.locator('[data-search-artists] [role=option] > span:text-is("-45")').click();
+    await page.waitForURL(url => url.searchParams.get('field') === 'artist');
+    const category = page.locator('[data-search-category]');
+    const cards = page.locator('[data-search-results] .resource-card-link');
+    const empty = page.locator('[data-search-empty]');
+    const clear = page.locator('[data-search-identity-clear]');
+    const checkScope = expected => {
+      const params = new URL(page.url()).searchParams;
+      assert.equal(params.get('q'), '-45');
+      assert.equal(params.get('category'), expected);
+      assert.equal(params.get('field'), 'artist');
+    };
+    await category.selectOption('rizcard');
+    checkScope('rizcard');
+    await empty.waitFor();
+    assert.equal(await cards.count(), 0);
+    await page.reload();
+    await empty.waitFor();
+    checkScope('rizcard');
+    assert.ok(await clear.isVisible());
+    await category.selectOption('jacket');
+    await cards.first().waitFor();
+    checkScope('jacket');
+    assert.ok((await cards.allTextContents()).every(text => text.includes('-45')));
+    await category.selectOption('rizcard');
+    await empty.waitFor();
+    await clear.click();
+    await cards.filter({ hasText: 'Layout 00045' }).waitFor();
+    const params = new URL(page.url()).searchParams;
+    assert.equal(params.get('field'), null);
+    assert.equal(params.get('q'), '-45');
+    assert.equal(params.get('category'), 'rizcard');
+    assert.ok(await clear.isHidden());
+  });
+
   await t.test('loaded previews can be grouped by color without affecting the search', async () => {
     await page.goto(host + '/search/?q=Tempestissimo');
     const image = page.locator('[data-search-results] .resource-card-media img').first();
@@ -340,6 +410,34 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     await page.keyboard.press('Escape');
     await page.locator('[data-color-dialog]').waitFor({ state: 'hidden' });
     assert.equal(page.url(), url);
+  });
+
+  await t.test('following a color result keeps the filtered list, neighbors and return focus', async () => {
+    await page.goto(host + '/search/?q=world&shape=square');
+    const image = page.locator('[data-search-results] .resource-card-media img').first();
+    await image.scrollIntoViewIfNeeded();
+    await page.waitForFunction(img => img.complete && img.naturalWidth > 0, await image.elementHandle());
+    const original = page.url();
+    const cards = page.locator('[data-search-results] [data-resource-card]');
+    const ids = await cards.evaluateAll(nodes => nodes
+      .sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft).map(node => node.dataset.resourceId));
+    assert.ok(ids.length > 1);
+    await page.locator('[data-image-filters-toggle]').click();
+    await page.locator('[data-color-open]').click();
+    const preview = page.locator('[data-color-results] a').first();
+    await preview.waitFor();
+    const selected = await preview.getAttribute('data-resource-id');
+    const index = ids.indexOf(selected);
+    assert.ok(index >= 0);
+    await preview.locator('img').click();
+    await page.locator('[data-detail-navigation]:visible').waitFor();
+    assert.ok(new URL(page.url()).searchParams.get('list'));
+    assert.equal(await page.locator('[data-detail-position]').innerText(), (index + 1) + ' / ' + ids.length);
+    const neighbor = page.locator(index > 0 ? '[data-detail-previous]' : '[data-detail-next]');
+    assert.ok((await neighbor.getAttribute('href')).includes(ids[index > 0 ? index - 1 : index + 1]));
+    await page.locator('[data-detail-return]').click();
+    await page.waitForURL(original);
+    await page.waitForFunction(id => document.activeElement?.closest('[data-resource-card]')?.dataset.resourceId === id, selected);
   });
 
   await t.test('a shared variant restores the correct download and supports stepping', async () => {
@@ -512,6 +610,51 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     await links.first().click();
     await page.waitForURL(url => url.pathname.endsWith('/updates/') && url.searchParams.get('game') === game);
     await page.waitForFunction(game => document.querySelector('[data-update-game]')?.value === game, game);
+  });
+
+  await t.test('a single Rizline variant can pack its four originals without variant navigation', async () => {
+    await page.goto(host + '/r/11ed954c-804d-78a5-a5db-8b689412b303/');
+    const names = await page.locator('[data-download-kind=original]').evaluateAll(items => items.map(item => item.dataset.downloadFilename));
+    assert.equal(names.length, 4);
+    assert.equal(await page.locator('[data-variant-select], [data-image-step]').count(), 0);
+    const picker = page.locator('[data-image-choose]');
+    assert.equal(await picker.count(), 1);
+    await picker.click();
+    const boxes = page.locator('[data-image-choices] input');
+    await boxes.first().waitFor();
+    assert.equal(await boxes.count(), 4);
+    for (const box of await boxes.all()) await box.check();
+    const [zip] = await Promise.all([page.waitForEvent('download'), page.locator('[data-pick-zip]').click()]);
+    const files = unzipSync(await readFile(await zip.path()));
+    assert.deepEqual(Object.keys(files).sort(), names.sort());
+    for (const bytes of Object.values(files)) assert.deepEqual(Buffer.from(bytes), fixture);
+    await page.keyboard.press('Escape');
+  });
+
+  await t.test('lightbox arrows pan to the edges and resume navigation after zoom reset', async () => {
+    await page.goto(host + '/phigros/story-cg/');
+    await page.locator('[data-gallery-initialized]:not([aria-busy=true]) .resource-card-link').first().click();
+    const next = await page.locator('a[data-detail-next]').getAttribute('href');
+    assert.ok(next);
+    const current = page.url();
+    await page.locator('[data-lightbox-open]:visible').first().press('Enter');
+    await page.locator('[data-zoom="1"]').press('Enter');
+    const image = page.locator('[data-lightbox-image].is-zoomed');
+    await image.waitFor();
+    for (const key of ['ArrowDown', 'ArrowRight']) {
+      for (let step = 0; step < 8; step++) await page.keyboard.press(key);
+    }
+    assert.equal(page.url(), current);
+    assert.ok(await image.evaluate(img => {
+      const offset = new DOMMatrix(img.style.transform);
+      return img.clientWidth > 0 && img.clientHeight > 0 &&
+        Math.abs(offset.e + img.clientWidth / 4) < 0.01 && Math.abs(offset.f + img.clientHeight / 4) < 0.01;
+    }));
+    await page.locator('[data-zoom="0"]').press('Enter');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForURL(next);
+    await page.locator('[data-lightbox-image]:visible').waitFor();
+    await page.keyboard.press('Escape');
   });
 
   await t.test('a credit query includes only the exact credited artist across games', async () => {
