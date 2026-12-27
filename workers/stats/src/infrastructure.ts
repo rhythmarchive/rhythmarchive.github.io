@@ -5,7 +5,7 @@ const DAY = 86400000,
   valid = (v: unknown): v is number =>
     typeof v === "number" && Number.isFinite(v) && v >= 0;
 const nonNegativeInteger = (value: unknown): value is number => valid(value) && Number.isSafeInteger(value);
-const stamp = (v: string | null | undefined) =>
+export const stamp = (v: string | null | undefined) =>
   v && /^\d{10}$/.test(v) ? Number(v) * 1000 : Date.parse(v ?? "");
 const nextMonth = (t: number) =>
   Date.UTC(new Date(t).getUTCFullYear(), new Date(t).getUTCMonth() + 1, 1);
@@ -154,7 +154,7 @@ export function metric(
     early,
   };
 }
-function rosData(r: RosReport | undefined) {
+export function rosData(r: RosReport | undefined) {
   const x = r?.data?.instances[0];
   if (
     !x ||
@@ -208,7 +208,7 @@ export function rosForecast(current: RosPoint, history: RosPoint[]) {
     selectedPerDay: confidence === "recent" ? recentPerDay : cyclePerDay };
 }
 
-async function readRosHistory(db: D1Database | undefined, reportDay: string | undefined): Promise<RosPoint[]> {
+export async function readRosHistory(db: D1Database | undefined, reportDay: string | undefined): Promise<RosPoint[]> {
   if (!db || !reportDay) return [];
   try {
     const rows = await db.prepare(`SELECT json_extract(snapshot_json,'$.ros') AS ros FROM daily_operations_reports

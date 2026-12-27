@@ -1,8 +1,9 @@
 import { finishMotion, setSurfaceVisible } from "./motion";
 import { setupAnnouncements } from "./announcements";
 import { motionLevel, motionStorageKey, normalizeMotion, resolveMotion } from "./motion-preference";
-import { downloadLineChange, downloadLineNames, downloadLineStorageKey, getDownloadLine, getDownloadLineMode, setAutomaticDownloadLine, setDownloadLine } from "../lib/download-preference";
+import { downloadLineChange, downloadLineNames, downloadLineStorageKey, getDownloadLineMode, setDownloadLine } from "../lib/download-preference";
 import { checkDownloadLines } from "../lib/download-line-check";
+import { reportProbeResult } from "../lib/download-routing";
 
 const root = document.documentElement;
 const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
@@ -75,10 +76,9 @@ function bindHeader() {
 
   const renderDownloadLine = () => {
     if (!lineOptions || !currentLine) return;
-    const line = getDownloadLine();
     const mode = getDownloadLineMode();
     for (const option of lineOptions) option.checked = option.value === mode;
-    currentLine.textContent = `当前首选 ${downloadLineNames[line]}`;
+    currentLine.textContent = mode === "auto" ? "下载时自动选择" : `当前首选 ${downloadLineNames[mode]}`;
   };
 
   window.addEventListener(downloadLineChange, renderDownloadLine);
@@ -90,10 +90,10 @@ function bindHeader() {
     checkLines.textContent = "检测中…";
     lineResults.textContent = "";
     try {
-      const { r2, ros, preferred } = await checkDownloadLines(checkLines.dataset.checkDownloadLines);
-      if (preferred) setAutomaticDownloadLine(preferred);
-      lineResults.textContent = `${downloadLineNames.r2} ${lineStatus[r2]} · ${downloadLineNames.ros} ${lineStatus[ros]}` +
-        (preferred ? "" : "。未切换线路，可稍后重试。");
+      const { r2, ros } = await checkDownloadLines(checkLines.dataset.checkDownloadLines);
+      reportProbeResult(ros);
+      lineResults.textContent = `${downloadLineNames.r2} ${lineStatus[r2]} · ${downloadLineNames.ros} ${lineStatus[ros]}`;
+      if (document.activeElement === checkLines) lineResults.scrollIntoView({ block: "nearest", inline: "nearest" });
     } finally {
       checkLines.removeAttribute("aria-disabled");
       checkLines.textContent = "检测线路";

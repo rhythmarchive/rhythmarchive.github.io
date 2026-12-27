@@ -15,14 +15,19 @@ function savedMode(): DownloadLineMode {
 }
 
 let mode = savedMode();
-let automaticLine: DownloadLine = "r2";
+let revision = 0;
 
 export function getDownloadLineMode(): DownloadLineMode {
   return mode;
 }
 
+export function getDownloadLineRevision(): number {
+  return revision;
+}
+
 export function getDownloadLine(): DownloadLine {
-  return mode === "auto" ? automaticLine : mode;
+  // Synchronous callers (e.g. video playback) have no per-download grant.
+  return mode === "auto" ? "r2" : mode;
 }
 
 export function setDownloadLine(value: unknown, persist = true): void {
@@ -32,13 +37,8 @@ export function setDownloadLine(value: unknown, persist = true): void {
   }
   if (next === mode) return;
   mode = next;
+  revision++;
   announceChange();
-}
-
-export function setAutomaticDownloadLine(line: DownloadLine): void {
-  if (line === automaticLine) return;
-  automaticLine = line;
-  if (mode === "auto") announceChange();
 }
 
 function announceChange(): void {

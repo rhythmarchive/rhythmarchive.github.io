@@ -97,7 +97,7 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
           </fieldset>
           <fieldset class="settings-group">
             <legend>下载线路</legend>
-            <p class="settings-hint">仅适用于有备用线路的 Arcaea、Phigros 图片和部分视频。自动模式默认优先 Cloudflare，检测只判断能否连接，不测速。</p>
+            <p class="settings-hint">双线路文件在中国大陆按大小和雨云余量自动选线，其他地区或信息不足时优先 Cloudflare。仅检测连通性，不测速。</p>
             <div class="segmented" style="--segments: 3">
               <span class="segmented-thumb" aria-hidden="true"></span>
               <label><input type="radio" name="download-line" value="auto" data-download-line-option checked /><span>自动</span></label>
@@ -105,7 +105,7 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
               <label><input type="radio" name="download-line" value="ros" data-download-line-option /><span>{downloadLineNames.ros}</span></label>
             </div>
             <div class="settings-line-actions">
-              <span data-download-line-current>当前首选 {downloadLineNames.r2}</span>
+              <span data-download-line-current>下载时自动选择</span>
               <button class="text-link" type="button" data-check-download-lines={ROS_BASE_URL}>检测线路</button>
             </div>
             <p class="settings-line-results" role="status" aria-atomic="true" data-download-line-results></p>

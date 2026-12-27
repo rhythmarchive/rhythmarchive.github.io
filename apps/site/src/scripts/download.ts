@@ -2,6 +2,8 @@ import { abortScope, throwIfAborted } from "../lib/abort";
 import { beginButtonTask } from "./button-task";
 import { saveDownloadBlob } from "./save-download";
 import { pageSignal } from "./page-lifecycle";
+import { getDownloadLine, getDownloadLineMode } from "../lib/download-preference";
+import { chooseAutomaticLine } from "../lib/download-routing";
 import { DownloadTimeoutError, orderDownloadSources, readDownload, readDownloadBlob } from "../lib/download-source";
 import { getBrowserStatsClient } from "../lib/stats-client";
 import { reportDownloadFailure } from "../lib/resource-reports-client";
@@ -37,12 +39,29 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
     status.after(cancel);
   }
   const override = button.dataset.downloadLine;
-  const [primary, fallback] = orderDownloadSources(url, button.dataset.backupUrl, override === "r2" || override === "ros" ? override : undefined);
+  const mirror = button.dataset.backupUrl;
+  const dual = mirror && mirror !== url;
   const explicitBackup = detailAction && button.dataset.downloadKind === "backup";
-  const backup = explicitBackup ? undefined : fallback;
   const manual = button.dataset.downloadKind === "backup" || override === "ros";
   let fetched = false;
   try {
+    const localLine = override === "r2" || override === "ros" ? override : undefined;
+    let line = localLine ?? getDownloadLine();
+    if (dual && !localLine && !explicitBackup && getDownloadLineMode() === "auto") {
+      const raw = button.dataset.fileBytes ?? "";
+      const bytes = Number(raw);
+      if (/^[1-9]\d*$/.test(raw) && Number.isSafeInteger(bytes)) {
+        line = await chooseAutomaticLine(bytes, signal);
+        throwIfAborted(signal);
+      }
+    }
+    if (detailAction && dual && !explicitBackup) {
+      // Each rendition may get a different first choice. A settings change resets all rows.
+      const alternate = button.parentElement?.querySelector<HTMLButtonElement>('[data-download-kind="backup"]');
+      if (alternate) alternate.dataset.downloadLine = line === "r2" ? "ros" : "r2";
+    }
+    const [primary, fallback] = orderDownloadSources(url, mirror, line);
+    const backup = explicitBackup ? undefined : fallback;
     const { data: blob, source, automatic } = await readDownload(primary, backup, signal, (attemptUrl, attemptSignal) => {
       if (status && attemptUrl !== primary) status.textContent = "正在切换线路…";
       let received = 0, total = 0, lastStep = -1;
@@ -68,7 +87,7 @@ export async function downloadRendition(button: HTMLButtonElement): Promise<void
     }
     if (resourceId && !fetched) reportDownloadFailure(resourceId, error);
     console.error("Resource download failed", error);
-    const canOpenDirectly = !fetched && !explicitBackup && !backup && error instanceof TypeError && !(error instanceof DownloadTimeoutError);
+    const canOpenDirectly = !fetched && !explicitBackup && !dual && error instanceof TypeError && !(error instanceof DownloadTimeoutError);
     if (canOpenDirectly) triggerDirectDownload(url, filename);
     if (status) status.textContent = canOpenDirectly
       ? "下载失败，已尝试打开文件链接。如未开始下载，请重试。"

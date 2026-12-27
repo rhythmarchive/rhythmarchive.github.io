@@ -22,6 +22,7 @@ export type CompactResource = {
   canonicalResourceId?: string | undefined;
   download?: string | undefined;
   downloadBackup?: string | undefined;
+  downloadBytes?: number;
   downloadFilename?: string | undefined;
   assetPaths: string[];
 };

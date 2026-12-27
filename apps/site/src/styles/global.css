@@ -1006,6 +1006,10 @@ body.detail-lightbox-open .site-main { z-index: 100; }
 .gallery-pack-progress [data-result-status] { overflow-wrap: anywhere; }
 .gallery-pack-dialog .gallery-filter-mount { display: grid; gap: 16px; }
 .gallery-pack-dialog p { margin: 0; }
+@media (min-width: 460px) and (max-height: 390px) {
+  [data-batch-line-dialog] .gallery-filter-mount { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
+  [data-batch-line-note], [data-batch-pick-line][hidden] + button { grid-column: 1 / -1; }
+}
 .gallery-pack-dialog .filter-control { display: grid; gap: 6px; }
 .pack-label-mobile { display: none; }
 .gallery-search { position: relative; display: block; }

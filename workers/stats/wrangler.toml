@@ -15,6 +15,7 @@ TURNSTILE_EXPECTED_HOSTNAME = "rhythmarchive.github.io"
 TURNSTILE_EXPECTED_ACTION = "update-reminder"
 RESOURCE_REPORTS_ENABLED = "true"
 DAILY_REPORT_ENABLED = "true"
+AUTO_ROS_ROUTING = "true"
 VERSION_MONITOR_ENABLED = "true"
 
 [[services]]

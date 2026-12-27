@@ -42,7 +42,7 @@ function initialize(root: HTMLElement) {
   const currentClip = () => currentItem().clips[clipIndex]!;
   const size = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MiB`;
   const time = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
-  const setAutoLabel = (line = getDownloadLine()) => { autoOption.textContent = `自动（${downloadLineNames[line]}）`; };
+  const setAutoLabel = (line = getDownloadLine()) => { autoOption.textContent = `自动（播放 ${downloadLineNames[line]}）`; };
 
   function resetPlayer() {
     load?.abort();
@@ -67,8 +67,9 @@ function initialize(root: HTMLElement) {
   }, { signal: pageSignal() });
 
   function updateDownloadSource() {
-    const { url, fallbackUrl } = currentClip().original;
+    const { url, fallbackUrl, sizeBytes } = currentClip().original;
     download.dataset.downloadUrl = url;
+    download.dataset.fileBytes = String(sizeBytes);
     if (source.value === "auto") delete download.dataset.downloadLine;
     else download.dataset.downloadLine = source.value;
     if (fallbackUrl) download.dataset.backupUrl = fallbackUrl;

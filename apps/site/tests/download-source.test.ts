@@ -1,31 +1,25 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { reportProbeResult } from '../src/lib/download-routing';
 import { checkDownloadLines } from '../src/lib/download-line-check';
-import { getDownloadLine, getDownloadLineMode, setAutomaticDownloadLine, setDownloadLine } from '../src/lib/download-preference';
+import { getDownloadLine, getDownloadLineMode, setDownloadLine } from '../src/lib/download-preference';
 import { DownloadTimeoutError, monitorDownloadBody, orderDownloadSources, readDownload, readDownloadResponse } from '../src/lib/download-source';
 
 const r2 = 'https://dl.rhythmarchive.top/objects/';
 const read = (url: string, signal: AbortSignal) => readDownloadResponse(url, signal, (response, onActivity) => monitorDownloadBody(response, onActivity).text());
 const ros = 'https://ros.example/objects/';
 
-test('line detection updates automatic mode without overriding explicit or cross-tab choices', t => {
-  t.after(() => {
-    setDownloadLine('auto', false);
-    setAutomaticDownloadLine('r2');
-  });
-  setDownloadLine('auto', false);
-  assert.equal(getDownloadLine(), 'r2');
-  setAutomaticDownloadLine('ros');
-  assert.equal(getDownloadLine(), 'ros');
+test('probe results do not replace a manual or cross-tab preference or grant a ROS download', t => {
+  t.after(() => setDownloadLine('auto', false));
   setDownloadLine('r2', false);
-  setAutomaticDownloadLine('r2');
-  setAutomaticDownloadLine('ros');
+  reportProbeResult('reachable');
   assert.equal(getDownloadLineMode(), 'r2');
   assert.equal(getDownloadLine(), 'r2');
   setDownloadLine('ros', false);
-  setAutomaticDownloadLine('r2');
+  reportProbeResult('timeout');
   assert.equal(getDownloadLine(), 'ros');
   setDownloadLine(null, false);
+  reportProbeResult('reachable');
   assert.equal(getDownloadLineMode(), 'auto');
   assert.equal(getDownloadLine(), 'r2');
 });
@@ -128,12 +122,12 @@ test('line detection uses only readable HEAD responses for the mirrored object',
     return response;
   });
 
-  assert.deepEqual(await checkDownloadLines('https://ros.example'), { r2: 'reachable', ros: 'reachable', preferred: 'r2' });
+  assert.deepEqual(await checkDownloadLines('https://ros.example'), { r2: 'reachable', ros: 'reachable' });
   r2Response = undefined;
-  assert.deepEqual(await checkDownloadLines('https://ros.example'), { r2: 'unknown', ros: 'reachable', preferred: 'ros' });
+  assert.deepEqual(await checkDownloadLines('https://ros.example'), { r2: 'unknown', ros: 'reachable' });
   r2Response = new Response(null, { status: 503 });
   rosResponse = new Response(null, { headers: { 'Content-Length': '100' } });
-  assert.deepEqual(await checkDownloadLines('https://ros.example'), { r2: 'unavailable', ros: 'unknown', preferred: undefined });
+  assert.deepEqual(await checkDownloadLines('https://ros.example'), { r2: 'unavailable', ros: 'unknown' });
   assert.equal(calls.length, 6);
   assert.equal(new URL(calls[0]!).pathname, new URL(calls[1]!).pathname);
 });
