@@ -41,7 +41,7 @@ test("favorites never silently evict at capacity and history clearing preserves 
   assert.equal(f.library.read().data.favorites.length, FAVORITES_LIMIT);
   assert.equal(f.library.toggleFavorite(entry("1")), "");
   assert.equal(f.library.toggleFavorite(entry("new")), "");
-  assert.equal(f.library.clearHistory(), "");
+  assert.equal(f.library.removeHistory(f.library.read().data.history), "");
   assert.equal(f.library.read().data.favorites.length, FAVORITES_LIMIT);
   assert.equal(f.library.read().data.history.length, 0);
 });
@@ -76,7 +76,8 @@ test("history deletion supports date, game and their intersection without touchi
   ] as const) {
     const f = fixture();
     f.values.set(LIBRARY_KEY, JSON.stringify({ version: 1, favorites: [entry("old")], history: records }));
-    assert.equal(f.library.removeHistory(filter), "");
+    const matches = f.library.read().data.history.filter(row => matchesHistoryFilter(row, filter));
+    assert.equal(f.library.removeHistory(matches), "");
     assert.deepEqual(f.library.read().data.history.map((r) => r.id), remaining);
     assert.deepEqual(f.library.read().data.favorites, [entry("old")]);
   }
@@ -88,11 +89,34 @@ test("scoped deletion reads current records and reports failed storage writes", 
   const other = createLocalLibrary(() => f.storage, () => now);
   f.library.visit(entry("A"));
   other.visit({ ...entry("B"), game: "phigros" });
-  assert.equal(f.library.removeHistory({ game: "arcaea" }), "");
+  const matches = f.library.read().data.history.filter(row => matchesHistoryFilter(row, { game: "arcaea" }));
+  assert.equal(f.library.removeHistory(matches), "");
   assert.deepEqual(f.library.read().data.history.map((r) => r.id), ["B"]);
   const blocked = createLocalLibrary(() => ({ getItem: f.storage.getItem, setItem: () => { throw new Error("QuotaExceededError"); } }), () => now);
-  assert.match(blocked.removeHistory({ game: "phigros" }), /保存失败/);
+  assert.match(blocked.removeHistory(blocked.read().data.history), /保存失败/);
   assert.deepEqual(f.library.read().data.history.map((r) => r.id), ["B"]);
+});
+test("confirming history deletion preserves new visits and favorites saved in another tab", () => {
+  for (const clearAll of [false, true]) {
+    const f = fixture();
+    const other = createLocalLibrary(() => f.storage, () => now);
+    f.library.visit(entry("old"));
+    f.library.visit(entry("reopened"));
+    f.library.visit({ ...entry("variant"), variantId: "first" });
+    f.library.visit({ ...entry("other"), game: "phigros" });
+    const confirmed = f.library.read().data.history.filter(row => clearAll || row.game === "arcaea");
+
+    other.visit({ ...entry("variant"), variantId: "second" });
+    other.visit(entry("new"));
+    other.toggleFavorite(entry("old"));
+    f.tick();
+    f.library.visit(entry("reopened"));
+    assert.equal(f.library.removeHistory(confirmed), "");
+    const result = f.library.read().data;
+    assert.deepEqual(result.history.map(row => row.id), ["reopened", "new", "variant", ...(clearAll ? [] : ["other"])]);
+    assert.equal(result.history[2]?.variantId, "second");
+    assert.deepEqual(result.favorites, [entry("old")]);
+  }
 });
 test("invalid paths/timestamps are discarded and only identity metadata is stored", () => {
   const valid = { ...entry("safe"), original: "https://original.test/secret", preview: "stale.webp" };
@@ -146,7 +170,7 @@ test("detail visit/favorite controls persist, sync other tabs, and never claim f
   library.remove("favorites", "A");
   windowEvents.get("storage")!({ key: LIBRARY_KEY });
   assert.equal(attrs.get("aria-pressed"), "false");
-  library.clearHistory();
+  library.removeHistory(library.read().data.history);
   windowEvents.get("pageshow")!({ persisted: true });
   assert.equal(library.read().data.history.length, 1);
 });

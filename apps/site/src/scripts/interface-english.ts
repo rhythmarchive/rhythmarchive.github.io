@@ -47,6 +47,7 @@ const controls = [
   "[data-library-import]", "[data-history-tools-toggle]", "[data-history-tools-close]",
   "[data-history-tools]", "[data-history-tools] h2", ".library-history-fields label > span", ".library-clear-history > span",
   "#library-history-note", "[data-history-retention]",
+  "[data-library-cancel]",
   "[data-clear-history]", "[data-library-view-history]", "[data-library-empty-games]", "#library-group-title",
   "[data-library-group-editor] label > span", "[data-library-group-editor] button", "#library-download-title",
   "[data-download-history-clear]", "[data-library-offline]",
@@ -59,6 +60,7 @@ const changing = [
   "[data-batch-status]", "[data-result-status]", "[data-picker-status]",
   "[data-filter-apply]", "[data-search-status]", "[data-gallery-result-count]", "[data-library-count]", "[data-favorite-toggle]",
   "[data-library-empty-copy]", "[data-result-limit]", "[data-library-filter-toggle]", "[data-history-delete]", "[data-history-match]",
+  "#library-confirm-title", "#library-confirm-scope", "#library-confirm-note", "[data-library-accept]",
 ].join(",");
 
 const changingSelects = "[data-library-game], [data-history-game], [data-library-category], [data-library-group], [data-library-group-choice]";

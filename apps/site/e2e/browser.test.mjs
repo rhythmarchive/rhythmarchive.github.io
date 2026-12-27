@@ -420,6 +420,70 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     } finally { await other.close(); }
   });
 
+  await t.test('history confirmation keeps later visits and favorites from another tab', async () => {
+    const key = 'rhythm-archive-library-v1';
+    const [first, second] = await data('galleries/arcaea/jacket.json');
+    const other = await context.newPage();
+    try {
+      await page.evaluate(key => localStorage.removeItem(key), key);
+      await other.goto(host + first.route);
+      await other.locator('[data-favorite-toggle]').waitFor();
+      await page.goto(host + '/library/?tab=history');
+      const cards = page.locator('[data-library-grid] [data-resource-card]');
+      await cards.first().waitFor();
+      await page.locator('[data-history-tools-toggle]').click();
+      await page.locator('[data-history-game]').selectOption('arcaea');
+      await page.locator('[data-history-delete]').click();
+      const accept = page.locator('[data-library-accept]');
+      await accept.waitFor();
+      assert.equal(await accept.innerText(), '删除 1 条记录');
+      await other.goto(host + second.route);
+      await other.locator('[data-favorite-toggle]').click();
+      await cards.nth(1).waitFor({ state: 'attached' });
+      assert.equal(await cards.first().getAttribute('data-resource-id'), second.resourceId);
+      assert.equal(await accept.innerText(), '删除 1 条记录');
+      await accept.click();
+      await cards.nth(1).waitFor({ state: 'detached' });
+      const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+      assert.deepEqual(saved.history.map(item => item.id), [second.resourceId]);
+      assert.deepEqual(saved.favorites.map(item => item.id), [second.resourceId]);
+      await page.locator('[data-history-tools-toggle]').click();
+      await page.locator('[data-clear-history]').click();
+      await page.keyboard.press('Escape');
+      await accept.waitFor({ state: 'hidden' });
+      assert.equal(await cards.count(), 1);
+      assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), saved);
+    } finally { await other.close(); }
+  });
+
+  await t.test('favorite import merges with visits and saves made while confirming', async () => {
+    const key = 'rhythm-archive-library-v1';
+    const [item, incoming] = await data('galleries/arcaea/jacket.json');
+    const backup = { format: 'rhythm-archive-favorites', version: 1, favorites: [{
+      id: item.resourceId, game: 'arcaea', category: 'jacket', title: item.displayTitle, at: Date.now() - 1000,
+    }] };
+    const other = await context.newPage();
+    try {
+      await page.evaluate(key => localStorage.removeItem(key), key);
+      await page.goto(host + '/library/');
+      await page.locator('[data-library-import]').waitFor();
+      await page.locator('[data-library-file]').setInputFiles({
+        name: 'favorites.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)),
+      });
+      const accept = page.locator('[data-library-accept]');
+      await accept.waitFor();
+      await other.goto(host + incoming.route);
+      await other.locator('[data-favorite-toggle]').click();
+      const cards = page.locator('[data-library-grid] [data-resource-card]');
+      await cards.first().waitFor({ state: 'attached' });
+      await accept.click();
+      await cards.nth(1).waitFor();
+      const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+      assert.deepEqual(saved.history.map(entry => entry.id), [incoming.resourceId]);
+      assert.deepEqual(saved.favorites.map(entry => entry.id), [incoming.resourceId, item.resourceId]);
+    } finally { await other.close(); }
+  });
+
   await t.test('image filters work without keywords and survive a collapsed panel and reload', async () => {
     await page.goto(host + '/search/');
     await page.locator('[data-discovery-scope-trigger]').click();

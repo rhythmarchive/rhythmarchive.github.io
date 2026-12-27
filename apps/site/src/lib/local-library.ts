@@ -101,7 +101,13 @@ export function createLocalLibrary(access: StorageAccess = () => localStorage, c
       data.favorites = merged;
     }),
     remove: (tab: LibraryTab, id: string) => change(tab, (data) => { data[tab] = data[tab].filter((item) => item.id !== id); }),
-    clearHistory: () => change("history", (data) => { data.history = []; }),
-    removeHistory: (filter: HistoryFilter) => change("history", (data) => { data.history = data.history.filter((entry) => !matchesHistoryFilter(entry, filter)); }),
+    removeHistory: (confirmed: readonly LibraryEntry[]) => change("history", (data) => {
+      // A revisit replaces the previous visit under the same resource ID.
+      const visits = new Map(confirmed.map(entry => [entry.id, entry]));
+      data.history = data.history.filter(entry => {
+        const old = visits.get(entry.id);
+        return !old || old.at !== entry.at || old.variantId !== entry.variantId || old.game !== entry.game;
+      });
+    }),
   };
 }

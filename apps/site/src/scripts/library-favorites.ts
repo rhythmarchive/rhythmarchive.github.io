@@ -7,6 +7,7 @@ import { galleryInputUpdates } from "./gallery-input";
 import { setSurfaceVisible } from "./motion";
 import { pageSignal } from "./page-lifecycle";
 import { saveDownloadBlob } from "./save-download";
+import { confirmLibraryChange } from "./library-confirm";
 
 export function setupFavoriteTools(
   root: HTMLElement, library: ReturnType<typeof createLocalLibrary>, saved: FavoriteFilters | undefined,
@@ -179,9 +180,15 @@ export function setupFavoriteTools(
     const { additions, duplicates, overflow } = planFavoriteMerge(state.data.favorites, incoming);
     const skipped = [duplicates ? `重复 ${duplicates} 项，保留原有收藏和分组。` : "", overflow ? `超出收藏上限，跳过 ${overflow} 项。` : ""].join("");
     if (!additions.length) { warning.textContent = skipped || "备份中没有收藏。"; return; }
-    if (!confirm(`导入 ${additions.length} 项收藏？\n${skipped}不会覆盖现有收藏或浏览历史。`)) return;
-    const result = library.addFavorites(additions);
-    refresh(result || `已导入 ${additions.length} 项收藏。${skipped}`);
+    confirmLibraryChange(root, {
+      title: "导入收藏",
+      scope: skipped,
+      note: "不会覆盖现有收藏或浏览历史。",
+      action: `导入 ${additions.length} 项收藏`,
+    }, () => {
+      const result = library.addFavorites(additions);
+      refresh(result || `已导入 ${additions.length} 项收藏。${skipped}`);
+    });
   });
   function setBusy(busy: boolean, writable: boolean) {
     importButton.disabled = busy || !writable;

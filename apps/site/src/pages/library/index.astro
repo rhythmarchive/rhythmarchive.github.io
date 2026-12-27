@@ -61,11 +61,11 @@ const categories = getPublicNavigationGames().flatMap((game) => game.categories.
         <p class="detail-note" data-history-match role="status"></p>
         <div class="library-history-actions">
           <button type="button" class="button button-secondary" data-history-tools-close>收起</button>
-          <button type="submit" class="button button-primary" data-history-delete disabled>删除记录</button>
+          <button type="submit" class="button button-primary" data-history-delete aria-haspopup="dialog" disabled>删除记录</button>
         </div>
         <div class="library-clear-history">
           <span>删除所有浏览记录</span>
-          <button type="button" class="text-link" data-clear-history hidden>清空历史</button>
+          <button type="button" class="text-link" data-clear-history aria-haspopup="dialog" hidden>清空历史</button>
         </div>
       </form>
       <div class="search-empty" data-library-empty hidden>
@@ -77,6 +77,17 @@ const categories = getPublicNavigationGames().flatMap((game) => game.categories.
       <div data-library-loading hidden><CardSkeleton /></div>
       <div class="gallery-more"><button class="button button-secondary" type="button" data-library-more hidden>加载更多</button></div>
     </div>
+    <dialog class="gallery-filter-dialog gallery-pack-dialog" data-library-confirm aria-labelledby="library-confirm-title" aria-describedby="library-confirm-scope library-confirm-note">
+      <header><h2 id="library-confirm-title"></h2></header>
+      <form method="dialog" class="gallery-filter-mount">
+        <p id="library-confirm-scope"></p>
+        <p id="library-confirm-note" class="detail-note"></p>
+        <div class="library-history-actions">
+          <button class="button button-secondary" value="cancel" data-library-cancel autofocus>取消</button>
+          <button class="button button-primary" value="confirm" data-library-accept></button>
+        </div>
+      </form>
+    </dialog>
     <dialog class="gallery-filter-dialog gallery-pack-dialog" data-library-group-editor aria-labelledby="library-group-title">
       <header><h2 id="library-group-title">设置收藏分组</h2></header>
       <form class="gallery-filter-mount">

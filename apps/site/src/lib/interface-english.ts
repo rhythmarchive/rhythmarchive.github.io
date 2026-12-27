@@ -70,6 +70,8 @@ const labels = new Map<string, string>(Object.entries({
   "未分组": "Ungrouped", "新建分组…": "New group…", "请选择日期或游戏。": "Choose a date or game.",
   "批量删除浏览记录": "Delete history entries", "按条件删除": "Delete matching entries", "删除此日期之前的记录": "Delete visits before",
   "管理收藏": "Manage", "仅保留最近 90 天的浏览记录，最多 200 项。": "Up to 200 visits in 90 days.",
+  "删除浏览记录": "Delete browsing history", "不会覆盖现有收藏或浏览历史。": "Existing saved items and browsing history will be kept.",
+  "删除后无法恢复。收藏夹不受影响。": "This can’t be undone. Your saved items will be kept.",
   "删除所有浏览记录": "Delete all visits", "按北京时间显示，保留最近 90 天的浏览记录，最多 200 项。": "Beijing time. Up to 200 visits from the last 90 days.",
   "按北京时间计算，不含所选日期当天。选择游戏后只删除该游戏的记录。收藏夹不受影响。": "The chosen day is excluded (Beijing time). Choosing a game limits deletion to that game. Saved items are kept.",
   "正在搜索…": "Searching…", "正在加载…": "Loading…", "加载中…": "Loading…",
@@ -95,6 +97,15 @@ export function englishControlLabel(value: string): string | undefined {
   if (visits) return visits[1] + (visits[1] === "1" ? " matching visit" : " matching visits");
   const deletion = /^删除 (\d+) 条记录$/u.exec(value);
   if (deletion) return "Delete " + deletion[1] + (deletion[1] === "1" ? " entry" : " entries");
+  const scope = /^(.+) · (?:全部日期|(\d{4}-\d{2}-\d{2}) 之前（不含当天）)$/u.exec(value);
+  if (scope) return (scope[1] === "全部游戏" ? "All games" : scope[1]) + " · " + (scope[2] ? "Before " + scope[2] : "All dates");
+  const imported = /^导入 (\d+) 项收藏$/u.exec(value);
+  if (imported) return "Import " + imported[1] + (imported[1] === "1" ? " item" : " items");
+  const skipped = /^(?:重复 (\d+) 项，保留原有收藏和分组。)?(?:超出收藏上限，跳过 (\d+) 项。)?$/u.exec(value);
+  if (skipped && value) return [
+    skipped[1] && `Skipped ${skipped[1]} ${skipped[1] === "1" ? "duplicate" : "duplicates"}. Existing items and groups are kept.`,
+    skipped[2] && `Skipped ${skipped[2]} over the limit.`,
+  ].filter(Boolean).join(" ");
   const categoryCount = /^(\d+) (?:类|个分类)$/u.exec(value);
   if (categoryCount) return categoryCount[1] + " types";
   const categories = /^查看分类(\d+) 类：(.+)$/u.exec(value);
