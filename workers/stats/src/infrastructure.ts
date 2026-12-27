@@ -1,4 +1,5 @@
-import type { D1Database } from "./core.js";
+import { gatewayTraffic, gatewayWindow, gatewayZone } from "./gateway-analytics.mjs";
+import type { D1Database, NotificationFetch } from "./core.js";
 import type { RosReport } from "./daily-operations.js";
 const DAY = 86400000,
   iso = (t: number) => new Date(t).toISOString(),
@@ -12,6 +13,7 @@ const nextMonth = (t: number) =>
 type GatewayRequests = { total: number; limited: number; clientErrors: number; serverErrors: number };
 type GatewayWindow = {
   day: string; start: string; endExclusive: string; source: "zone-graphql" | "account-sql" | null;
+  requestSource?: string;
   statusCounts: Record<string, number> | null; hourlyServerErrors: Record<string, number> | null;
 };
 type Sample = {
@@ -95,7 +97,7 @@ export async function saveSample(db: D1Database, body: string, now: number) {
   ]);
   return true;
 }
-async function samples(db?: D1Database): Promise<Sample[]> {
+async function samples(db?: D1Database): Promise<Sample[] | null> {
   try {
     return (
       (
@@ -106,8 +108,9 @@ async function samples(db?: D1Database): Promise<Sample[]> {
           .all<{ payload: string }>()
       )?.results ?? []
     ).map((r) => JSON.parse(r.payload));
-  } catch {
-    return [];
+  } catch (error) {
+    // The collector creates the table on its first submission.
+    return /no such table: infrastructure_samples/.test(String(error)) ? [] : null;
   }
 }
 export function metric(
@@ -233,8 +236,11 @@ export async function infrastructure(
   r: RosReport,
   reportDay?: string,
   statsDb?: D1Database,
+  zoneToken?: string,
+  fetchImpl: NotificationFetch = fetch,
 ) {
-  const [s, prev] = await samples(db),
+  const stored = await samples(db);
+  const [s, prev] = stored ?? [],
     t = Date.parse(s?.observedAt ?? "") || now,
     fresh = now - t >= 0 && now - t < 26 * 3600000,
     a = fresh ? s : undefined,
@@ -335,15 +341,51 @@ export async function infrastructure(
   const advice = metrics
     .filter((v) => v.early || ["关注", "警告", "严重警告"].includes(v.risk))
     .map((v) => `${v.label}：${v.risk}${v.early ? "，预计重置前耗尽" : ""}`);
-  const gatewaySample = [s, prev].find(sample => sample?.gatewayWindow?.day === reportDay && sample?.gatewayWindow);
-  const gateway = gatewaySample?.gatewayRequests ?? (!s?.gatewayWindow ? a?.gatewayRequests : null);
   const collectionErrors = { ...(s?.errors ?? { snapshot: "未采集" }) };
-  if (s?.gatewayWindow && s !== gatewaySample) {
-    for (const key of ["gateway", "gatewayHourly", "gatewayOutcomes"]) {
-      delete collectionErrors[key];
-      if (gatewaySample?.errors[key]) collectionErrors[key] = gatewaySample.errors[key];
+  for (const key of ["gateway", "gatewayHourly", "gatewayOutcomes"]) delete collectionErrors[key];
+  const expected = reportDay && gatewayWindow(reportDay);
+  const aligned = [s, prev].filter((sample): sample is Sample => {
+    const w = sample?.gatewayWindow;
+    return !!expected && !!w && w.day === expected.day && w.start === expected.start && w.endExclusive === expected.endExclusive;
+  });
+  // Older zone snapshots already filtered eyeball traffic but omitted the marker.
+  const supported = (w: GatewayWindow) => w.source === "account-sql" ||
+    (w.source === "zone-graphql" && (w.requestSource === undefined || w.requestSource === "eyeball"));
+  const eligible = aligned.find(sample => sample.gatewayWindow && supported(sample.gatewayWindow) &&
+    sample.gatewayRequests && sample.gatewayDownlinkBytes != null && !sample.errors.gateway);
+  let gatewaySample: Pick<Sample, "gatewayWindow" | "gatewayRequests" | "gatewayDownlinkBytes" |
+    "gatewayOutcomes" | "observedAt"> | undefined = eligible;
+  if (eligible) {
+    for (const key of ["gatewayHourly", "gatewayOutcomes"]) {
+      if (eligible.errors[key]) collectionErrors[key] = eligible.errors[key];
+    }
+  } else {
+    const candidate = aligned[0];
+    if (candidate) {
+      const w = candidate.gatewayWindow;
+      collectionErrors.gateway = candidate.errors.gateway ?? (w?.source && !supported(w) ? "来源不符" : "采集失败");
+    } else if (s?.gatewayWindow || prev?.gatewayWindow) {
+      collectionErrors.gateway = "窗口不符";
+    } else {
+      collectionErrors.gateway = !stored || s?.errors.gateway ? "采集失败" : "未采集";
+    }
+    const yesterday = iso(now + 8 * 3600000 - DAY).slice(0, 10);
+    if (reportDay === yesterday && zoneToken) {
+      try {
+        // One shared deadline for zone discovery and a single GraphQL query.
+        const signal = AbortSignal.timeout(5000);
+        const zone = await gatewayZone(zoneToken, fetchImpl, signal);
+        const traffic = await gatewayTraffic(zone, zoneToken, reportDay, true, fetchImpl, signal);
+        gatewaySample = { ...traffic, observedAt: iso(now) };
+        delete collectionErrors.gateway;
+      } catch {
+        collectionErrors.gatewayBackfill = "补采失败";
+      }
+    } else if (reportDay === yesterday) {
+      collectionErrors.gatewayBackfill = "未配置补采令牌";
     }
   }
+  const gateway = gatewaySample?.gatewayRequests;
   if (forecast?.confidence === "insufficient") advice.push("ROS 迁移后有效样本不足，暂按本周期均速提示风险。");
   if (gateway?.limited) advice.push("下载网关出现 429 响应，请核对限速是否影响播放或续传。");
   if (gateway && gateway.serverErrors >= 20 && gateway.serverErrors / gateway.total >= 0.05) {
@@ -366,7 +408,7 @@ export async function infrastructure(
       utcDay: s?.day ?? null },
     r2: { estimatedCostUsd, ops: ops ?? null, downlinkBytes: a?.r2DownlinkBytes ?? null,
       gbMonthCoverage: a?.gbMonthCoverage ?? null,
-      gatewayDownlinkBytes: gatewaySample?.gatewayDownlinkBytes ?? (!s?.gatewayWindow ? a?.gatewayDownlinkBytes ?? null : null),
+      gatewayDownlinkBytes: gatewaySample?.gatewayDownlinkBytes ?? null,
       gatewayRequests: gateway ?? null,
       gatewayWindow: gatewaySample?.gatewayWindow ?? null, gatewayObservedAt: gatewaySample?.observedAt ?? null,
       gatewayOutcomes: gatewaySample?.gatewayOutcomes ?? null },
@@ -390,10 +432,10 @@ export function formatInfra(v: Awaited<ReturnType<typeof infrastructure>>) {
     `R2 项目桶请求：${fmt(v.r2?.ops?.total)} 次，失败 ${fmt(v.r2?.ops?.failed)} 次，状态未分类 ${fmt(v.r2?.ops?.unknown)} 次。`,
     `下载网关请求：${fmt(v.r2?.gatewayRequests?.total)} 次，429 ${fmt(v.r2?.gatewayRequests?.limited)} 次，其他 4xx ${fmt(v.r2?.gatewayRequests?.clientErrors)} 次，5xx ${fmt(v.r2?.gatewayRequests?.serverErrors)} 次。`,
     ...(v.r2?.gatewayWindow ? [
-      `下载网关统计区间：${v.r2.gatewayWindow.start} 至 ${v.r2.gatewayWindow.endExclusive}（对应北京时间运营日，左闭右开）。采集 ${v.r2.gatewayObservedAt}，来源 ${v.r2.gatewayWindow.source ?? "未知"}。`,
+      `下载网关统计区间：${v.r2.gatewayWindow.start} 至 ${v.r2.gatewayWindow.endExclusive}（对应北京时间运营日，左闭右开）。采集 ${v.r2.gatewayObservedAt}，来源 ${v.r2.gatewayWindow.source ?? "未知"}，requestSource=${v.r2.gatewayWindow.requestSource ?? "未知"}。`,
       `分状态码：${v.r2.gatewayWindow.statusCounts ? JSON.stringify(v.r2.gatewayWindow.statusCounts) : "未知"}。分小时 5xx（UTC）：${v.r2.gatewayWindow.hourlyServerErrors ? JSON.stringify(v.r2.gatewayWindow.hourlyServerErrors) : "未知"}。`,
       `Worker 执行结果（与边缘 HTTP 状态分别统计）：${v.r2.gatewayOutcomes ? JSON.stringify(v.r2.gatewayOutcomes) : "未知"}。`,
-    ] : [v.r2?.gatewayRequests ? "旧版网关快照使用采集日 UTC 零点至查询时刻，无法按北京时间运营日对齐。" : "当前运营日的网关采样不可用。"]),
+    ] : []),
     ...(v.rosForecast ? [`ROS 速率（GiB/日）：周期 ${gib(v.rosForecast.cyclePerDay)}，迁移后 ${gib(v.rosForecast.recentPerDay)}，剩余周期可用日均 ${gib(v.rosForecast.allowedPerDay)}。有效间隔 ${v.rosForecast.intervals}，覆盖 ${fmt(v.rosForecast.spanDays)} 天。`] : []),
     `R2 直接下行费用：0 USD。`,
     `R2 月内已分类用量按 Standard 费率折算：${fmt(v.r2?.estimatedCostUsd)} USD。未分类操作：${fmt(v.unclassifiedR2Operations)} 次。估算不含税费及其他存储类型。`,

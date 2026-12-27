@@ -12,6 +12,7 @@ export type OperationsEnv = Env & {
   DAILY_REPORT_ENABLED?: string; VERSION_MONITOR_ENABLED?: string;
   DAILY_REPORT_EMAIL_TO?: string; DAILY_REPORT_EMAIL_FROM?: string;
   QUOTA_SNAPSHOT_TOKEN?: string;
+  ZONE_ANALYTICS_TOKEN?: string;
 };
 export type RosReport = { state: 'ok' | 'degraded' | 'unavailable'; observedAt: string; reason?: string;
   data?: { definition: string; truncatedInstances: boolean; instances: {
@@ -116,7 +117,7 @@ export async function readRosSnapshot(operatorRos: OperationsEnv['OPERATOR_ROS']
   return ros;
 }
 
-export async function collectReport(db: D1Database, day: string, now: number, fetchImpl: NotificationFetch = fetch, operatorRos?: OperationsEnv['OPERATOR_ROS'], infrastructureDb?: D1Database): Promise<Snapshot> {
+export async function collectReport(db: D1Database, day: string, now: number, fetchImpl: NotificationFetch = fetch, operatorRos?: OperationsEnv['OPERATOR_ROS'], infrastructureDb?: D1Database, zoneToken?: string): Promise<Snapshot> {
   const [start, end] = bounds(day), detectDay = beijingDate(end), issues: string[] = [];
   async function read(label: string, sql: string, values: unknown[] = []): Promise<Row[] | null> {
     try { return (await db.prepare(sql).bind(...values).all<Row>()).results ?? []; }
@@ -214,7 +215,7 @@ export async function collectReport(db: D1Database, day: string, now: number, fe
   if (feedbackCount && Number(feedbackCount[0]?.count) > 100) issues.push('反馈超过100条，邮件仅列前100条，需检查原始反馈');
   if (now - end > 6 * DAY) issues.push('报告已超出原始反馈保留期，不保证反馈完整');
   if (totals?.some(x => [x.visits, x.views, x.downloads].some(n => n === null || Number(n) < 0))) issues.push('累计统计缺失或异常');
-  return { infrastructure:await infrastructure(infrastructureDb,now,ros,day,db),schemaVersion: 1, reportDate: day, timeZone: 'Asia/Shanghai', generatedAt: new Date(now).toISOString(),
+  return { infrastructure:await infrastructure(infrastructureDb, now, ros, day, db, zoneToken, fetchImpl),schemaVersion: 1, reportDate: day, timeZone: 'Asia/Shanghai', generatedAt: new Date(now).toISOString(),
     period: { start: new Date(start).toISOString(), endExclusive: new Date(end).toISOString() }, issues,
     downloadSources: await read('下载来源', `SELECT stat_date,source,CASE WHEN resource_id=? THEN 'apk_click' ELSE 'resource' END AS kind,
       SUM(events) AS events,SUM(logical_bytes) AS logical_bytes,SUM(manual) AS manual,SUM(automatic) AS automatic,
@@ -326,7 +327,7 @@ export async function prepareReport(env: OperationsEnv, day: string, now: number
   if (!env.DB) throw new Error('db_missing');
   const existing = await env.DB.prepare('SELECT report_date FROM daily_operations_reports WHERE report_date=?').bind(day).first();
   if (existing) return;
-  const snapshot = await collectReport(env.DB, day, now, fetchImpl, env.OPERATOR_ROS,env.INFRASTRUCTURE_DB);
+  const snapshot = await collectReport(env.DB, day, now, fetchImpl, env.OPERATOR_ROS, env.INFRASTRUCTURE_DB, env.ZONE_ANALYTICS_TOKEN);
   const email = reportEmail(env, day, snapshot);
   await env.DB.prepare(`INSERT OR IGNORE INTO daily_operations_reports(report_date,created_at,snapshot_json,email_json)
     VALUES (?,?,?,?)`).bind(day, now, JSON.stringify(snapshot), JSON.stringify(email)).run();
@@ -365,7 +366,7 @@ async function prepareVerification(env: OperationsEnv, id: string, now: number, 
     if (!day) throw new Error('invalid_id');
     const [, end] = bounds(day);
     if (end > now || now - end > 6 * DAY) throw new Error('date_outside_retention');
-    const snapshot = await collectReport(db, day, now, fetchImpl, env.OPERATOR_ROS,env.INFRASTRUCTURE_DB);
+    const snapshot = await collectReport(db, day, now, fetchImpl, env.OPERATOR_ROS, env.INFRASTRUCTURE_DB, env.ZONE_ANALYTICS_TOKEN);
     snapshot.verification = {id, requestedAt:new Date(row.created_at).toISOString()};
     const updated = await db.prepare(`UPDATE daily_operations_reports SET snapshot_json=?,email_json=?,status='pending',lease_until=0,next_attempt_at=0
       WHERE report_date=? AND owner=? AND status='verification_preparing'`)
@@ -390,7 +391,7 @@ export async function rebuildRejectedReport(env: OperationsEnv, day: string, now
     .bind(owner, now + 5 * 60_000, day, now - 23 * HOUR, now).first<ReportRow>();
   if (!row) return 'rebuild_not_allowed';
   try {
-    const snapshot = await collectReport(env.DB, day, now, fetchImpl, env.OPERATOR_ROS,env.INFRASTRUCTURE_DB);
+    const snapshot = await collectReport(env.DB, day, now, fetchImpl, env.OPERATOR_ROS, env.INFRASTRUCTURE_DB, env.ZONE_ANALYTICS_TOKEN);
     snapshot.recovery = { rebuiltAt: new Date(now).toISOString(), previousError: row.last_error!, previousAttempts: row.attempts };
     await env.DB.prepare(`UPDATE daily_operations_reports SET snapshot_json=?,email_json=?,status='retry',lease_until=0,
       next_attempt_at=0,last_error='rebuilt_after_rejection' WHERE report_date=? AND owner=?`)
@@ -549,7 +550,7 @@ export async function handleOperationsRequest(request: Request, env: OperationsE
     if (end > now || now - end > 6 * DAY) return reply({error: 'date_outside_retention'}, 400);
     if (request.method === 'GET' && !match[2]) {
       // Read-only preview: no snapshot persistence, events, or mail.
-      const report = await collectReport(env.DB, day, now, fetchImpl, env.OPERATOR_ROS,env.INFRASTRUCTURE_DB);
+      const report = await collectReport(env.DB, day, now, fetchImpl, env.OPERATOR_ROS, env.INFRASTRUCTURE_DB, env.ZONE_ANALYTICS_TOKEN);
       if (request.headers.get('Accept') === 'text/plain') return new Response(renderReport(report), {
         headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', Vary: 'Accept' },
       });

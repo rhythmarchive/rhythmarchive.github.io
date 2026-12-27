@@ -1,3 +1,4 @@
+import { cloudflareApi, gatewayZone, gatewayTraffic, gatewayWindow, summarizeGateway } from "../workers/stats/src/gateway-analytics.mjs";
 // One bounded control-plane collection per day. Never list or fetch R2 objects.
 import { createHmac } from "node:crypto";
 const { ACCOUNT: id, READ_TOKEN: read, WRITE_TOKEN: write } = process.env;
@@ -11,28 +12,8 @@ const base = `/accounts/${id}`,
 const sample = { observedAt: iso, day, errors: {} };
 const DAY = 86_400_000;
 const beijingDay = new Date(+now + 8 * 3_600_000 - DAY).toISOString().slice(0, 10);
-const gatewayStart = new Date(Date.parse(beijingDay + "T00:00:00+08:00")).toISOString();
-const gatewayEnd = new Date(Date.parse(gatewayStart) + DAY).toISOString();
-async function api(path, body, token = read) {
-  const r = await fetch("https://api.cloudflare.com/client/v4" + path, {
-    method: body ? "POST" : "GET",
-    redirect: "error",
-    signal: AbortSignal.timeout(15000),
-    headers: {
-      authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-  });
-  if (!r.ok) throw Error("HTTP " + r.status);
-  const j = await r.json();
-  if (j.errors?.length || j.success === false)
-    throw Error(
-      "API " +
-        (j.errors?.[0]?.extensions?.code ?? j.errors?.[0]?.code ?? (/permission|authorized|access/i.test(j.errors?.[0]?.message??"") ? "access denied" : /unknown|field|argument/i.test(j.errors?.[0]?.message??"") ? "query field" : "rejected")),
-    );
-  return j;
-}
+const { start: gatewayStart, endExclusive: gatewayEnd } = gatewayWindow(beijingDay);
+const api = (path, body) => cloudflareApi(path, body, read);
 async function graph(field) {
   const j = await api("/graphql", {
     query: `{viewer{accounts(filter:{accountTag:"${id}"}){rows:${field}}}}`,
@@ -72,7 +53,7 @@ sample.d1 = await get("d1", async () => {
   return { reads: n(rowsRead), writes: n(rowsWritten) };
 });
 sample.d1Bytes = await get("d1Bytes", async () => {
-  const j = await api(base + "/d1/database?per_page=100", null, read);
+  const j = await api(base + "/d1/database?per_page=100");
   if (
     !j.result?.length ||
     j.result.length >= 100 ||
@@ -84,7 +65,7 @@ sample.d1Bytes = await get("d1Bytes", async () => {
     if (j.result.length > 20) throw Error("inventory cap");
     total += n(
       b.file_size ??
-        (await api(base + "/d1/database/" + b.uuid, null, read)).result
+        (await api(base + "/d1/database/" + b.uuid)).result
           .file_size,
     );
   }
@@ -147,24 +128,8 @@ sample.r2DownlinkBytes = await get("r2DownlinkBytes", async () => {
   return n(rows[0].sum.bytesDownload);
 });
 const gateway = await get("gateway", async () => {
-  const zoneToken = process.env.ZONE_ANALYTICS_TOKEN;
-  let rows, hourly = false;
-  if (zoneToken) {
-    const zone = (await api("/zones?name=rhythmarchive.top")).result?.[0];
-    if (!/^[a-f0-9]{32}$/.test(zone?.id ?? "")) throw Error("zone unavailable");
-    const zoneRows = async (groupByHour) => {
-      const query = `{viewer{zones(filter:{zoneTag:"${zone.id}"}){rows:httpRequestsAdaptiveGroups(limit:500,filter:{datetime_geq:"${gatewayStart}",datetime_lt:"${gatewayEnd}",clientRequestHTTPHost:"dl.rhythmarchive.top",requestSource:"eyeball"}){count dimensions{edgeResponseStatus${groupByHour ? " datetimeHour" : ""}} sum{edgeResponseBytes}}}}}`;
-      const result = await api("/graphql", { query }, zoneToken);
-      const rows = result.data?.viewer?.zones?.[0]?.rows;
-      if (!Array.isArray(rows) || !rows.length || rows.length >= 500) throw Error("missing or truncated gateway samples");
-      return rows.map(({ count, dimensions, sum }) => ({
-        status: dimensions.edgeResponseStatus, hour: dimensions.datetimeHour, requests: count, bytes: sum.edgeResponseBytes,
-      }));
-    };
-    rows = await get("gatewayHourly", () => zoneRows(true));
-    hourly = rows !== null;
-    if (!rows) rows = await zoneRows(false);
-  } else {
+  const token = process.env.ZONE_ANALYTICS_TOKEN;
+  if (!token) {
     const result = await api("/analytics/sql", {
       query: `SELECT edgeResponseStatus AS status, COUNT(*) AS requests, SUM(edgeResponseBytes) AS bytes
         FROM events.httpRequests
@@ -173,35 +138,21 @@ const gateway = await get("gateway", async () => {
         GROUP BY edgeResponseStatus LIMIT 500`,
       params: { account: id, host: "dl.rhythmarchive.top", start: gatewayStart, end: gatewayEnd },
     });
-    rows = result.data;
+    const number = value => typeof value === "string" && /^\d+$/.test(value) ? Number(value) : value;
+    return summarizeGateway(result.data.map(row => ({
+      count: number(row.requests), dimensions: { edgeResponseStatus: number(row.status) },
+      sum: { edgeResponseBytes: number(row.bytes) },
+    })), beijingDay, "account-sql", false);
   }
-  if (!Array.isArray(rows) || !rows.length || rows.length >= 500) throw Error("missing or truncated gateway samples");
-  const counts = { total: 0, limited: 0, clientErrors: 0, serverErrors: 0 };
-  const statuses = {};
-  const hours = {};
-  let bytes = 0;
-  const counter = value => n(typeof value === "string" && /^\d+$/.test(value) ? Number(value) : value);
-  for (const row of rows) {
-    const status = counter(row.status);
-    if (status !== 0 && (status < 100 || status > 599)) throw Error("invalid HTTP status");
-    const requests = counter(row.requests);
-    statuses[status] = (statuses[status] ?? 0) + requests;
-    bytes += counter(row.bytes);
-    counts.total += requests;
-    if (status === 429) counts.limited += requests;
-    else if (status >= 400 && status < 500) counts.clientErrors += requests;
-    else if (status >= 500 && status < 600) {
-      counts.serverErrors += requests;
-      if (row.hour) hours[row.hour] = (hours[row.hour] ?? 0) + requests;
-    }
-  }
-  return { bytes, counts, statuses, hours: hourly ? hours : null, source: zoneToken ? "zone-graphql" : "account-sql" };
+  const zone = await gatewayZone(read);
+  return await get("gatewayHourly", () => gatewayTraffic(zone, token, beijingDay, true))
+    ?? gatewayTraffic(zone, token, beijingDay, false);
 });
-sample.gatewayDownlinkBytes = gateway?.bytes ?? null;
-sample.gatewayRequests = gateway?.counts ?? null;
-sample.gatewayWindow = { day: beijingDay, start: gatewayStart, endExclusive: gatewayEnd,
-  source: gateway?.source ?? null, statusCounts: gateway?.statuses ?? null,
-  hourlyServerErrors: gateway?.hours ?? null };
+Object.assign(sample, gateway ?? {
+  gatewayDownlinkBytes: null, gatewayRequests: null,
+  gatewayWindow: { day: beijingDay, start: gatewayStart, endExclusive: gatewayEnd,
+    source: null, statusCounts: null, hourlyServerErrors: null },
+});
 sample.gatewayOutcomes = await get("gatewayOutcomes", async () => {
   const rows = await graph(`workersInvocationsAdaptive(limit:30,filter:{scriptName:"rhythm-archive-download",isPreview:0,datetime_geq:"${gatewayStart}",datetime_lt:"${gatewayEnd}"}){dimensions{status} sum{requests errors}}`);
   if (rows.length >= 30) throw Error("truncated");

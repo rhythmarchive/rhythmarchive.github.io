@@ -58,7 +58,7 @@ test('gateway reporting selects the Beijing day and keeps missing windows distin
   const old = { ...base, day, observedAt: oldAt, errors: {}, gatewayDownlinkBytes: 10,
     gatewayRequests: { total: 6, limited: 0, clientErrors: 0, serverErrors: 2 },
     gatewayWindow: { day, start, endExclusive: end,
-      source: 'zone-graphql', statusCounts: { 0: 1, 200: 3, 503: 2 }, hourlyServerErrors: { [day + 'T09:00:00Z']: 2 } } };
+      source: 'zone-graphql', requestSource: 'eyeball', statusCounts: { 0: 1, 200: 3, 503: 2 }, hourlyServerErrors: { [day + 'T09:00:00Z']: 2 } } };
   const newer = { ...base, day: utcDay, observedAt: newAt, errors: { gateway: 'HTTP 403' },
     gatewayWindow: { day: utcDay, start: old.gatewayWindow.endExclusive, endExclusive: new Date(next).toISOString(),
       source: null, statusCounts: null, hourlyServerErrors: null } };
@@ -73,6 +73,72 @@ test('gateway reporting selects the Beijing day and keeps missing windows distin
   assert.equal(missing.r2.gatewayRequests, null);
   assert.equal(missing.collectionErrors.gateway, 'HTTP 403');
 });
+test('08:30 report backfills a late gateway snapshot once and never sends a preview', async () => {
+  const db = new Database(), now = Date.parse('2026-12-13T00:30:00Z'), day = previousDate(now);
+  const observedAt = '2026-12-12T23:38:00.000Z';
+  const window = { day, start: '2026-12-11T16:00:00.000Z', endExclusive: '2026-12-12T16:00:00.000Z',
+    source: 'zone-graphql', requestSource: 'eyeball', statusCounts: { 200: 6 }, hourlyServerErrors: {} };
+  const sample = { day, observedAt, errors: {}, ops: null, bucket: null, gatewayWindow: window,
+    gatewayDownlinkBytes: 123, gatewayRequests: { total: 6, limited: 0, clientErrors: 0, serverErrors: 0 } };
+  const ros = { state: 'unavailable' as const, observedAt };
+  const preview = () => infrastructure(db, now, ros, day);
+  assert.equal((await preview()).collectionErrors.gateway, '未采集');
+  db.failOn = 'FROM infrastructure_samples';
+  assert.equal((await preview()).collectionErrors.gateway, '采集失败');
+  db.failOn = '';
+  const late = { ...window, day: '2026-12-11', start: '2026-12-10T16:00:00.000Z', endExclusive: window.start };
+  assert.ok(await saveSample(db, JSON.stringify({ ...sample, gatewayWindow: late }), Date.parse(observedAt)));
+  assert.equal((await preview()).collectionErrors.gateway, '窗口不符');
+  const calls: string[] = [], signals: (AbortSignal | null | undefined)[] = [];
+  let fail = false, query = '';
+  const upstream: typeof fetch = async (url, init) => {
+    calls.push(String(url));
+    signals.push(init?.signal);
+    if (String(url).includes('/zones?')) return Response.json({ result: [{ id: 'a'.repeat(32) }] });
+    query = JSON.parse(String(init?.body)).query;
+    if (fail) return new Response(null, { status: 503 });
+    const rows = [{ count: 7, dimensions: { edgeResponseStatus: 200 }, sum: { edgeResponseBytes: 321 } }];
+    return Response.json({ data: { viewer: { zones: [{ rows }] } } });
+  };
+  const backfill = () => infrastructure(db, now, ros, day, undefined, 'fixture', upstream);
+  const result = await backfill();
+  assert.equal(result.r2.gatewayRequests?.total, 7);
+  assert.equal(result.r2.gatewayDownlinkBytes, 321);
+  assert.equal(result.collectionErrors.gateway, undefined);
+  assert.ok(signals[0] && signals[0] === signals[1]);
+  assert.equal(calls.length, 2);
+  assert.match(query, /requestSource:"eyeball"/);
+  assert.ok(query.includes(window.start) && query.includes(window.endExclusive));
+  fail = true;
+  const report = await collectReport(db, day, now, upstream, { snapshot: async () => ros }, db, 'fixture');
+  assert.equal(report.infrastructure?.r2.gatewayRequests, null);
+  assert.equal(report.infrastructure?.r2.gatewayDownlinkBytes, null);
+  assert.match(renderReport(report), /下载网关请求：未知/);
+  assert.match(renderReport(report), /补采失败/);
+  assert.equal(calls.filter(url => url.endsWith('/graphql')).length, 2);
+  assert.ok(calls.every(url => !url.includes('resend.com')));
+  const replace = (gatewayWindow: unknown) => db.sqlite.prepare('UPDATE infrastructure_samples SET payload=?')
+    .run(JSON.stringify({ ...sample, gatewayWindow }));
+  const prior = calls.length;
+  for (const source of ['zone-graphql', 'account-sql']) {
+    replace({ ...window, source, requestSource: undefined });
+    assert.equal((await backfill()).r2.gatewayRequests?.total, 6);
+  }
+  assert.equal(calls.length, prior);
+  replace({ ...window, requestSource: 'worker' });
+  assert.equal((await preview()).collectionErrors.gateway, '来源不符');
+  assert.equal((await infrastructure(db, now, ros, late.day, undefined, 'fixture', upstream)).r2.gatewayRequests, null);
+  assert.equal(calls.length, prior);
+  replace(undefined);
+  assert.equal((await preview()).r2.gatewayRequests, null);
+  replace({ ...window, start: late.start });
+  assert.equal((await preview()).collectionErrors.gateway, '窗口不符');
+  replace(window);
+  const before = calls.length;
+  assert.equal((await backfill()).r2.gatewayRequests?.total, 6);
+  assert.equal(calls.length, before);
+});
+
 test('strict platform identity, mirror date semantics, and announcements without version', () => {
   assert.throws(() => parseSource(source, '{"results":[{"bundleId":"other","version":"9.9"}]}', now), /identity/);
   const mirror = VERSION_SOURCES.find(x => x.id === 'arcaea:616:arcaea-c')!;
