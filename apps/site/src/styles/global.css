@@ -673,6 +673,9 @@ img[data-image-state="loading"], img[data-image-state="error"],
 .detail-preview-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: zoom-in; }
 .detail-preview-trigger:focus-visible { outline-offset: -4px; }
 .detail-preview-frame img { width: 100%; height: auto; max-height: 780px; max-height: clamp(140px, 100svh - 180px, 780px); object-fit: contain; }
+@media (scripting: none) {
+  .detail-preview-frame img[data-detail-src] { display: none; }
+}
 .detail-preview-hint { position: absolute; right: 10px; bottom: 10px; padding: 4px 8px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--text) 76%, transparent); color: #fff; font-size: var(--type-micro); line-height: 1.3; }
 .detail-preview-frame .resource-card-placeholder { min-height: 360px; }
 .detail-info { padding-top: 10px; }

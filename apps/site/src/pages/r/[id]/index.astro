@@ -169,7 +169,7 @@ const description = resource.resourceType === "video"
           </div>
         ) : null}
         {!resource.composition ? <div class="variant-panels">
-          {variants.map((variant, index) => <VariantPanel variant={variant} fallback={variant.original} active={index === activeVariantIndex} labelledBy={!compactVariants && variants.length > 1 ? `variant-tab-${variant.variantId}` : undefined} alt={`${resourceImageAlt(resource)}${variants.length > 1 ? ` · ${variant.label}` : ""}`} sourceToggle={resource.resourceType === "jacket" && (resource.game === "arcaea" || resource.game === "paradigm-reboot")} />)}
+          {variants.map((variant, index) => <VariantPanel variant={variant} multiple={variants.length > 1} fallback={variant.original} active={index === activeVariantIndex} labelledBy={!compactVariants && variants.length > 1 ? `variant-tab-${variant.variantId}` : undefined} alt={`${resourceImageAlt(resource)}${variants.length > 1 ? ` · ${variant.label}` : ""}`} sourceToggle={resource.resourceType === "jacket" && (resource.game === "arcaea" || resource.game === "paradigm-reboot")} />)}
         </div> : null}
         <nav class="detail-navigation" data-detail-navigation hidden aria-label="浏览来源列表中的资源">
           <span class="button button-secondary" data-detail-previous role="link" aria-disabled="true">← 上一项</span>

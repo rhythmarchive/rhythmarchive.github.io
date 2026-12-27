@@ -138,7 +138,8 @@ onPageLoad(() => {
     if (!compositionStage) {
       const requested = new URL(location.href).searchParams.get("variant");
       const initial = variantButtons.find(button => button.dataset.variantSelect === requested);
-      if (initial) selectVariant(initial, true);
+      if (initial && initial.getAttribute("aria-selected") !== "true") selectVariant(initial, true);
+      else if (variantButtons.length > 1) loadSelectedDetailImages(root);
       setupImageTools(root, variantButtons, selectVariant);
     }
     setupDetailLibrary(root);
