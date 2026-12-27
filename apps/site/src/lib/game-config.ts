@@ -5,6 +5,8 @@ export type ResourceTypeId = Resource["resourceType"];
 
 export type GameConfig = {
   displayName: string;
+  /** Official English title, when it differs from the default display name. */
+  englishName?: string;
   /** Shown in place of the icon image while it is missing. */
   iconLetter: string;
   searchAliases?: string[];
@@ -190,6 +192,7 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
   },
   "paradigm-reboot": {
     displayName: "范式：起源",
+    englishName: "Paradigm: Reboot",
     iconLetter: "范",
     searchAliases: ["Paradigm Reboot", "范式起源"],
     categoryOrder: ["jacket", "pack-cover", "character-avatar", "background"],

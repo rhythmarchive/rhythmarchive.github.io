@@ -1,3 +1,5 @@
+import { englishGameName, englishGamePrefix } from "./interface-english";
+
 // Only interface copy belongs here. Keep game data, titles, credits, search terms
 // and story passages outside the selector list, even when a title matches a label.
 export const keys: Record<string, string> = {
@@ -212,9 +214,9 @@ export function format(value: string, translate: (text: string) => string | unde
   }
   if ((m = /^(\d+) 款游戏 · (\d+) 项资源$/u.exec(value))) return plural(m[1]!, "game") + " · " + plural(m[2]!, "item");
   if ((m = /^曲绘 · ([\d,]+) 项$/u.exec(value))) return "Covers · " + plural(m[1]!, "item");
-  if ((m = /^(.+) 分类$/u.exec(value))) return m[1] + " categories";
+  if ((m = /^(.+) 分类$/u.exec(value))) return englishGameName(m[1]!) + " categories";
   if ((m = /^曲师：(.+)$/u.exec(value))) return "Artist: " + m[1];
-  if ((m = /^曲目 · (.+)$/u.exec(value))) return "Song · " + m[1];
+  if ((m = /^曲目 · (.+)$/u.exec(value))) return "Song · " + englishGamePrefix(m[1]!, " · ");
   if ((m = /^显示 (\d+) 张，已分析 (\d+) \/ (\d+) 张$/u.exec(value))) return `Showing ${m[1]} · Analyzed ${m[2]} of ${m[3]}`;
   if ((m = /^（已选 (\d+)）$/u.exec(value))) return `(${m[1]})`;
   if ((m = /^(谱面定数|难度等级|BPM)(最大值|最小值|范围)$/u.exec(value))) {

@@ -21,7 +21,8 @@ export function offlineFavorites(favorites: LibraryEntry[], resourceRoot: string
   };
   const rows = favorites.map(({ id, title, game, category, group, at }) => {
     if (!/^[a-zA-Z0-9_-]{1,100}$/u.test(id)) throw new Error("Invalid resource ID");
-    const gameName = GAME_CONFIG[game as GameId]?.displayName ?? game;
+    const config = GAME_CONFIG[game as GameId];
+    const gameName = (english ? config?.englishName : undefined) ?? config?.displayName ?? game;
     const type = Object.hasOwn(CATEGORY_LABELS, category) ? CATEGORY_LABELS[category as ResourceTypeId] : category;
     return `<li><a href="${escape(new URL(id + "/", base).href)}" rel="noreferrer"><bdi>${escape(title || id)}</bdi></a>
       <span>${escape(gameName)} · ${escape(english?.(type) ?? type)} · <bdi>${escape(group || (english ? "Ungrouped" : "未分组"))}</bdi></span>

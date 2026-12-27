@@ -1,4 +1,4 @@
-import { months } from "./interface-english";
+import { englishGamePrefix, months } from "./interface-english";
 
 // Stable keys for page copy. Links, game names and license texts stay in the
 // original markup. Keys on either side of a link translate separate text nodes.
@@ -112,7 +112,7 @@ export function format(value: string): string | undefined {
   const title = /^(.+) 更新记录（(\d{4}\/\d{2}\/\d{2}) (\d{2}:\d{2})）$/u.exec(value);
   if (title) {
     const date = calendarDay(title[2]!);
-    if (date) return title[1] + " update (" + date + ", " + title[3] + " Beijing time)";
+    if (date) return englishGamePrefix(title[1]!) + " update (" + date + ", " + title[3] + " Beijing time)";
   }
   return undefined;
 }

@@ -1,6 +1,25 @@
+import { GAME_CONFIG } from "./game-config";
+
+const gameNames = new Map<string, string>();
+for (const game of Object.values(GAME_CONFIG)) {
+  if (game.englishName) gameNames.set(game.displayName, game.englishName);
+}
+
+// Only use these helpers in a game-name slot. A song, credit or query can have
+// exactly the same text, even when it appears in the same label.
+export function englishGameName(name: string): string {
+  return gameNames.get(name) ?? name;
+}
+
+export function englishGamePrefix(value: string, separator = " "): string {
+  for (const [name, english] of gameNames) {
+    if (value.startsWith(name + separator)) return english + value.slice(name.length);
+  }
+  return englishGameName(value);
+}
+
 export const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// Category names are the only part of a resource label we translate.
 const categoryNames = new Map(Object.entries({
   "曲绘": "Covers", "头像": "Avatars", "角色": "Characters", "角色立绘": "Character art", "驾驶员立绘": "Driver art", "角色头像": "Avatars",
   "LinkPlay": "LinkPlay", "Rizcard": "Rizcard", "April Fools": "April Fools", "剧情贴图": "Story textures", "剧情 CG": "Story CGs", "曲包封面": "Pack covers", "游玩背景": "Backgrounds", "世界模式": "World Mode", "视频演出": "Videos",
@@ -104,7 +123,7 @@ export function englishControlLabel(value: string): string | undefined {
   const deletion = /^删除 (\d+) 条记录$/u.exec(value);
   if (deletion) return "Delete " + deletion[1] + (deletion[1] === "1" ? " entry" : " entries");
   const scope = /^(.+) · (?:全部日期|(\d{4}-\d{2}-\d{2}) 之前（不含当天）)$/u.exec(value);
-  if (scope) return (scope[1] === "全部游戏" ? "All games" : scope[1]) + " · " + (scope[2] ? "Before " + scope[2] : "All dates");
+  if (scope) return (scope[1] === "全部游戏" ? "All games" : englishGameName(scope[1]!)) + " · " + (scope[2] ? "Before " + scope[2] : "All dates");
   const imported = /^导入 (\d+) 项收藏$/u.exec(value);
   if (imported) return "Import " + imported[1] + (imported[1] === "1" ? " item" : " items");
   const skipped = /^(?:重复 (\d+) 项，保留原有收藏和分组。)?(?:超出收藏上限，跳过 (\d+) 项。)?$/u.exec(value);
@@ -115,7 +134,7 @@ export function englishControlLabel(value: string): string | undefined {
   const categoryCount = /^(\d+) (?:类|个分类)$/u.exec(value);
   if (categoryCount) return categoryCount[1] + (categoryCount[1] === "1" ? " type" : " types");
   const categories = /^查看分类(\d+) 类：(.+)$/u.exec(value);
-  if (categories) return categories[2] + ": browse " + categories[1] + (categories[1] === "1" ? " type" : " types");
+  if (categories) return englishGameName(categories[2]!) + ": browse " + categories[1] + (categories[1] === "1" ? " type" : " types");
   const updated = /^(\d{2}\/\d{2}) 更新$/u.exec(value);
   if (updated) {
     const [month, day] = updated[1]!.split("/").map(Number);
@@ -153,8 +172,7 @@ export function englishControlLabel(value: string): string | undefined {
   return undefined;
 }
 
-// Only translate the site-owned part. The leading title, game name and
-// anything resembling a UI command within them belong to the catalog.
+// A resource title may itself contain the separator or look like a game name.
 export function englishPageTitle(title: string, label: (text: string) => string | undefined): string | undefined {
   const brand = " | Rhythm Archive";
   if (title === "Rhythm Archive | 音游曲绘下载站") return "Rhythm Archive | Rhythm game art";
@@ -165,7 +183,9 @@ export function englishPageTitle(title: string, label: (text: string) => string 
   if (credit) return credit[1] + " · " + (label(credit[2]!) ?? credit[2]) + brand;
   for (const [category, name] of categoryNames) {
     if (!subject.endsWith(" " + category)) continue;
-    return subject.slice(0, -category.length) + name + brand;
+    const prefix = subject.slice(0, -category.length - 1);
+    const start = prefix.includes(" - ") ? prefix.lastIndexOf(" - ") + 3 : 0;
+    return prefix.slice(0, start) + englishGameName(prefix.slice(start)) + " " + name + brand;
   }
   const translated = label(original);
   if (translated) return translated + brand;
@@ -176,7 +196,7 @@ export function englishResourceLabel(value: string, hasVariant = false): string 
   const offset = value.lastIndexOf(" · ", end - 1);
   if (offset <= 0) return;
   const type = categoryNames.get(value.slice(offset + 3, end));
-  if (type) return value.slice(0, offset + 3) + type + value.slice(end).replace(/^ · 图片 (\d+)$/u, " · Image $1");
+  if (type) return englishGamePrefix(value.slice(0, offset)) + " · " + type + value.slice(end).replace(/^ · 图片 (\d+)$/u, " · Image $1");
 }
 
 // Card subtitles can also be credits. The caller restricts this small vocabulary

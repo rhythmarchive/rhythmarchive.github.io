@@ -338,6 +338,12 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     await page.goto(host + '/search/');
     await language('en');
     assert.doesNotMatch(await page.locator('.discovery-game-row > span').allTextContents().then(values => values.join(' ')), /个分类|曲绘|项/);
+    const game = page.locator('[data-search-game] option[value="paradigm-reboot"]');
+    assert.equal(await game.textContent(), 'Paradigm: Reboot');
+    assert.equal(await page.locator('#browse-paradigm-reboot strong').first().innerText(), 'Paradigm: Reboot');
+    await language('zh-CN');
+    assert.equal(await game.textContent(), '范式：起源');
+    await language('en');
     const updates = page.locator('#site-primary-nav .nav-updates');
     await updates.click();
     await page.locator('html[lang=en] #updates-heading').waitFor();

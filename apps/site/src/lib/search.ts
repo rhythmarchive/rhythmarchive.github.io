@@ -98,7 +98,8 @@ export function rankSearchEntries(entries: PublicSearchEntry[], query: string, s
       const musicArtists = entry.song?.artist ? [entry.song.artist, ...(entry.artistAliases ?? [])].map(normalizeSearchText) : [];
       fields = { title: titles[0]!, titles, artists, musicArtists,
         foldedTitles: titles.map(foldSearchName), foldedArtists: artists.map(foldSearchName),
-        keywords: [...entry.keywords, entry.game, game.displayName, ...(game.searchAliases ?? []), entry.category, entry.categoryLabel].map(normalizeSearchText) };
+        keywords: [...entry.keywords, entry.game, game.displayName, ...(game.englishName ? [game.englishName] : []),
+          ...(game.searchAliases ?? []), entry.category, entry.categoryLabel].map(normalizeSearchText) };
       searchFields.set(entry, fields);
     }
     // An explicit composer choice matches that complete public credit or a known

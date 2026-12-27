@@ -426,7 +426,7 @@ function initialize(root: HTMLElement): void {
     if (tray.selectedIds().length) { warning.textContent = "请先清空选择，再批量删除记录。"; return; }
     const matches = updateHistoryMatch();
     if (deleteHistory.disabled) return;
-    confirmHistoryDeletion(matches, game.value ? game.selectedOptions[0]?.text : undefined, before.value);
+    confirmHistoryDeletion(matches, game.value ? GAME_CONFIG[game.value as GameId]?.displayName ?? game.value : undefined, before.value);
   });
   viewHistory.addEventListener("click", () => {
     switchTab("history");

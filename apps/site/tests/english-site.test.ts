@@ -11,6 +11,7 @@ import * as browse from "../src/lib/english-browse.js";
 import * as info from "../src/lib/english-info.js";
 import * as album from "../src/lib/english-album.js";
 import * as awards from "../src/lib/english-awards.js";
+import { rankSearchEntries } from "../src/lib/search.js";
 import { offlineFavorites } from "../src/lib/library-offline.js";
 
 test("all static UI keys resolve, with no ambiguous definitions between English modules", () => {
@@ -44,6 +45,24 @@ test("resource names, groups and titles that resemble commands stay literal", ()
     assert.equal(library.format("取消收藏 " + name, englishControlLabel), "Remove " + name + " from saved items");
     assert.equal(site.format(name + " · 2 项"), undefined);
   }
+});
+
+test("official English game names change only the game slot and work as search terms", () => {
+  const name = "范式：起源";
+  const entry = { game: "paradigm-reboot" as const, category: "jacket", categoryLabel: "曲绘", resourceId: "x", route: "/r/x/", title: "Test", keywords: [] };
+  for (const query of ["Paradigm: Reboot", "Paradigm Reboot", name, "范式起源"]) {
+    assert.equal(rankSearchEntries([entry], query).length, 1);
+  }
+  assert.equal(englishPageTitle(name + " - " + name + " 曲绘下载 | Rhythm Archive", englishControlLabel),
+    name + " - Paradigm: Reboot Covers | Rhythm Archive");
+  assert.equal(englishResourceLabel(name + " " + name + " · 曲绘"), "Paradigm: Reboot " + name + " · Covers");
+  assert.equal(englishControlLabel(name + " · 全部日期"), "Paradigm: Reboot · All dates");
+  assert.equal(browse.format("曲目 · " + name + " · " + name, englishControlLabel), "Song · Paradigm: Reboot · " + name);
+  assert.equal(browse.format("移除筛选：搜索：" + name, englishControlLabel), "Remove filter: Search: " + name);
+  const exportItem = { id: "x", game: entry.game, category: entry.category, title: name, group: name, at: 0 };
+  const html = offlineFavorites([exportItem], "https://example.com/r/", site.offlineLabel);
+  assert.match(html, /Paradigm: Reboot · Covers · <bdi>范式：起源<\/bdi>/u);
+  assert.match(html, /<bdi>范式：起源<\/bdi><\/a>/u);
 });
 
 test("ranking, reminder and library messages keep the date, counts and recovery action", () => {

@@ -1,4 +1,4 @@
-import { englishCardLabel, englishControlLabel, englishPageTitle, englishResourceLabel } from "../lib/interface-english";
+import { englishCardLabel, englishControlLabel, englishGameName, englishGamePrefix, englishPageTitle, englishResourceLabel } from "../lib/interface-english";
 import * as site from "../lib/english-site";
 import * as awards from "../lib/english-awards";
 
@@ -55,6 +55,22 @@ const common = [
   "[data-download-history-clear]", "[data-library-offline]",
 ];
 
+// Only direct text in these elements is a game name. Never translate option
+// values or the data attributes used for sorting, filtering and routing.
+const gameFields = [
+  ".nav-game-list a > span", ".game-card-heading h3", ".catalog-game-popover h2",
+  "[data-follow-game] bdi", "[data-following] .game-options label", ".discovery-game-row > strong",
+  ".discovery-exclusive-group h3", ".category-hero .archive-kicker", ".category-hero h1 .sr-only",
+  "[data-gallery-root][data-category=all] .section-kicker", ".detail-breadcrumb > a:last-of-type",
+  "[data-update-batch-link]", "#update-detail-heading", "[data-ui-key^='info.gamesBefore'] > span",
+  ":is([data-search-game],[data-update-game],[data-update-reminder-game],[data-library-game],[data-history-game]) option:not([value=''])",
+].join(",");
+
+function resumeLabel(value: string) {
+  const split = value.lastIndexOf(" · ");
+  if (split > 0) return value.slice(0, split + 3) + englishGameName(value.slice(split + 3));
+}
+
 // These specific controls rewrite their own label during an interaction.
 const changing = [
   "[data-menu-toggle]", "[data-motion-hint]", "[data-check-download-lines]", "[data-download-line-current]",
@@ -92,7 +108,10 @@ interface Change { source: string; translation: string }
 
 export function localizeControls(modules: Messages[]): () => void {
   const metadata = ".resource-card-variant, [data-resource-type]:not([data-resource-type=jacket], [data-resource-type=track-series]) .resource-card-subtitle";
-  const selector = ["[data-ui-key]", "[data-poster]", metadata, ...common, ...changing, ...modules.flatMap(m => m.controls)].join(",");
+  const selector = [
+    "[data-ui-key]", "[data-poster]", "[data-english-initial]", ".discovery-exclusive-group", ".home-resume", ".home-resume bdi",
+    "[data-search-songs] small", "[data-search-artists] small", gameFields, metadata, ...common, ...changing, ...modules.flatMap(m => m.controls),
+  ].join(",");
   const preview = modules.find(m => m.formatPreview)?.formatPreview;
   const keys = new Map(modules.flatMap(m => Object.entries(m.keys)));
   const labels = new Map(modules.flatMap(m => Object.entries(m.labels)));
@@ -127,6 +146,12 @@ export function localizeControls(modules: Messages[]): () => void {
       if (ids && (!id || id === "-")) continue;
       const english = id ? keys.get(id)
         : card ? englishCardLabel(text)
+        : control.matches(gameFields) ? englishGameName(text)
+        : control.hasAttribute("data-english-initial") ? control.getAttribute("data-english-initial")!
+        : control.matches(".home-resume bdi") ? resumeLabel(text)
+        : control.matches("[data-search-songs] small") ? englishGamePrefix(text, " · ")
+        : control.matches("[data-search-artists] small") ? text.split(" · ").map(englishGameName).join(" · ")
+        : control.matches(".discovery-shared-types a > span") && text.includes("、") ? text.split("、").map(englishGameName).join(", ")
         : chip && text.endsWith(" ×") ? (translate(text.slice(0, -2)) ?? text.slice(0, -2)) + " ×"
         : control.matches(".resource-card-context, .ranking-context") ? englishResourceLabel(text)
         : translate(control.matches(".game-card-recent") && text === "最近更新" ? "已更新" : text);
@@ -142,7 +167,11 @@ export function localizeControls(modules: Messages[]): () => void {
       const source = control.getAttribute(name);
       if (!source || props.get(control)?.get(name)?.translation === source) continue;
       let translation: string | undefined;
-      if (name === "alt" && control.hasAttribute("data-poster")) {
+      if (name === "title" && control.matches(".home-resume")) {
+        translation = resumeLabel(source);
+      } else if (name === "aria-label" && control.matches(".discovery-exclusive-group")) {
+        translation = englishGameName(source);
+      } else if (name === "alt" && control.hasAttribute("data-poster")) {
         translation = source.replace(/ 演出封面$/u, " video cover").replace(/ · 默认封面$/u, " · Default cover")
           .replace(/ · ([^·]+)封面$/u, " · $1 cover");
       } else if (chip && name === "aria-label" && source.startsWith("移除筛选：")) {

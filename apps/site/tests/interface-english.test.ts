@@ -52,7 +52,7 @@ test("library filters and scoped deletion keep the live match counts", () => {
 test("Control localization keeps exact titles, aliases and variant numbers intact", () => {
   for (const name of ["范式：起源", "vivid/stasis", "曲绘", "Another · EX", "a $& $1", "<img>", "🌙".repeat(120)]) {
     assert.equal(englishControlLabel("下载 · " + name), "Download · " + name);
-    assert.equal(englishControlLabel("查看分类9 类：" + name), name + ": browse 9 types");
+    assert.equal(englishControlLabel("查看分类9 类：" + name), (name === "范式：起源" ? "Paradigm: Reboot" : name) + ": browse 9 types");
   }
   assert.equal(englishControlLabel("备用下载原图 12"), "Backup 12");
   assert.equal(englishControlLabel("下载原图 3"), "Original 3");

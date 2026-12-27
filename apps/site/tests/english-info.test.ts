@@ -27,7 +27,7 @@ test("update counts preserve grouping and distinguish one update from one item",
     assert.equal(format("· 更新 " + count + " 项"), "· " + count + " item" + suffix + " updated");
   }
   assert.equal(format("2024/02/29"), "29 Feb 2024");
-  assert.equal(format("范式：起源 1.1 更新记录（2024/02/29 00:10）"), "范式：起源 1.1 update (29 Feb 2024, 00:10 Beijing time)");
+  assert.equal(format("范式：起源 1.1 更新记录（2024/02/29 00:10）"), "Paradigm: Reboot 1.1 update (29 Feb 2024, 00:10 Beijing time)");
   for (const text of ["共 1 项", "更新 1 批更新", "更新 1,2 项", "共 -1 批更新", "共 2 批更新！", "2024/13/01"]) {
     assert.equal(format(text), undefined);
   }
