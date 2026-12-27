@@ -33,7 +33,8 @@ export function setupDownloadHistory(root: HTMLElement, base: string): void {
   open.addEventListener("click", () => { render(); dialog.showModal(); });
   close.addEventListener("click", () => dialog.close());
   clear.addEventListener("click", () => {
-    const question = document.documentElement.dataset.uiLanguage === "en"
+    const lang = document.documentElement.dataset.uiLanguage;
+    const question = lang === "ja" ? "このブラウザのダウンロード履歴を消去しますか？保存済みのファイル、お気に入り、閲覧履歴は残ります。" : lang === "en"
       ? "Clear download history in this browser? Downloaded files, saved items and browsing history will be kept."
       : "清空此浏览器中的下载记录？已下载的文件、收藏和浏览历史会保留。";
     if (!confirm(question)) return;

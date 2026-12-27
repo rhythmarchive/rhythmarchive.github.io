@@ -1,0 +1,18 @@
+export const controls = [
+  ".back-to-top", "[data-card-notice]", "[data-card-favorite]", ".brand-mark", ".nav-game-list small", "[data-announcements-notice]", ".announcement-notice-title",
+  "#site-announcements-title span", ".announcement-entry h2", ".announcement-entry h3", ".announcement-entry p", ".announcement-empty",
+  ".announcement-history summary", "[data-announcements-history-content]", "[data-announcements-history-content] button",
+  ".announcement-changelog-link", ".announcement-version-link", ".announcement-version-link .sr-only",
+  ".site-footer-links", ".site-footer-links a", ".site-footer-social", ".site-footer-social-link",
+  ".games-sort", ".games-library", ".games-library > h2", ".games-empty", ".catalog-game-overview > span",
+  ".catalog-game-popover li small", "[data-following] time", "[data-following] [role=status]",
+  "[data-arcaea-apk-state]", ".apk-version-tag", ".apk-card-meta dt", ".apk-card-meta dd",
+  ".apk-download-button", ".apk-official-button", ".apk-card .sr-only", "[data-site-stats]", ".home-stats-panel p", ".home-stats-panel p > span",
+  ".ranking-period-switch", "[data-ranking-status]", "[data-ranking-retry]", ".ranking-item",
+  ".ranking-thumb", ".ranking-thumb-unavailable", ".ranking-context", ".ranking-stats small", "[data-ranking-views]",
+  ".ranking-thumb img", ".resource-card-media img", "[data-detail-image]", "[data-lightbox-image]",
+  ":is([data-library-grid], [data-search-results], [data-credits-grid]) .resource-card-context",
+  ".resource-card-views", "[data-resource-views-value]", "[data-resource-views-description]",
+  "[data-update-reminder-status]", "[data-update-reminder-submit]", "[data-update-reminder-game] option[value='']",
+  "[data-update-reminder-form] label",
+];

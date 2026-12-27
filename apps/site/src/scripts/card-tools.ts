@@ -32,9 +32,9 @@ export function setupCardTools(root: HTMLElement, grid: HTMLElement, lookup: (id
   const library = createLocalLibrary();
   let state = library.read();
   let saved = new Set(state.data.favorites.map(entry => entry.id));
-  const useEnglish = () => document.documentElement.dataset.uiLanguage === "en";
+  const locale = () => document.documentElement.dataset.uiLanguage ?? "zh-CN";
   function sync() {
-    const english = useEnglish();
+    const lang = locale();
     for (const card of grid.querySelectorAll<HTMLElement>("[data-resource-card]")) {
       const id = card.dataset.resourceId;
       if (!id || !card.dataset.game || !card.querySelector("[data-select-resource]")) continue;
@@ -58,10 +58,10 @@ export function setupCardTools(root: HTMLElement, grid: HTMLElement, lookup: (id
       const favorite = saved.has(id);
       button.disabled = !state.writable;
       button.setAttribute("aria-pressed", String(favorite));
-      const label = english ? (favorite ? "Unsave" : "Save") : (favorite ? "取消收藏" : "收藏");
+      const label = lang === "ja" ? (favorite ? "お気に入りから削除" : "お気に入りに追加") : lang === "en" ? (favorite ? "Unsave" : "Save") : (favorite ? "取消收藏" : "收藏");
       button.setAttribute("aria-label", label + " " + name);
       button.title = state.warning || label;
-      button.lang = english ? "en" : "zh-CN";
+      button.lang = lang;
     }
   }
   const language = new MutationObserver(sync);
@@ -87,7 +87,7 @@ export function setupCardTools(root: HTMLElement, grid: HTMLElement, lookup: (id
     const category = cardFavoriteCategory(item, root.dataset.category, root.hasAttribute("data-browse-gallery-root"));
     if (!category) return;
     const message = library.toggleFavorite({ id, game, category, title: item.displayTitle.slice(0, 240) });
-    const status = useEnglish() ? (saved.has(id) ? "Saved " : "Removed from saved items ") : (saved.has(id) ? "已收藏 " : "已取消收藏 ");
+    const status = locale() === "ja" ? (saved.has(id) ? "追加しました " : "削除しました ") : locale() === "en" ? (saved.has(id) ? "Saved " : "Removed from saved items ") : (saved.has(id) ? "已收藏 " : "已取消收藏 ");
     notice.textContent = message || status + item.displayTitle;
     notice.classList.toggle("sr-only", !message);
     if (!message && saved.has(id) && new Set(state.data.favorites.map(entry => entry.game)).size >= 3) unlock(11);

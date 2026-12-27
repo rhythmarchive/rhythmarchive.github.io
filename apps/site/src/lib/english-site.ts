@@ -2,24 +2,7 @@ import { englishControlLabel, englishResourceLabel, months } from "./interface-e
 
 // The shared shell, home page, game index and rankings. Never match arbitrary
 // page copy or the resource title inside a ranking link.
-export const controls = [
-  ".back-to-top", "[data-card-notice]", "[data-card-favorite]", ".brand-mark", ".nav-game-list small", "[data-announcements-notice]", ".announcement-notice-title",
-  "#site-announcements-title span", ".announcement-entry h2", ".announcement-entry h3", ".announcement-entry p", ".announcement-empty",
-  ".announcement-history summary", "[data-announcements-history-content]", "[data-announcements-history-content] button",
-  ".announcement-changelog-link", ".announcement-version-link", ".announcement-version-link .sr-only",
-  ".site-footer-links", ".site-footer-links a", ".site-footer-social", ".site-footer-social-link",
-  ".games-sort", ".games-library", ".games-library > h2", ".games-empty", ".catalog-game-overview > span",
-  ".catalog-game-popover li small", "[data-following] time", "[data-following] [role=status]",
-  "[data-arcaea-apk-state]", ".apk-version-tag", ".apk-card-meta dt", ".apk-card-meta dd",
-  ".apk-download-button", ".apk-official-button", ".apk-card .sr-only", "[data-site-stats]", ".home-stats-panel p", ".home-stats-panel p > span",
-  ".ranking-period-switch", "[data-ranking-status]", "[data-ranking-retry]", ".ranking-item",
-  ".ranking-thumb", ".ranking-thumb-unavailable", ".ranking-context", ".ranking-stats small", "[data-ranking-views]",
-  ".ranking-thumb img", ".resource-card-media img", "[data-detail-image]", "[data-lightbox-image]",
-  ":is([data-library-grid], [data-search-results], [data-credits-grid]) .resource-card-context",
-  ".resource-card-views", "[data-resource-views-value]", "[data-resource-views-description]",
-  "[data-update-reminder-status]", "[data-update-reminder-submit]", "[data-update-reminder-game] option[value='']",
-  "[data-update-reminder-form] label",
-];
+export { controls } from "./site-controls";
 
 export const keys: Record<string, string> = {
   "nav.skip": "Skip to main content", "nav.home": "Home", "nav.games": "Games", "nav.browse": "Browse",
@@ -29,8 +12,6 @@ export const keys: Record<string, string> = {
   "footer.notice": "This is an unofficial fan project, independent of the games’ developers, publishers and operators. All games and artwork belong to their respective rights holders.",
   "footer.dedication": "For rhythm game fans",
   "settings.language": "Language", "settings.title": "Settings",
-  "settings.scope": "Song and artwork titles, credits and story text stay in their original language.",
-  "settings.source": "For files with two sources, Auto uses file size and RainYun’s remaining quota in mainland China. Elsewhere, or when that information is unavailable, it prefers Cloudflare. The test checks connectivity only.",
   "home.heading": "Rhythm game art", "home.intro": "Find and download song covers, character art and story CGs.",
   "home.apk": "Arcaea APK", "home.verified": "Version verified by Rhythm Archive",
   "home.stats": "Site stats", "home.popular": "Popular artwork", "home.updates": "Recent updates",

@@ -33,7 +33,6 @@ const labels = new Map<string, string>(Object.entries({
   "收藏与历史": "Library", "成就册": "Awards", "反馈": "Feedback", "主要导航": "Main navigation",
   "打开导航菜单": "Open menu", "关闭导航菜单": "Close menu", "站内公告": "News", "查看公告": "Read",
   "关闭公告提示": "Dismiss notice", "关闭公告": "Close", "设置": "Settings",
-  "英文覆盖主要导航和常用操作，作品名与剧情保留原文。": "English covers navigation and common actions. Titles and stories keep their original language.",
   "主题": "Theme", "跟随系统": "System", "浅色": "Light", "深色": "Dark", "动效": "Motion",
   "精简": "Reduced", "标准": "Standard", "丰富": "Rich", "下载线路": "Download source", "自动": "Auto",
   "仅适用于有备用线路的 Arcaea、Phigros 图片和部分视频。自动模式默认优先 Cloudflare，检测只判断能否连接，不测速。": "For supported Arcaea and Phigros images and selected videos. Auto prefers Cloudflare. The test checks connectivity, not speed.",
@@ -48,11 +47,6 @@ const labels = new Map<string, string>(Object.entries({
   "线路": "Source", "视频线路": "Video source", "下载视频": "Download video",
   "关闭选图": "Close image picker", "请勾选需要打包的图片。": "Select images for the ZIP.",
   "按 / 键聚焦本页搜索框": "Press / to focus search", "检测线路": "Test sources", "检测中…": "Testing…",
-  "只保留简短的淡入淡出与状态反馈。": "Short fades and feedback only.",
-  "自然的过渡与轻微位移。": "Subtle transitions and movement.",
-  "更有层次的位移、列表编排与图片过渡。": "More movement and image transitions.",
-  "跟随系统：当前为标准。自然的过渡与轻微位移。": "System setting: standard motion.",
-  "跟随系统：当前为精简。只保留简短的淡入淡出与状态反馈。": "System setting: reduced motion.",
   "音游图片下载站": "Rhythm game art", "收录音游曲绘、立绘、剧情 CG 等资源": "Find and download song covers, character art and story CGs.",
   "浏览资源库": "Browse artwork", "Arcaea APK 下载": "Arcaea APK", "继续浏览": "Resume", "最近收藏": "Last saved", "收录游戏": "Games",
   "全部游戏": "All games", "最近更新": "Recent updates", "查看更新记录": "All updates", "查看分类": "Browse",
@@ -222,3 +216,5 @@ export function englishCardLabel(text: string): string | undefined {
   if (story) return story[1] + " · Story " + story[2];
   if (text.startsWith("关联：")) return "Related: " + text.slice(3);
 }
+
+export { englishCardLabel as cardLabel, englishControlLabel as controlLabel, englishGameName as gameName, englishGamePrefix as gamePrefix, englishPageTitle as pageTitle, englishResourceLabel as resourceLabel };

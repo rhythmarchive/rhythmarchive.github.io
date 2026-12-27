@@ -40,12 +40,12 @@
 }
 .settings-group { min-width: 0; margin: 13px 0 0; padding: 0; border: 0; }
 .settings-group legend { padding: 0 2px 7px; color: var(--text-muted); font-size: var(--type-caption); font-weight: var(--weight-title); }
-.settings-hint { min-height: 2.9em; margin: 8px 2px 0; color: var(--text-soft); font-size: var(--type-caption); line-height: 1.45; }
+.settings-hint { margin: 8px 2px 0; color: var(--text-soft); font-size: var(--type-caption); line-height: 1.45; }
 [data-settings-panel] { max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; }
 .settings-group .segmented small { font-size: var(--type-caption); font-weight: var(--weight-control); }
 .settings-shortcut { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text-muted); font-size: var(--type-meta); }
-.settings-line-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 0; }
-.settings-line-actions span, .settings-line-results { color: var(--text-soft); font-size: var(--type-caption); }
+.settings-line-actions { display: flex; justify-content: end; margin: 2px 2px 0; }
+.settings-line-results { color: var(--text-soft); font-size: var(--type-caption); }
 .settings-line-actions button { flex: none; padding-inline: 2px; }
 .settings-line-actions button[aria-disabled="true"] { color: var(--text-soft); cursor: wait; text-decoration: none; }
 .settings-line-results { margin: 0 2px; }
@@ -182,7 +182,6 @@ html[data-theme-transition]::view-transition-old(site-header) { display: block; 
 
 @media (pointer: coarse) { .category-nav, .update-detail-categories { scrollbar-width: none; } .category-nav::-webkit-scrollbar { display: none; } }
 @media (max-width: 760px) {
-  .settings-hint { min-height: 0; }
   .site-menu-toggle { border-radius: 50%; background: transparent; color: var(--text-muted); }
   .site-menu-toggle[aria-expanded="true"] { background: var(--surface); box-shadow: var(--shadow); }
   .settings-panel { position: fixed; top: 64px; right: 14px; left: 14px; width: auto; max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; }

@@ -17,60 +17,7 @@ export const keys: Record<string, string> = {
   "browse.storyMap": "Story map",
 };
 
-export const controls = [
-  // Search, type directory, previews and creator pages.
-  "[data-search-suggestion-groups]", "[data-search-suggestion-status]", "[data-search-identity-label]",
-  ".discovery-view-nav", ".discovery-directory", ".discovery-game-row > span",
-  ".discovery-type-section a > span", ".discovery-game-categories li > a > span",
-  "[data-search-page]", "[data-search-empty-copy]", "[data-search-alternatives] > span",
-  "[data-color-status]", "[data-color-filters] button", "#credits-title > span", "[data-credits-label]", "[data-credits-status]",
-  "[data-credit-byline]", "[data-credits-retry]", "[data-credits-page] .page-heading > a",
-  // Gallery options have stable values. Never translate a song pack's name.
-  ".category-nav", "[data-gallery-count]", "[data-filter-summary]", "[data-filter-content] select",
-  "[data-filter-content] .filter-control > span", "[data-filter-content] option[value='']",
-  "[data-gallery-facet=chart] option[value=特殊]", ".toolbar-lanes input[value=特殊] + span",
-  ".toolbar-difficulty legend", ".toolbar-lane-group", ".toolbar-lane-title", ".toolbar-lanes input[value=''] + span",
-  ".filter-range-values", ".filter-range-input .sr-only", ".filter-range-values input", ".filter-range-slider input", "[data-range-histogram]", ".range-histogram-tip",
-  ".searchable-filter-trigger", ".searchable-filter-panel input", ".searchable-filter-panel p",
-  ".searchable-filter-options", ".searchable-filter-options [data-value='']", ".active-filter-chip",
-  "[data-gallery-load-error] a", "[data-gallery-retry]", "[data-browse-empty-reset]",
-  ".gallery-empty p", ".gallery-toolbar-copy .section-kicker",
-  "[data-gallery-facet=kind] option", "[data-gallery-facet=contentKind] option", "[data-gallery-facet=locale] option",
-  "[data-gallery-root] h2.sr-only", "[data-browse-gallery-root] h2.sr-only", ".resource-card-placeholder",
-  // ZIP selection, progress, confirmation and single-file actions.
-  "[data-select-resource]", "[data-batch-count]", "[data-batch-clear]", "[data-batch-view]",
-  "[data-batch-version-control] .sr-only", "[data-batch-version-control] option", "[data-batch-download] span",
-  "[data-batch-close]", "[data-batch-note]", ".batch-selected-remove", "[data-result-download]", "[data-result-summary]",
-  "[data-result-dialog] .detail-note", "[data-download-status]", ".download-actions > .detail-note",
-  // Detail controls and field names. Values only opt in for enumerated fields.
-  ".detail-resource-heading .section-kicker", ".detail-credit-list p > span", ".detail-credit-list a",
-  ".detail-cg-entry", ".detail-preview-hint", "[data-variant-panel]", ".detail-source-tabs", ".variant-tabs", "[data-variant-dropdown]",
-  "[data-preview-retry]", "[data-preview-recovery-message]", "[data-lightbox-open]", "[data-detail-navigation]",
-  "[data-detail-resource-views]", ".detail-facts", ".detail-badges", ".detail-badge", ".detail-fact-list dt",
-  ".detail-chart-table thead th", ".detail-chart-copy a", "[data-chart-info]", "#artwork-switcher-heading",
-  "[data-image-number]", "[data-image-choices] img", "[data-detail-lightbox]", "[data-zoom-controls]", "[data-zoom]", "[data-lightbox-close]", "[data-lightbox-step]",
-  "[data-cg-frames]", "[data-cg-background-label]", "[data-image-copy-state]", "[data-compare-status]",
-  "[data-picker] > p", "[data-image-choices] button", "[data-compare-dialog] [data-dialog-close]",
-  "[data-compare-stage] img", "[data-divider]", "[data-library-status]",
-  "[data-feedback-close]", "[data-feedback-sheet] h2", "[data-feedback-sheet] label",
-  "[data-feedback-sheet] option", "[data-feedback-sheet] textarea", "[data-feedback-sheet] button[type=submit]",
-  "[data-feedback-status]", ".resource-feedback-links a",
-  // Video controls and story navigation. Native language names and story prose stay intact.
-  ".media-directory-link", "[data-player]", "[data-reveal]", "[data-play]", "[data-play] span",
-  "[data-player-error] p", "[data-player-retry]", "[data-clip-label]", "[data-clip]", "[data-stop]",
-  "[data-video-gallery] [data-status]", "[data-clip] option", ".media-playlist", ".media-playlist-heading :is(h2,label,option)",
-  ".media-list-spoiler small", ".media-item-category", ".media-playlist-item small",
-  "[data-story-atlas-root]", ".story-atlas-view-switch", "[data-story-view-toggle]", "[data-story-search]",
-  "[data-story-atlas-root] .sr-only", "[data-story-atlas-root] option[value='']", "[data-story-part-tabs]",
-  ".story-detail-eyebrow", ".story-map-help span", ".story-camera-controls", "[data-story-camera]", "[data-story-map-viewport]",
-  "[data-story-map-entry]", "[data-story-avatar]", "[data-story-path]", "[data-story-portal]", "[data-story-portal] strong", "[data-story-subworld-back]",
-  "[data-story-atlas-root] summary", ".story-archive-links button", "[data-story-search-status]", ".story-search-empty",
-  ".story-detail-close", ".story-detail-error", ".story-detail-error + button", ".story-dialog-empty",
-  ".story-detail-path", "[data-story-detail] dt", ".story-art-trigger", ".story-art-trigger-label",
-  ".story-art-jump", ".story-dialog-download", ".story-art-role", ".story-art-group summary", ".story-locale-switch",
-  ".story-art-actions a", ".story-art-error", ".story-dialog-resources h4", ".story-dialog-inline-visual figcaption span",
-  ".story-detail-empty", ".download-cancel", ".story-dialog-download-status", "[data-enum-value]",
-];
+export { controls } from "./browse-controls";
 
 export const labels: Record<string, string> = {
   "曲名、曲师或资源名称": "Song, artist or title", "搜索联想": "Search suggestions",

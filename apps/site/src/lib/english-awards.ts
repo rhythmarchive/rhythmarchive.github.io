@@ -1,8 +1,5 @@
 // Notifications can appear on any page. Load clues and unlock rules only with the album.
-export const controls = [
-  "[data-stamp-toast] small", "[data-stamp-action]", "[data-guide-title]", "[data-guide-method-text]",
-  "[data-guide-footer-details] summary", "[data-guide-star]", "[data-guide-resume]",
-];
+export { controls } from "./awards-controls";
 
 export const keys: Record<string, string> = {
   "awards.github": "GitHub",

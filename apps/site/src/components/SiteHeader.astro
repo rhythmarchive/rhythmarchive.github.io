@@ -93,7 +93,6 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
               <label><input type="radio" name="site-motion" value="standard" data-motion-option /><span>标准</span></label>
               <label><input type="radio" name="site-motion" value="rich" data-motion-option /><span>丰富</span></label>
             </div>
-            <p class="settings-hint" data-motion-hint></p>
           </fieldset>
           <fieldset class="settings-group" data-card-density hidden>
             <legend>卡片大小</legend>
@@ -106,17 +105,16 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
           </fieldset>
           <fieldset class="settings-group">
             <legend data-ui-key="settings.language">界面语言 · Language</legend>
-            <div class="segmented" style="--segments: 2">
+            <div class="segmented" style="--segments: 3">
               <span class="segmented-thumb" aria-hidden="true"></span>
               <label><input type="radio" name="site-interface-language" value="zh-CN" data-ui-language-option checked /><span lang="zh-CN">简体中文</span></label>
               <label><input type="radio" name="site-interface-language" value="en" data-ui-language-option /><span lang="en">English</span></label>
+              <label><input type="radio" name="site-interface-language" value="ja" data-ui-language-option /><span lang="ja">日本語</span></label>
             </div>
-            <p class="settings-hint" data-ui-language-note data-ui-key="settings.scope">英文覆盖主要导航和常用操作，作品名与剧情保留原文。</p>
             <p role="status" class="settings-hint" data-ui-language-error hidden lang="en">English could not load. Select English to try again.</p>
           </fieldset>
           <fieldset class="settings-group">
             <legend>下载线路</legend>
-            <p class="settings-hint" data-ui-key="settings.source">双线路文件在中国大陆按大小和雨云余量自动选线，其他地区或信息不足时优先 Cloudflare。仅检测连通性，不测速。</p>
             <div class="segmented" style="--segments: 3">
               <span class="segmented-thumb" aria-hidden="true"></span>
               <label><input type="radio" name="download-line" value="auto" data-download-line-option checked /><span>自动</span></label>
@@ -124,7 +122,6 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
               <label><input type="radio" name="download-line" value="ros" data-download-line-option /><span>{downloadLineNames.ros}</span></label>
             </div>
             <div class="settings-line-actions">
-              <span data-download-line-current>下载时自动选择</span>
               <button class="text-link" type="button" data-check-download-lines={ROS_BASE_URL}>检测线路</button>
             </div>
             <p class="settings-line-results" role="status" aria-atomic="true" data-download-line-results></p>
@@ -180,10 +177,10 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
 
 <style>
   @media (min-width: 761px) and (max-width: 960px) {
-    :global(html[data-ui-language="en"]) .site-header-brand :global(.brand-wordmark) { display: none; }
+    :global(html[data-ui-language]) .site-header-brand :global(.brand-wordmark) { display: none; }
   }
-  :global(html[data-ui-language="en"]) .site-nav > a { white-space: nowrap; }
-  :global(html[data-ui-language="en"]) .settings-group .segmented label { overflow-wrap: anywhere; }
+  :global(html[data-ui-language]) .site-nav > a { white-space: nowrap; }
+  :global(html[data-ui-language]) .settings-group .segmented label { overflow-wrap: anywhere; }
   .site-announcement-notice { border-bottom: 1px solid var(--line); background: var(--surface-muted); }
   .announcement-notice-inner { display: flex; min-height: 48px; align-items: center; gap: clamp(6px, 2vw, 14px); }
   .announcement-notice-title { flex: 1; min-width: 0; padding-block: 6px; color: var(--text); font-size: var(--type-control); overflow-wrap: anywhere; }

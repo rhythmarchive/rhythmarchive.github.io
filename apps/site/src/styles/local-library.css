@@ -1,4 +1,4 @@
-.library-shell { padding-top: 0; padding-bottom: 3rem; }
+.library-shell { padding-block: 0; }
 .library-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .library-heading .text-link, .library-shell [data-download-history-clear] { min-height: 44px; }
 .library-shell :is(button, input, select, a) { scroll-margin-top: 90px; }

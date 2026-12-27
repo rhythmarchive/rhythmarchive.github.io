@@ -152,10 +152,11 @@ export function setupFavoriteTools(
     try {
       const { favorites } = state.data;
       if (asPage) {
-        const english = document.documentElement.dataset.uiLanguage === "en"
+        const locale = document.documentElement.dataset.uiLanguage;
+        const translate = locale === "ja" ? (await import("../lib/interface-japanese")).controlLabel : locale === "en"
           ? (await import("../lib/english-site")).offlineLabel : undefined;
         if (signal.aborted) return;
-        const html = offlineFavorites(favorites, offline.dataset.resourceRoot!, english);
+        const html = offlineFavorites(favorites, offline.dataset.resourceRoot!, translate, locale === "ja" ? "ja" : "en");
         saveDownloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "rhythm-archive-favorites.html");
         warning.textContent = "离线清单包含全部收藏的标题、分组和详情链接。收藏有变化时请重新保存。";
       } else {

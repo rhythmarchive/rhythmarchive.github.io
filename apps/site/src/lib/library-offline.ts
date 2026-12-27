@@ -10,14 +10,16 @@ function escape(value: string): string {
     .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 
-export function offlineFavorites(favorites: LibraryEntry[], resourceRoot: string, english?: (value: string) => string | undefined): string {
+export function offlineFavorites(favorites: LibraryEntry[], resourceRoot: string, translate?: (value: string) => string | undefined, locale: "en" | "ja" = "en"): string {
   const base = new URL(resourceRoot);
   if (!["https:", "http:"].includes(base.protocol) || base.username || base.password ||
       base.search || base.hash || !base.pathname.endsWith("/r/")) throw new Error("Invalid resource root");
-  const titleText = english ? "Saved items" : "离线收藏清单";
+  const japanese = translate && locale === "ja";
+  const english = translate && locale === "en";
+  const titleText = japanese ? "オフラインのお気に入り" : english ? "Saved items" : "离线收藏清单";
   const date = (at: number) => {
     const value = archiveDate.format(at);
-    return english?.(value) ?? value;
+    return translate?.(value) ?? value;
   };
   const rows = favorites.map(({ id, title, game, category, group, at }) => {
     if (!/^[a-zA-Z0-9_-]{1,100}$/u.test(id)) throw new Error("Invalid resource ID");
@@ -25,11 +27,11 @@ export function offlineFavorites(favorites: LibraryEntry[], resourceRoot: string
     const gameName = (english ? config?.englishName : undefined) ?? config?.displayName ?? game;
     const type = Object.hasOwn(CATEGORY_LABELS, category) ? CATEGORY_LABELS[category as ResourceTypeId] : category;
     return `<li><a href="${escape(new URL(id + "/", base).href)}" rel="noreferrer"><bdi>${escape(title || id)}</bdi></a>
-      <span>${escape(gameName)} · ${escape(english?.(type) ?? type)} · <bdi>${escape(group || (english ? "Ungrouped" : "未分组"))}</bdi></span>
+      <span>${escape(gameName)} · ${escape(translate?.(type) ?? type)} · <bdi>${escape(group || (japanese ? "未分類" : english ? "Ungrouped" : "未分组"))}</bdi></span>
       <time>${escape(date(at))}</time></li>`;
   });
   return `<!doctype html>
-<html lang="${english ? "en" : "zh-CN"}">
+<html lang="${translate ? locale : "zh-CN"}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -50,7 +52,7 @@ a { font-weight: 600; text-underline-offset: .2em; }
 <body>
 <strong>Rhythm Archive</strong>
 <h1>${titleText}</h1>
-<p>${english
+<p>${japanese ? `書き出し日：${escape(date(Date.now()))} · 全${rows.length}件。自動更新されません。オンラインでタイトルを選ぶと素材を開けます。` : english
     ? `Exported ${escape(date(Date.now()))} · ${rows.length} ${rows.length === 1 ? "item" : "items"}. This list won’t update automatically. Open a title while online to view it.`
     : `${archiveDate.format(Date.now())} 导出，共 ${rows.length} 项。清单不会自动更新，联网后可点击标题查看资源。`}</p>
 <ol>${rows.join("\n")}</ol>

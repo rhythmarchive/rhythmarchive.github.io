@@ -19,7 +19,7 @@ onPageLoad(() => {
     const preference = document.documentElement.dataset.theme;
     return {
       theme: preference === "dark" || preference === "light" ? preference : "preferred_color_scheme",
-      lang: document.documentElement.dataset.uiLanguage === "en" ? "en" : dataset.giscusLang ?? "zh-CN",
+      lang: document.documentElement.dataset.uiLanguage ?? dataset.giscusLang ?? "zh-CN",
     };
   }
 

@@ -7,12 +7,6 @@ import { reportProbeResult } from "../lib/download-routing";
 
 const root = document.documentElement;
 const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
-const motionHints = {
-  reduced: "只保留简短的淡入淡出与状态反馈。",
-  standard: "自然的过渡与轻微位移。",
-  rich: "更有层次的位移、列表编排与图片过渡。",
-};
-const motionNames = { reduced: "精简", standard: "标准", rich: "丰富" };
 const applyMotion = (value: unknown) => {
   finishMotion();
   const preference = normalizeMotion(value);
@@ -20,8 +14,6 @@ const applyMotion = (value: unknown) => {
   root.dataset.motion = preference;
   root.dataset.motionLevel = level;
   for (const input of document.querySelectorAll<HTMLInputElement>("[data-motion-option]")) input.checked = input.value === preference;
-  const hint = document.querySelector<HTMLElement>("[data-motion-hint]");
-  if (hint) hint.textContent = preference === "system" ? `跟随系统：当前为${motionNames[level]}。${motionHints[level]}` : motionHints[level];
 };
 motionQuery.addEventListener("change", () => applyMotion(root.dataset.motion));
 window.addEventListener("storage", (event) => {
@@ -70,16 +62,14 @@ function bindHeader() {
   if (!nav || !toggle) return;
   if (settingsPanel) setupInterfaceLanguage(settingsPanel);
   const lineOptions = settingsPanel?.querySelectorAll<HTMLInputElement>("[data-download-line-option]");
-  const currentLine = settingsPanel?.querySelector<HTMLElement>("[data-download-line-current]");
   const checkLines = settingsPanel?.querySelector<HTMLButtonElement>("[data-check-download-lines]");
   const lineResults = settingsPanel?.querySelector<HTMLElement>("[data-download-line-results]");
   const lineStatus = { reachable: "可连接", unavailable: "不可用", unknown: "无法确认", timeout: "超时" };
 
   const renderDownloadLine = () => {
-    if (!lineOptions || !currentLine) return;
+    if (!lineOptions) return;
     const mode = getDownloadLineMode();
     for (const option of lineOptions) option.checked = option.value === mode;
-    currentLine.textContent = mode === "auto" ? "下载时自动选择" : `当前首选 ${downloadLineNames[mode]}`;
   };
 
   window.addEventListener(downloadLineChange, renderDownloadLine);
@@ -237,8 +227,9 @@ function setupInterfaceLanguage(panel: HTMLElement): void {
   const key = "rhythm-archive-ui-language";
   const radios = panel.querySelectorAll<HTMLInputElement>("[data-ui-language-option]");
   const error = panel.querySelector<HTMLElement>("[data-ui-language-error]");
-  let preference = "zh-CN";
-  try { if (localStorage.getItem(key) === "en") preference = "en"; } catch { /* Session only. */ }
+  const language = (value: string | null) => value === "en" || value === "ja" ? value : "zh-CN";
+  let preference: string = "zh-CN";
+  try { preference = language(localStorage.getItem(key)); } catch { /* Session only. */ }
   let reset: (() => void) | undefined;
   let revision = 0;
 
@@ -249,19 +240,24 @@ function setupInterfaceLanguage(panel: HTMLElement): void {
     delete root.dataset.uiLanguage;
     for (const radio of radios) radio.checked = radio.value === preference;
     if (error) error.hidden = true;
-    if (preference !== "en") return;
+    const locale = language(preference);
+    if (locale === "zh-CN") return;
     try {
       // Default Chinese pages have no dictionary request or translation work.
       const { localizeControls, pageMessages } = await import("./interface-english");
       if (request !== revision) return;
-      const messages = await pageMessages();
+      const messages = await pageMessages(locale);
       if (request !== revision) return;
       reset = localizeControls(messages);
-      root.dataset.uiLanguage = "en";
+      root.dataset.uiLanguage = locale;
     } catch {
       if (request !== revision) return;
       for (const radio of radios) radio.checked = radio.value === "zh-CN";
-      if (error) error.hidden = false;
+      if (error) {
+        error.lang = locale;
+        error.textContent = locale === "ja" ? "日本語を読み込めませんでした。もう一度選択してください。" : "English could not load. Select English to try again.";
+        error.hidden = false;
+      }
     }
   };
   for (const radio of radios) radio.addEventListener("change", () => {
@@ -272,7 +268,7 @@ function setupInterfaceLanguage(panel: HTMLElement): void {
   });
   window.addEventListener("storage", (event) => {
     if (event.key !== key && event.key !== null) return;
-    preference = event.newValue === "en" ? "en" : "zh-CN";
+    preference = language(event.newValue);
     void apply();
   });
   document.addEventListener("astro:before-swap", () => {
