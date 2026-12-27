@@ -1,8 +1,10 @@
-import { englishControlLabel } from "../lib/interface-english";
+import { englishCardLabel, englishControlLabel, englishPageTitle, englishResourceLabel } from "../lib/interface-english";
+import * as site from "../lib/english-site";
+import * as awards from "../lib/english-awards";
 
 // Explicit control boundaries. Read only direct text nodes, never descend into
 // user values, cards, titles, story content, form values or nested icons.
-const controls = [
+const common = [
   "#site-primary-nav", "#site-primary-nav > a", ".nav-library-trigger", ".nav-library-heading a",
   ".nav-search", ".announcements-toggle", "[data-announcements-notice-open]", "[data-announcements-notice-dismiss]",
   "[data-announcements-close]", "[data-settings-toggle]", "#site-settings-title", ".settings-group legend",
@@ -51,7 +53,7 @@ const controls = [
   "[data-clear-history]", "[data-library-view-history]", "[data-library-empty-games]", "#library-group-title",
   "[data-library-group-editor] label > span", "[data-library-group-editor] button", "#library-download-title",
   "[data-download-history-clear]", "[data-library-offline]",
-].join(",");
+];
 
 // These specific controls rewrite their own label during an interaction.
 const changing = [
@@ -61,81 +63,174 @@ const changing = [
   "[data-filter-apply]", "[data-search-status]", "[data-gallery-result-count]", "[data-library-count]", "[data-favorite-toggle]",
   "[data-library-empty-copy]", "[data-result-limit]", "[data-library-filter-toggle]", "[data-history-delete]", "[data-history-match]",
   "#library-confirm-title", "#library-confirm-scope", "#library-confirm-note", "[data-library-accept]",
-].join(",");
+];
 
-const changingSelects = "[data-library-game], [data-history-game], [data-library-category], [data-library-group], [data-library-group-choice]";
+interface Messages {
+  formatPreview?: (value: string, label: typeof englishControlLabel) => string | undefined;
+  labels: Record<string, string>;
+  keys: Record<string, string>;
+  controls: readonly string[];
+  format: (value: string, label: typeof englishControlLabel) => string | undefined;
+}
 
-export function localizeControls(): () => void {
-  const originals = new WeakMap<Text, string>();
-  const attributes = new Map<HTMLElement, Map<string, string>>();
-  const localized = new Set<HTMLElement>();
-  function localize(control: HTMLElement) {
-    let changed = false;
+// Keep the larger sets of strings off unrelated pages and the default Chinese path.
+export async function pageMessages(): Promise<Messages[]> {
+  const modules: Promise<Messages>[] = [];
+  if (document.querySelector(".home-page, .library-page, .search-page, .gallery-page, .detail-page, [data-credits-status], [data-batch-tray]")) {
+    modules.push(import("../lib/english-browse"));
+  }
+  if (document.querySelector(".home-page, .updates-page, .update-detail-page, .feedback-page, .error-page, [data-ui-key^='info.']")) {
+    modules.push(import("../lib/english-info"));
+  }
+  if (document.querySelector(".achievement-book")) modules.push(import("../lib/english-album"));
+  if (document.querySelector("[data-library-root]")) modules.push(import("../lib/english-library"));
+  return [site, awards, ...await Promise.all(modules)];
+}
+
+const attributes = ["aria-label", "aria-valuetext", "title", "placeholder", "alt"];
+interface Change { source: string; translation: string }
+
+export function localizeControls(modules: Messages[]): () => void {
+  const metadata = ".resource-card-variant, [data-resource-type]:not([data-resource-type=jacket], [data-resource-type=track-series]) .resource-card-subtitle";
+  const selector = ["[data-ui-key]", "[data-poster]", metadata, ...common, ...changing, ...modules.flatMap(m => m.controls)].join(",");
+  const preview = modules.find(m => m.formatPreview)?.formatPreview;
+  const keys = new Map(modules.flatMap(m => Object.entries(m.keys)));
+  const labels = new Map(modules.flatMap(m => Object.entries(m.labels)));
+  function translate(value: string) {
+    const exact = labels.get(value);
+    if (exact !== undefined) return exact;
+    for (const messages of modules) {
+      const formatted = messages.format(value, englishControlLabel);
+      if (formatted !== undefined) return formatted;
+    }
+    return englishControlLabel(value);
+  }
+
+  // Keep the source for each node, not the parent HTML. Components can replace
+  // labels, move controls or change attributes while the English UI is active.
+  const originals = new WeakMap<Text, Change>();
+  const props = new WeakMap<Element, Map<string, Change>>();
+  const edited = new Set<Element>();
+  const multiple = !!document.querySelector("[data-variant-panel] ~ [data-variant-panel]");
+  function localize(control: Element) {
+    const card = control.matches(metadata);
+    const chip = control.matches("[data-remove-filter=kind], [data-remove-filter=contentKind], [data-remove-filter=locale], [data-remove-filter=chart]");
+    const ids = control.getAttribute("data-ui-key")?.split(/\s+/);
+    let index = 0;
     for (const node of control.childNodes) {
       if (!(node instanceof Text)) continue;
-      const text = node.data.trim();
+      const last = originals.get(node);
+      const source = last && last.translation === node.data ? last.source : node.data;
+      const text = source.trim();
       if (!text) continue;
-      const english = englishControlLabel(control.matches(".game-card-recent") && text === "最近更新" ? "已更新" : text);
-      if (!english) continue;
-      originals.set(node, node.data);
-      node.data = node.data.replace(text, () => english);
-      changed = true;
+      const id = ids?.[index++];
+      if (ids && (!id || id === "-")) continue;
+      const english = id ? keys.get(id)
+        : card ? englishCardLabel(text)
+        : chip && text.endsWith(" ×") ? (translate(text.slice(0, -2)) ?? text.slice(0, -2)) + " ×"
+        : control.matches(".resource-card-context, .ranking-context") ? englishResourceLabel(text)
+        : translate(control.matches(".game-card-recent") && text === "最近更新" ? "已更新" : text);
+      if (english === undefined) continue;
+      const translation = source.replace(text, () => english);
+      if (translation === node.data) continue;
+      if (card || control.matches(".resource-card-context")) control.setAttribute("data-card-source", source);
+      originals.set(node, { source, translation });
+      edited.add(control);
+      node.data = translation;
     }
-    for (const name of ["aria-label", "title", "placeholder"]) {
-      const value = control.getAttribute(name);
-      if (!value) continue;
-      const english = englishControlLabel(value);
-      if (!english) continue;
-      if (!attributes.has(control)) attributes.set(control, new Map());
-      attributes.get(control)!.set(name, value);
-      control.setAttribute(name, english);
-      changed = true;
-    }
-    if (changed && !control.lang) {
-      control.lang = "en";
-      localized.add(control);
+    for (const name of attributes) {
+      const source = control.getAttribute(name);
+      if (!source || props.get(control)?.get(name)?.translation === source) continue;
+      let translation: string | undefined;
+      if (name === "alt" && control.hasAttribute("data-poster")) {
+        translation = source.replace(/ 演出封面$/u, " video cover").replace(/ · 默认封面$/u, " · Default cover")
+          .replace(/ · ([^·]+)封面$/u, " · $1 cover");
+      } else if (chip && name === "aria-label" && source.startsWith("移除筛选：")) {
+        const value = source.slice("移除筛选：".length);
+        translation = "Remove filter: " + (translate(value) ?? value);
+      } else if (name === "aria-label" && control.hasAttribute("data-update-preview")) {
+        translation = preview?.(source, englishControlLabel);
+      } else if (name === "alt" || name === "aria-label" && control.matches("[data-variant-panel], [data-lightbox-open]")) {
+        const alt = control.getAttribute("data-lightbox-preview-alt");
+        if (alt && source.startsWith(alt)) {
+          const content = englishResourceLabel(alt, multiple) ?? alt;
+          translation = translate(content + source.slice(alt.length));
+        } else {
+          translation = englishResourceLabel(source, multiple && !control.closest(".resource-card"));
+        }
+      } else {
+        translation = translate(source);
+      }
+      if (translation === undefined || translation === source) continue;
+      // The retry path must restore the latest untranslated action even after a language switch.
+      if (name === "aria-label" && control.hasAttribute("data-lightbox-open") && !control.hasAttribute("data-retry-label")) {
+        control.setAttribute("data-preview-action", source);
+      }
+      if (!props.has(control)) props.set(control, new Map());
+      props.get(control)!.set(name, { source, translation });
+      edited.add(control);
+      control.setAttribute(name, translation);
     }
   }
+  function restore(control: Element) {
+    for (const node of control.childNodes) {
+      if (!(node instanceof Text)) continue;
+      const last = originals.get(node);
+      if (last && last.translation === node.data) node.data = last.source;
+      originals.delete(node);
+    }
+    for (const [name, last] of props.get(control) ?? []) {
+      if (control.getAttribute(name) === last.translation) control.setAttribute(name, last.source);
+    }
+    if (control.hasAttribute("data-lightbox-open")) control.removeAttribute("data-preview-action");
+    control.removeAttribute("data-card-source");
+    props.delete(control);
+    edited.delete(control);
+  }
+  const originalLanguage = document.documentElement.lang;
+  document.documentElement.lang = "en";
+  let title = document.title;
+  let englishTitle: string | undefined;
+  function updateTitle() {
+    if (document.title === englishTitle) return;
+    title = document.title;
+    englishTitle = englishPageTitle(title, translate);
+    if (englishTitle && englishTitle !== title) document.title = englishTitle;
+  }
+  updateTitle();
+  // Credits set their title after the artist or song index has loaded.
+  const titleElement = document.querySelector("title");
+  const titles = new MutationObserver(updateTitle);
+  if (titleElement && document.querySelector("[data-credits-page]")) titles.observe(titleElement, { childList: true });
+  for (const control of document.querySelectorAll(selector)) localize(control);
 
-  for (const control of document.querySelectorAll<HTMLElement>(controls)) localize(control);
-  const updates = new MutationObserver((records) => {
-    for (const { target, removedNodes } of records) {
-      if (target instanceof HTMLSelectElement) {
-        for (const node of removedNodes) if (node instanceof HTMLOptionElement) localized.delete(node);
-        localizeOptions(target);
-      } else if (target instanceof HTMLElement) localize(target);
+  // A gallery can mount a whole fragment after initial load. Only inspect the
+  // inserted subtrees and the controls whose own text or attributes changed.
+  const updates = new MutationObserver(records => {
+    const pending = new Set<Element>();
+    let removed = false;
+    for (const record of records) {
+      const target = record.target instanceof Element ? record.target : record.target.parentElement;
+      if (target?.matches(selector)) pending.add(target);
+      for (const node of record.addedNodes) {
+        if (!(node instanceof Element)) continue;
+        if (node.matches(selector)) pending.add(node);
+        if (node.childElementCount) for (const child of node.querySelectorAll(selector)) pending.add(child);
+      }
+      if (!removed) removed = Array.from(record.removedNodes).some(node => node instanceof Element);
     }
+    // Restore detached controls that a page may cache and reuse in Chinese.
+    if (removed) for (const control of edited) if (!control.isConnected) restore(control);
+    for (const control of pending) if (control.isConnected) localize(control);
+    updates.takeRecords();
   });
-  // The library rebuilds these options as its contents change. Only translate
-  // type labels and reserved choices, never a user's group name or a game.
-  function localizeOptions(select: HTMLSelectElement) {
-    for (const option of select.options) {
-      if (!option.value || option.value === "未分组" || select.hasAttribute("data-library-category")) localize(option);
-    }
-  }
-  for (const select of document.querySelectorAll<HTMLSelectElement>(changingSelects)) {
-    localizeOptions(select);
-    updates.observe(select, { childList: true });
-  }
-  for (const control of document.querySelectorAll<HTMLElement>(changing)) {
-    localize(control);
-    updates.observe(control, { childList: true, attributeFilter: ["aria-label"] });
-  }
+  updates.observe(document.body, { subtree: true, childList: true, characterData: true, attributeFilter: [...attributes, "data-ui-key"] });
 
   return () => {
     updates.disconnect();
-    for (const control of localized) {
-      control.removeAttribute("lang");
-      for (const node of control.childNodes) {
-        if (!(node instanceof Text)) continue;
-        const text = originals.get(node);
-        if (text !== undefined) node.data = text;
-      }
-    }
-    for (const [control, values] of attributes) {
-      for (const [name, value] of values) {
-        if (control.getAttribute(name) === englishControlLabel(value)) control.setAttribute(name, value);
-      }
-    }
+    titles.disconnect();
+    for (const control of edited) restore(control);
+    document.documentElement.lang = originalLanguage;
+    if (document.title === englishTitle) document.title = title;
   };
 }

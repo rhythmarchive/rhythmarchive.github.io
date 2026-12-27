@@ -13,19 +13,22 @@ onPageLoad(() => {
   let timeout: number | undefined;
   let frame: HTMLIFrameElement | undefined;
   let loading = false;
-  let widgetTheme = theme();
+  let widget = settings();
 
-  function theme() {
+  function settings() {
     const preference = document.documentElement.dataset.theme;
-    return preference === "dark" || preference === "light" ? preference : "preferred_color_scheme";
+    return {
+      theme: preference === "dark" || preference === "light" ? preference : "preferred_color_scheme",
+      lang: document.documentElement.dataset.uiLanguage === "en" ? "en" : dataset.giscusLang ?? "zh-CN",
+    };
   }
 
-  function syncTheme() {
-    const next = theme();
+  function syncSettings() {
+    const next = settings();
     const target = frame?.contentWindow;
-    if (loading || !target || widgetTheme === next) return;
-    target.postMessage({ giscus: { setConfig: { theme: next } } }, "https://giscus.app");
-    widgetTheme = next;
+    if (loading || !target || (widget.theme === next.theme && widget.lang === next.lang)) return;
+    target.postMessage({ giscus: { setConfig: next } }, "https://giscus.app");
+    widget = next;
   }
 
   function fail() {
@@ -59,7 +62,7 @@ onPageLoad(() => {
     container.inert = false;
     if (document.activeElement === button) container.focus({ preventScroll: true });
     statusPanel.hidden = true;
-    syncTheme();
+    syncSettings();
   }, { signal });
 
   function load() {
@@ -73,21 +76,25 @@ onPageLoad(() => {
     script.src = "https://giscus.app/client.js";
     script.async = true;
     script.crossOrigin = "anonymous";
-    widgetTheme = theme();
+    widget = settings();
     for (const [key, value] of Object.entries(dataset)) {
       if (!key.startsWith("giscus") || key === "giscusShell" || key === "giscusState" || value === undefined) continue;
       const attribute = key.slice(6).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-      script.setAttribute(`data${attribute}`, key === "giscusTheme" ? widgetTheme : value);
+      script.setAttribute(`data${attribute}`, value);
     }
+    Object.assign(script.dataset, widget);
     script.addEventListener("error", fail, { once: true, signal });
     timeout = window.setTimeout(fail, 12_000);
     container.append(script);
   }
   button.addEventListener("click", load, { signal });
   load();
-  window.addEventListener("rhythm-theme-change", syncTheme, { signal });
+  window.addEventListener("rhythm-theme-change", syncSettings, { signal });
+  const language = new MutationObserver(syncSettings);
+  language.observe(document.documentElement, { attributeFilter: ["data-ui-language"] });
   onPageCleanup(() => {
     observer.disconnect();
+    language.disconnect();
     window.clearTimeout(timeout);
   });
 });

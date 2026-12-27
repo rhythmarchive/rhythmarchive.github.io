@@ -252,9 +252,11 @@ function setupInterfaceLanguage(panel: HTMLElement): void {
     if (preference !== "en") return;
     try {
       // Default Chinese pages have no dictionary request or translation work.
-      const { localizeControls } = await import("./interface-english");
+      const { localizeControls, pageMessages } = await import("./interface-english");
       if (request !== revision) return;
-      reset = localizeControls();
+      const messages = await pageMessages();
+      if (request !== revision) return;
+      reset = localizeControls(messages);
       root.dataset.uiLanguage = "en";
     } catch {
       if (request !== revision) return;
@@ -272,6 +274,11 @@ function setupInterfaceLanguage(panel: HTMLElement): void {
     if (event.key !== key && event.key !== null) return;
     preference = event.newValue === "en" ? "en" : "zh-CN";
     void apply();
+  });
+  document.addEventListener("astro:before-swap", () => {
+    ++revision;
+    reset?.();
+    reset = undefined;
   });
   document.addEventListener("astro:page-load", apply);
 }

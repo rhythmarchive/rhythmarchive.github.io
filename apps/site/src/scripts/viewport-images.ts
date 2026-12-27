@@ -41,7 +41,7 @@ export function settleImage(image: HTMLImageElement, loaded: boolean): void {
         trigger.dataset.lightboxPreviewUrl = image.currentSrc || image.src;
         trigger.dataset.lightboxPreviewWidth = String(image.naturalWidth);
         trigger.dataset.lightboxPreviewHeight = String(image.naturalHeight);
-        trigger.setAttribute("aria-label", `${image.alt} 点击查看大图（预览）`);
+        trigger.setAttribute("aria-label", `${trigger.dataset.lightboxPreviewAlt ?? image.alt} 点击查看大图（预览）`);
       }
     }
     return;
@@ -57,7 +57,7 @@ export function settleImage(image: HTMLImageElement, loaded: boolean): void {
     const trigger = image.closest<HTMLElement>("[data-lightbox-open]");
     if (trigger) {
       trigger.dataset.lightboxPreviewUrl = fallback;
-      trigger.setAttribute("aria-label", `${image.alt} 点击查看大图（预览）`);
+      trigger.setAttribute("aria-label", `${trigger.dataset.lightboxPreviewAlt ?? image.alt} 点击查看大图（预览）`);
       if (image.dataset.fallbackWidth) trigger.dataset.lightboxPreviewWidth = image.dataset.fallbackWidth;
       if (image.dataset.fallbackHeight) trigger.dataset.lightboxPreviewHeight = image.dataset.fallbackHeight;
     }
@@ -67,8 +67,8 @@ export function settleImage(image: HTMLImageElement, loaded: boolean): void {
       const target = new URL(preview.dataset.lightboxPreviewUrl, image.ownerDocument.baseURI);
       const failed = new URL(src, image.ownerDocument.baseURI);
       if (target.href === failed.href || target.pathname.startsWith("/objects/") && target.pathname === failed.pathname) {
-        preview.dataset.retryLabel ??= preview.getAttribute("aria-label") ?? "点击查看大图";
-        preview.setAttribute("aria-label", image.alt + " 重试预览");
+        preview.dataset.retryLabel ??= preview.dataset.previewAction ?? preview.getAttribute("aria-label") ?? "点击查看大图";
+        preview.setAttribute("aria-label", (preview.dataset.lightboxPreviewAlt ?? image.alt) + " 重试预览");
         const hint = preview.querySelector(".detail-preview-hint");
         if (hint) hint.textContent = "重试预览";
       }

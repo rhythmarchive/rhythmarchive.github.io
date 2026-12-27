@@ -21,7 +21,7 @@ const games = getPublicNavigationGames().map(game => ({
   <dialog aria-labelledby="following-heading">
     <form method="dialog">
       <h3 id="following-heading">关注游戏</h3>
-      <p>在首页查看所选游戏的最近更新日期。仅保存在当前浏览器，不发送通知。</p>
+      <p data-ui-key="follow.help">在首页查看所选游戏的最近更新日期。仅保存在当前浏览器，不发送通知。</p>
       <div class="game-options">
         {games.map(({ slug, name }) => <label><input type="checkbox" value={slug} />{name}</label>)}
       </div>

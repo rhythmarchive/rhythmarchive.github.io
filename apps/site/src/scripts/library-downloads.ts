@@ -33,7 +33,10 @@ export function setupDownloadHistory(root: HTMLElement, base: string): void {
   open.addEventListener("click", () => { render(); dialog.showModal(); });
   close.addEventListener("click", () => dialog.close());
   clear.addEventListener("click", () => {
-    if (!confirm("清空此浏览器中的下载记录？已下载的文件、收藏和浏览历史会保留。")) return;
+    const question = document.documentElement.dataset.uiLanguage === "en"
+      ? "Clear download history in this browser? Downloaded files, saved items and browsing history will be kept."
+      : "清空此浏览器中的下载记录？已下载的文件、收藏和浏览历史会保留。";
+    if (!confirm(question)) return;
     if (!history.clear()) { status.textContent = "清空失败，请检查浏览器的存储设置。"; return; }
     close.focus();
     render();

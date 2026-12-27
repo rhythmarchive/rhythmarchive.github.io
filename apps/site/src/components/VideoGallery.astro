@@ -16,7 +16,7 @@ const size = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MiB`;
       <div class="media-cover" data-cover>
         <img data-poster src={first.spoiler ? undefined : clip.poster} hidden={first.spoiler} alt={`${first.title} 演出封面`} />
         <div class="media-cover-shade"></div>
-        <div class="media-spoiler" data-spoiler hidden={!first.spoiler}><strong>剧情内容</strong><button type="button" class="button button-secondary" data-reveal>查看</button></div>
+        <div class="media-spoiler" data-spoiler hidden={!first.spoiler}><strong data-ui-key="browse.spoilers">剧情内容</strong><button type="button" class="button button-secondary" data-reveal>查看</button></div>
         <button type="button" class="media-play-button" data-play hidden={first.spoiler} aria-label="播放视频"><span class="media-play-icon" aria-hidden="true">▶</span><span>播放</span></button>
         <span class="media-screen-duration" data-screen-duration>{duration(clip.duration)}</span>
       </div>

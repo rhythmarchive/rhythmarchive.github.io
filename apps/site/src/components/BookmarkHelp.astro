@@ -10,8 +10,8 @@ const onHome = local || (Astro.url.pathname === homePath && !Astro.url.search);
 ---
 
 <p class="guide-method" data-bookmark-help>
-  <span data-guide-home-step hidden={onHome}>先<a href={canonicalHome} class="text-link">打开首页</a>。 </span>
+  <span data-guide-home-step data-ui-key="awards.first awards.stop" hidden={onHome}>先<a href={canonicalHome} class="text-link" data-ui-key="awards.home">打开首页</a>。 </span>
   <span data-guide-method-text>{generalBookmarkMethod.text}</span><span class="guide-keys" data-guide-keys hidden>
     <kbd data-guide-modifier></kbd><span aria-hidden="true">+</span><kbd>D</kbd>
-  </span><span data-guide-key-action hidden>添加书签。</span>
+  </span><span data-guide-key-action data-ui-key="awards.add" hidden>添加书签。</span>
 </p>

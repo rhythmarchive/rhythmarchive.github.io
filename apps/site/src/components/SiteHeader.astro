@@ -37,12 +37,12 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
       <BrandMark />
     </div>
     <nav class="site-nav" id="site-primary-nav" aria-label="主要导航" data-mobile-open="false">
-      <a class:list={{ "is-active": isHome }} href={urls.sitePath("/")} aria-current={isHome ? "page" : undefined}>首页</a>
+      <a class:list={{ "is-active": isHome }} href={urls.sitePath("/")} aria-current={isHome ? "page" : undefined} data-ui-key="nav.home">首页</a>
       <details class:list={{ "nav-game-library": true, "is-active": isGameLibrary }}>
-        <summary class:list={{ "nav-library-trigger": true, "is-active": isGameLibrary }} aria-controls="nav-game-links">游戏库<span class="nav-library-chevron" aria-hidden="true">⌄</span></summary>
+        <summary class:list={{ "nav-library-trigger": true, "is-active": isGameLibrary }} aria-controls="nav-game-links" data-ui-key="nav.games">游戏库<span class="nav-library-chevron" aria-hidden="true">⌄</span></summary>
         <div class="nav-library-popover" id="nav-game-links">
           <div class="nav-library-heading">
-            <a href={urls.sitePath("/games/")}>查看全部游戏</a>
+            <a href={urls.sitePath("/games/")} data-ui-key="nav.allGames">查看全部游戏</a>
           </div>
           <div class="nav-game-list">
             {games.map((game) => (
@@ -54,13 +54,13 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
           </div>
         </div>
       </details>
-      <a class:list={{ "nav-resources": true, "is-active": isSearch }} href={urls.sitePath("/search/")} aria-current={isSearch ? "page" : undefined}>资源库</a>
-      <a class:list={{ "nav-updates": true, "is-active": isUpdates }} href={urls.sitePath("/updates/")} aria-current={isUpdates ? "page" : undefined}>更新</a>
-      <a class:list={{ "is-active": isLibrary }} href={urls.sitePath("/library/")} aria-current={isLibrary ? "page" : undefined}>收藏与历史</a>
+      <a class:list={{ "nav-resources": true, "is-active": isSearch }} href={urls.sitePath("/search/")} aria-current={isSearch ? "page" : undefined} data-ui-key="nav.browse">资源库</a>
+      <a class:list={{ "nav-updates": true, "is-active": isUpdates }} href={urls.sitePath("/updates/")} aria-current={isUpdates ? "page" : undefined} data-ui-key="nav.updates">更新</a>
+      <a class:list={{ "is-active": isLibrary }} href={urls.sitePath("/library/")} aria-current={isLibrary ? "page" : undefined} data-ui-key="nav.library">收藏与历史</a>
       <a href={urls.sitePath("/achievements/")} data-album-link hidden aria-current={isWithin(urls.sitePath("/achievements/")) ? "page" : undefined}>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0ZM6 6H2q0 7 5 7m11-7h4q0 7-5 7M12 15v5m-5 0h10"/></svg>成就册
       </a>
-      <a class:list={{ "nav-feedback": true, "is-active": isFeedback }} href={urls.sitePath("/feedback/")} aria-current={isFeedback ? "page" : undefined}>反馈</a>
+      <a class:list={{ "nav-feedback": true, "is-active": isFeedback }} href={urls.sitePath("/feedback/")} aria-current={isFeedback ? "page" : undefined} data-ui-key="nav.feedback">反馈</a>
     </nav>
     <div class="site-header-actions">
       <a class="nav-search header-icon-button" href={urls.sitePath("/search/")} aria-label="搜索资源" title="搜索资源">
@@ -73,7 +73,7 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
         </button>
         <div class="settings-panel" id="site-settings-panel" role="dialog" aria-labelledby="site-settings-title" data-settings-panel hidden>
           <div class="settings-panel-heading">
-            <strong id="site-settings-title">设置</strong>
+            <strong id="site-settings-title" data-ui-key="settings.title">设置</strong>
           </div>
           <fieldset class="settings-group">
             <legend>主题</legend>
@@ -105,18 +105,18 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
             </div>
           </fieldset>
           <fieldset class="settings-group">
-            <legend>界面语言 · Language</legend>
+            <legend data-ui-key="settings.language">界面语言 · Language</legend>
             <div class="segmented" style="--segments: 2">
               <span class="segmented-thumb" aria-hidden="true"></span>
               <label><input type="radio" name="site-interface-language" value="zh-CN" data-ui-language-option checked /><span lang="zh-CN">简体中文</span></label>
               <label><input type="radio" name="site-interface-language" value="en" data-ui-language-option /><span lang="en">English</span></label>
             </div>
-            <p class="settings-hint" data-ui-language-note>英文覆盖主要导航和常用操作，作品名与剧情保留原文。</p>
+            <p class="settings-hint" data-ui-language-note data-ui-key="settings.scope">英文覆盖主要导航和常用操作，作品名与剧情保留原文。</p>
             <p role="status" class="settings-hint" data-ui-language-error hidden lang="en">English could not load. Select English to try again.</p>
           </fieldset>
           <fieldset class="settings-group">
             <legend>下载线路</legend>
-            <p class="settings-hint">双线路文件在中国大陆按大小和雨云余量自动选线，其他地区或信息不足时优先 Cloudflare。仅检测连通性，不测速。</p>
+            <p class="settings-hint" data-ui-key="settings.source">双线路文件在中国大陆按大小和雨云余量自动选线，其他地区或信息不足时优先 Cloudflare。仅检测连通性，不测速。</p>
             <div class="segmented" style="--segments: 3">
               <span class="segmented-thumb" aria-hidden="true"></span>
               <label><input type="radio" name="download-line" value="auto" data-download-line-option checked /><span>自动</span></label>
@@ -167,12 +167,12 @@ const isGameLibrary = isWithin(urls.sitePath("/games/"))
 
 <noscript>
   <nav class="site-noscript-nav" aria-label="导航链接">
-    <a href={urls.sitePath("/")}>首页</a>
-    <a href={urls.sitePath("/games/")}>游戏库</a>
-    <a href={urls.sitePath("/search/")}>资源库</a>
-    <a href={urls.sitePath("/updates/")}>更新</a>
-    <a href={urls.sitePath("/library/")}>收藏与历史</a>
-    <a href={urls.sitePath("/feedback/")}>反馈</a>
+    <a href={urls.sitePath("/")} data-ui-key="nav.home">首页</a>
+    <a href={urls.sitePath("/games/")} data-ui-key="nav.games">游戏库</a>
+    <a href={urls.sitePath("/search/")} data-ui-key="nav.browse">资源库</a>
+    <a href={urls.sitePath("/updates/")} data-ui-key="nav.updates">更新</a>
+    <a href={urls.sitePath("/library/")} data-ui-key="nav.library">收藏与历史</a>
+    <a href={urls.sitePath("/feedback/")} data-ui-key="nav.feedback">反馈</a>
   </nav>
 </noscript>
 

@@ -24,7 +24,7 @@ const placeholders = Math.min(limit, compact ? 6 : 10);
 >
   {compact ? (
     <div class="section-heading">
-      <h2 id={headingId}>热门资源</h2>
+      <h2 id={headingId} data-ui-key="home.popular">热门资源</h2>
       <div class="resource-ranking-heading-actions">
         <div class="ranking-period-switch" role="group" aria-label="统计周期">
           <button type="button" data-ranking-period="7d" aria-pressed="true">近 7 天</button>
@@ -35,8 +35,8 @@ const placeholders = Math.min(limit, compact ? 6 : 10);
     </div>
   ) : (
     <div class="ranking-page-head page-heading">
-      <h1 id={headingId}>资源热榜</h1>
-      <p class="ranking-page-lead">按资源详情页浏览量排序</p>
+      <h1 id={headingId} data-ui-key="ranking.title">资源热榜</h1>
+      <p class="ranking-page-lead" data-ui-key="ranking.description">按资源详情页浏览量排序</p>
       <div class="ranking-page-controls">
         <div class="ranking-period-switch" role="group" aria-label="统计周期">
           <button type="button" data-ranking-period="7d" aria-pressed="true">近 7 天</button>

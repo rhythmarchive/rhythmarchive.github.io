@@ -142,7 +142,7 @@ export function setupFavoriteTools(
     (name.disabled ? choice : name).focus();
   }
 
-  function saveFavorites(asPage: boolean) {
+  async function saveFavorites(asPage: boolean) {
     const state = library.read();
     if (!state.data.favorites.length || state.warning) { warning.textContent = state.warning || "暂无可导出的收藏。"; return; }
     if (typeof URL.createObjectURL !== "function" || !("download" in document.createElement("a"))) {
@@ -152,7 +152,10 @@ export function setupFavoriteTools(
     try {
       const { favorites } = state.data;
       if (asPage) {
-        const html = offlineFavorites(favorites, offline.dataset.resourceRoot!);
+        const english = document.documentElement.dataset.uiLanguage === "en"
+          ? (await import("../lib/english-site")).offlineLabel : undefined;
+        if (signal.aborted) return;
+        const html = offlineFavorites(favorites, offline.dataset.resourceRoot!, english);
         saveDownloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "rhythm-archive-favorites.html");
         warning.textContent = "离线清单包含全部收藏的标题、分组和详情链接。收藏有变化时请重新保存。";
       } else {

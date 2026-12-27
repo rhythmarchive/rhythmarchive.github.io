@@ -1,4 +1,4 @@
-import type { AchievementTier } from "../data/achievements";
+import type { achievements } from "../data/achievements";
 import { isAchievementId } from "@rhythm-archive/domain/achievement-ids.js";
 import { getBrowserStatsClient } from "../lib/stats-client";
 import { onPageLoad } from "./page-lifecycle";
@@ -74,11 +74,12 @@ function dismissToast(toast: HTMLAnchorElement) {
   void setSurfaceVisible(toast, false);
 }
 
-export function showAward(name: string, count: number, tier?: AchievementTier, showDetail?: () => void) {
+export function showAward(award: (typeof achievements)[number] | undefined, count: number, showDetail?: () => void) {
   const toast = document.querySelector<HTMLAnchorElement>("[data-stamp-toast]");
   if (!toast) return;
   const label = count > 1 ? `一次解锁 ${count} 个成就` : count ? "新成就" : "隐藏成就";
   toast.querySelector("small")!.textContent = label;
+  const tier = award?.tier;
   if (tier) toast.dataset.awardTier = tier;
   else delete toast.dataset.awardTier;
   // A second unlock can arrive while the first notification is still visible.
@@ -95,7 +96,9 @@ export function showAward(name: string, count: number, tier?: AchievementTier, s
       }
     }).catch(() => { /* Keep the base trophy if the optional effects cannot load. */ });
   }
-  toast.querySelector("strong")!.textContent = name;
+  const name = toast.querySelector("strong")!;
+  name.dataset.uiKey = award ? `awards.${award.id}.name` : "awards.saved";
+  name.textContent = award?.name ?? "成就已记录";
   toast.querySelector("[data-stamp-action]")!.textContent = showDetail ? "查看详情 →" : "查看成就册 →";
   toast.onclick = (event) => {
     dismissToast(toast);
@@ -131,8 +134,8 @@ export function unlock(...ids: number[]) {
   if (!fresh.length && !ids.includes(0)) return;
   void import("../data/achievements").then(({ highestAward }) => {
     const award = highestAward(fresh.length ? fresh : [0]);
-    showAward(award.name, fresh.length, award.tier);
-  }).catch(() => showAward("成就已记录", fresh.length));
+    showAward(award, fresh.length);
+  }).catch(() => showAward(undefined, fresh.length));
 }
 
 function schedule() {

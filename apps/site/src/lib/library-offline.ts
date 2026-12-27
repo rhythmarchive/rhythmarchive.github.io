@@ -10,26 +10,31 @@ function escape(value: string): string {
     .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 
-export function offlineFavorites(favorites: LibraryEntry[], resourceRoot: string): string {
+export function offlineFavorites(favorites: LibraryEntry[], resourceRoot: string, english?: (value: string) => string | undefined): string {
   const base = new URL(resourceRoot);
   if (!["https:", "http:"].includes(base.protocol) || base.username || base.password ||
       base.search || base.hash || !base.pathname.endsWith("/r/")) throw new Error("Invalid resource root");
+  const titleText = english ? "Saved items" : "离线收藏清单";
+  const date = (at: number) => {
+    const value = archiveDate.format(at);
+    return english?.(value) ?? value;
+  };
   const rows = favorites.map(({ id, title, game, category, group, at }) => {
     if (!/^[a-zA-Z0-9_-]{1,100}$/u.test(id)) throw new Error("Invalid resource ID");
     const gameName = GAME_CONFIG[game as GameId]?.displayName ?? game;
     const type = Object.hasOwn(CATEGORY_LABELS, category) ? CATEGORY_LABELS[category as ResourceTypeId] : category;
     return `<li><a href="${escape(new URL(id + "/", base).href)}" rel="noreferrer"><bdi>${escape(title || id)}</bdi></a>
-      <span>${escape(gameName)} · ${escape(type)} · <bdi>${escape(group || "未分组")}</bdi></span>
-      <time>${archiveDate.format(at)}</time></li>`;
+      <span>${escape(gameName)} · ${escape(english?.(type) ?? type)} · <bdi>${escape(group || (english ? "Ungrouped" : "未分组"))}</bdi></span>
+      <time>${escape(date(at))}</time></li>`;
   });
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${english ? "en" : "zh-CN"}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>离线收藏清单 | Rhythm Archive</title>
+<title>${titleText} | Rhythm Archive</title>
 <style>
 :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
 body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; overflow-wrap: anywhere; }
@@ -43,8 +48,10 @@ a { font-weight: 600; text-underline-offset: .2em; }
 </head>
 <body>
 <strong>Rhythm Archive</strong>
-<h1>离线收藏清单</h1>
-<p>${archiveDate.format(Date.now())} 导出，共 ${rows.length} 项。清单不会自动更新，联网后可点击标题查看资源。</p>
+<h1>${titleText}</h1>
+<p>${english
+    ? `Exported ${escape(date(Date.now()))} · ${rows.length} ${rows.length === 1 ? "item" : "items"}. This list won’t update automatically. Open a title while online to view it.`
+    : `${archiveDate.format(Date.now())} 导出，共 ${rows.length} 项。清单不会自动更新，联网后可点击标题查看资源。`}</p>
 <ol>${rows.join("\n")}</ol>
 </body>
 </html>`;

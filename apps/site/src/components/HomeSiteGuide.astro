@@ -13,10 +13,10 @@ import { GITHUB_REPOSITORY_URL } from "../lib/site-config";
         <BookmarkHelp local />
       </div>
     </div>
-    <a class="button button-secondary guide-go" href={GITHUB_REPOSITORY_URL} target="_blank" rel="noopener noreferrer" data-guide-star hidden aria-label="前往 GitHub（新标签页）">前往 GitHub <span aria-hidden="true">↗</span></a>
+    <a class="button button-secondary guide-go" href={GITHUB_REPOSITORY_URL} target="_blank" rel="noopener noreferrer" data-guide-star data-ui-key="awards.github" hidden aria-label="前往 GitHub（新标签页）">前往 GitHub <span aria-hidden="true">↗</span></a>
     <div class="guide-dismiss">
-      <button class="text-link" type="button" data-guide-dismiss="later">稍后</button>
-      <button class="text-link" type="button" data-guide-dismiss="mute">不再提醒</button>
+      <button class="text-link" type="button" data-guide-dismiss="later" data-ui-key="awards.later">稍后</button>
+      <button class="text-link" type="button" data-guide-dismiss="mute" data-ui-key="awards.mute">不再提醒</button>
     </div>
   </section>
 </div>

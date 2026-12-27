@@ -316,6 +316,7 @@ function initialize(root: HTMLElement): void {
       edit.className = "text-link";
       edit.dataset.librarySetGroup = entry.id;
       edit.textContent = entry.group || "设置分组";
+      edit.dataset.uiKey = entry.group ? "-" : "library.setGroup";
       edit.setAttribute("aria-label", `设置分组 ${entry.title}${entry.group ? "，当前为" + entry.group : ""}`);
       edit.setAttribute("aria-haspopup", "dialog");
       footer.append(edit);

@@ -30,15 +30,15 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
 
   <section class="page-container home-hero" aria-labelledby="home-heading">
     <div class="home-hero-content">
-      <h1 id="home-heading">音游图片下载站</h1>
-      <p class="home-hero-lead">收录音游曲绘、立绘、剧情 CG 等资源</p>
+      <h1 id="home-heading" data-ui-key="home.heading">音游图片下载站</h1>
+      <p class="home-hero-lead" data-ui-key="home.intro">收录音游曲绘、立绘、剧情 CG 等资源</p>
       <div class="home-search-block">
         <SearchBox label="搜索音游图片资源" placeholder="曲名、曲师、资源名" />
         <div class="home-shortcuts">
           <a class="text-link home-discovery-link" href={urls.sitePath("/search/")}>浏览资源库</a>
           <a class="home-apk-entry" href="#arcaea-apk">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"></path></svg>
-            <span>Arcaea APK 下载</span>
+            <span data-ui-key="home.apk">Arcaea APK 下载</span>
             <strong data-apk-entry-version hidden></strong>
             <span class="home-apk-entry-arrow" aria-hidden="true">↓</span>
           </a>
@@ -80,8 +80,8 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
   <HomeSiteGuide />
   <section class="page-container home-apk" id="arcaea-apk" tabindex="-1" aria-labelledby="apk-heading" data-arcaea-apk-card data-manifest-url={arcaeaApkManifestUrl}>
     <div class="section-heading">
-      <h2 id="apk-heading">Arcaea APK 下载</h2>
-      <span class="section-heading-note">以本站已校验的安装包为准</span>
+      <h2 id="apk-heading" data-ui-key="home.apk">Arcaea APK 下载</h2>
+      <span class="section-heading-note" data-ui-key="home.verified">以本站已校验的安装包为准</span>
     </div>
     <div class="apk-card">
       <span class="apk-card-icon"><GameIcon game="arcaea" /></span>
@@ -99,7 +99,7 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
   {PUBLIC_STATS_API_URL && (
     <section class="page-container home-stats" aria-labelledby="home-stats-heading">
       <div class="home-stats-heading">
-        <h2 id="home-stats-heading">站点统计</h2>
+        <h2 id="home-stats-heading" data-ui-key="home.stats">站点统计</h2>
       </div>
       <div class="home-stats-panel" data-site-stats data-stats-state="loading" aria-live="polite" aria-busy="true">
         <p>

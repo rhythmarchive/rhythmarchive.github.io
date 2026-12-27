@@ -53,7 +53,7 @@ export function openPicker(root: HTMLElement, tabs: HTMLButtonElement[], select:
       const tab = tabsById.get(id);
       const originals = [...panel.querySelectorAll<HTMLElement>('[data-download-kind="original"]')].map(fileFrom);
       const upscaled = fileFrom(panel.querySelector<HTMLElement>('[data-download-kind="upscaled"]'));
-      const name = tab?.textContent?.trim() ?? "";
+      const name = tab?.dataset.imageNumber ?? tab?.textContent?.trim() ?? "";
       const cell = document.createElement("div");
       const view = document.createElement("button");
       view.type = "button";
@@ -93,6 +93,7 @@ export function openPicker(root: HTMLElement, tabs: HTMLButtonElement[], select:
           if (box.checked) selected.add(key); else selected.delete(key);
           update();
         });
+        if (tab?.dataset.imageNumber || !name) label.dataset.imageNumber = "";
         label.append(box, title);
         choices.append(label);
       }

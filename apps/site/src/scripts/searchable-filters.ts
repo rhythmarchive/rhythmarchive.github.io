@@ -10,7 +10,9 @@ export function setupSearchableFilters(root: HTMLElement, { compact = false }: {
     const key = select.dataset.browseFilterSelect ?? select.dataset.galleryFacet;
     if (!key || !(compact ? ["pack", "version", "genre", "series", "path", "chapter"] : ["pack", "version"]).includes(key)) continue;
     if (select.options.length <= 12 && !(compact && key === "pack" && select.options.length > 1)) continue;
-    const label = select.getAttribute("aria-label") ?? "筛选";
+    // These controls can be created after a language switch. Always build from source labels.
+    const label = select.dataset.filterLabel ?? select.getAttribute("aria-label") ?? "筛选";
+    const optionText = (option?: HTMLOptionElement) => option?.value ? option.textContent ?? option.value : "全部";
     const parent = select.parentElement!;
     const group = document.createElement("div"); group.className = parent.className;
     group.append(...parent.childNodes); parent.replaceWith(group);
@@ -27,7 +29,7 @@ export function setupSearchableFilters(root: HTMLElement, { compact = false }: {
     const empty = document.createElement("p"); empty.className = "detail-note"; empty.textContent = "没有匹配的选项"; empty.hidden = true;
     const close = () => { if (panel.matches(":popover-open")) panel.hidePopover(); };
     const buttons = [...select.options].map((option) => {
-      const button = document.createElement("button"); button.type = "button"; button.textContent = option.textContent; button.dataset.value = option.value; button.setAttribute("role", "option"); button.tabIndex = -1;
+      const button = document.createElement("button"); button.type = "button"; button.textContent = optionText(option); button.dataset.value = option.value; button.setAttribute("role", "option"); button.tabIndex = -1;
       button.addEventListener("click", () => {
         const changed = select.value !== option.value; select.value = option.value;
         close(); trigger.focus({ preventScroll: true });
@@ -38,7 +40,9 @@ export function setupSearchableFilters(root: HTMLElement, { compact = false }: {
     });
     list.append(...buttons); panel.append(search, list, empty); group.append(trigger, panel);
     const sync = () => {
-      const text = select.selectedOptions[0]?.textContent ?? "全部";
+      const text = optionText(select.selectedOptions[0]);
+      if (select.value) trigger.dataset.uiKey = "-";
+      else delete trigger.dataset.uiKey;
       trigger.textContent = text; trigger.setAttribute("aria-label", `${label}：${text}`);
       if (compact) trigger.toggleAttribute("data-picked", Boolean(select.value));
       for (const button of buttons) button.setAttribute("aria-selected", String(button.dataset.value === select.value));

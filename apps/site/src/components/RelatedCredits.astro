@@ -22,7 +22,7 @@ const extra = related.filter(link => !byline.some(item => item.link === link));
   <div class:list={["detail-credit-list", { "related-credits": related.length > 0 }]}>
     {byline.map(({ label, value, link }) => (
       <p>{label && <span>{label}</span>}{link ? (
-        <a href={urls.sitePath(link.path)} title={`${link.label} · ${link.count}`} aria-label={`${value} · ${link.label} · ${link.count}`}>{value}</a>
+        <a data-ui-key="-" href={urls.sitePath(link.path)} title={`${link.label} · ${link.count}`} aria-label={`${value} · ${link.label} · ${link.count}`}>{value}</a>
       ) : value}</p>
     ))}
     {extra.map(({ path, label, name, count }) => (

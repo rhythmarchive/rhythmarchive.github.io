@@ -125,13 +125,13 @@ onPageLoad(() => {
     const count = Number.isSafeInteger(item.total) ? "已有 " + item.total.toLocaleString("zh-CN") + " 人解锁" : "";
     if (!full) return count;
     const metrics = [];
-    if (count) metrics.push(`<div><dt>全站解锁</dt><dd><b>${item.total.toLocaleString("zh-CN")}</b> 人</dd></div>`);
+    if (count) metrics.push(`<div><dt>全站解锁</dt><dd data-ui-key="awards.unit"><b>${item.total.toLocaleString("zh-CN")}</b> 人</dd></div>`);
     if (item.position === 1) {
       metrics.push(`<div><dt>我的名次</dt><dd class="first">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5 4 4-7 4 7 5-4-2 11H5zM6 21h12"/></svg>
         全站首位解锁者</dd></div>`);
     } else if (Number.isSafeInteger(item.position)) {
-      metrics.push(`<div><dt>我的名次</dt><dd>第 <b>${item.position.toLocaleString("zh-CN")}</b> 位</dd></div>`);
+      metrics.push(`<div><dt>我的名次</dt><dd data-ui-key="awards.rank awards.unit">第 <b>${item.position.toLocaleString("zh-CN")}</b> 位</dd></div>`);
     }
     const date = new Date(item.at).toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" });
     return `${metrics.length ? '<dl class="stamp-metrics">' + metrics.join("") + '</dl>' : ""}
@@ -172,7 +172,7 @@ onPageLoad(() => {
                 i +
                 '">' +
                 badge(i, true) +
-                "<strong>" +
+                `<strong data-ui-key="awards.${achievements[i].id}.name">` +
                 name +
                 "</strong><small>" +
                 stats(i) +
@@ -221,6 +221,7 @@ onPageLoad(() => {
       const title = document.createElement("h2");
       title.textContent = "线索";
       const hint = document.createElement("p");
+      hint.dataset.uiKey = `awards.${achievements[i].id}.hint`;
       hint.textContent = achievements[i].hint;
       clue.append(trigger.querySelector(".badge").cloneNode(true), title, hint);
       $("#detail").replaceChildren(clue);
@@ -236,10 +237,10 @@ onPageLoad(() => {
       <div class="center stamp-heading" data-award-tier="${achievements[i].tier}">
         <div class="stamp-stage">${awardArt(achievements[i].tier)}<div class="stamp-face">${badge(i)}</div></div>
         <div><span class="tier-label">${achievements[i].tier}</span>
-          <h2>${name}</h2><p>${line}</p>
+          <h2 data-ui-key="awards.${achievements[i].id}.name">${name}</h2><p data-ui-key="awards.${achievements[i].id}.line">${line}</p>
         </div>
       </div>
-      <div class="stamp-rule"><h3>达成条件</h3><p>${rule}</p></div>
+      <div class="stamp-rule"><h3>达成条件</h3><p data-ui-key="awards.${achievements[i].id}.rule">${rule}</p></div>
       <div data-stamp-stats>${stats(i, true)}</div>
       ${i === 18 ? '<button class="primary" id="go">查看唱片 →</button>' : ""}`;
     const heading = $(".stamp-heading");
@@ -334,7 +335,7 @@ onPageLoad(() => {
         from +
         " → " +
         to +
-        '</h3><p class="note">' +
+        `</h3><p class="note" data-ui-key="awards.slip.${i}">` +
         clue +
         "</p>" +
         (state.solved.includes(i)
@@ -361,7 +362,7 @@ onPageLoad(() => {
     el.classList.toggle("won", owned(18));
     if (owned(18)) {
       el.innerHTML =
-        '<div style="margin:0 auto 22px;max-width:288px;background:linear-gradient(145deg,#23476a,#0c1732);border:1px solid #598897;border-radius:6px;padding:16px;box-shadow:0 10px 36px #07172c"><div style="display:flex;justify-content:space-between;font:600 12px Outfit;color:#97efe0"><span>ARCAEA　→</span> <span>IN FALSUS　↓</span></div><div class="disc"><b>ECHO</b></div><div style="display:flex;justify-content:space-between;font:600 12px Outfit;color:#97efe0"><span>↑　RIZLINE</span> <span>←　PHIGROS</span></div></div><small>隐藏成就　/　NO. 00</small><h2>第五张封面，是你</h2><p style="color:#b6eae9">ECHO　·　四款游戏之间，回声走完了一圈。<br>第五张没有图案，它就是你走过的路线。现在，唱片有封面了。</p><button class="ghost">收下零号邮票</button>';
+        '<div style="margin:0 auto 22px;max-width:288px;background:linear-gradient(145deg,#23476a,#0c1732);border:1px solid #598897;border-radius:6px;padding:16px;box-shadow:0 10px 36px #07172c"><div style="display:flex;justify-content:space-between;font:600 12px Outfit;color:#97efe0"><span>ARCAEA　→</span> <span>IN FALSUS　↓</span></div><div class="disc"><b>ECHO</b></div><div style="display:flex;justify-content:space-between;font:600 12px Outfit;color:#97efe0"><span>↑　RIZLINE</span> <span>←　PHIGROS</span></div></div><small>隐藏成就　/　NO. 00</small><h2>第五张封面，是你</h2><p data-ui-key="awards.echo awards.cover" style="color:#b6eae9">ECHO　·　四款游戏之间，回声走完了一圈。<br>第五张没有图案，它就是你走过的路线。现在，唱片有封面了。</p><button class="ghost">收下零号邮票</button>';
       el.querySelector("button").onclick = () => {
         showCase(false);
         all(".tabs button")[0].click();
@@ -375,7 +376,7 @@ onPageLoad(() => {
     }
     el.innerHTML = state.echo
       ? "<h2>A 面　ECHO</h2>" + form("B 面曲名")
-      : '<h2>零号唱片</h2><p class="note">四张移交单各归其位。空唱片套里，只剩一声回音。</p><div class="code">A　／　Arcaea　↻</div>' + form("唱片名");
+      : '<h2>零号唱片</h2><p class="note" data-ui-key="awards.finalHint">四张移交单各归其位。空唱片套里，只剩一声回音。</p><div class="code">A　／　Arcaea　↻</div>' + form("唱片名");
     el.querySelector("form").onsubmit = (e) => {
       e.preventDefault();
       if (norm(e.target.elements[0].value) !== "ECHO") {
@@ -384,7 +385,7 @@ onPageLoad(() => {
       }
       if (state.echo) {
         grant(18);
-        showAward(achievements[18].name, 1, achievements[18].tier, () => detail(18));
+        showAward(achievements[18], 1, () => detail(18));
       }
       else {
         state.echo = true;
@@ -409,7 +410,7 @@ onPageLoad(() => {
     games.split(" / ").map((game) => ({ id, title, artist, game, games: games.split(" / ") })),
   );
   let tape = state.tape.filter((i) => Number.isInteger(i) && sides[i]),
-    activeGame = "全部",
+    activeGame = "",
     recent = [];
   function addTrack(i) {
     if (tape.length >= 4) return;
@@ -439,7 +440,7 @@ onPageLoad(() => {
       const ids = recent.map((i) => achievements[i].id);
       unlock(...ids);
       const award = highestAward(ids);
-      showAward(award.name, recent.length, award.tier, () => detail(achievements.indexOf(award)));
+      showAward(award, recent.length, () => detail(achievements.indexOf(award)));
     }
     save();
     album();
@@ -470,11 +471,11 @@ onPageLoad(() => {
         : '<div class="track vacant">0' + (j + 1) + "</div>";
     }).join("");
     all("button.track").forEach((b, j) => (b.onclick = () => removeTrack(j)));
-    $("#awards").innerHTML = recent.map((n) => '<button class="ghost">✦ ' + entries[n][1] + "　›</button>").join(" ");
+    $("#awards").innerHTML = recent.map((n) => `<button class="ghost">✦ <span data-ui-key="awards.${achievements[n].id}.name">${entries[n][1]}</span>　›</button>`).join(" ");
     all("#awards button").forEach((b, j) => (b.onclick = () => detail(recent[j], b)));
     $("#sides").innerHTML = sides
       .map((t, i) =>
-        activeGame !== "全部" && t.game !== activeGame
+        activeGame && t.game !== activeGame
           ? ""
           : '<button class="record" data-track="' +
             i +
@@ -505,7 +506,7 @@ onPageLoad(() => {
   all("#games button").forEach(
     (b) =>
       (b.onclick = () => {
-        activeGame = b.textContent;
+        activeGame = b.dataset.game;
         all("#games button").forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
         rack();
       }),

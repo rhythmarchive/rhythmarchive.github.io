@@ -57,7 +57,7 @@ const categories = getPublicNavigationGames().flatMap((game) => game.categories.
           <label class="filter-control"><span>删除此日期之前的记录</span><input type="date" data-history-before aria-describedby="library-history-note" /></label>
           <label class="filter-control"><span>游戏</span><select data-history-game><option value="">全部游戏</option></select></label>
         </div>
-        <p class="detail-note" id="library-history-note">按北京时间计算，不含所选日期当天。选择游戏后只删除该游戏的记录。收藏夹不受影响。</p>
+        <p class="detail-note" id="library-history-note" data-ui-key="library.historyNote">按北京时间计算，不含所选日期当天。选择游戏后只删除该游戏的记录。收藏夹不受影响。</p>
         <p class="detail-note" data-history-match role="status"></p>
         <div class="library-history-actions">
           <button type="button" class="button button-secondary" data-history-tools-close>收起</button>
@@ -110,7 +110,7 @@ const categories = getPublicNavigationGames().flatMap((game) => game.categories.
         <button type="button" class="text-link" data-download-history-close aria-label="关闭下载记录" autofocus>×</button>
       </header>
       <div class="gallery-filter-mount">
-        <p class="detail-note">仅记录本站交给浏览器下载的资源，ZIP 按文件列出。是否保存成功请查看浏览器下载列表。</p>
+        <p class="detail-note" data-ui-key="library.downloadNote">仅记录本站交给浏览器下载的资源，ZIP 按文件列出。是否保存成功请查看浏览器下载列表。</p>
         <p class="detail-note" role="status"></p>
         <ol class="library-download-list"></ol>
       </div>
