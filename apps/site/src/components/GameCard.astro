@@ -3,41 +3,111 @@ import GameIcon from "./GameIcon.astro";
 import { formatContentVersion, formatGameUpdatedAt, isRecentlyUpdated } from "../lib/game-index";
 import { primaryCategorySlug } from "../lib/game-config";
 import { formatCount } from "../lib/format";
-
 import type { PublicGameIndex } from "../lib/types";
 import { urls } from "../lib/site-urls";
 
 interface Props {
   game: PublicGameIndex;
-  sortable?: boolean;
+  detailed?: boolean;
 }
 
-const { game, sortable = true } = Astro.props;
-
+const { game, detailed = false } = Astro.props;
 const updatedLabel = formatGameUpdatedAt(game.lastUpdatedAt);
 const versionLabel = formatContentVersion(game.contentVersion);
 const primaryCategory = primaryCategorySlug(game.slug);
+const categories = game.categories.filter((category) => category.count > 0);
+const direct = categories.length === 2 ? categories.find((category) => category.slug !== primaryCategory) : categories[0];
+const showMenu = categories.length > 1 && (!detailed || categories.length > 2);
+const popoverId = "game-categories-" + game.slug;
+const triggerClass = detailed ? "catalog-game-overview" : "home-category-trigger";
+const categoryLabel = `查看分类${categories.length} 类：${game.displayName}`;
 ---
 
-<a
-  class:list={["game-card", `game-${game.slug}`]}
-  href={urls.sitePath(`/${game.slug}/${primaryCategory}/`)}
-  data-game-card={sortable || undefined}
-  data-game-name={game.displayName}
-  data-game-updated-at={game.lastUpdatedAt ?? ""}
->
-  <div class="game-card-media">
-    <GameIcon game={game.slug} />
-  </div>
-  <div class="game-card-body">
-    <div class="game-card-heading">
-      <h3>{game.displayName}</h3>
-      {isRecentlyUpdated(game.lastUpdatedAt) && <span class="game-card-recent">最近更新</span>}
+<div class="game-entry" data-game={game.slug}>
+  <a
+    class:list={["game-card", `game-${game.slug}`]}
+    href={urls.sitePath(`/${game.slug}/${primaryCategory}/`)}
+    data-game-card={!detailed || undefined}
+    data-game-name={game.displayName}
+    data-game-updated-at={game.lastUpdatedAt ?? ""}
+  >
+    <div class="game-card-media">
+      <GameIcon game={game.slug} />
     </div>
-    <div class="game-card-meta">
-      {versionLabel && <span class="game-card-version">收录 {versionLabel}</span>}
-      {updatedLabel && <time datetime={game.lastUpdatedAt}>{updatedLabel}</time>}
-      <span>{formatCount(game.count)} 项资源</span>
+    <div class="game-card-body">
+      <div class="game-card-heading">
+        <h3>{game.displayName}</h3>
+        {game.lastUpdatedAt && <span class="game-card-recent" title={updatedLabel} hidden={!isRecentlyUpdated(game.lastUpdatedAt)}>最近更新</span>}
+      </div>
+      <div class="game-card-meta">
+        {versionLabel && <span class="game-card-version">收录 {versionLabel}</span>}
+        {updatedLabel && <time datetime={game.lastUpdatedAt}>{updatedLabel}</time>}
+        <span class="game-card-count">{formatCount(game.count)} 项资源</span>
+      </div>
     </div>
-  </div>
-</a>
+  </a>
+  {showMenu ? <>
+    <button class={triggerClass} type="button" popovertarget={popoverId} aria-label={categoryLabel} title={detailed ? undefined : categoryLabel}>
+      {detailed && <><span>查看分类</span><span class="catalog-game-category-count">{categories.length} 类 <i aria-hidden="true"></i></span></>}
+    </button>
+    <a class:list={[triggerClass, "catalog-game-fallback"]} href={urls.sitePath("/search/") + "?browse=game#browse-" + game.slug} aria-label={categoryLabel}>
+      {detailed && <><span>查看分类</span><span class="catalog-game-category-count">{categories.length} 类</span></>}
+    </a>
+    <section class="catalog-game-popover" id={popoverId} popover="auto" aria-labelledby={popoverId + "-title"} data-game-category-popover>
+      <header>
+        <h2 id={popoverId + "-title"}>{game.displayName}<small>{categories.length} 个分类</small></h2>
+        <button class="header-icon-button" type="button" popovertarget={popoverId} popovertargetaction="hide" aria-label="关闭分类">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <ul>
+        {categories.map((category) => <li><a href={urls.sitePath(`/${game.slug}/${category.slug}/`)}>{category.label}<small>{formatCount(category.count)}</small></a></li>)}
+      </ul>
+    </section>
+  </> : detailed && direct && (
+    <a class="catalog-game-overview catalog-game-direct" href={urls.sitePath(`/${game.slug}/${direct.slug}/`)} data-game-category-direct={categories.length === 2 || undefined}>
+      <span>{direct.label}</span><span class="catalog-game-category-count">{formatCount(direct.count)} <i aria-hidden="true"></i></span>
+    </a>
+  )}
+</div>
+
+<style>
+  .game-entry { position: relative; min-width: 0; }
+  .game-card-meta { overflow-wrap: anywhere; }
+  .game-card-recent:lang(en) { max-width: 100%; white-space: normal; }
+  .game-entry:has(.home-category-trigger) .game-card-count { margin-inline-end: 10px; }
+  .home-category-trigger { position: absolute; bottom: 0; right: 0; display: flex; align-items: center; justify-content: end; width: 32px; height: 32px; padding: 0 10px 0 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-muted); cursor: pointer; }
+  .home-category-trigger::after { content: ""; width: .38rem; height: .38rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .home-category-trigger:hover, .game-entry:has(:popover-open) .home-category-trigger { color: var(--accent-strong); }
+  .game-entry:has(:popover-open) .home-category-trigger::after { transform: rotate(225deg); }
+  .game-entry:has(:popover-open) .catalog-game-category-count i { transform: rotate(225deg); }
+  .catalog-game-overview { display: flex; align-items: center; gap: .45rem; justify-content: space-between; min-width: 0; width: 100%; min-height: 44px; padding: .3rem .72rem; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--radius-md) var(--radius-md); background: transparent; color: var(--text); text-align: start; font: inherit; font-size: var(--type-control); }
+  .catalog-game-overview > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button.catalog-game-overview { cursor: pointer; }
+  .catalog-game-direct .catalog-game-category-count i { transform: rotate(-45deg); }
+  .catalog-game-direct:hover, button.catalog-game-overview:hover, .game-entry:has(:popover-open) button.catalog-game-overview { background: var(--control-selected); }
+  .catalog-game-category-count { display: inline-flex; align-items: center; flex: none; gap: .45rem; color: var(--accent-strong); font-weight: var(--weight-control); white-space: nowrap; }
+  .catalog-game-category-count i { width: .38rem; height: .38rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
+  .catalog-game-popover { position: fixed; inset: auto 1rem 1rem auto; width: min(23rem, calc(100vw - 2rem)); max-height: min(30rem, calc(100dvh - 2rem)); margin: 0; padding: .5rem .8rem .65rem; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--text); box-shadow: var(--shadow-hover); }
+  .catalog-game-popover header { position: sticky; top: -.5rem; z-index: 1; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: .3rem; }
+  .catalog-game-popover h2 { overflow-wrap: anywhere; display: flex; align-items: baseline; flex-wrap: wrap; gap: .22rem .55rem; margin: 0; font-size: 1.1rem; }
+  .catalog-game-popover small { white-space: nowrap; color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .catalog-game-popover ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; margin: 0; padding: 0; list-style: none; }
+  .catalog-game-popover li { border-top: 1px solid var(--line); }
+  .catalog-game-popover li a { display: flex; align-items: center; justify-content: space-between; gap: .4rem; min-height: 44px; padding: .3rem .25rem; color: var(--accent-strong); font-size: var(--type-control); overflow-wrap: anywhere; }
+  .catalog-game-popover li a:hover { background: var(--surface-muted); }
+  @supports (position-area: block-end span-inline-end) {
+    @media (min-width: 701px) {
+      .catalog-game-popover { inset: auto; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+    }
+  }
+  @media (max-width: 700px) {
+    .catalog-game-overview { padding-inline: .52rem; font-size: var(--type-meta); }
+    .catalog-game-popover { inset: auto .8rem max(.8rem, env(safe-area-inset-bottom)) .8rem; width: auto; max-height: min(55dvh, 25rem); }
+  }
+  .catalog-game-fallback { display: none; }
+  @supports not selector(:popover-open) {
+    .catalog-game-popover, button.catalog-game-overview, button.home-category-trigger { display: none; }
+    .catalog-game-fallback { display: flex; }
+  }
+</style>

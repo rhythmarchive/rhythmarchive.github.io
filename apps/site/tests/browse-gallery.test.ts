@@ -37,10 +37,27 @@ import { browserBrowseData } from "../src/lib/gallery-projection";
 import { highestChartConstant } from "../src/lib/gallery-sort";
 import { getCategoryBrowseConfig } from "../src/lib/category-browse";
 import { compareNaturalText } from "../src/lib/search";
+import { cardFavoriteCategory } from "../src/lib/batch";
 
 const formalBrowse = getBrowseGalleryBuild();
 const sourceBrowse = loadFormalBrowseProjections();
 const publicIds = new Set(getSiteData().resources.map(resource => resource.resourceId));
+
+test("favorites resolve each browse artwork to its own public gallery, including Phigros specials", () => {
+  const byId = new Map(getSiteData().resources.map(resource => [resource.resourceId, resource.category]));
+  for (const game of BROWSE_GAMES) {
+    const gallery = formalBrowse[game];
+    for (const item of gallery.items) {
+      for (const resource of [item, ...item.artworks]) {
+        assert.equal(cardFavoriteCategory(resource, gallery.category, true), byId.get(resource.resourceId), resource.resourceId);
+      }
+    }
+  }
+  assert.equal(cardFavoriteCategory({ resourceType: "phigros-april-fools" }, "jacket", true), "phigros-april-fools");
+  assert.equal(cardFavoriteCategory({ resourceType: "story-texture" }, "story-cg", false), "story-cg");
+  assert.equal(cardFavoriteCategory({ resourceType: "rizcard-layout" }, "rizcard", false), "rizcard");
+  assert.equal(cardFavoriteCategory({ category: "story-cg" }, undefined, false), "story-cg");
+});
 
 test("all jacket menus share base options and verified Arcaea, Rizline and Rotaeno constants are sortable", () => {
   const expected = ["默认排序", "浏览量从多到少", "曲名 A-Z", "曲名 Z-A", "曲师 A-Z", "曲师 Z-A"];

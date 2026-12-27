@@ -1,0 +1,94 @@
+---
+import { getPublicNavigationGames, getSiteData } from "../lib/site-data";
+import { formatUpdateDate } from "../lib/render-update-card";
+import { urls } from "../lib/site-urls";
+
+const updates = getSiteData().updates;
+const games = getPublicNavigationGames().map(game => ({
+  slug: game.slug, name: game.displayName, latest: updates.find(update => update.game === game.slug),
+})).sort((a, b) => (b.latest ? Date.parse(b.latest.publishedAt) : 0) - (a.latest ? Date.parse(a.latest.publishedAt) : 0));
+---
+
+<div class="following" data-following hidden>
+  <nav aria-label="关注的游戏" hidden>
+    {games.map(({ slug, name, latest }) => (
+      <a href={urls.sitePath("/updates/") + "?game=" + encodeURIComponent(slug)} data-follow-game={slug} hidden>
+        <bdi>{name}</bdi>
+        {latest ? <time datetime={latest.publishedAt}>{formatUpdateDate(latest.publishedAt)}</time> : <span>暂无更新记录</span>}
+      </a>
+    ))}
+  </nav>
+  <dialog aria-labelledby="following-heading">
+    <form method="dialog">
+      <h3 id="following-heading">关注游戏</h3>
+      <p>在首页查看所选游戏的最近更新日期。仅保存在当前浏览器，不发送通知。</p>
+      <div class="game-options">
+        {games.map(({ slug, name }) => <label><input type="checkbox" value={slug} />{name}</label>)}
+      </div>
+      <footer>
+        <button type="button" class="text-link" data-follow-cancel>取消</button>
+        <button type="submit" class="button button-primary">保存</button>
+      </footer>
+    </form>
+  </dialog>
+  <span role="status"></span>
+</div>
+<style>
+  .following, nav, footer { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .85rem; }
+  .following:has(nav[hidden]) { margin-block: 0; }
+  .following { margin-block: -.45rem .65rem; font-size: var(--type-control); }
+  nav { flex: 1 1 220px; }
+  nav a { display: inline-flex; align-items: center; flex-wrap: wrap; min-height: 44px; gap: .4rem; font-weight: var(--weight-title); color: var(--text); }
+  nav a:hover { color: var(--accent-strong); }
+  time, nav span, p { font-size: var(--type-meta); color: var(--text-muted); font-weight: var(--weight-reading); }
+  dialog { margin: auto; padding: 1rem; border-radius: var(--radius-lg); border: 1px solid var(--line); width: min(94vw, 450px); max-height: 85dvh; background: var(--surface); color: var(--text); }
+  dialog::backdrop { background: rgb(5 15 35 / 65%); }
+  h3 { margin: 0; }
+  .game-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); gap: .3rem; }
+  label { display: flex; align-items: center; min-height: 44px; gap: .45rem; border-radius: var(--radius-sm); padding-inline: .5rem; cursor: pointer; background: var(--surface-muted); }
+  label:has(:checked) { background: var(--control-selected); }
+  input { accent-color: var(--accent); }
+  footer { justify-content: end; margin-top: .8rem; }
+  button { min-height: 44px; }
+</style>
+<script>
+  import { createFollowedGames, FOLLOWING_KEY } from "../lib/followed-games";
+  import { onPageLoad, pageSignal } from "../scripts/page-lifecycle";
+  onPageLoad(() => {
+    const root = document.querySelector<HTMLElement>("[data-following]");
+    const trigger = document.querySelector<HTMLButtonElement>("[data-follow-open]");
+    if (!root || !trigger) return;
+    const dialog = root.querySelector("dialog")!;
+    const nav = root.querySelector("nav")!;
+    const status = root.querySelector<HTMLElement>('[role="status"]')!;
+    const boxes = [...dialog.querySelectorAll("input")];
+    const selection = createFollowedGames(boxes.map(box => box.value));
+    function render() {
+      for (const link of nav.querySelectorAll<HTMLAnchorElement>("[data-follow-game]")) {
+        link.hidden = !selection.follows(link.dataset.followGame!);
+      }
+      nav.hidden = !nav.querySelector("a:not([hidden])");
+      for (const box of boxes) box.checked = selection.checked(box.value);
+    }
+    root.hidden = false;
+    render();
+    trigger.hidden = false;
+    trigger.addEventListener("click", () => {
+      selection.discard();
+      selection.sync();
+      render();
+      dialog.showModal();
+    });
+    for (const box of boxes) box.addEventListener("change", () => selection.edit(box.value, box.checked));
+    dialog.querySelector("[data-follow-cancel]")!.addEventListener("click", () => dialog.close());
+    dialog.querySelector("form")!.addEventListener("submit", () => {
+      status.textContent = selection.save() ? "" : "无法保存，选择仅在本页生效。";
+      render();
+    });
+    window.addEventListener("storage", event => {
+      if (event.key !== null && event.key !== FOLLOWING_KEY) return;
+      selection.sync();
+      render();
+    }, { signal: pageSignal() });
+  });
+</script>

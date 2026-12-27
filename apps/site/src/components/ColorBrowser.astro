@@ -1,0 +1,48 @@
+<button type="button" class="text-link" data-color-open hidden aria-haspopup="dialog">按色调</button>
+<dialog class="color-browser" aria-labelledby="color-heading" data-color-dialog>
+  <header><h2 id="color-heading">按色调找图</h2><form method="dialog"><button class="header-icon-button" aria-label="关闭色调筛选">×</button></form></header>
+  <p>从已显示的搜索结果中分析最多 36 张预览图。先向下浏览，再回来查看其他图片。</p>
+  <div class="color-filters" data-color-filters></div>
+  <p role="status" data-color-status></p>
+  <div data-color-results></div>
+</dialog>
+<style>
+  .color-browser { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-lg); margin: auto; width: min(94vw,680px); max-height: 85dvh; padding: 1rem; }
+  .color-browser::backdrop { background: rgb(5 15 35 / 65%); }
+  .color-browser header { display: flex; justify-content: space-between; align-items: center; }
+  .color-browser h2 { font-size: 1.25rem; margin: 0; }
+  .color-browser p { color: var(--text-muted); font-size: var(--type-control); }
+  .color-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .color-filters :global(button) { color: var(--text); background: var(--surface); border-radius: var(--radius-sm); border: 1px solid var(--line); padding: .3rem .55rem; min-height: var(--control-height); }
+  .color-filters :global(button[aria-pressed="true"]) { border-color: var(--accent); background: var(--control-selected); font-weight: 700; }
+  .color-filters :global(button:not(:first-child))::before { display: inline-block; width: .8em; height: .8em; background: var(--swatch); border-radius: 50%; margin-right: .4em; content: ""; }
+  [data-color-results] { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(115px,100%),1fr)); gap: .7rem; }
+  [data-color-results] :global(a) { color: var(--text); font-size: var(--type-meta); overflow-wrap: anywhere; }
+  [data-color-results] :global(img) { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--surface-muted); border-radius: var(--radius-sm); margin-bottom: .3rem; }
+</style>
+<script>
+  import { onPageLoad } from "../scripts/page-lifecycle";
+  onPageLoad(() => {
+    const open = document.querySelector<HTMLButtonElement>("[data-color-open]");
+    const dialog = document.querySelector<HTMLDialogElement>("[data-color-dialog]");
+    if (!open || !dialog || typeof createImageBitmap !== "function") return;
+    open.hidden = false;
+    let generation = 0;
+    dialog.addEventListener("close", () => {
+      generation++;
+      dialog.querySelector("[data-color-filters]")!.replaceChildren();
+      dialog.querySelector("[data-color-results]")!.replaceChildren();
+    });
+    open.addEventListener("click", async () => {
+      if (dialog.open) return;
+      const request = ++generation;
+      dialog.showModal();
+      const status = dialog.querySelector<HTMLElement>("[data-color-status]")!;
+      status.textContent = "正在分析预览图…";
+      try {
+        const { groupByColor } = await import("../scripts/color-browser");
+        if (request === generation && dialog.isConnected && dialog.open) await groupByColor(dialog);
+      } catch { if (request === generation) status.textContent = "暂时无法分析预览图，请关闭后重试。"; }
+    });
+  });
+</script>

@@ -1,4 +1,5 @@
 ---
+import FollowedGames from "./FollowedGames.astro";
 import UpdateCard from "./UpdateCard.astro";
 import UpdateReminder from "./UpdateReminder.astro";
 import { getPublicNavigationGames, getSiteData } from "../lib/site-data";
@@ -15,11 +16,28 @@ const updateReminderGames = updates.length > 0 && PUBLIC_UPDATE_REMINDERS_ENABLE
   <section class="page-container home-recent-updates" aria-labelledby="recent-updates-heading">
     <div class="section-heading">
       <h2 id="recent-updates-heading">最近更新</h2>
-      <a class="section-link recent-updates-entry" href={urls.sitePath("/updates/")}>查看更新记录 <span aria-hidden="true">→</span></a>
+      <div class="recent-actions">
+        <button class="text-link" data-follow-open type="button" aria-haspopup="dialog" title="关注游戏" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9Z" /></svg>
+          关注游戏
+        </button>
+        <a class="section-link recent-updates-entry" href={urls.sitePath("/updates/")}>查看更新记录 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
+    <FollowedGames />
     <div class="recent-update-list">
       {updates.map((update) => <UpdateCard update={update} compact />)}
     </div>
     {updateReminderGames.length > 0 && <UpdateReminder games={updateReminderGames} />}
   </section>
 )}
+<style>
+  .section-heading { flex-wrap: wrap; }
+  .recent-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .recent-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-block: -12px; font-size: var(--type-caption); }
+  .recent-actions svg { display: none; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+  @media (width <= 440px) {
+    .recent-actions button:lang(en) { width: 44px; font-size: 0; margin-inline: -10px; }
+    .recent-actions button:lang(en) svg { display: block; }
+  }
+</style>

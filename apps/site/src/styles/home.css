@@ -89,8 +89,16 @@
 @media (prefers-reduced-motion: reduce) { :root:not([data-motion-level]) :is(.hero-lane-track, .hero-judge-line span) { animation: none; } }
 
 
+.home-return-links { display: flex; gap: 0 1.2rem; }
+.home-resume { display: inline-flex; align-items: center; min-width: min(8rem, 40%); min-height: 44px; gap: .42rem; color: var(--accent-strong); font-size: var(--type-control); font-weight: var(--weight-title); }
+.home-resume span { flex: none; }
+.home-resume bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-weight: var(--weight-reading); }
+.home-resume:hover bdi { color: var(--accent-strong); text-decoration: underline; }
+@media (600px <= width <= 900px) { .home-return-links { justify-content: center; } }
+
 .home-games { container: home-games / inline-size; }
 .home-games .game-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.3vw, 12px); }
+.home-games .game-entry { display: grid; min-width: 0; }
 .home-games .game-card {
   --game-icon-size: 38px;
   grid-template-columns: var(--game-icon-size) minmax(0, 1fr);

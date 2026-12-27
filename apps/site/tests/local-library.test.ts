@@ -121,12 +121,20 @@ test("detail visit/favorite controls persist, sync other tabs, and never claim f
     Object.defineProperty(globalThis, name, { configurable: true, value });
     t.after(() => { if (original) Object.defineProperty(globalThis, name, original); else Reflect.deleteProperty(globalThis, name); });
   }
-  const root = { dataset: { resourceId: "A", game: "arcaea", category: "jacket", resourceTitle: "Title" }, querySelector: (selector: string) => selector === "[data-favorite-toggle]" ? button : status } as unknown as HTMLElement;
+  const root = new EventTarget() as HTMLElement;
+  Object.assign(root, {
+    dataset: { resourceId: "A", game: "arcaea", category: "jacket", resourceTitle: "Title" },
+    querySelector: (selector: string) => selector === "[data-favorite-toggle]" ? button : selector === "[data-library-status]" ? status : null,
+  });
   setupDetailLibrary(root);
   const library = createLocalLibrary(() => storage);
   assert.deepEqual(library.read().data.history.map((r) => r.id), ["A"]);
   assert.equal(button.hidden, false);
+  root.dispatchEvent(new CustomEvent("rhythm-variant-change", { detail: { variantId: "image-07" } }));
   click();
+  root.dispatchEvent(new CustomEvent("rhythm-variant-change", { detail: { variantId: "image-09" } }));
+  assert.equal(library.read().data.history[0]?.variantId, "image-09");
+  assert.equal(library.read().data.favorites[0]?.variantId, "image-07");
   assert.equal(attrs.get("aria-pressed"), "true");
   assert.equal(button.textContent, "已收藏");
   rejectWrites = true;

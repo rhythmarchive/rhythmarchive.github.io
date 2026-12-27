@@ -1,0 +1,45 @@
+---
+import { relatedCreditLinks } from "../lib/credits";
+import { getSiteData } from "../lib/site-data";
+import { urls } from "../lib/site-urls";
+import type { PublicResource } from "../lib/types";
+
+interface Props {
+  resource: PublicResource;
+  credits: { label: string | undefined; value: string; artist?: boolean }[];
+}
+const { resource, credits } = Astro.props;
+const related = relatedCreditLinks(getSiteData(), resource.resourceId);
+// Match the complete credit and role. Some games provide additional cover credits.
+const byline = credits.map(({ label, value, artist }) => ({
+  label, value, link: related.find(link => link.label === (artist ? "曲师作品" : "画师作品")
+    && link.name === value.trim().normalize("NFC")),
+}));
+const extra = related.filter(link => !byline.some(item => item.link === link));
+---
+
+{(byline.length > 0 || extra.length > 0) && (
+  <div class:list={["detail-credit-list", { "related-credits": related.length > 0 }]}>
+    {byline.map(({ label, value, link }) => (
+      <p>{label && <span>{label}</span>}{link ? (
+        <a href={urls.sitePath(link.path)} title={`${link.label} · ${link.count}`} aria-label={`${value} · ${link.label} · ${link.count}`}>{value}</a>
+      ) : value}</p>
+    ))}
+    {extra.map(({ path, label, name, count }) => (
+      <p><a href={urls.sitePath(path)} title={`${name} · ${count}`} aria-label={`${label} · ${name} · ${count}`}>
+        {label === "跨游戏同曲" ? label : `${label} · ${name}`}
+      </a></p>
+    ))}
+  </div>
+)}
+
+<style>
+  .detail-credit-list { display: flex; flex-wrap: wrap; gap: 3px 16px; color: var(--text-muted); font-size: .88rem; }
+  .detail-credit-list p { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .detail-credit-list span { margin-inline-end: .45em; font-size: .75rem; }
+  .related-credits a {
+    color: var(--accent-strong); text-decoration: underline; text-underline-offset: .2em;
+    text-decoration-color: var(--line-strong);
+  }
+  .related-credits a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+</style>

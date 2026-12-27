@@ -1,4 +1,5 @@
 ---
+import ColorBrowser from "../../components/ColorBrowser.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CardSkeleton from "../../components/CardSkeleton.astro";
 import SearchBox from "../../components/SearchBox.astro";
@@ -8,11 +9,12 @@ import { formatCount } from "../../lib/format";
 import { getPublicNavigationGames } from "../../lib/site-data";
 import { urls } from "../../lib/site-urls";
 import { CATEGORY_LABELS } from "../../lib/game-config";
+import { IMAGE_LENGTHS, IMAGE_SHAPES } from "../../lib/search-criteria";
 
 const requestedBrowse = Astro.url.searchParams.get("browse");
 const browseMode = requestedBrowse === "type" ? "type" : "game";
 const query = Astro.url.searchParams.get("q") ?? "";
-const hasCriteria = Boolean(query.trim() || Astro.url.searchParams.get("game") || Astro.url.searchParams.get("category"));
+const hasCriteria = Boolean(query.trim() || ["game", "category", "shape", "minEdge"].some(key => Astro.url.searchParams.get(key)));
 const hasResults = hasCriteria && requestedBrowse !== "game" && requestedBrowse !== "type";
 const searchHref = urls.sitePath("/search/");
 const gamesHref = urls.sitePath("/games/");
@@ -52,6 +54,7 @@ const description = "在 Rhythm Archive 搜索音游曲绘、角色立绘与剧�
     <h1 id="discovery-heading">资源库</h1>
     <div class="discovery-query">
       <SearchBox initialQuery={query} placeholder="曲名、曲师、资源" />
+      <button class="button button-secondary" type="button" data-image-filters-toggle aria-controls="image-criteria" aria-expanded="false">图片筛选<span data-image-count hidden></span></button>
       <details class="discovery-scope" data-discovery-filters open={hasResults}>
         <summary class="button button-secondary" data-discovery-scope-trigger>
           筛选<span class="discovery-scope-count" data-discovery-scope-count hidden></span>
@@ -61,6 +64,11 @@ const description = "在 Rhythm Archive 搜索音游曲绘、角色立绘与剧�
             <label>游戏 <select data-search-game><option value="">全部游戏</option>{games.map((game) => <option value={game.slug} data-categories={game.categories.map((category) => category.slug).join(",")} selected={Astro.url.searchParams.get("game") === game.slug}>{game.displayName}</option>)}</select></label>
             <label>分类 <select data-search-category><option value="">全部分类</option>{categories.map(({ slug, label }) => <option value={slug} selected={Astro.url.searchParams.get("category") === slug}>{label}</option>)}</select></label>
             <label class="discovery-sort">排序 <select data-search-sort><option value="relevance">相关度</option><option value="views-desc">浏览量</option><option value="title-asc">名称 A-Z</option><option value="title-desc">名称 Z-A</option></select></label>
+          </div>
+          <div class="search-filters image-criteria" id="image-criteria">
+            <label>原图比例 <select data-search-shape><option value="">不限</option>{IMAGE_SHAPES.map(({ value, label }) => <option value={value}>{label}</option>)}</select></label>
+            <label>原图长边 <select data-search-size><option value="">不限</option>{IMAGE_LENGTHS.map(length => <option value={length}>≥ {length} px</option>)}</select></label>
+            <ColorBrowser />
           </div>
           <div class="discovery-filter-actions">
             <button class="button button-primary" type="button" data-discovery-apply disabled>查看资源</button>
@@ -148,6 +156,7 @@ const description = "在 Rhythm Archive 搜索音游曲绘、角色立绘与剧�
     </div>
     <div class="search-empty" data-search-empty hidden>
       <p data-search-empty-copy>试试其他关键词，或从游戏库按分类查找。</p>
+      <div class="search-alternatives" data-search-alternatives hidden><span>相近的名称</span><div data-search-titles></div></div>
       <div><button class="button button-secondary" type="button" data-search-clear-category hidden>清除分类</button><button class="button button-secondary" type="button" data-search-clear-filters hidden>清除筛选</button><a class="button button-secondary" href={gamesHref}>浏览游戏库</a><a class="text-link" href={urls.sitePath("/feedback/")}>反馈缺少的资源</a></div>
     </div>
     <div class="resource-grid" data-search-results></div>
@@ -176,7 +185,14 @@ const description = "在 Rhythm Archive 搜索音游曲绘、角色立绘与剧�
   .discovery-filter-actions { display: flex; justify-content: flex-end; margin-top: .7rem; }
   .discovery-page:not(.has-search-query) .discovery-sort,
   .discovery-page.has-search-query :is(.discovery-scope > summary, .discovery-filter-actions) { display: none; }
-  .discovery-page.has-search-query .discovery-query { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .discovery-page:not(.has-search-query) [data-image-filters-toggle],
+  .discovery-page:not(.has-search-query) .image-criteria [data-color-open] { display: none; }
+  .discovery-page.has-search-query .discovery-query { row-gap: .75rem; }
+  .discovery-page.has-search-query .discovery-scope { grid-column: 1 / -1; }
+  .discovery-page [data-image-filters-toggle] { align-self: stretch; padding-inline: .65rem; gap: .35rem; white-space: nowrap; }
+  .discovery-page [data-image-filters-toggle][aria-expanded="true"] { color: var(--accent-strong); border-color: var(--accent); }
+  .discovery-page .search-filters.image-criteria { margin-top: .65rem; align-items: end; }
+  .image-criteria [data-color-open] { justify-self: start; min-height: var(--control-height); }
   .discovery-view-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.15rem; width: 100%; margin-top: .65rem; border-bottom: 1px solid var(--line); }
   .discovery-view-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .12rem; color: var(--text-muted); font-size: var(--type-control); font-weight: var(--weight-control); }
   .discovery-view-nav a:hover, .discovery-view-nav a[aria-current] { color: var(--accent-strong); }
@@ -220,6 +236,9 @@ const description = "在 Rhythm Archive 搜索音游曲绘、角色立绘与剧�
   .discovery-result-status { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; }
   .discovery-result-status [data-search-status] { color: var(--text); font-weight: 650; }
   .discovery-back { white-space: nowrap; }
+  .discovery-results .search-alternatives { margin-bottom: 1rem; }
+  .search-alternatives [data-search-titles] { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; min-width: 0; }
+  .search-alternatives button { max-width: 100%; min-height: var(--control-compact); overflow-wrap: anywhere; }
   .discovery-page:not(.has-search-query) [data-batch-tray] { display: none; }
   @media (min-width: 820px) {
     .discovery-page .discovery-head { grid-template-columns: auto minmax(0, 1fr); column-gap: 2rem; }

@@ -46,6 +46,7 @@ export type PublicSearchImage = {
 };
 
 export type PublicSearchCard = {
+  batchNote?: string;
   resourceId: string;
   route?: string;
   game: GameId;

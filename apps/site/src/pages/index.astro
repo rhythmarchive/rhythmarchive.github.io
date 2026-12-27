@@ -43,6 +43,10 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
             <span class="home-apk-entry-arrow" aria-hidden="true">↓</span>
           </a>
         </div>
+        <div class="home-return-links">
+          <a class="home-resume" data-home-resume hidden><span>继续浏览</span><bdi></bdi></a>
+          <a class="home-resume" data-home-saved hidden><span>最近收藏</span><bdi></bdi></a>
+        </div>
       </div>
     </div>
     <div class="home-hero-stage" aria-hidden="true">
@@ -64,7 +68,7 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
       <h2 id="games-heading">收录游戏</h2>
       <a class="section-link" href={urls.sitePath("/games/")}>全部游戏 <span aria-hidden="true">→</span></a>
     </div>
-    <div class="game-card-grid">
+    <div class="game-card-grid" data-games-grid>
       {games.map((game) => <GameCard game={game} />)}
     </div>
   </section>
@@ -118,5 +122,6 @@ const arcaeaApkManifestUrl = "https://dl.rhythmarchive.top/apk/arcaea/latest.jso
     </section>
   )}
   <script src="../scripts/home-stats.ts"></script>
+  <script src="../scripts/game-library.ts"></script>
   <script src="../scripts/apk-card.ts"></script>
 </BaseLayout>

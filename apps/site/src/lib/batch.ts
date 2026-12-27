@@ -11,6 +11,9 @@ export function resultBatchLimitMessage(count: number): string | undefined {
 import type { PublicDownload, PublicSearchImage } from "./types";
 
 export type BatchResource = {
+  batchNote?: string;
+  category?: string;
+  resourceType?: string;
   resourceId: string;
   route: string;
   displayTitle: string;
@@ -19,6 +22,16 @@ export type BatchResource = {
   upscaled?: PublicDownload;
   hasUpscaled?: boolean;
 };
+
+export function cardFavoriteCategory(
+  resource: Pick<BatchResource, "category" | "resourceType">,
+  galleryCategory: string | undefined,
+  isBrowse: boolean,
+): string | undefined {
+  // Browse can mix Phigros April Fools art into jackets. Ordinary galleries
+  // already have canonical slugs, e.g. story-cg includes story-texture.
+  return resource.category ?? (isBrowse ? resource.resourceType : undefined) ?? galleryCategory;
+}
 
 export type BatchSelectionToggleResult = {
   selected: string[];
