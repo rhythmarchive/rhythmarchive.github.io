@@ -73,6 +73,28 @@ test("batch archives use safe unique names", () => {
   assert.equal(uniqueZipFilename(used, ".."), "resource (2).bin");
 });
 
+test("ZIP entries survive case-insensitive extraction across galleries", async () => {
+  const used = new Set<string>();
+  const names = ["Drop It.png", "DROP IT (2).PNG", "Drop it.png", "Café.png", "Cafe\u0301.PNG", "Drop It.png."];
+  const entries = names.map((name, index): [string, Blob] => [uniqueZipFilename(used, name), new Blob([String(index)])]);
+  const zip = await packBatchZip(entries, new AbortController().signal);
+  const files = unzipSync(new Uint8Array(await zip.arrayBuffer()));
+  const expected = ["Drop It.png", "DROP IT (2).PNG", "Drop it (3).png", "Café.png", "Cafe\u0301 (2).PNG", "Drop It (4).png"];
+  assert.deepEqual(Object.keys(files), expected);
+  for (const [index, name] of expected.entries()) assert.equal(new TextDecoder().decode(files[name]), String(index));
+});
+
+test("ZIP truncation reserves the extension and collision suffix without splitting a surrogate pair", () => {
+  const used = new Set<string>();
+  const stem = "x".repeat(231);
+  const name = stem + "🎵".repeat(8) + ".png";
+  assert.equal(uniqueZipFilename(used, name), stem + "🎵🎵.png");
+  assert.equal(uniqueZipFilename(used, name), stem + " (2).png");
+  assert.equal(uniqueZipFilename(used, "🎵." + "x".repeat(238)), "🎵." + "x".repeat(237));
+  assert.equal(uniqueZipFilename(used, "A".repeat(239) + "." + "x".repeat(250)), "A".repeat(239));
+  assert.equal(uniqueZipFilename(used, "B".repeat(239) + " C"), "B".repeat(239));
+});
+
 test("oversized manifests and pre-cancelled downloads never fetch resource objects", async (t) => {
   const requested: string[] = [];
   const statuses: string[] = [];
