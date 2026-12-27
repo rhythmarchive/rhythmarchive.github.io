@@ -8,6 +8,15 @@ const DOWNLOAD_IDLE_MS = 15_000;
 
 export class DownloadTimeoutError extends TypeError {}
 
+// A 2xx response can still lack the resource. Retry a mirror, but never open
+// the same empty URL directly as we might for a network error.
+class EmptyDownloadError extends Error {}
+
+function requireContent(blob: Blob | null): Blob {
+  if (!blob?.size) throw new EmptyDownloadError("empty download body");
+  return blob;
+}
+
 export function downloadLineOf(url: string): DownloadLine {
   return new URL(url).hostname === r2DownloadHost ? "r2" : "ros";
 }
@@ -83,12 +92,13 @@ export async function readDownload<T>(
     return { data: await read(primary, signal), source: downloadLineOf(primary), automatic: false };
   } catch (error) {
     throwIfAborted(signal);
-    if (!backup || backup === primary || !(error instanceof TypeError || error instanceof DownloadHttpError)) throw error;
+    if (!backup || backup === primary ||
+        !(error instanceof TypeError || error instanceof DownloadHttpError || error instanceof EmptyDownloadError)) throw error;
     // A missing object need not imply that the entire mirror is down.
-    if (downloadLineOf(primary) === "ros" &&
-        (!(error instanceof DownloadHttpError) || error.status === 403 || error.status === 429 || error.status >= 500)) {
-      reportProbeResult("unavailable");
-    }
+    const unavailable = error instanceof DownloadHttpError
+      ? error.status === 403 || error.status === 429 || error.status >= 500
+      : error instanceof TypeError;
+    if (unavailable && downloadLineOf(primary) === "ros") reportProbeResult("unavailable");
     return { data: await read(backup, signal), source: downloadLineOf(backup), automatic: true };
   }
 }
@@ -104,7 +114,7 @@ export function readDownloadBlob(
   if (typeof XMLHttpRequest === "undefined" || new URL(url, location.href).origin === location.origin) {
     return readDownloadResponse(url, signal, (response, onActivity) => {
       onLength?.(Number(response.headers.get("Content-Length")));
-      return monitorDownloadBody(response, size => { onActivity(); onBytes?.(size); }).blob();
+      return monitorDownloadBody(response, size => { onActivity(); onBytes?.(size); }).blob().then(requireContent);
     });
   }
   return withDownloadAttempt(signal, (attemptSignal, onActivity) => new Promise<Blob>((resolve, reject) => {
@@ -137,8 +147,7 @@ export function readDownloadBlob(
     };
     xhr.onload = () => {
       try {
-        const blob: Blob | null = xhr.response;
-        if (!blob) throw new TypeError("download body is unavailable");
+        const blob = requireContent(xhr.response);
         receive(blob.size);
         cleanup();
         resolve(blob);
