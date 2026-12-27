@@ -52,7 +52,7 @@ const labels = new Map<string, string>(Object.entries({
   "最高定数高 → 低": "Max constant ↓", "最高定数低 → 高": "Max constant ↑", "最高等级高 → 低": "Max level ↓", "最高等级低 → 高": "Max level ↑",
   "曲绘": "Covers", "头像": "Avatars", "角色": "Characters", "角色立绘": "Character art", "驾驶员立绘": "Driver art", "角色头像": "Avatars",
   "剧情 CG": "Story CGs", "曲包封面": "Pack covers", "游玩背景": "Backgrounds", "世界模式": "World Mode", "视频演出": "Videos",
-  "LinkPlay 贴纸": "LinkPlay stickers", "精选集": "Collections", "特殊插画": "Special illustrations", "其他": "Other", "启动页面": "Launch screens",
+  "LinkPlay 贴纸": "LinkPlay stickers", "贴纸": "Stickers", "精选集": "Collections", "特殊插画": "Special illustrations", "其他": "Other", "启动页面": "Launch screens",
   "谱面难度": "Difficulties", "难度等级": "Level", "谱面定数": "Chart constant", "曲包": "Pack", "加入版本": "Added in",
   "打包下载结果": "Download ZIP", "打包下载": "Get ZIP", "打包下载筛选结果": "Download results", "取消下载": "Cancel download",
   "下载版本": "Version", "原图": "Original", "原文件": "Original", "超分版": "Upscaled", "优先使用超分版": "Prefer upscaled",

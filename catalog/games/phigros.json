@@ -51635,7 +51635,7 @@
       "lifecycle": {
         "status": "published",
         "createdAt": "2026-10-02T09:42:15.224Z",
-        "updatedAt": "2026-10-19T10:53:06.692Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
         "publishedAt": "2026-10-02T09:42:15.224Z"
       }
     },
@@ -59161,7 +59161,8 @@
       "markers": {
         "unresolved": []
       },
-      "note": "Phigros EZ chart artwork; verified by Addressables key Assets/Tracks/WhatdoyouwantmorethanaHappyending.Apo11oHALOprogramft安月名莉子大瀬良あい.0/Illustration_EZ.jpg."
+      "note": "Phigros EZ chart artwork; verified by Addressables key Assets/Tracks/WhatdoyouwantmorethanaHappyending.Apo11oHALOprogramft安月名莉子大瀬良あい.0/Illustration_EZ.jpg.",
+      "label": "EZ · 4.0.1"
     },
     {
       "catalogSchemaVersion": "1.0",
@@ -59727,6 +59728,19 @@
       "markers": {
         "unresolved": []
       }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "f5aabc6d-b517-7139-9d2d-b9e0b151ee99",
+      "resourceId": "11743082-897f-7efe-9056-a69519a55dd7",
+      "variantKey": "EZ-4.2.0",
+      "kind": "manual",
+      "semanticStatus": "confirmed",
+      "preferred": false,
+      "markers": {
+        "unresolved": []
+      },
+      "label": "EZ · 4.2.0"
     }
   ],
   "renditions": [
@@ -89053,7 +89067,7 @@
       "origin": "source",
       "publishable": true,
       "objectId": "sha256:6ba4d56551faeb98a50bc3738599878c2c834e80a7a3d6b48ea2f497f68f2d69",
-      "downloadFilename": "What do you want more than a Happy ending - EZ.png",
+      "downloadFilename": "What do you want more than a Happy ending - EZ · 4.0.1.png",
       "generatedBy": "extractor",
       "createdAt": "2026-10-02T09:42:15.224Z",
       "metadata": {}
@@ -91409,6 +91423,61 @@
       "generatedBy": "thumbnailer",
       "createdAt": "2026-12-18T12:23:56.593Z",
       "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "bbd11cfc-e622-78fd-ac43-92f2deddc746",
+      "variantId": "f5aabc6d-b517-7139-9d2d-b9e0b151ee99",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:5ef85a36e601a72de34108c9ed8aac08349726ae01efd3f114070fb26fda7da5",
+      "downloadFilename": "What do you want more than a Happy ending - EZ · 4.2.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "afbd8168-012f-7190-bbab-507b7ba9fb33",
+      "variantId": "f5aabc6d-b517-7139-9d2d-b9e0b151ee99",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:2a467061e2c990b6c19b1799a9d5df3da1ba8c2c5e0ce2165d62dfd0cec3e28a",
+      "downloadFilename": "What do you want more than a Happy ending - EZ 4.2.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bbd11cfc-e622-78fd-ac43-92f2deddc746"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "86f135a5-8a71-784d-bfab-d4baf7b39c09",
+      "variantId": "f5aabc6d-b517-7139-9d2d-b9e0b151ee99",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:32a45aafc5e28848c27a498760e184b531236ca3104772a623c81563e5392d28",
+      "downloadFilename": "What do you want more than a Happy ending - EZ 4.2.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bbd11cfc-e622-78fd-ac43-92f2deddc746"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "4f918cf8-4580-7a8d-80d2-9ceb75744fad",
+      "variantId": "f5aabc6d-b517-7139-9d2d-b9e0b151ee99",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:4caf481a4db5854eace266a7525ad1ffa73c4a64ba5e48f5e9909d501ee07d45",
+      "downloadFilename": "What do you want more than a Happy ending - EZ 4.2.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bbd11cfc-e622-78fd-ac43-92f2deddc746"
     }
   ]
 }

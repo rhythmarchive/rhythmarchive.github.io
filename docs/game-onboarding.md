@@ -55,7 +55,7 @@
 | Orzmic `orzmic` | 曲绘 | 通用图库 | 4 档 | 定数 | 无 | 无 | 有 |
 | 范式：起源 `paradigm-reboot` | 曲绘 | 通用图库 | 5 档 | 定数 | 全部 | 无 | 有 |
 | Phigros `phigros` | 曲绘、剧情 CG、视频演出、头像、曲包封面、April Fools | 专属 Browse | 5 档 | 定数 | 无 | 部分 | 有 |
-| Rizline `rizline` | 曲绘、特殊插画、精选集、Rizcard、角色头像、视频演出 | 专属 Browse | 4 档 | 定数 | 无 | 部分 | 有 |
+| Rizline `rizline` | 曲绘、特殊插画、精选集、Rizcard、角色头像、贴纸、视频演出 | 专属 Browse | 4 档 | 定数 | 无 | 部分 | 有 |
 | Rotaeno `rotaeno` | 曲绘、曲包封面、驾驶员立绘、剧情 CG、启动页面 | 通用图库 | 5 档 | 定数 | 无 | 无 | 有 |
 | vivid/stasis `vividstasis` | 曲绘 | 通用图库 | 4 档 | 定数 | 无 | 无 | 无 |
 <!-- game-capabilities:end -->

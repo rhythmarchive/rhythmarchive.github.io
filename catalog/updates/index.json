@@ -103,6 +103,130 @@
   ],
   "records": [
     {
+      "id": "9337283b-dcda-7655-9bd5-3ce26fbe749d",
+      "game": "phigros",
+      "releaseIds": [
+        "37189350-0905-780c-b566-c5a0741ea246"
+      ],
+      "publishedAt": "2026-12-27T07:04:27.138Z",
+      "contentVersion": "4.2.0",
+      "kind": "update",
+      "items": [
+        {
+          "resourceId": "11743082-897f-7efe-9056-a69519a55dd7",
+          "change": "supplemented"
+        }
+      ]
+    },
+    {
+      "id": "30c3cc9d-e745-74cf-a1c8-7b93b6edeff2",
+      "game": "rizline",
+      "releaseIds": [
+        "6b451d0b-df36-7cc1-b39e-df58b7ebd96e"
+      ],
+      "publishedAt": "2026-12-27T07:04:27.138Z",
+      "contentVersion": "2.8.0",
+      "kind": "update",
+      "items": [
+        {
+          "resourceId": "ab01fd5a-e65e-785b-a0ad-7952656a575c",
+          "change": "added"
+        },
+        {
+          "resourceId": "91736841-3d40-7ac8-b636-6be5ea5f5d25",
+          "change": "added"
+        },
+        {
+          "resourceId": "223abe54-fb1a-7c64-a0c3-eb53279ccebe",
+          "change": "added"
+        },
+        {
+          "resourceId": "b9d7d83c-cd32-7f8b-b2b7-80e21ac0abd3",
+          "change": "added"
+        },
+        {
+          "resourceId": "1e195a59-4e4d-7553-9cc7-90cca8cae5ec",
+          "change": "added"
+        },
+        {
+          "resourceId": "d9c952ed-78c9-7532-9cff-8f65dc45c2c2",
+          "change": "added"
+        },
+        {
+          "resourceId": "1e774a92-f47c-7a83-8df0-422024836b10",
+          "change": "added"
+        },
+        {
+          "resourceId": "2d608f8c-9920-7893-b0b8-4d034558ae0f",
+          "change": "added"
+        },
+        {
+          "resourceId": "15204c2e-b268-7df8-b5b0-8717f77a2ca4",
+          "change": "added"
+        },
+        {
+          "resourceId": "8591e1a4-d9f0-714a-83f5-93ba2c7be59b",
+          "change": "added"
+        },
+        {
+          "resourceId": "006be467-619f-7808-a477-c29a1e003a60",
+          "change": "added"
+        },
+        {
+          "resourceId": "5d4670ce-ed5d-7809-a397-a1c5b8d8a87e",
+          "change": "added"
+        },
+        {
+          "resourceId": "348568e7-2b33-72c8-9de7-d4861c4c294c",
+          "change": "added"
+        },
+        {
+          "resourceId": "35322619-bac3-75b8-b4ae-13b4285c2ac2",
+          "change": "added"
+        },
+        {
+          "resourceId": "35a684e1-6416-7da7-a7ef-3f630b977fd5",
+          "change": "added"
+        },
+        {
+          "resourceId": "2b73d4d8-b473-776c-9e68-cc91209d1c07",
+          "change": "added"
+        },
+        {
+          "resourceId": "aee8eaba-97a3-7d38-ad64-39a91c625e89",
+          "change": "added"
+        },
+        {
+          "resourceId": "47abf230-7c2d-7bc3-88dc-444a50548ec4",
+          "change": "added"
+        },
+        {
+          "resourceId": "a6f6c391-717d-7425-8029-26d33d7355db",
+          "change": "added"
+        },
+        {
+          "resourceId": "7a573a9e-63aa-76dd-99ca-79974140b33c",
+          "change": "added"
+        },
+        {
+          "resourceId": "4c655440-d805-7869-a31c-42714e954e83",
+          "change": "added"
+        },
+        {
+          "resourceId": "4b32a361-d476-7373-82ce-4589083aadff",
+          "change": "added"
+        },
+        {
+          "resourceId": "a9b60d13-bced-7547-af1d-b42729099c6d",
+          "change": "added"
+        },
+        {
+          "resourceId": "7b3322f5-ea4f-7540-be27-a0f09679b665",
+          "change": "added"
+        }
+      ]
+    },
+    {
       "id": "7906b2df-c7f2-7878-a9cd-759f69791e1c",
       "game": "rizline",
       "releaseIds": [

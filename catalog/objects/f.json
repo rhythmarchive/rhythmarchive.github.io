@@ -68320,6 +68320,180 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:fcf7e6f9937d53388fdffcf5a2a0576b2384b15c9f95a4e4d68ceaa2b9328d6d",
+      "sha256": "fcf7e6f9937d53388fdffcf5a2a0576b2384b15c9f95a4e4d68ceaa2b9328d6d",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 405538,
+      "width": 1000,
+      "height": 1000,
+      "alpha": "translucent",
+      "objectKey": "objects/fcf7e6f9937d53388fdffcf5a2a0576b2384b15c9f95a4e4d68ceaa2b9328d6d/png",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/stickers/sticker.00001.0.png",
+          "sourceFilename": "sticker.00001.0.png",
+          "sourceSha256": "fcf7e6f9937d53388fdffcf5a2a0576b2384b15c9f95a4e4d68ceaa2b9328d6d",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00001.0 / 023f28d557d8b157681e27a48ef9b73f.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:f69c9c5498099d27650c7752f4107a9e6523366b7d498c6a39f55aeb69f1321d",
+      "sha256": "f69c9c5498099d27650c7752f4107a9e6523366b7d498c6a39f55aeb69f1321d",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 98736,
+      "width": 1000,
+      "height": 1000,
+      "alpha": "translucent",
+      "objectKey": "objects/f69c9c5498099d27650c7752f4107a9e6523366b7d498c6a39f55aeb69f1321d/webp",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/stickers/sticker.00001.1_1280.webp",
+          "sourceFilename": "sticker.00001.1_1280.webp",
+          "sourceSha256": "f69c9c5498099d27650c7752f4107a9e6523366b7d498c6a39f55aeb69f1321d",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00001.1 / 638c3566b3dce13729e8ef8bfaa2dc5b.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:fecd1769d770cf2f8b5272ca7a461b849b92804e5fa5edd5e629364a6d2fab55",
+      "sha256": "fecd1769d770cf2f8b5272ca7a461b849b92804e5fa5edd5e629364a6d2fab55",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 2996,
+      "width": 320,
+      "height": 320,
+      "alpha": "translucent",
+      "objectKey": "objects/fecd1769d770cf2f8b5272ca7a461b849b92804e5fa5edd5e629364a6d2fab55/webp",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/stickers/sticker.00002.2_320.webp",
+          "sourceFilename": "sticker.00002.2_320.webp",
+          "sourceSha256": "fecd1769d770cf2f8b5272ca7a461b849b92804e5fa5edd5e629364a6d2fab55",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00002.2 / f88af70422b34797d6e9c009ef5ace51.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:f58288edd60ace2e4a29aed9621e56adaf494c6c01ecaa77e6f3b5a4cb10b05d",
+      "sha256": "f58288edd60ace2e4a29aed9621e56adaf494c6c01ecaa77e6f3b5a4cb10b05d",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 6790,
+      "width": 320,
+      "height": 320,
+      "alpha": "translucent",
+      "objectKey": "objects/f58288edd60ace2e4a29aed9621e56adaf494c6c01ecaa77e6f3b5a4cb10b05d/webp",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/stickers/sticker.00003.0_320.webp",
+          "sourceFilename": "sticker.00003.0_320.webp",
+          "sourceSha256": "f58288edd60ace2e4a29aed9621e56adaf494c6c01ecaa77e6f3b5a4cb10b05d",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00003.0 / 3be94b895b86f4c736d9c8fe9c2e2edf.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:ffa856d19cc4d7bd0ba6a0d528674aece362e8d633f37eaf65def82930170fe3",
+      "sha256": "ffa856d19cc4d7bd0ba6a0d528674aece362e8d633f37eaf65def82930170fe3",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 16064,
+      "width": 1000,
+      "height": 1000,
+      "alpha": "translucent",
+      "objectKey": "objects/ffa856d19cc4d7bd0ba6a0d528674aece362e8d633f37eaf65def82930170fe3/webp",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/stickers/sticker.00004.1_1280.webp",
+          "sourceFilename": "sticker.00004.1_1280.webp",
+          "sourceSha256": "ffa856d19cc4d7bd0ba6a0d528674aece362e8d633f37eaf65def82930170fe3",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00004.1 / f5d7cbc1dfab6dc2314945270764f7e9.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:fb61fe62dec7c2fae42f07be3c3181d729706f8ef2364da11a4474cce1c7898c",
+      "sha256": "fb61fe62dec7c2fae42f07be3c3181d729706f8ef2364da11a4474cce1c7898c",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 38406,
+      "width": 1000,
+      "height": 1000,
+      "alpha": "translucent",
+      "objectKey": "objects/fb61fe62dec7c2fae42f07be3c3181d729706f8ef2364da11a4474cce1c7898c/png",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/stickers/sticker.00007.2.png",
+          "sourceFilename": "sticker.00007.2.png",
+          "sourceSha256": "fb61fe62dec7c2fae42f07be3c3181d729706f8ef2364da11a4474cce1c7898c",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00007.2 / 740055fb5d1e299e3dc480e1019af374.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -70482,6 +70482,64 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:9afbc92a2b245c861aad863ab4e6e2a169b1773a67c9b3a1c76a45545a5a79a1",
+      "sha256": "9afbc92a2b245c861aad863ab4e6e2a169b1773a67c9b3a1c76a45545a5a79a1",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 11494,
+      "width": 640,
+      "height": 640,
+      "alpha": "translucent",
+      "objectKey": "objects/9afbc92a2b245c861aad863ab4e6e2a169b1773a67c9b3a1c76a45545a5a79a1/webp",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/stickers/sticker.00004.2_640.webp",
+          "sourceFilename": "sticker.00004.2_640.webp",
+          "sourceSha256": "9afbc92a2b245c861aad863ab4e6e2a169b1773a67c9b3a1c76a45545a5a79a1",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00004.2 / f5a5680473209c6b6094abe5340bf0cb.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:937764e15b08d71862e096c7dac403164ad90ce950e5067a3031642e09748b06",
+      "sha256": "937764e15b08d71862e096c7dac403164ad90ce950e5067a3031642e09748b06",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 62402,
+      "width": 1000,
+      "height": 1000,
+      "alpha": "translucent",
+      "objectKey": "objects/937764e15b08d71862e096c7dac403164ad90ce950e5067a3031642e09748b06/webp",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "provenance/rizline/v149_2_8_0_19a5b2c72eP/stickers/sticker.00006.1_1280.webp",
+          "sourceFilename": "sticker.00006.1_1280.webp",
+          "sourceSha256": "937764e15b08d71862e096c7dac403164ad90ce950e5067a3031642e09748b06",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00006.1 / 5c35882d3374979bcfc1e5a64de2c992.bundle",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

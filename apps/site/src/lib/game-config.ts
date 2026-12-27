@@ -132,7 +132,7 @@ export const GAME_CONFIG: Record<GameId, GameConfig> = {
   rizline: {
     displayName: "Rizline",
     iconLetter: "R",
-    categoryOrder: ["jacket", "special-art", "track-series", "rizcard", "character-avatar", "video"],
+    categoryOrder: ["jacket", "special-art", "track-series", "rizcard", "character-avatar", "sticker", "video"],
     featuredCategories: ["jacket", "special-art", "track-series", "rizcard", "character-avatar"],
     difficulties: ["EZ", "HD", "IN", "AT"],
     metadataLabels: {
@@ -239,6 +239,7 @@ export function gameCategoryLabel(game: GameId, resourceType: ResourceTypeId): s
   if (game === "dynamix" && resourceType === "character-portrait") return "角色";
   if (game === "rotaeno" && resourceType === "character-portrait") return "驾驶员立绘";
   if (game === "rizline" && resourceType === "character-avatar") return "角色头像";
+  if (game === "rizline" && resourceType === "sticker") return "贴纸";
   if (game === "paradigm-reboot" && resourceType === "character-avatar") return "角色头像";
   return categoryLabel(resourceType);
 }

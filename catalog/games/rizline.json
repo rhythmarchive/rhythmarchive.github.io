@@ -34235,6 +34235,1158 @@
         "updatedAt": "2026-12-24T05:08:55.570Z",
         "publishedAt": "2026-12-24T05:08:55.570Z"
       }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ab01fd5a-e65e-785b-a0ad-7952656a575c",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "蓝发女孩与水母",
+      "aliases": [
+        {
+          "value": "sticker.00001.0",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00001.0",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 1
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/023f28d557d8b157681e27a48ef9b73f.bundle",
+          "sourceFilename": "023f28d557d8b157681e27a48ef9b73f.bundle",
+          "sourceSha256": "f3d58c65024a3663f710bdb46ddfad9e407fbdbeebfe4094b704d08013c564b8",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00001.0",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "91736841-3d40-7ac8-b636-6be5ea5f5d25",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "猫耳女孩与烤肉",
+      "aliases": [
+        {
+          "value": "sticker.00001.1",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00001.1",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 2
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/638c3566b3dce13729e8ef8bfaa2dc5b.bundle",
+          "sourceFilename": "638c3566b3dce13729e8ef8bfaa2dc5b.bundle",
+          "sourceSha256": "daa7fc0899c0874980d582732d24a591ef116f4d0fbb54f56bebde47265f98f1",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00001.1",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "223abe54-fb1a-7c64-a0c3-eb53279ccebe",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "兔耳女孩",
+      "aliases": [
+        {
+          "value": "sticker.00001.2",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00001.2",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 3
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/fb18c120a9647b8ac943c62514ec5881.bundle",
+          "sourceFilename": "fb18c120a9647b8ac943c62514ec5881.bundle",
+          "sourceSha256": "ebad762119220075b5c11eb978856c1a95125043625e9fcf6fa2cafa5f068e81",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00001.2",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "b9d7d83c-cd32-7f8b-b2b7-80e21ac0abd3",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "CLEAR",
+      "aliases": [
+        {
+          "value": "sticker.00002.0",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00002.0",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 4
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/9e913aee0ef9b790319717648b926ce4.bundle",
+          "sourceFilename": "9e913aee0ef9b790319717648b926ce4.bundle",
+          "sourceSha256": "e162a7447453b82e66f8bdd04892818e68f4b3dd3efb0b847de8d56c0017619f",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00002.0",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "1e195a59-4e4d-7553-9cc7-90cca8cae5ec",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "NOT CLEAR",
+      "aliases": [
+        {
+          "value": "sticker.00002.1",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00002.1",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 5
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/fee500b448efdd74d00998f42441ba72.bundle",
+          "sourceFilename": "fee500b448efdd74d00998f42441ba72.bundle",
+          "sourceSha256": "e70a4a341296805f0a5f2b8adf777eb883621f7489c7bd73b3be960964908656",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00002.1",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d9c952ed-78c9-7532-9cff-8f65dc45c2c2",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "PERFECT",
+      "aliases": [
+        {
+          "value": "sticker.00002.2",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00002.2",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 6
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/f88af70422b34797d6e9c009ef5ace51.bundle",
+          "sourceFilename": "f88af70422b34797d6e9c009ef5ace51.bundle",
+          "sourceSha256": "48a77de666b203db28cd579def88ee22b5549fe33fe81d74efaee9c637526100",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00002.2",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "1e774a92-f47c-7a83-8df0-422024836b10",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "省略号",
+      "aliases": [
+        {
+          "value": "sticker.00003.0",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00003.0",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 7
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/3be94b895b86f4c736d9c8fe9c2e2edf.bundle",
+          "sourceFilename": "3be94b895b86f4c736d9c8fe9c2e2edf.bundle",
+          "sourceSha256": "a0e32352c77e1226498ce85e08dda94982d746f02727e1ad0e6deaccd23716e0",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00003.0",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "2d608f8c-9920-7893-b0b8-4d034558ae0f",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "感叹号",
+      "aliases": [
+        {
+          "value": "sticker.00003.1",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00003.1",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 8
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/f645179e2c51bc957e99005e02fa3b0a.bundle",
+          "sourceFilename": "f645179e2c51bc957e99005e02fa3b0a.bundle",
+          "sourceSha256": "f2dc3976064dafa54db7aceb4819ad4b18a45500b249c11b90bba412c4095ea4",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00003.1",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "15204c2e-b268-7df8-b5b0-8717f77a2ca4",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "问号",
+      "aliases": [
+        {
+          "value": "sticker.00003.2",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00003.2",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 9
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/d795586ae7ba0407981eceed063c04f5.bundle",
+          "sourceFilename": "d795586ae7ba0407981eceed063c04f5.bundle",
+          "sourceSha256": "67c5990c561b620376578ef3ba7b73dfa7084b645894b30a1713d56f4942e14b",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00003.2",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8591e1a4-d9f0-714a-83f5-93ba2c7be59b",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "惊讶",
+      "aliases": [
+        {
+          "value": "sticker.00004.0",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00004.0",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 10
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/de75f66d4bd92a2a743af53f59696ed7.bundle",
+          "sourceFilename": "de75f66d4bd92a2a743af53f59696ed7.bundle",
+          "sourceSha256": "5048ac4b786cad331a51ae6ab766bc54d1a021ca7259730541d7d4c714a8a6bb",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00004.0",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "006be467-619f-7808-a477-c29a1e003a60",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "皱眉",
+      "aliases": [
+        {
+          "value": "sticker.00004.1",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00004.1",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 11
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/f5d7cbc1dfab6dc2314945270764f7e9.bundle",
+          "sourceFilename": "f5d7cbc1dfab6dc2314945270764f7e9.bundle",
+          "sourceSha256": "5ed97caa65ebff1bd8a0a8335782d76a86f28d1fdd9f3fe65e76efed9a81a0d7",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00004.1",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "5d4670ce-ed5d-7809-a397-a1c5b8d8a87e",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "微笑",
+      "aliases": [
+        {
+          "value": "sticker.00004.2",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00004.2",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 12
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/f5a5680473209c6b6094abe5340bf0cb.bundle",
+          "sourceFilename": "f5a5680473209c6b6094abe5340bf0cb.bundle",
+          "sourceSha256": "8a25d5945a1bcd9915a8ed35056052cee43a1087e1e213bfe142a5a135b24a88",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00004.2",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "348568e7-2b33-72c8-9de7-d4861c4c294c",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "冰块",
+      "aliases": [
+        {
+          "value": "sticker.00005.0",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00005.0",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 13
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/0219f35b1d174eda1bd4aecbc85fe89d.bundle",
+          "sourceFilename": "0219f35b1d174eda1bd4aecbc85fe89d.bundle",
+          "sourceSha256": "489f8534de158ded90262d78e12ff5eebbb11df8a5cea4b7fe705b75fd0152af",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00005.0",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "35322619-bac3-75b8-b4ae-13b4285c2ac2",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "碰杯",
+      "aliases": [
+        {
+          "value": "sticker.00005.1",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00005.1",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 14
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/8e7222a8ecf58284df78570334f36330.bundle",
+          "sourceFilename": "8e7222a8ecf58284df78570334f36330.bundle",
+          "sourceSha256": "139c99299744ff971cb0e01e310ad3d29d399efde344ccf50222bcd32c49aa0f",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00005.1",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "35a684e1-6416-7da7-a7ef-3f630b977fd5",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "鸡尾酒",
+      "aliases": [
+        {
+          "value": "sticker.00005.2",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00005.2",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 15
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/7bd0972e00dd89f863ddd9418ab324f7.bundle",
+          "sourceFilename": "7bd0972e00dd89f863ddd9418ab324f7.bundle",
+          "sourceSha256": "7eed3e65e8b2eedfd7575b569389919fc7dcc02ba3d516f9262d34a7aaac5b4c",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00005.2",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "2b73d4d8-b473-776c-9e68-cc91209d1c07",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "红色卡片",
+      "aliases": [
+        {
+          "value": "sticker.00006.0",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00006.0",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 16
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/63125dfa58066bc3acf5cef994a1696e.bundle",
+          "sourceFilename": "63125dfa58066bc3acf5cef994a1696e.bundle",
+          "sourceSha256": "8715edf87b90375c1e90d343b6008b8d355885666459f49433bc965792ee3ff2",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00006.0",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "aee8eaba-97a3-7d38-ad64-39a91c625e89",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "绿色卡片",
+      "aliases": [
+        {
+          "value": "sticker.00006.1",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00006.1",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 17
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/5c35882d3374979bcfc1e5a64de2c992.bundle",
+          "sourceFilename": "5c35882d3374979bcfc1e5a64de2c992.bundle",
+          "sourceSha256": "5f38b58325eabbb1c601c858aba1332f8a2a8f16ea07d215e154f84e64bc6c3b",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00006.1",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "47abf230-7c2d-7bc3-88dc-444a50548ec4",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "蓝色卡片",
+      "aliases": [
+        {
+          "value": "sticker.00006.2",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00006.2",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 18
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/ab08e543a8637c0ea8bbab07148571a0.bundle",
+          "sourceFilename": "ab08e543a8637c0ea8bbab07148571a0.bundle",
+          "sourceSha256": "1e8597de3489f38da698c02d527f16d10b916890db31af690d261bea65b72b30",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00006.2",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "a6f6c391-717d-7425-8029-26d33d7355db",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "长条音符",
+      "aliases": [
+        {
+          "value": "sticker.00007.0",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00007.0",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 19
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/80cbe4f6691ed1748e40a1bb6dc58ec1.bundle",
+          "sourceFilename": "80cbe4f6691ed1748e40a1bb6dc58ec1.bundle",
+          "sourceSha256": "e90ad89e533bb1b2d23062a0ead30baafcfefd85af50e850ec682275e46b606b",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00007.0",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "7a573a9e-63aa-76dd-99ca-79974140b33c",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "蓝色音符",
+      "aliases": [
+        {
+          "value": "sticker.00007.1",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00007.1",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 20
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/6b2466840492e299079566aab4440334.bundle",
+          "sourceFilename": "6b2466840492e299079566aab4440334.bundle",
+          "sourceSha256": "01edf921b3089cbbc8e948b2d8a1aac705cd3c5b24fece979c8993b77202d52d",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00007.1",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "4c655440-d805-7869-a31c-42714e954e83",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "白色音符",
+      "aliases": [
+        {
+          "value": "sticker.00007.2",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00007.2",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 21
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/740055fb5d1e299e3dc480e1019af374.bundle",
+          "sourceFilename": "740055fb5d1e299e3dc480e1019af374.bundle",
+          "sourceSha256": "ec766ba42709f19c21b8fa0410ef176aa1e5eea8160476afd90f0623d894145b",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00007.2",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "4b32a361-d476-7373-82ce-4589083aadff",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "进度 67%",
+      "aliases": [
+        {
+          "value": "sticker.00008.0",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00008.0",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 22
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/260fe1739d3461698255d66de360d5b2.bundle",
+          "sourceFilename": "260fe1739d3461698255d66de360d5b2.bundle",
+          "sourceSha256": "1e3fafc03cd42e89f9cd16ef44a6302321b5dc8d96d96110213618d4ab317019",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00008.0",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "a9b60d13-bced-7547-af1d-b42729099c6d",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "OFF",
+      "aliases": [
+        {
+          "value": "sticker.00008.1",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00008.1",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 23
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/ef70ad6ea78254204cdf8d1b2a82d086.bundle",
+          "sourceFilename": "ef70ad6ea78254204cdf8d1b2a82d086.bundle",
+          "sourceSha256": "6fd90a1dc518440f1891e066688762f15d549719c2857ec8c0c49081917c11c6",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00008.1",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "7b3322f5-ea4f-7540-be27-a0f09679b665",
+      "game": "rizline",
+      "resourceType": "sticker",
+      "title": "ON",
+      "aliases": [
+        {
+          "value": "sticker.00008.2",
+          "kind": "external-id"
+        }
+      ],
+      "externalIdentities": [
+        {
+          "namespace": "rizline",
+          "key": "addressablesKey",
+          "value": "sticker.00008.2",
+          "source": "remote-canonical",
+          "confidence": "high"
+        }
+      ],
+      "metadata": {
+        "orderHint": 24
+      },
+      "relations": [],
+      "provenance": [
+        {
+          "sourceType": "rizline_remote",
+          "gameVersion": "2.8.0",
+          "sourceRelativePath": "cache/rizline/v146_2_8_0_fda1c11c76P/d6bdf590f1bc54b7f0554e140015b105.bundle",
+          "sourceFilename": "d6bdf590f1bc54b7f0554e140015b105.bundle",
+          "sourceSha256": "4603e825debfadd5da603ddabe90921e51c6ff3e09f3c6539e54f23450b275b9",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "sticker.00008.2",
+              "confidence": "high"
+            }
+          ]
+        }
+      ],
+      "lifecycle": {
+        "status": "published",
+        "createdAt": "2026-12-27T07:04:27.138Z",
+        "updatedAt": "2026-12-27T07:04:27.138Z",
+        "publishedAt": "2026-12-27T07:04:27.138Z"
+      }
     }
   ],
   "variants": [
@@ -39327,6 +40479,294 @@
       "catalogSchemaVersion": "1.0",
       "id": "0c80de0b-84e9-7560-a2ec-6f5ba423e93c",
       "resourceId": "d49f63cb-c099-765e-a8c3-f21a81c1bfc5",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "92c828f8-62d8-7486-83cc-b6ced644cc12",
+      "resourceId": "ab01fd5a-e65e-785b-a0ad-7952656a575c",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "a39a3caf-d95a-78f0-a843-75bcb7afa9bc",
+      "resourceId": "91736841-3d40-7ac8-b636-6be5ea5f5d25",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0d930022-cf7a-754a-98e1-c3636ba58348",
+      "resourceId": "223abe54-fb1a-7c64-a0c3-eb53279ccebe",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ff8089cf-f1ae-7e82-8980-4d005ba996de",
+      "resourceId": "b9d7d83c-cd32-7f8b-b2b7-80e21ac0abd3",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d121fa60-1512-74a0-a118-b08be14a9219",
+      "resourceId": "1e195a59-4e4d-7553-9cc7-90cca8cae5ec",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d9142267-05cf-7d92-a8dd-856a1c1cb754",
+      "resourceId": "d9c952ed-78c9-7532-9cff-8f65dc45c2c2",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "3fb6dae5-1882-7e7b-a6c9-9b9f776f3683",
+      "resourceId": "1e774a92-f47c-7a83-8df0-422024836b10",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "2b3e8bee-5490-7ca5-8a86-9b4046cd4127",
+      "resourceId": "2d608f8c-9920-7893-b0b8-4d034558ae0f",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "04d4d0fb-29c0-7119-911b-02e69b5084b3",
+      "resourceId": "15204c2e-b268-7df8-b5b0-8717f77a2ca4",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8914590f-502e-7ca1-9b3a-5706e9b77f39",
+      "resourceId": "8591e1a4-d9f0-714a-83f5-93ba2c7be59b",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "84987c59-c471-7888-a3b5-9d35776a686f",
+      "resourceId": "006be467-619f-7808-a477-c29a1e003a60",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "bed331fb-d16f-7b82-923b-8da602673cb7",
+      "resourceId": "5d4670ce-ed5d-7809-a397-a1c5b8d8a87e",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "59e5bbe5-1b70-76a0-8efd-d3759c6adad5",
+      "resourceId": "348568e7-2b33-72c8-9de7-d4861c4c294c",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "084d5437-4da7-7071-a427-9971438d97d4",
+      "resourceId": "35322619-bac3-75b8-b4ae-13b4285c2ac2",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "708dc578-bad6-7bc5-8a1d-12cbeb10e3c9",
+      "resourceId": "35a684e1-6416-7da7-a7ef-3f630b977fd5",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cb7fd677-f249-7dee-ad69-8cc2e96a3ff0",
+      "resourceId": "2b73d4d8-b473-776c-9e68-cc91209d1c07",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "2171cc75-b487-7a7a-83b3-95f3ec045aff",
+      "resourceId": "aee8eaba-97a3-7d38-ad64-39a91c625e89",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "17b2074f-8c3f-767f-bf61-3b57f769689d",
+      "resourceId": "47abf230-7c2d-7bc3-88dc-444a50548ec4",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cbb1d69a-2c56-7e28-94e8-bfbac710fb67",
+      "resourceId": "a6f6c391-717d-7425-8029-26d33d7355db",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0a9275d1-fddc-7409-aed9-b265f6bd4609",
+      "resourceId": "7a573a9e-63aa-76dd-99ca-79974140b33c",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "f19fdb9d-72a7-7f32-ae8a-681799152ea2",
+      "resourceId": "4c655440-d805-7869-a31c-42714e954e83",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "37080d4e-8f47-76d5-ae6f-11758a9b9957",
+      "resourceId": "4b32a361-d476-7373-82ce-4589083aadff",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "208bf4e1-6b65-7638-bae9-978f1ee16514",
+      "resourceId": "a9b60d13-bced-7547-af1d-b42729099c6d",
+      "variantKey": "default",
+      "kind": "default",
+      "semanticStatus": "confirmed",
+      "preferred": true,
+      "markers": {
+        "unresolved": []
+      }
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0bac0b09-4e09-74a2-b2d4-b54eb59b5bd6",
+      "resourceId": "7b3322f5-ea4f-7540-be27-a0f09679b665",
       "variantKey": "default",
       "kind": "default",
       "semanticStatus": "confirmed",
@@ -63417,6 +64857,1326 @@
       "createdAt": "2026-12-24T05:08:55.570Z",
       "metadata": {},
       "sourceRenditionId": "30df52ab-84fe-7a7f-a1cf-cb2ef9e019f3"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "588c3b0a-93fd-785b-a1aa-a00252ef27e2",
+      "variantId": "92c828f8-62d8-7486-83cc-b6ced644cc12",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:fcf7e6f9937d53388fdffcf5a2a0576b2384b15c9f95a4e4d68ceaa2b9328d6d",
+      "downloadFilename": "sticker.00001.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "add9bad1-71a3-7e7a-a485-a712013050c2",
+      "variantId": "92c828f8-62d8-7486-83cc-b6ced644cc12",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:8b49603cc3e7b05453b579d28b975741b9909ba025eb9ce27a327ab92786bff8",
+      "downloadFilename": "sticker.00001.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "588c3b0a-93fd-785b-a1aa-a00252ef27e2"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "093c2324-61cd-7d4f-b993-c9d580fb6fc5",
+      "variantId": "92c828f8-62d8-7486-83cc-b6ced644cc12",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:b8346dfc985fd4bc75dc4575024e1b4aabe7f3c6022afd596dec4dc45775536a",
+      "downloadFilename": "sticker.00001.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "588c3b0a-93fd-785b-a1aa-a00252ef27e2"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d3b6f29d-bd52-7ea6-9ec3-9a015342bf8c",
+      "variantId": "92c828f8-62d8-7486-83cc-b6ced644cc12",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:c996c542539b913a96017d871fe71a51b5bb1e8573c8f3fb5f522231f85ab8f8",
+      "downloadFilename": "sticker.00001.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "588c3b0a-93fd-785b-a1aa-a00252ef27e2"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d4815fcf-00b9-7c55-875a-972b7fda2325",
+      "variantId": "a39a3caf-d95a-78f0-a843-75bcb7afa9bc",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:18fcb1fd8469147f9b35de8c6966677eb061bb2440a3c6c0c38ba5e8ccc57820",
+      "downloadFilename": "sticker.00001.1.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ccaa4c7c-0554-7a6f-9b97-4d1e636eee5c",
+      "variantId": "a39a3caf-d95a-78f0-a843-75bcb7afa9bc",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:339eafb2bbb1a684cb5754062d3dee3438c90ddb5fa303b162449a2b98342a44",
+      "downloadFilename": "sticker.00001.1_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d4815fcf-00b9-7c55-875a-972b7fda2325"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "27a4557f-67de-7f53-ae39-92c15c47de15",
+      "variantId": "a39a3caf-d95a-78f0-a843-75bcb7afa9bc",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:cd6b72c042e277968e0ff4d83b84c1e3e7c49ded7d0faf870c8fc54d46d15114",
+      "downloadFilename": "sticker.00001.1_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d4815fcf-00b9-7c55-875a-972b7fda2325"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ec372f6d-2cae-7c37-acea-35ad58afce47",
+      "variantId": "a39a3caf-d95a-78f0-a843-75bcb7afa9bc",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:f69c9c5498099d27650c7752f4107a9e6523366b7d498c6a39f55aeb69f1321d",
+      "downloadFilename": "sticker.00001.1_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d4815fcf-00b9-7c55-875a-972b7fda2325"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "7a928954-a360-7783-8f63-2f6d50ded976",
+      "variantId": "0d930022-cf7a-754a-98e1-c3636ba58348",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:08bde8f1e4d9cdf54ba2be908d69785c550480cdde8108723a84962cf91a03af",
+      "downloadFilename": "sticker.00001.2.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "55b1ce54-349d-79f0-b86b-12de1fc236ae",
+      "variantId": "0d930022-cf7a-754a-98e1-c3636ba58348",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:0f43b923598308bafaa93683aa357485847c3dab9721d369ad9deff6afb019ed",
+      "downloadFilename": "sticker.00001.2_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "7a928954-a360-7783-8f63-2f6d50ded976"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cd61fbf4-5a0e-7d98-8b74-c10500b44e09",
+      "variantId": "0d930022-cf7a-754a-98e1-c3636ba58348",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:6f9f040452ef87bf038aa537bb7752e07185ea1b2fd43e16bf0ffdf9f8669dc5",
+      "downloadFilename": "sticker.00001.2_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "7a928954-a360-7783-8f63-2f6d50ded976"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "b2bc9277-40d8-78d9-9a94-8cd5d9c783de",
+      "variantId": "0d930022-cf7a-754a-98e1-c3636ba58348",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:6ea739b7ffcd2f07903e6bd0bca40b13d6f1a11a7fd9122d6d17b928c441be04",
+      "downloadFilename": "sticker.00001.2_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "7a928954-a360-7783-8f63-2f6d50ded976"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d7e4ce02-10b6-7cfe-84bb-698efecb06fa",
+      "variantId": "ff8089cf-f1ae-7e82-8980-4d005ba996de",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:c7c6679bd25cc5c55dcb5110eedf1569cd86dc235c77b4041deaf5165a43bb8f",
+      "downloadFilename": "sticker.00002.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ed1a90ce-da09-7035-bd02-8229764bd013",
+      "variantId": "ff8089cf-f1ae-7e82-8980-4d005ba996de",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:dc3aa7764763c1c4444298bb6b073999df127ff827fcf5094da3c2c325af50db",
+      "downloadFilename": "sticker.00002.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d7e4ce02-10b6-7cfe-84bb-698efecb06fa"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "3c213de9-2280-7daf-a64b-e84023fa0d9a",
+      "variantId": "ff8089cf-f1ae-7e82-8980-4d005ba996de",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:cf7240ee470c2c47462a8b9ec3b08f8ccceffd3c0680224f1d892ac357a1892a",
+      "downloadFilename": "sticker.00002.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d7e4ce02-10b6-7cfe-84bb-698efecb06fa"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0ca7b7dd-1179-7d04-accf-34c698f36ae5",
+      "variantId": "ff8089cf-f1ae-7e82-8980-4d005ba996de",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:45e4bdff9ed77737a99c1a87d8ab4bd0f9a3e7d99e2b2882176a3764e8e8a988",
+      "downloadFilename": "sticker.00002.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d7e4ce02-10b6-7cfe-84bb-698efecb06fa"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d6939fe2-65ef-7df6-8442-6fdb8e48d005",
+      "variantId": "d121fa60-1512-74a0-a118-b08be14a9219",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:58516f85dfe4c7d0d67eff5348e0bec86e54ace67d93b1c235da9e2f178f098e",
+      "downloadFilename": "sticker.00002.1.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ab2d5566-87c7-7840-8116-d284502e7719",
+      "variantId": "d121fa60-1512-74a0-a118-b08be14a9219",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:6c8d51df4e1c3777c0272154abef5f43c097d38501ce549a43b98eaa2df8f0cc",
+      "downloadFilename": "sticker.00002.1_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d6939fe2-65ef-7df6-8442-6fdb8e48d005"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "29a2d864-db78-7b5a-b6c2-b7ddb3a9a976",
+      "variantId": "d121fa60-1512-74a0-a118-b08be14a9219",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:3f18e2eca2317728dfbcc0628ecfedcf934d45b36855b54a08bad5062b6a8d1d",
+      "downloadFilename": "sticker.00002.1_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d6939fe2-65ef-7df6-8442-6fdb8e48d005"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "7e081d5c-75f9-705f-8ed7-7931540934b0",
+      "variantId": "d121fa60-1512-74a0-a118-b08be14a9219",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:83d170cfa37ffde5d6006729c75e69b52456482384ddf78a70b279040d8878db",
+      "downloadFilename": "sticker.00002.1_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d6939fe2-65ef-7df6-8442-6fdb8e48d005"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "f0de7a65-918d-7742-afdb-5616773e6d44",
+      "variantId": "d9142267-05cf-7d92-a8dd-856a1c1cb754",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:52e54cfc8e6addd455f3b3b4eee5225d559d9bbd0b630c38620965b08e7c0872",
+      "downloadFilename": "sticker.00002.2.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "59666de4-63ba-791e-a98a-7ebac4c37976",
+      "variantId": "d9142267-05cf-7d92-a8dd-856a1c1cb754",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:fecd1769d770cf2f8b5272ca7a461b849b92804e5fa5edd5e629364a6d2fab55",
+      "downloadFilename": "sticker.00002.2_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "f0de7a65-918d-7742-afdb-5616773e6d44"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8158d431-9bc9-71c8-8c7b-d90485844e47",
+      "variantId": "d9142267-05cf-7d92-a8dd-856a1c1cb754",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:a62838e22eaaad6b36a1a020f8196aec787ee3e23b5db8b2b516e47f24f9ec9e",
+      "downloadFilename": "sticker.00002.2_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "f0de7a65-918d-7742-afdb-5616773e6d44"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "2b6f1e9e-9e92-7d6d-bd3a-a35320f56908",
+      "variantId": "d9142267-05cf-7d92-a8dd-856a1c1cb754",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:7613d5423dcf44d0940069e257003a81bd354479b2f652f7192e148e5977ed47",
+      "downloadFilename": "sticker.00002.2_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "f0de7a65-918d-7742-afdb-5616773e6d44"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d3893223-9402-7484-9a44-2f4a640189aa",
+      "variantId": "3fb6dae5-1882-7e7b-a6c9-9b9f776f3683",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:081f453c32d8228a19072ce7ce1f6de515aaaa719c1ff0a4023455df1d718183",
+      "downloadFilename": "sticker.00003.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "06259e45-d7c7-7133-b6f1-ad28490a9e99",
+      "variantId": "3fb6dae5-1882-7e7b-a6c9-9b9f776f3683",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:f58288edd60ace2e4a29aed9621e56adaf494c6c01ecaa77e6f3b5a4cb10b05d",
+      "downloadFilename": "sticker.00003.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d3893223-9402-7484-9a44-2f4a640189aa"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "425fecca-1599-7c44-9d7f-4aa412726652",
+      "variantId": "3fb6dae5-1882-7e7b-a6c9-9b9f776f3683",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:51a1cf380febf4ea4c718ef84d0074a4724ef999f05a849ecd57424298d3e453",
+      "downloadFilename": "sticker.00003.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d3893223-9402-7484-9a44-2f4a640189aa"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "2ea4ebc2-a18d-7535-944b-16f08b9e3552",
+      "variantId": "3fb6dae5-1882-7e7b-a6c9-9b9f776f3683",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:8af216427ed4e39cdb68ec3a2fed1688ece05a91a5e059bdefbbde5900744c9d",
+      "downloadFilename": "sticker.00003.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d3893223-9402-7484-9a44-2f4a640189aa"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8b3250ea-0bb1-7596-8d00-791668ec83ee",
+      "variantId": "2b3e8bee-5490-7ca5-8a86-9b4046cd4127",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:3a55481c8f555f9d1cb64c0b737ed6cb9413edf4fe4e7028dc11c41a8eb84e77",
+      "downloadFilename": "sticker.00003.1.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "07db2caf-5d98-7e90-993d-a8b6102bf347",
+      "variantId": "2b3e8bee-5490-7ca5-8a86-9b4046cd4127",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:ebf8d3d509f9863b0a579a6f88ecc60be72eca4bf0b232ef121815b7f1595c10",
+      "downloadFilename": "sticker.00003.1_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8b3250ea-0bb1-7596-8d00-791668ec83ee"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "062ab39c-ded7-7ce6-9dc6-87f1391131b6",
+      "variantId": "2b3e8bee-5490-7ca5-8a86-9b4046cd4127",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:eb5eb4d13ebaee9c7027d420bb9bf8ccb16217210001afd7914a9a540dc2d0c2",
+      "downloadFilename": "sticker.00003.1_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8b3250ea-0bb1-7596-8d00-791668ec83ee"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "35ea005f-9211-7921-87f8-3ddee1e879ba",
+      "variantId": "2b3e8bee-5490-7ca5-8a86-9b4046cd4127",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:54487f3757365026be27f869c9b1c2ac2d29be2974e64a938175807f60613b10",
+      "downloadFilename": "sticker.00003.1_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8b3250ea-0bb1-7596-8d00-791668ec83ee"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "69d9dcf5-17f5-7bb5-8f41-1fc40f51ffca",
+      "variantId": "04d4d0fb-29c0-7119-911b-02e69b5084b3",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:5536ddd1502b5bd7232145b328ff35ac31df3a758f5929d9e61a11328137ddad",
+      "downloadFilename": "sticker.00003.2.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cf75bf19-bf02-79c8-b038-2e0950b8a154",
+      "variantId": "04d4d0fb-29c0-7119-911b-02e69b5084b3",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:54827a5435c4f03dbd68eabf876c8cf525a6743f8749b4e5e575229e16e0784b",
+      "downloadFilename": "sticker.00003.2_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "69d9dcf5-17f5-7bb5-8f41-1fc40f51ffca"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "57fe8565-9e2f-7706-ae56-8566dbf2c162",
+      "variantId": "04d4d0fb-29c0-7119-911b-02e69b5084b3",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:d644db976bc7c9beaac0b97e341ec80586f45b7952ba5bcc76abd5459116cfe3",
+      "downloadFilename": "sticker.00003.2_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "69d9dcf5-17f5-7bb5-8f41-1fc40f51ffca"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "85a3a055-7876-7cbc-ba95-4335194422b9",
+      "variantId": "04d4d0fb-29c0-7119-911b-02e69b5084b3",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:a05c02d4747bc3a50a883ad090103a3a1674efcb468e6a6421d6fb0454dad3b7",
+      "downloadFilename": "sticker.00003.2_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "69d9dcf5-17f5-7bb5-8f41-1fc40f51ffca"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0bb7693d-25f8-75f2-a761-a25a84f451fc",
+      "variantId": "8914590f-502e-7ca1-9b3a-5706e9b77f39",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:4daf3f54393eed26d59b8ab4fc7fd703f6d5d67a3a7ae3613759cd0c3f134941",
+      "downloadFilename": "sticker.00004.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cc22cdb7-e185-7516-958e-717f95fff9e0",
+      "variantId": "8914590f-502e-7ca1-9b3a-5706e9b77f39",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:7d5cb38be72029be48d3fdc9eebedd2d1ab206e48c68053fb229b30cec2a1f4d",
+      "downloadFilename": "sticker.00004.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "0bb7693d-25f8-75f2-a761-a25a84f451fc"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "3af8ec74-e38e-7e29-8cd3-640c2bd2c204",
+      "variantId": "8914590f-502e-7ca1-9b3a-5706e9b77f39",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:072e1996184dc4902af06ca117bb5a9b7d3a9ccb3d2d7128b5170fafcc527e41",
+      "downloadFilename": "sticker.00004.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "0bb7693d-25f8-75f2-a761-a25a84f451fc"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "c2b6857b-8fe0-7550-afa5-60b20beaa3b4",
+      "variantId": "8914590f-502e-7ca1-9b3a-5706e9b77f39",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:7d7b0fcca54159509ac213adabc47375b4321800354feda41d4026e9ba01b280",
+      "downloadFilename": "sticker.00004.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "0bb7693d-25f8-75f2-a761-a25a84f451fc"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "bc9bf128-860d-7be9-b926-4b76ea73b350",
+      "variantId": "84987c59-c471-7888-a3b5-9d35776a686f",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:897e22d06e20a00ff286e8c7a24ae908370614582c5cd880a09f4e944e78570b",
+      "downloadFilename": "sticker.00004.1.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8cfb599b-4c87-7796-b8bb-9db52c9d0349",
+      "variantId": "84987c59-c471-7888-a3b5-9d35776a686f",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:e0c126277b6eb1510a2a9fb1b70bf199b5d28f63bc21390b1994273fe765c6bf",
+      "downloadFilename": "sticker.00004.1_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bc9bf128-860d-7be9-b926-4b76ea73b350"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cd183d39-6d67-7508-bcf9-f69352d26cca",
+      "variantId": "84987c59-c471-7888-a3b5-9d35776a686f",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:0d6df1b2fc14f35874e7e249994bf9e0e089c6d0612e175aad8a0f37cbee55af",
+      "downloadFilename": "sticker.00004.1_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bc9bf128-860d-7be9-b926-4b76ea73b350"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "7d63bec1-b496-7a26-8864-3fb4f640947c",
+      "variantId": "84987c59-c471-7888-a3b5-9d35776a686f",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:ffa856d19cc4d7bd0ba6a0d528674aece362e8d633f37eaf65def82930170fe3",
+      "downloadFilename": "sticker.00004.1_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bc9bf128-860d-7be9-b926-4b76ea73b350"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "f42dc926-6726-7292-8259-43bf08b10411",
+      "variantId": "bed331fb-d16f-7b82-923b-8da602673cb7",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:a9c5eecca3891ac4f91551d7c6a57aca5fd83e213a39aa502ba70cd6b134a6c2",
+      "downloadFilename": "sticker.00004.2.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "36f0d55f-7230-7c46-aed5-627dd072d7a4",
+      "variantId": "bed331fb-d16f-7b82-923b-8da602673cb7",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:49133770bbfc99d78890fa8b8036c4de9124101d93330134be5d84696953f9cb",
+      "downloadFilename": "sticker.00004.2_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "f42dc926-6726-7292-8259-43bf08b10411"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "3a1439a6-163e-76a4-aef2-73f256a5b7c8",
+      "variantId": "bed331fb-d16f-7b82-923b-8da602673cb7",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:9afbc92a2b245c861aad863ab4e6e2a169b1773a67c9b3a1c76a45545a5a79a1",
+      "downloadFilename": "sticker.00004.2_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "f42dc926-6726-7292-8259-43bf08b10411"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "bfd8c049-af1a-7f03-8c7d-0de337abbec0",
+      "variantId": "bed331fb-d16f-7b82-923b-8da602673cb7",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:5b0e01bf5c468db317b6e8ed94b71ca438ef6233e9af0ef9b8e5e8307584ad4e",
+      "downloadFilename": "sticker.00004.2_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "f42dc926-6726-7292-8259-43bf08b10411"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "1eaed913-83cb-7a7c-a8e2-0405fa1ddc2b",
+      "variantId": "59e5bbe5-1b70-76a0-8efd-d3759c6adad5",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:7407ac5e0460853abf6a67d7722bde8c2f419126365f6c8a03d8b5e426a54d0c",
+      "downloadFilename": "sticker.00005.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cf8c6e1f-2ac9-7311-9a53-b695fd309cb0",
+      "variantId": "59e5bbe5-1b70-76a0-8efd-d3759c6adad5",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:1ae08a2dbc132e4edc9a055534ea2ba6f7d421528905e78a8e9e19b61bdc4dd9",
+      "downloadFilename": "sticker.00005.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "1eaed913-83cb-7a7c-a8e2-0405fa1ddc2b"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d099c6c8-5632-7019-8d01-41928e2c3a94",
+      "variantId": "59e5bbe5-1b70-76a0-8efd-d3759c6adad5",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:6ab9aef9d66e8c054a3578047c43bb10328e0375f3f07a957b96865f011062a5",
+      "downloadFilename": "sticker.00005.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "1eaed913-83cb-7a7c-a8e2-0405fa1ddc2b"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "07d8f4bb-6ada-74d6-8d8a-05b6ca138371",
+      "variantId": "59e5bbe5-1b70-76a0-8efd-d3759c6adad5",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:e957c6ce4f735972c189154b604a82cd6dc8aa4cf5ead192c012a745e9f145c4",
+      "downloadFilename": "sticker.00005.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "1eaed913-83cb-7a7c-a8e2-0405fa1ddc2b"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d400ae4c-a193-71dd-8709-3a8eb13bc5ac",
+      "variantId": "084d5437-4da7-7071-a427-9971438d97d4",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:bb60aeb6d52a983d2ffd22d657a31bb438993f92fd220b5ef770e1563a384841",
+      "downloadFilename": "sticker.00005.1.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "f6e7f8fb-003c-725e-8fe8-05ff2d3eaf26",
+      "variantId": "084d5437-4da7-7071-a427-9971438d97d4",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:828d43eb2ccf469fbaa42a76afd2e22170345c47623945a02f662a80ed128a67",
+      "downloadFilename": "sticker.00005.1_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d400ae4c-a193-71dd-8709-3a8eb13bc5ac"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "11681149-201b-7fcc-9806-befa7f0d25d0",
+      "variantId": "084d5437-4da7-7071-a427-9971438d97d4",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:87998870e7895ce2036f7411379a0f3387788cfac9f1f130099f8c9e3938c0e5",
+      "downloadFilename": "sticker.00005.1_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d400ae4c-a193-71dd-8709-3a8eb13bc5ac"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "7c584af4-aa35-744a-bf6f-76e5d3687a1c",
+      "variantId": "084d5437-4da7-7071-a427-9971438d97d4",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:3af0881514efc73a8d4144cd0843751c107e5edfbf08be2552c7522897c24584",
+      "downloadFilename": "sticker.00005.1_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "d400ae4c-a193-71dd-8709-3a8eb13bc5ac"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "afc2bd14-7353-739c-b424-3f6301b94aae",
+      "variantId": "708dc578-bad6-7bc5-8a1d-12cbeb10e3c9",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:1e360573bea3a9931a714eef597b8d38ada248faed43c63b814634273b5e9b62",
+      "downloadFilename": "sticker.00005.2.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "c433a277-a5d6-7240-a9df-e02e448dc75a",
+      "variantId": "708dc578-bad6-7bc5-8a1d-12cbeb10e3c9",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:41bd7e4cdee8250e5e0256aa6410eb0f40608e7180f14c444150a2136a92824f",
+      "downloadFilename": "sticker.00005.2_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "afc2bd14-7353-739c-b424-3f6301b94aae"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "bf016b1a-6ce1-79d0-9b1e-0e0f051e9a36",
+      "variantId": "708dc578-bad6-7bc5-8a1d-12cbeb10e3c9",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:27aee1c76eb6945ed325f8d112d3187cb44c9297c825df63002e91065e002f54",
+      "downloadFilename": "sticker.00005.2_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "afc2bd14-7353-739c-b424-3f6301b94aae"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "66311a03-461a-7a70-b7b5-56f4fb3d9c07",
+      "variantId": "708dc578-bad6-7bc5-8a1d-12cbeb10e3c9",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:6e05a264fd1b33dee5ae93944f89733dc2e880fbb1f95435d6a5376ef7ba0451",
+      "downloadFilename": "sticker.00005.2_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "afc2bd14-7353-739c-b424-3f6301b94aae"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8de6dffc-2597-7308-8086-ca9d26aee36d",
+      "variantId": "cb7fd677-f249-7dee-ad69-8cc2e96a3ff0",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:ec41fe62752a2b2c0d958e1f9c1b8ecbf610ad1f111e681de1ac2ad53f3b130f",
+      "downloadFilename": "sticker.00006.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "c3ac6ee5-b1f2-7b63-ba86-390d15fdc430",
+      "variantId": "cb7fd677-f249-7dee-ad69-8cc2e96a3ff0",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:73f58b484a7d2b30cf32752ceb54b6a1662d2210271bb3ae5da2d1d08fecefe4",
+      "downloadFilename": "sticker.00006.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8de6dffc-2597-7308-8086-ca9d26aee36d"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "14d346e1-fc5f-76b8-896a-b4157e606745",
+      "variantId": "cb7fd677-f249-7dee-ad69-8cc2e96a3ff0",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:49e84725599cd8b3f4b2cde5ac630b0d9c8abca792bb5acfb125dc78794f2d41",
+      "downloadFilename": "sticker.00006.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8de6dffc-2597-7308-8086-ca9d26aee36d"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0518b487-b2c8-77cb-98a0-976ae4ba20b0",
+      "variantId": "cb7fd677-f249-7dee-ad69-8cc2e96a3ff0",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:88f6fb43bbe328a414e0165b94291f8f4bc386eceeb1eb1a936c5fb58c4e1584",
+      "downloadFilename": "sticker.00006.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8de6dffc-2597-7308-8086-ca9d26aee36d"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "1dae20cd-1d2d-73a3-bddf-103a26dac8d8",
+      "variantId": "2171cc75-b487-7a7a-83b3-95f3ec045aff",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:2bc855966fd7eeab8ee4b1625c3587942b4588d6d5af807889a1cc2f5d7799c7",
+      "downloadFilename": "sticker.00006.1.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "e7f40cfa-7db9-75c4-bd73-c8933dca1d1f",
+      "variantId": "2171cc75-b487-7a7a-83b3-95f3ec045aff",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:d97b79e9f521375e642cb9d7077ed6b06022c0382ca45cd7b83c92a505669d8f",
+      "downloadFilename": "sticker.00006.1_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "1dae20cd-1d2d-73a3-bddf-103a26dac8d8"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "959d40ad-a892-771a-ab78-f4dc3fab98c1",
+      "variantId": "2171cc75-b487-7a7a-83b3-95f3ec045aff",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:bd2abf7fecce2999fcdcba582418c2cbbb64043c81255f56e10e548e1e24a15e",
+      "downloadFilename": "sticker.00006.1_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "1dae20cd-1d2d-73a3-bddf-103a26dac8d8"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0bcb6001-ee56-7a28-ac11-efcd8086f74b",
+      "variantId": "2171cc75-b487-7a7a-83b3-95f3ec045aff",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:937764e15b08d71862e096c7dac403164ad90ce950e5067a3031642e09748b06",
+      "downloadFilename": "sticker.00006.1_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "1dae20cd-1d2d-73a3-bddf-103a26dac8d8"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8b9f01e7-faed-794a-b3fd-6cfb131a0f4d",
+      "variantId": "17b2074f-8c3f-767f-bf61-3b57f769689d",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:ac7012c841dd88b911c04f543ea517560273a7564f5d2deb5233f385fe27f529",
+      "downloadFilename": "sticker.00006.2.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "a2636013-a305-72e0-bed9-af0bd7478ac0",
+      "variantId": "17b2074f-8c3f-767f-bf61-3b57f769689d",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:a9e52f368d5769800b03dfaafbd5c9eb08e2fac3a6edcb40724588de55bfa3e5",
+      "downloadFilename": "sticker.00006.2_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8b9f01e7-faed-794a-b3fd-6cfb131a0f4d"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "00bd2f9c-841c-7b86-a1a0-74d4b1a7a1ff",
+      "variantId": "17b2074f-8c3f-767f-bf61-3b57f769689d",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:40a9d4d7c955baf5b6fb6820f90a1930b0eb2e8fc7c32e7d3bae0165ee101408",
+      "downloadFilename": "sticker.00006.2_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8b9f01e7-faed-794a-b3fd-6cfb131a0f4d"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "6dccaeec-e357-726d-9727-11c4fe5237ad",
+      "variantId": "17b2074f-8c3f-767f-bf61-3b57f769689d",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:8f40113c78ef3232716e55cf53b259818119a94f0463f84ac10dcb30f9a14dd8",
+      "downloadFilename": "sticker.00006.2_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8b9f01e7-faed-794a-b3fd-6cfb131a0f4d"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "6b2f7ef0-b2f8-7d84-b0cb-66b517f9b684",
+      "variantId": "cbb1d69a-2c56-7e28-94e8-bfbac710fb67",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:28c05d4c9664c2d5f735dd2221307c1babc36e7e8588708400c6441a49b05fba",
+      "downloadFilename": "sticker.00007.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "d1dfa8d3-1b40-7e59-9115-a10e15d6774d",
+      "variantId": "cbb1d69a-2c56-7e28-94e8-bfbac710fb67",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:efed22dd3766d5540ccf86a350c3312b0083e8449cb1392b139c0676a279f954",
+      "downloadFilename": "sticker.00007.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "6b2f7ef0-b2f8-7d84-b0cb-66b517f9b684"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "5d00fe81-bc57-7698-a74d-edaa855d58de",
+      "variantId": "cbb1d69a-2c56-7e28-94e8-bfbac710fb67",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:73ee61f06db1486a6118b30ae71215365ae325874d874972ff721bf41bd1d4e3",
+      "downloadFilename": "sticker.00007.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "6b2f7ef0-b2f8-7d84-b0cb-66b517f9b684"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ebd22312-4fbc-7ecc-8b16-eed4458bb14c",
+      "variantId": "cbb1d69a-2c56-7e28-94e8-bfbac710fb67",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:37ed4d8f210f1fbd50cf32426de52a6c4e885714776ac8365138ef0938e0149c",
+      "downloadFilename": "sticker.00007.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "6b2f7ef0-b2f8-7d84-b0cb-66b517f9b684"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "14e362f7-8cc7-7eda-97af-a0ef73c98e23",
+      "variantId": "0a9275d1-fddc-7409-aed9-b265f6bd4609",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:67d16155d88ca985ad62bbe296f28000159045d50123608463e0723ed4e50cbc",
+      "downloadFilename": "sticker.00007.1.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "ad29ad56-9dcb-77f7-a068-bcb7baef5800",
+      "variantId": "0a9275d1-fddc-7409-aed9-b265f6bd4609",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:1103ab37972e4288a6d442887b7155f5597fac3c35e7ad17f4d409ff5b89c6ed",
+      "downloadFilename": "sticker.00007.1_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "14e362f7-8cc7-7eda-97af-a0ef73c98e23"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "09f2944e-0063-719e-896b-8fa3c1db1721",
+      "variantId": "0a9275d1-fddc-7409-aed9-b265f6bd4609",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:80578143ab142af3a759348802092ac24c091841fb7be8848846f89bd6c3c216",
+      "downloadFilename": "sticker.00007.1_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "14e362f7-8cc7-7eda-97af-a0ef73c98e23"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "0ae0b6d6-f692-7ea4-9427-f41fcf7f80fb",
+      "variantId": "0a9275d1-fddc-7409-aed9-b265f6bd4609",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:e9d2411ef3a0cd7c3568b04723285ed89cfa565b8ad2a9888aebe131f1e07f6f",
+      "downloadFilename": "sticker.00007.1_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "14e362f7-8cc7-7eda-97af-a0ef73c98e23"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "8188a474-5e55-753f-9b83-015e376d0324",
+      "variantId": "f19fdb9d-72a7-7f32-ae8a-681799152ea2",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:fb61fe62dec7c2fae42f07be3c3181d729706f8ef2364da11a4474cce1c7898c",
+      "downloadFilename": "sticker.00007.2.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "5b9d2b89-675f-7dad-9c65-590c76b2a5e5",
+      "variantId": "f19fdb9d-72a7-7f32-ae8a-681799152ea2",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:8f0fce3c36563b566b046d879e9dc96f35569659c7cd4c8bfc11617f32ea0337",
+      "downloadFilename": "sticker.00007.2_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8188a474-5e55-753f-9b83-015e376d0324"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "2b4ebdcb-a09a-76ad-b2a2-3c067c560ab6",
+      "variantId": "f19fdb9d-72a7-7f32-ae8a-681799152ea2",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:3768715fbad1cc7046500ad5f7cb447214fefd806d3a68f68542e1f82d410b46",
+      "downloadFilename": "sticker.00007.2_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8188a474-5e55-753f-9b83-015e376d0324"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "51904f45-8b35-7bf4-b48f-64a8fcdfb506",
+      "variantId": "f19fdb9d-72a7-7f32-ae8a-681799152ea2",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:e0b19baea8d9b92d3627572664744bb765f2aa238545805b2582482e68844d69",
+      "downloadFilename": "sticker.00007.2_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "8188a474-5e55-753f-9b83-015e376d0324"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "b272f2b8-d01f-79fd-b0fc-4a8ae9dcce12",
+      "variantId": "37080d4e-8f47-76d5-ae6f-11758a9b9957",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:d028becfd5cc8d00db415531f98110cfe6cd82a390efde63b559d704135b56c9",
+      "downloadFilename": "sticker.00008.0.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "dcd86e67-4f38-773d-a73a-101d8e8cbc4d",
+      "variantId": "37080d4e-8f47-76d5-ae6f-11758a9b9957",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:0beac90caa4381ff820235ea730cb2b5cb01dd2ea98e366bea9687c9a5308ae0",
+      "downloadFilename": "sticker.00008.0_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "b272f2b8-d01f-79fd-b0fc-4a8ae9dcce12"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "87e317c9-6e30-7e0b-990f-620466ae6c78",
+      "variantId": "37080d4e-8f47-76d5-ae6f-11758a9b9957",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:8082310b94d271adc314bf547ec1220e80eea83716a883eda68ded9c8a2d5a5b",
+      "downloadFilename": "sticker.00008.0_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "b272f2b8-d01f-79fd-b0fc-4a8ae9dcce12"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cbc342d3-b130-78d5-989e-eccdca6ea756",
+      "variantId": "37080d4e-8f47-76d5-ae6f-11758a9b9957",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:5077d3038d18242871b39a9f4d739193614b2243b4a03068f5544cf1d730990e",
+      "downloadFilename": "sticker.00008.0_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "b272f2b8-d01f-79fd-b0fc-4a8ae9dcce12"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "bef8cdf0-aa91-7048-83d5-555b0dacd972",
+      "variantId": "208bf4e1-6b65-7638-bae9-978f1ee16514",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:21c65078c1caf35968e0386deae18d9d97470de30087ad9759ab122a567a34a7",
+      "downloadFilename": "sticker.00008.1.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "b4710652-68ac-7bed-8901-85f6e9ef2484",
+      "variantId": "208bf4e1-6b65-7638-bae9-978f1ee16514",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:2803ada2d9fe5f2bb9e83285fcd96bd86a7c773749add581a171af951a8ed778",
+      "downloadFilename": "sticker.00008.1_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bef8cdf0-aa91-7048-83d5-555b0dacd972"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "e84e951c-5a12-7389-930e-395b2809f30f",
+      "variantId": "208bf4e1-6b65-7638-bae9-978f1ee16514",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:eebc350d11cdc442953d12a5ca432301200475f0da61bdb302164ec40741ea25",
+      "downloadFilename": "sticker.00008.1_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bef8cdf0-aa91-7048-83d5-555b0dacd972"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "64114089-3ab3-7e6c-bf4a-08f1525a639c",
+      "variantId": "208bf4e1-6b65-7638-bae9-978f1ee16514",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:6b8192c030ffb764adbb634a57e89ba95c2f93a1701e8951ea889d9b8ac87f5a",
+      "downloadFilename": "sticker.00008.1_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "bef8cdf0-aa91-7048-83d5-555b0dacd972"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "cda86b7a-1807-70f4-ad06-d7cd4fccd5b5",
+      "variantId": "0bac0b09-4e09-74a2-b2d4-b54eb59b5bd6",
+      "renditionType": "original",
+      "origin": "source",
+      "publishable": true,
+      "objectId": "sha256:2bfb2405efa2d4b367a487f5cdf60c2ab979bb518098268a220dc07302f94c72",
+      "downloadFilename": "sticker.00008.2.png",
+      "generatedBy": "extractor",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {}
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "4b28fb81-b730-7504-9391-dda23c0c4f80",
+      "variantId": "0bac0b09-4e09-74a2-b2d4-b54eb59b5bd6",
+      "renditionType": "thumbnail-320",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:69bb8a5abfc23225f7298167f2eabba8f699349bac7c69463ea913b83535eb60",
+      "downloadFilename": "sticker.00008.2_320.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "cda86b7a-1807-70f4-ad06-d7cd4fccd5b5"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "6d5f28df-176a-7086-a2a1-29340fa13127",
+      "variantId": "0bac0b09-4e09-74a2-b2d4-b54eb59b5bd6",
+      "renditionType": "thumbnail-640",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:6531e33922c7da44f018c0137f25ceb971133a8cb966a54c0ac77b241d6f1608",
+      "downloadFilename": "sticker.00008.2_640.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "cda86b7a-1807-70f4-ad06-d7cd4fccd5b5"
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "1d455b4b-725e-7b10-9f41-674b1d5822ab",
+      "variantId": "0bac0b09-4e09-74a2-b2d4-b54eb59b5bd6",
+      "renditionType": "thumbnail-1280",
+      "origin": "derived",
+      "publishable": false,
+      "objectId": "sha256:7018909b6d343dba1e6e7ffc0ba036d7967ae9a3815978d0bc7852ed2bdddacb",
+      "downloadFilename": "sticker.00008.2_1280.webp",
+      "generatedBy": "thumbnailer",
+      "createdAt": "2026-12-27T07:04:27.138Z",
+      "metadata": {},
+      "sourceRenditionId": "cda86b7a-1807-70f4-ad06-d7cd4fccd5b5"
     }
   ]
 }

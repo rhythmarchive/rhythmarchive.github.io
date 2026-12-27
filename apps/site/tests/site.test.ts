@@ -483,13 +483,13 @@ test("unresolved variants never render as a difficulty", () => {
   assert.equal(displayVariantLabel({ variantKey: "default", semanticStatus: "resolved" }), "默认");
 });
 
-test("Phigros difficulty artwork labels preserve four distinct previews and downloads", () => {
+test("Phigros difficulty artwork keeps both EZ editions with distinct previews and downloads", () => {
   const resource = getSiteData().resources.find((resource) => resource.game === "phigros" && resource.displayTitle === "What do you want more than a Happy ending?");
   assert.ok(resource);
-  const variants = [...resource.variants].sort((left, right) => ["EZ", "HD", "IN", "AT"].indexOf(left.label) - ["EZ", "HD", "IN", "AT"].indexOf(right.label));
-  assert.deepEqual(variants.map((variant) => variant.label), ["EZ", "HD", "IN", "AT"]);
-  assert.equal(new Set(variants.map((variant) => variant.preview.small?.url)).size, 4);
-  assert.equal(new Set(variants.map((variant) => variant.original?.url)).size, 4);
+  const variants = resource.variants;
+  assert.deepEqual(variants.map((variant) => variant.label).sort(), ["AT", "EZ · 4.0.1", "EZ · 4.2.0", "HD", "IN"]);
+  assert.equal(new Set(variants.map((variant) => variant.preview.small?.url)).size, variants.length);
+  assert.equal(new Set(variants.map((variant) => variant.original?.url)).size, variants.length);
   for (const variant of variants) {
     assert.ok(variant.preview.small);
     assert.ok(variant.original?.downloadFilename.endsWith(` - ${variant.label}.png`));
@@ -966,6 +966,9 @@ test("Rizline Catalog and public projections preserve approved boundaries", () =
   const expectedIds = new Set(published.filter(resource => !["rizcard", "startup"].includes(resource.resourceType)).map(resource => resource.id));
   assert.deepEqual(new Set(publicRizline.map(resource => resource.resourceId)), expectedIds);
   assert.ok(publicRizline.every(resource => resource.resourceType !== "rizcard"));
+  const stickers = publicRizline.filter(resource => resource.resourceType === "sticker");
+  assert.ok(stickers.length >= 24);
+  assert.ok(stickers.every(item => item.category === "sticker" && item.categoryLabel === "贴纸" && item.preview.small && item.original));
   assert.ok(publicRizline.filter((resource) => resource.resourceType === "rizcard-layout").every((resource) => resource.category === "rizcard" && resource.categoryLabel === "Rizcard" && resource.metadata.layoutId));
 });
 
