@@ -31,6 +31,11 @@ test("English controls preserve formatted counts and distinguish the singular", 
 });
 
 test("library filters and scoped deletion keep the live match counts", () => {
+  assert.equal(englishControlLabel("全部游戏 · 全部日期"), "All games · All dates");
+  assert.equal(englishControlLabel("Arcaea · 2026-12-21 之前（不含当天）"), "Arcaea · Before 2026-12-21");
+  assert.equal(englishControlLabel("导入 1 项收藏"), "Import 1 item");
+  assert.equal(englishControlLabel("导入 200 项收藏"), "Import 200 items");
+  assert.match(englishControlLabel("重复 2 项，保留原有收藏和分组。超出收藏上限，跳过 3 项。")!, /2.*3/);
   for (const n of [0, 1, 2, 3, 200, 500]) {
     assert.equal(englishControlLabel(`筛选 · ${n}`), `Filters · ${n}`);
     assert.equal(englishControlLabel(`管理收藏 · ${n}`), `Manage · ${n}`);

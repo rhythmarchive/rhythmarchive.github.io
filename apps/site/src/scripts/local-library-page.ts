@@ -5,6 +5,7 @@ import { createLocalLibrary, LIBRARY_KEY, matchesHistoryFilter, type HistoryFilt
 import { historyCutoff, sameEntries, type FavoriteFilters } from "../lib/library-view";
 import { setupFavoriteTools } from "./library-favorites";
 import { setupDownloadHistory } from "./library-downloads";
+import { confirmLibraryChange } from "./library-confirm";
 import { galleryCardView } from "../lib/card-view-model";
 import type { GalleryCard } from "../lib/gallery-projection";
 import { GAME_CONFIG, CATEGORY_LABELS, type GameId, type ResourceTypeId } from "../lib/game-config";
@@ -60,6 +61,7 @@ function initialize(root: HTMLElement): void {
       ...(tab === "history" ? { historyOrder: [...historyOrder] } : {}),
     }));
   const snapshot = navigation.returnPosition?.snapshot as LibrarySnapshot | undefined;
+  let returningId = navigation.returnPosition?.focusId;
   if (tab === "history") {
     const order = Array.isArray(snapshot) ? snapshot : snapshot?.historyOrder;
     if (Array.isArray(order)) historyOrder = new Map(order);
@@ -140,14 +142,16 @@ function initialize(root: HTMLElement): void {
       for (const [id, at] of historyOrder) {
         const entry = byId.get(id);
         if (!entry || !Number.isSafeInteger(at) || at < 1 || at > Date.now() || activityDate.format(entry.at) !== activityDate.format(at)) continue;
+        // Only the detail we just came back from keeps its old position on revisit.
+        if (entry.at !== at && id !== returningId) continue;
         previous.push(entry);
         byId.delete(id);
       }
-      // Preserve the previous order within a day, but a revisit across midnight
-      // must move to the same day used by the deletion preview.
+      returningId = undefined;
+      // New visits lead their Beijing day, even when the first page is full.
       const days = new Map<string, LibraryEntry[]>();
       for (const entry of entries) days.set(activityDate.format(entry.at), []);
-      for (const entry of [...previous, ...byId.values()]) days.get(activityDate.format(entry.at))!.push(entry);
+      for (const entry of [...byId.values(), ...previous]) days.get(activityDate.format(entry.at))!.push(entry);
       entries = [...days.values()].flat();
       historyOrder = new Map(entries.map(({ id, at }) => [id, at]));
     }
@@ -340,12 +344,27 @@ function initialize(root: HTMLElement): void {
     const cutoff = before.value ? historyCutoff(before.value) : undefined;
     return { ...(game.value ? { game: game.value } : {}), ...(cutoff === undefined ? {} : { before: cutoff }) };
   }
-  function updateHistoryMatch(): void {
+  function updateHistoryMatch(): LibraryEntry[] {
     const filter = historyFilter();
-    const total = data.history.filter((entry) => matchesHistoryFilter(entry, filter)).length;
+    const matches = data.history.filter((entry) => matchesHistoryFilter(entry, filter));
+    const total = matches.length;
     match.textContent = !filter.game && filter.before === undefined ? "请选择日期或游戏。" : `匹配 ${total} 条浏览记录`;
     deleteHistory.textContent = total ? `删除 ${total} 条记录` : "删除记录";
     deleteHistory.disabled = busy || !writable || !total || !before.validity.valid;
+    return matches;
+  }
+  function confirmHistoryDeletion(entries: LibraryEntry[], gameName?: string, date?: string): void {
+    if (!entries.length) return;
+    confirmLibraryChange(root, {
+      title: "删除浏览记录",
+      scope: `${gameName || "全部游戏"} · ${date ? date + " 之前（不含当天）" : "全部日期"}`,
+      note: "删除后无法恢复。收藏夹不受影响。",
+      action: `删除 ${entries.length} 条记录`,
+    }, () => {
+      const message = library.removeHistory(entries);
+      if (!message) toggleHistoryTools(false);
+      void refresh(message);
+    });
   }
   function toggleHistoryTools(visible: boolean, focus = true): void {
     toolsToggle.setAttribute("aria-expanded", String(visible));
@@ -391,7 +410,7 @@ function initialize(root: HTMLElement): void {
   clear.addEventListener("click", () => {
     if (busy) return;
     if (tray.selectedIds().length) { warning.textContent = "请先清空选择，再清空历史。"; return; }
-    if (confirm("清空全部浏览历史？收藏夹不受影响。")) void refresh(library.clearHistory());
+    confirmHistoryDeletion(data.history);
   });
   toolsToggle.addEventListener("click", () => {
     if (busy) return;
@@ -404,17 +423,9 @@ function initialize(root: HTMLElement): void {
     event.preventDefault();
     if (busy || !writable || tab !== "history") return;
     if (tray.selectedIds().length) { warning.textContent = "请先清空选择，再批量删除记录。"; return; }
-    data = library.read().data;
-    updateHistoryMatch();
+    const matches = updateHistoryMatch();
     if (deleteHistory.disabled) return;
-    const filter = historyFilter();
-    const total = data.history.filter((entry) => matchesHistoryFilter(entry, filter)).length;
-    const scope = [filter.game ? game.selectedOptions[0]!.text : "全部游戏", before.value ? `${before.value} 之前（不含当天）` : "全部日期"].join("，");
-    if (confirm(`删除 ${total} 条浏览记录？\n${scope}。收藏夹不受影响，此操作无法撤销。`)) {
-      const message = library.removeHistory(filter);
-      if (!message) toggleHistoryTools(false);
-      void refresh(message);
-    }
+    confirmHistoryDeletion(matches, game.value ? game.selectedOptions[0]?.text : undefined, before.value);
   });
   viewHistory.addEventListener("click", () => {
     switchTab("history");
