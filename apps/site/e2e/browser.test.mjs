@@ -245,6 +245,41 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     assert.deepEqual(Object.keys(entries).map(name => name.split('/').at(-1)), [files.original.downloadFilename]);
     assert.deepEqual(Buffer.from(Object.values(entries)[0]), fixture);
   });
+  await t.test('a pending views sort cannot pack a previous gallery query', async () => {
+    for (const [game, first, next] of [['rotaeno', '9876734123', 'Snowblind'], ['arcaea', 'Tempestissimo', 'Grievous Lady']]) {
+      await page.goto(host + '/' + game + '/jacket/?q=' + encodeURIComponent(first));
+      await page.locator('[data-gallery-initialized][data-ready="true"]').waitFor();
+      const card = page.locator('[data-gallery-grid] [data-resource-card]');
+      const previous = await card.getAttribute('data-resource-id');
+      const pack = page.locator('[data-result-download]');
+      // Hold the second query's view counts. Both queries have a single, different result.
+      await page.evaluate(id => {
+        const pending = Promise.withResolvers();
+        window.__rhythmArchiveStatsClient.getResourceStats = async ids => {
+          if (!ids.includes(id)) {
+            window.releaseViews = pending.resolve;
+            await pending.promise;
+          }
+          return new Map(ids.map(key => [key, { views: 1, downloads: 0 }]));
+        };
+      }, previous);
+      await page.locator('[data-gallery-sort], [data-browse-sort]').selectOption('views-desc');
+      await assertCount(page.locator('[data-gallery-result-count]'), 1);
+      assert.ok(await pack.isEnabled());
+      await page.locator('[data-gallery-search], [data-browse-search]').fill(next);
+      await page.waitForFunction(() => window.releaseViews !== undefined);
+      assert.ok(await pack.isDisabled());
+      assert.ok(await page.locator('[data-result-confirm]').isDisabled());
+      await page.evaluate(() => window.releaseViews());
+      await card.filter({ hasText: next }).waitFor();
+      const current = await card.getAttribute('data-resource-id');
+      assert.notEqual(current, previous);
+      await pack.click();
+      const [archive] = await Promise.all([page.waitForEvent('download'), page.locator('[data-result-confirm]').click()]);
+      const files = (await data('batch/' + game + '/jacket.json'))[current];
+      assert.deepEqual(Object.keys(unzipSync(await readFile(await archive.path()))), [files.original.downloadFilename]);
+    }
+  });
   await t.test('story CG opens from its gallery and offers the original', async () => {
     const stories = await data('galleries/phigros/story-cg.json');
     await page.goto(host + '/phigros/story-cg/');

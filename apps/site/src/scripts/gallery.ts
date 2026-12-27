@@ -335,6 +335,9 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     let filtered = currentResources();
     let viewsFailed = false;
     if (sort?.value === "views-desc") {
+      // The filters already changed. Never pack the previous results while views load.
+      matchingResults = [];
+      resultDownload?.update();
       const href = location.href;
       count!.textContent = "正在读取浏览量…";
       root.querySelector<HTMLElement>("[data-gallery-result-count]")!.textContent = count!.textContent;
