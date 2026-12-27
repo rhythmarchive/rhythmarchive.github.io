@@ -17,17 +17,17 @@ const payload = JSON.stringify(updates.map(timelineUpdate)).replace(/</gu, "\\u0
 
 <BaseLayout title="更新记录 | Rhythm Archive" description="查看 Rhythm Archive 音游曲绘与图片资源的更新记录，按游戏和资源类型查找新增、补充或替换的内容。进入每次更新了解收录范围，并查看对应作品的图片预览和下载详情。" canonicalPath="/updates/" bodyClass="updates-page">
   <section class="page-container updates-page-head page-heading" aria-labelledby="updates-heading">
-    <h1 id="updates-heading">更新记录</h1>
+    <h1 id="updates-heading" data-ui-key="info.updates">更新记录</h1>
     <form class="updates-filters" data-update-filters>
-      <label>游戏<select data-update-game aria-label="按游戏筛选">
-        <option value="">全部游戏</option>
+      <label data-ui-key="info.game">游戏<select data-update-game aria-label="按游戏筛选">
+        <option value="" data-ui-key="info.allGames">全部游戏</option>
         {games.map((game) => <option value={game.slug}>{game.displayName}</option>)}
       </select></label>
-      <label>类型<select data-update-type aria-label="按资源类型筛选">
+      <label data-ui-key="info.type">类型<select data-update-type aria-label="按资源类型筛选">
         <option value="">全部类型</option>
         {categories.map((category) => <option value={category.slug}>{category.label}</option>)}
       </select></label>
-      <button class="text-link" type="button" data-update-clear hidden>清除筛选</button>
+      <button class="text-link" type="button" data-ui-key="info.clear" data-update-clear hidden>清除筛选</button>
     </form>
     <p class="updates-status" data-update-status aria-live="polite">{updates.length > 0 ? "共 " + formatCount(updates.length) + " 批更新" : "暂无更新记录。"}</p>
   </section>
@@ -35,10 +35,10 @@ const payload = JSON.stringify(updates.map(timelineUpdate)).replace(/</gu, "\\u0
   <section class="page-container updates-timeline" aria-label="更新记录列表">
     <div data-updates-list>
       <Fragment set:html={renderTimelineCards(updates, 0, updatePageSize, urls.sitePath)} />
-      {updates.length === 0 && <div class="updates-empty"><p>暂无更新记录。</p></div>}
+      {updates.length === 0 && <div class="updates-empty"><p data-ui-key="info.noUpdates">暂无更新记录。</p></div>}
     </div>
-    <div class="updates-empty" data-update-no-results hidden><p>没有找到这类更新。</p><button class="text-link" type="button" data-update-empty-clear>清除筛选</button></div>
-    <div class="updates-more"><button class="button button-secondary" type="button" data-update-more hidden>加载更多</button></div>
+    <div class="updates-empty" data-update-no-results hidden><p data-ui-key="info.noMatches">没有找到这类更新。</p><button class="text-link" type="button" data-ui-key="info.clear" data-update-empty-clear>清除筛选</button></div>
+    <div class="updates-more"><button class="button button-secondary" type="button" data-ui-key="info.more" data-update-more hidden>加载更多</button></div>
   </section>
 
   <script is:inline type="application/json" id="updates-data" set:html={payload}></script>

@@ -643,8 +643,8 @@ test("public update surfaces filter internal content versions consistently", () 
 test("homepage keeps search, lists all games first, and has a stable social image", () => {
   const source = fs.readFileSync(path.join(siteRoot, "src", "pages", "index.astro"), "utf8");
   assert.doesNotMatch(source, /找到下一张|想保存的曲绘/u);
-  assert.match(source, /<h1 id="home-heading">音游图片下载站<\/h1>/u);
-  assert.match(source, /<p class="home-hero-lead">\s*\S[^<]*<\/p>/u);
+  assert.match(source, /<h1 id="home-heading" data-ui-key="home.heading">音游图片下载站<\/h1>/u);
+  assert.match(source, /<p class="home-hero-lead" data-ui-key="home.intro">\s*\S[^<]*<\/p>/u);
   assert.match(source, /<SearchBox label="搜索音游图片资源" placeholder="[^"]+" \/>/u);
   assert.match(source, /class="home-hero-stage" aria-hidden="true"/u);
   assert.match(source, /const stageGames = games\.slice\(0, 10\)/u);

@@ -368,7 +368,11 @@ async function initializeGallery(root: HTMLElement): Promise<void> {
     if (search?.value) entries.push({ key: "q", label: `搜索：${search.value}` });
     for (const facet of facets) {
       if (!facet.value) continue;
-      entries.push({ key: facet.dataset.galleryFacet ?? "", label: facet.options[facet.selectedIndex]?.textContent ?? facet.value });
+      const key = facet.dataset.galleryFacet ?? "";
+      // These enumerated options can already be localized when the chip is built.
+      const enumerated = ["kind", "contentKind", "locale"].includes(key) || (key === "chart" && facet.value === "特殊");
+      const label = enumerated ? facet.value : facet.options[facet.selectedIndex]?.textContent ?? facet.value;
+      entries.push({ key, label });
     }
     for (const range of ranges) {
       const min = readRangeValue(range, "min");

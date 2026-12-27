@@ -1,3 +1,31 @@
+import { GAME_CONFIG } from "./game-config";
+
+const gameNames = new Map<string, string>();
+for (const game of Object.values(GAME_CONFIG)) {
+  if (game.englishName) gameNames.set(game.displayName, game.englishName);
+}
+
+// Only use these helpers in a game-name slot. A song, credit or query can have
+// exactly the same text, even when it appears in the same label.
+export function englishGameName(name: string): string {
+  return gameNames.get(name) ?? name;
+}
+
+export function englishGamePrefix(value: string, separator = " "): string {
+  for (const [name, english] of gameNames) {
+    if (value.startsWith(name + separator)) return english + value.slice(name.length);
+  }
+  return englishGameName(value);
+}
+
+export const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const categoryNames = new Map(Object.entries({
+  "曲绘": "Covers", "头像": "Avatars", "角色": "Characters", "角色立绘": "Character art", "驾驶员立绘": "Driver art", "角色头像": "Avatars",
+  "LinkPlay": "LinkPlay", "Rizcard": "Rizcard", "April Fools": "April Fools", "剧情贴图": "Story textures", "剧情 CG": "Story CGs", "曲包封面": "Pack covers", "游玩背景": "Backgrounds", "世界模式": "World Mode", "视频演出": "Videos",
+  "LinkPlay 贴纸": "LinkPlay stickers", "贴纸": "Stickers", "精选集": "Collections", "特殊插画": "Special illustrations", "其他": "Other", "启动页面": "Launch screens",
+}));
+
 // Only used for controls selected in scripts/interface-english.ts. Catalog names,
 // credits, user input, update notes and story text never enter this lookup.
 const labels = new Map<string, string>(Object.entries({
@@ -28,11 +56,11 @@ const labels = new Map<string, string>(Object.entries({
   "音游图片下载站": "Rhythm game art", "收录音游曲绘、立绘、剧情 CG 等资源": "Find and download song covers, character art and story CGs.",
   "浏览资源库": "Browse artwork", "Arcaea APK 下载": "Arcaea APK", "继续浏览": "Resume", "最近收藏": "Last saved", "收录游戏": "Games",
   "全部游戏": "All games", "最近更新": "Recent updates", "查看更新记录": "All updates", "查看分类": "Browse",
-  "关闭分类": "Close categories", "热门资源": "Popular", "站点统计": "Site stats", "完整热榜": "Full chart",
+  "关闭分类": "Close categories", "热门资源": "Popular", "站点统计": "Site stats", "完整热榜": "Full rankings",
   "近 7 天": "7 days", "累计": "All time", "按资源类型浏览": "Browse by type", "名称": "Name", "返回首页": "Home",
   "搜索": "Search", "搜索资源": "Search artwork", "搜索音游图片资源": "Search rhythm game art",
-  "曲名、曲师、资源名": "Song, artist or title", "曲名、曲师、资源": "Song, artist or title", "取消": "Cancel",
-  "曲名": "Song", "曲师名": "Artist", "最近搜索 · 当前标签页": "Recent in this tab", "清空记录": "Clear",
+  "曲名、曲师、资源名": "Title, artist", "曲名、曲师、资源": "Title, artist", "取消": "Cancel",
+  "曲名": "Song", "曲师名": "Artist", "最近搜索 · 当前标签页": "Recent searches in this tab", "清空记录": "Clear",
   "关注游戏": "Follow games", "关注的游戏": "Followed games", "暂无更新记录": "No updates yet",
   "在首页查看所选游戏的最近更新日期。仅保存在当前浏览器，不发送通知。": "Show the latest dates on your home page. Saved in this browser only, without notifications.",
   "图片筛选": "Image filters", "按色调": "Colors", "按色调找图": "Browse by color", "关闭色调筛选": "Close colors",
@@ -44,15 +72,12 @@ const labels = new Map<string, string>(Object.entries({
   "搜索角色名": "Character name", "搜索曲名、曲师或画师": "Song, artist or illustrator", "浏览游戏库": "Browse games",
   "筛选": "Filters", "筛选资源": "Filters", "当前筛选": "Active filters", "清除": "Clear", "关闭筛选": "Close filters",
   "清除分类": "Clear category", "清除筛选": "Reset filters", "全部": "All", "清除全部": "Clear all",
-  "查看结果": "Apply", "加载更多": "Load more", "卡片大小": "Card size", "大图": "Large", "紧凑": "Dense",
+  "查看结果": "Apply", "加载更多": "Load more", "卡片大小": "Card size", "大图": "Large", "紧凑": "Compact",
   "默认排序": "Default", "浏览量从多到少": "Most viewed", "名称 A-Z": "Name A–Z", "名称 Z-A": "Name Z–A",
   "曲名 A-Z": "Title A–Z", "曲名 Z-A": "Title Z–A", "曲师 A-Z": "Artist A–Z", "曲师 Z-A": "Artist Z–A",
   "曲包 A-Z": "Pack A–Z", "曲包 Z-A": "Pack Z–A", "加入版本：新 → 旧": "Newest version", "加入版本：旧 → 新": "Oldest version",
   "更新日期：新 → 旧": "Recently updated", "更新日期：旧 → 新": "Oldest update", "BPM：高 → 低": "BPM ↓", "BPM：低 → 高": "BPM ↑",
   "最高定数高 → 低": "Max constant ↓", "最高定数低 → 高": "Max constant ↑", "最高等级高 → 低": "Max level ↓", "最高等级低 → 高": "Max level ↑",
-  "曲绘": "Covers", "头像": "Avatars", "角色": "Characters", "角色立绘": "Character art", "驾驶员立绘": "Driver art", "角色头像": "Avatars",
-  "剧情 CG": "Story CGs", "曲包封面": "Pack covers", "游玩背景": "Backgrounds", "世界模式": "World Mode", "视频演出": "Videos",
-  "LinkPlay 贴纸": "LinkPlay stickers", "贴纸": "Stickers", "精选集": "Collections", "特殊插画": "Special illustrations", "其他": "Other", "启动页面": "Launch screens",
   "谱面难度": "Difficulties", "难度等级": "Level", "谱面定数": "Chart constant", "曲包": "Pack", "加入版本": "Added in",
   "打包下载结果": "Download ZIP", "打包下载": "Get ZIP", "打包下载筛选结果": "Download results", "取消下载": "Cancel download",
   "下载版本": "Version", "原图": "Original", "原文件": "Original", "超分版": "Upscaled", "优先使用超分版": "Prefer upscaled",
@@ -83,7 +108,7 @@ const labels = new Map<string, string>(Object.entries({
 }));
 
 export function englishControlLabel(value: string): string | undefined {
-  const exact = labels.get(value);
+  const exact = labels.get(value) ?? categoryNames.get(value);
   if (exact) return exact;
   const results = /^(?:找到 )?([0-9,]+) 项(?:资源)?$/u.exec(value);
   if (results) return results[1] + (results[1] === "1" ? " item" : " items");
@@ -98,7 +123,7 @@ export function englishControlLabel(value: string): string | undefined {
   const deletion = /^删除 (\d+) 条记录$/u.exec(value);
   if (deletion) return "Delete " + deletion[1] + (deletion[1] === "1" ? " entry" : " entries");
   const scope = /^(.+) · (?:全部日期|(\d{4}-\d{2}-\d{2}) 之前（不含当天）)$/u.exec(value);
-  if (scope) return (scope[1] === "全部游戏" ? "All games" : scope[1]) + " · " + (scope[2] ? "Before " + scope[2] : "All dates");
+  if (scope) return (scope[1] === "全部游戏" ? "All games" : englishGameName(scope[1]!)) + " · " + (scope[2] ? "Before " + scope[2] : "All dates");
   const imported = /^导入 (\d+) 项收藏$/u.exec(value);
   if (imported) return "Import " + imported[1] + (imported[1] === "1" ? " item" : " items");
   const skipped = /^(?:重复 (\d+) 项，保留原有收藏和分组。)?(?:超出收藏上限，跳过 (\d+) 项。)?$/u.exec(value);
@@ -107,11 +132,14 @@ export function englishControlLabel(value: string): string | undefined {
     skipped[2] && `Skipped ${skipped[2]} over the limit.`,
   ].filter(Boolean).join(" ");
   const categoryCount = /^(\d+) (?:类|个分类)$/u.exec(value);
-  if (categoryCount) return categoryCount[1] + " types";
+  if (categoryCount) return categoryCount[1] + (categoryCount[1] === "1" ? " type" : " types");
   const categories = /^查看分类(\d+) 类：(.+)$/u.exec(value);
-  if (categories) return categories[2] + ": browse " + categories[1] + " types";
+  if (categories) return englishGameName(categories[2]!) + ": browse " + categories[1] + (categories[1] === "1" ? " type" : " types");
   const updated = /^(\d{2}\/\d{2}) 更新$/u.exec(value);
-  if (updated) return "Updated " + updated[1];
+  if (updated) {
+    const [month, day] = updated[1]!.split("/").map(Number);
+    if (month && month <= 12 && day && day <= 31) return "Updated " + day + " " + months[month - 1];
+  }
   const archiveVersion = /^收录 (.+)$/u.exec(value);
   if (archiveVersion) return "Archived " + archiveVersion[1];
   const limit = /^单次最多 (\d+) 项$/u.exec(value);
@@ -142,4 +170,55 @@ export function englishControlLabel(value: string): string | undefined {
   const picked = /^已选 (\d+) 张 · (.+)$/u.exec(value);
   if (picked) return picked[1] + " selected · " + picked[2];
   return undefined;
+}
+
+// A resource title may itself contain the separator or look like a game name.
+export function englishPageTitle(title: string, label: (text: string) => string | undefined): string | undefined {
+  const brand = " | Rhythm Archive";
+  if (title === "Rhythm Archive | 音游曲绘下载站") return "Rhythm Archive | Rhythm game art";
+  if (!title.endsWith(brand)) return;
+  const original = title.slice(0, -brand.length);
+  const subject = original.replace(/下载$/u, "");
+  const credit = /^(.+) · (曲师作品|画师作品|同曲名与曲师)$/u.exec(original);
+  if (credit) return credit[1] + " · " + (label(credit[2]!) ?? credit[2]) + brand;
+  for (const [category, name] of categoryNames) {
+    if (!subject.endsWith(" " + category)) continue;
+    const prefix = subject.slice(0, -category.length - 1);
+    const start = prefix.includes(" - ") ? prefix.lastIndexOf(" - ") + 3 : 0;
+    return prefix.slice(0, start) + englishGameName(prefix.slice(start)) + " " + name + brand;
+  }
+  const translated = label(original);
+  if (translated) return translated + brand;
+}
+
+export function englishResourceLabel(value: string, hasVariant = false): string | undefined {
+  const end = hasVariant ? value.lastIndexOf(" · ") : value.length;
+  const offset = value.lastIndexOf(" · ", end - 1);
+  if (offset <= 0) return;
+  const type = categoryNames.get(value.slice(offset + 3, end));
+  if (type) return englishGamePrefix(value.slice(0, offset)) + " · " + type + value.slice(end).replace(/^ · 图片 (\d+)$/u, " · Image $1");
+}
+
+// Card subtitles can also be credits. The caller restricts this small vocabulary
+// to generated metadata, never titles, artist fields or arbitrary variant names.
+const cardLabels = new Map(Object.entries({
+  "曲包封面": "Pack cover", "曲包界面素材": "Pack UI", "界面素材": "UI art", "封面变体": "Cover variant",
+  "主线章节封面": "Main story cover", "支线章节封面": "Side story cover", "单曲封面": "Single cover",
+  "曲目集合封面": "Collection cover", "变体": "Variant", "待确认": "Unconfirmed", "游玩背景": "Background",
+  "角色名称未在 characters.json 中找到": "Character name unavailable",
+  "LinkPlay 预览": "LinkPlay preview", "LinkPlay 贴纸": "LinkPlay sticker", "段位封面": "Rank cover",
+  "简中": "Simplified Chinese", "繁中": "Traditional Chinese", "简中/繁中": "Simplified and Traditional Chinese",
+  "原图": "Original", "曲绘": "Cover", "其他版本": "Other versions", "中文版": "Chinese version",
+  "解锁演出": "Unlock sequence", "新版曲绘": "New cover", "CHAOTIC 封面": "CHAOTIC cover", "Override 封面": "Override cover",
+}));
+export function englishCardLabel(text: string): string | undefined {
+  const exact = cardLabels.get(text);
+  if (exact) return exact;
+  const count = /^(\d+) 张图片$/u.exec(text);
+  if (count) return count[1] + (count[1] === "1" ? " image" : " images");
+  const usage = /^用于 (\d+) 首歌曲$/u.exec(text);
+  if (usage) return "Used in " + usage[1] + (usage[1] === "1" ? " song" : " songs");
+  const story = /^(.+) · 剧情 ([\w-]+)$/u.exec(text);
+  if (story) return story[1] + " · Story " + story[2];
+  if (text.startsWith("关联：")) return "Related: " + text.slice(3);
 }

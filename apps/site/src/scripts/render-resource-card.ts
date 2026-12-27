@@ -162,6 +162,11 @@ export function focusAppendedCard(grid: HTMLElement, index: number, trigger: HTM
   items.item(index)?.querySelector<HTMLAnchorElement>(".resource-card-link")?.focus();
 }
 
+// Compare the original presentation, even if English loaded before the first filter.
+function cardText(node: Element | null): string {
+  return node?.getAttribute("data-card-source") ?? node?.textContent ?? "";
+}
+
 function matchesServerCard(card: HTMLElement, view: CardViewModel, base: string): boolean {
   const image = card.querySelector<HTMLImageElement>(".resource-card-media > img");
   const link = card.querySelector<HTMLAnchorElement>(".resource-card-link");
@@ -170,7 +175,7 @@ function matchesServerCard(card: HTMLElement, view: CardViewModel, base: string)
   return href.pathname + href.search === sitePath(view.route, base)
     && card.querySelector("h3")?.textContent === view.displayTitle
     && (image?.dataset.viewportSrc ?? image?.getAttribute("src") ?? null) === (view.preview.primary?.url ?? null)
-    && (card.querySelector(".resource-card-subtitle")?.textContent ?? "") === (view.subtitle ?? "")
-    && (card.querySelector(".resource-card-context")?.textContent ?? "") === (view.context ?? "")
-    && JSON.stringify([...card.querySelectorAll(".resource-card-variant")].map((node) => node.textContent)) === JSON.stringify(view.labels);
+    && cardText(card.querySelector(".resource-card-subtitle")) === (view.subtitle ?? "")
+    && cardText(card.querySelector(".resource-card-context")) === (view.context ?? "")
+    && JSON.stringify([...card.querySelectorAll(".resource-card-variant")].map(cardText)) === JSON.stringify(view.labels);
 }

@@ -316,6 +316,7 @@ function initialize(root: HTMLElement): void {
       edit.className = "text-link";
       edit.dataset.librarySetGroup = entry.id;
       edit.textContent = entry.group || "设置分组";
+      edit.dataset.uiKey = entry.group ? "-" : "library.setGroup";
       edit.setAttribute("aria-label", `设置分组 ${entry.title}${entry.group ? "，当前为" + entry.group : ""}`);
       edit.setAttribute("aria-haspopup", "dialog");
       footer.append(edit);
@@ -425,7 +426,7 @@ function initialize(root: HTMLElement): void {
     if (tray.selectedIds().length) { warning.textContent = "请先清空选择，再批量删除记录。"; return; }
     const matches = updateHistoryMatch();
     if (deleteHistory.disabled) return;
-    confirmHistoryDeletion(matches, game.value ? game.selectedOptions[0]?.text : undefined, before.value);
+    confirmHistoryDeletion(matches, game.value ? GAME_CONFIG[game.value as GameId]?.displayName ?? game.value : undefined, before.value);
   });
   viewHistory.addEventListener("click", () => {
     switchTab("history");

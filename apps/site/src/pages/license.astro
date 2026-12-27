@@ -21,24 +21,28 @@ const notices = await Promise.all(dependencies.map(async ({ label, manifest, fil
   license: await readFile(join(dirname(manifest), file), "utf8"),
 })));
 const sourceUrl = process.env.SOURCE_URL || GITHUB_REPOSITORY_URL;
-const gameNames = getPublicNavigationGames().map((game) => game.displayName).join("、");
+const gameNames = getPublicNavigationGames().map((game) => game.displayName);
 ---
 
 <BaseLayout title="源代码与许可 | Rhythm Archive" description="查看 Rhythm Archive 的源码、许可证和素材权利说明。" canonicalPath="/license/">
   <section class="page-container license-page">
-    <h1>源代码与许可</h1>
+    <h1 data-ui-key="info.license">源代码与许可</h1>
     <p>Copyright © 2026 Rhythm Archive contributors</p>
-    <p>项目源码可按 GNU AGPL 第 3 版（AGPL-3.0-only）再分发和修改，且不附带担保。</p>
-    <p><a class="text-link" href={sourceUrl}>获取站点源代码</a></p>
-    <p>资源数据库、品牌标识和线上服务的授权范围见<a class="text-link" href={`${sourceUrl}#权利说明`}>权利说明</a>。</p>
+    <p data-ui-key="info.sourceTerms">项目源码可按 GNU AGPL 第 3 版（AGPL-3.0-only）再分发和修改，且不附带担保。</p>
+    <p><a class="text-link" data-ui-key="info.source" href={sourceUrl}>获取站点源代码</a></p>
+    <p data-ui-key="info.rightsBefore info.rightsAfter">资源数据库、品牌标识和线上服务的授权范围见<a class="text-link" data-ui-key="info.rights" href={`${sourceUrl}#权利说明`}>权利说明</a>。</p>
 
-    <h2>游戏来源与版权</h2>
-    <p>本站收录 {gameNames} 的游戏资料与素材。Rhythm Archive 是独立的非官方玩家项目，与这些游戏的开发、发行和运营方无官方关联。各游戏及本站收录相关素材的版权归各自权利人所有。</p>
+    <h2 data-ui-key="info.copyright">游戏来源与版权</h2>
+    <p data-ui-key="info.gamesBefore info.gamesAfter">本站收录 <span>{gameNames.map((name, index) => (
+      <>{index > 0 && (index === gameNames.length - 1
+        ? <span data-ui-key="info.lastSeparator">、</span>
+        : <span data-ui-key="info.separator">、</span>)}{name}</>
+    ))}</span> 的游戏资料与素材。Rhythm Archive 是独立的非官方玩家项目，与这些游戏的开发、发行和运营方无官方关联。各游戏及本站收录相关素材的版权归各自权利人所有。</p>
 
-    <h2>许可证原文</h2>
-    <details><summary>GNU AGPL 第 3 版</summary><pre>{agpl}</pre></details>
+    <h2 data-ui-key="info.licenseTexts">许可证原文</h2>
+    <details><summary data-ui-key="info.agpl">GNU AGPL 第 3 版</summary><pre>{agpl}</pre></details>
     {notices.map(({ label, source, license }) => (
-      <details><summary>{label}</summary><p><a class="text-link" href={source}>获取源码</a></p><pre>{license}</pre></details>
+      <details><summary>{label}</summary><p><a class="text-link" data-ui-key="info.dependencySource" href={source}>获取源码</a></p><pre>{license}</pre></details>
     ))}
     <details data-font-license><summary>Outfit · SIL Open Font License 1.1</summary><pre>{outfit}</pre></details>
   </section>

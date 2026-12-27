@@ -328,6 +328,69 @@ test('production navigation, search, download and mobile controls', { timeout: 1
     assert.equal(await current.innerText(), auto);
   });
 
+  await t.test('English follows client navigation, live filters and the album without changing their values', async () => {
+    const language = async value => {
+      await page.locator('[data-settings-toggle]').click();
+      await page.locator('label:has([data-ui-language-option][value="' + value + '"])').click();
+      await page.locator('html[lang="' + value + '"]').waitFor({ state: 'attached' });
+      await page.keyboard.press('Escape');
+    };
+    await page.goto(host + '/search/');
+    await language('en');
+    assert.doesNotMatch(await page.locator('.discovery-game-row > span').allTextContents().then(values => values.join(' ')), /个分类|曲绘|项/);
+    const game = page.locator('[data-search-game] option[value="paradigm-reboot"]');
+    assert.equal(await game.textContent(), 'Paradigm: Reboot');
+    assert.equal(await page.locator('#browse-paradigm-reboot strong').first().innerText(), 'Paradigm: Reboot');
+    await language('zh-CN');
+    assert.equal(await game.textContent(), '范式：起源');
+    await language('en');
+    const updates = page.locator('#site-primary-nav .nav-updates');
+    await updates.click();
+    await page.locator('html[lang=en] #updates-heading').waitFor();
+    assert.equal(await page.locator('#updates-heading').innerText(), 'Updates');
+    assert.ok((await page.locator('footer.site-footer').innerText()).includes('Privacy'));
+    await page.locator('[data-update-game]').selectOption('phigros');
+    await page.waitForFunction(() => /\d+ updates?$/u.test(document.querySelector('[data-update-status]').textContent));
+    await language('zh-CN');
+    assert.equal(await page.locator('[data-update-game]').inputValue(), 'phigros');
+    assert.equal(await page.locator('#updates-heading').innerText(), '更新记录');
+    assert.match(await page.locator('[data-update-status]').innerText(), /批更新/);
+
+    await page.goto(host + '/achievements/');
+    await language('en');
+    await page.locator('#openRack').click();
+    const tracks = page.locator('.achievement-book .record');
+    const games = page.locator('.achievement-book #games button');
+    const total = await tracks.count();
+    await games.nth(1).click();
+    assert.ok(await tracks.count() < total);
+    await games.first().click();
+    assert.equal(await tracks.count(), total);
+    await language('zh-CN');
+    assert.equal(await games.first().innerText(), '全部');
+  });
+
+  await t.test('a translated gallery restores the original filter labels after a popover refresh', async () => {
+    await page.goto(host + '/arcaea/jacket/');
+    const pack = page.locator('.searchable-filter-trigger:visible').first();
+    await pack.waitFor();
+    const original = await pack.innerText();
+    const aria = await pack.getAttribute('aria-label');
+    for (const lang of ['en', 'zh-CN']) {
+      await page.locator('[data-settings-toggle]').click();
+      await page.locator('label:has([data-ui-language-option][value="' + lang + '"])').click();
+      await page.locator('html[lang="' + lang + '"]').waitFor({ state: 'attached' });
+      await page.keyboard.press('Escape');
+      if (lang === 'en') {
+        await pack.click();
+        await page.keyboard.press('Escape');
+        assert.equal(await pack.innerText(), 'All');
+      }
+    }
+    assert.equal(await pack.innerText(), original);
+    assert.equal(await pack.getAttribute('aria-label'), aria);
+  });
+
   await t.test('song suggestion keeps its credit across reload, free text remains broader', async () => {
     await page.goto(host + '/search/');
     const input = page.locator('[data-search-entry] input[name=q]');

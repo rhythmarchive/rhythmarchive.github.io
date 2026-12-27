@@ -36,7 +36,7 @@ npm run site:preview -- --host 127.0.0.1 --port 4321
 | 收藏、历史和批选 | pages/library/index.astro、lib/local-library.ts、scripts/local-library-page.ts、batch-tray.ts | 本地记录兼容、存储不可用降级、跨标签同步、下载取消、重试和文件限额 |
 | 同曲、曲师和画师 | components/RelatedCredits.astro、pages/credits/index.astro、pages/data/credits.json.ts、lib/credits.ts | 完整署名、同名异曲、无结果、按需加载及返回定位 |
 | 多图详情和对比 | components/ImageTools.astro、scripts/image-tools.ts、scripts/image-picker.ts | 变体链接、不预取原图、同变体多原图、部分失败只重试失败项 |
-| 常用操作英文显示 | scripts/interface-english.ts、lib/interface-english.ts | 使用者主动切换才加载。保留曲名、分组名和故事文本，检查动态生成的选项 |
+| 英文界面 | scripts/interface-english.ts、lib/interface-english.ts、lib/english-*.ts | 仅英文模式加载词典。保留作品名、署名、分组名和故事文本，检查动态生成的选项 |
 | 故事与媒体 | scripts/arcaea-story-atlas.ts、story-composition.ts、video-gallery.ts | 章节定位、图库切换、触控、局部语言、剧透提示和失败恢复 |
 
 - 颜色、字体和间距优先用 `styles/global.css` 的变量。专用样式由对应路由加载，动画复用 motion.ts，兼容减少动效。保留画框比例与透明图的完整轮廓。
@@ -54,6 +54,14 @@ npm run site:preview -- --host 127.0.0.1 --port 4321
 - **下载**　`lib/batch.ts` 定义批量选择与大小限制。列表批选每项取默认文件，详情可按原图勾选。模拟线路失败、取消及恢复时核对 ZIP 实际条目及未成功的选择。测试勿直连生产统计服务。
 
 配置以 `lib/site-config.ts` 为准。站点、子路径和图源对应 `PUBLIC_SITE_ORIGIN`、`PUBLIC_BASE_PATH`、`PUBLIC_ROS_BASE_URL`。下载镜像由 `PUBLIC_R2_DOWNLOADS_ENABLED` 控制。统计与提醒另需 `PUBLIC_STATS_API_URL`、`PUBLIC_UPDATE_REMINDERS_ENABLED` 和按需设置的 `PUBLIC_UPDATE_REMINDERS_TURNSTILE_SITE_KEY`。本地测试不要使用生产私钥。部署与资源发布由维护者单独授权。
+
+### 维护英文界面
+
+固定文案在原有元素上加 `data-ui-key`，例如 `<h1 data-ui-key="info.updates">更新记录</h1>`。在对应模块的 `keys` 中维护英文。链接前后有多段文字时，按非空直接文本节点的顺序写多个键，用空格分隔。`-` 跳过相应文本，保留原值。嵌套的链接或按钮单独处理。
+
+动态文案在模块的 `controls` 中限定元素，短标签用 `labels`，计数和状态用 `format`。把作品名和用户输入当作原文保留。构造筛选条件、缓存重试提示时，使用原始值或独立数据字段，避免从已翻译的显示文字反推状态。新增页面时检查 `pageMessages()` 是否加载相应的词典。
+
+在浏览器中执行一次「中文 → English → 操作控件或切页 → 中文」，核对按钮、辅助标签、页面标题、已选值和输入内容。用 `node --import tsx --test "apps/site/tests/english-*.test.ts" apps/site/tests/interface-english.test.ts` 检查键、计数、日期、原文边界和成就 ID。
 
 ## 验证与评审
 

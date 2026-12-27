@@ -10,7 +10,7 @@ const { id, originalLabel = "原图" } = Astro.props;
 </div>
 <div class="gallery-pack-progress" data-result-progress hidden><span data-result-status role="status" aria-live="polite"></span><button class="text-link" type="button" data-result-cancel hidden>取消下载</button></div>
 <dialog class="gallery-filter-dialog gallery-pack-dialog" id={id} data-result-dialog aria-labelledby={`${id}-title`}>
-  <header><h2 id={`${id}-title`}>打包下载筛选结果</h2><button class="button button-secondary" type="button" data-result-close aria-label="关闭打包下载">×</button></header>
+  <header><h2 id={`${id}-title`} data-ui-key="browse.zipHeading">打包下载筛选结果</h2><button class="button button-secondary" type="button" data-result-close aria-label="关闭打包下载">×</button></header>
   <div class="gallery-filter-mount">
     <p data-result-summary></p>
     <label class="filter-control"><span>下载版本</span><select data-result-version aria-label="下载版本"><option value="original">{originalLabel}</option><option value="upscaled">优先使用超分版</option></select></label>

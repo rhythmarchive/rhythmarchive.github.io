@@ -340,7 +340,13 @@ export function createBatchTray(options: BatchTrayOptions): BatchTrayController 
       const image = createThumbnail(resource, "batch-selected-image");
       image.alt = "";
       const title = document.createElement("span");
-      title.textContent = resource.batchNote ? `${resource.displayTitle} · ${resource.batchNote}` : resource.displayTitle;
+      title.textContent = resource.displayTitle;
+      if (resource.batchNote) {
+        const note = document.createElement("span");
+        note.dataset.batchNote = "";
+        note.textContent = resource.batchNote;
+        title.append(" · ", note);
+      }
       link.append(image, title);
       const remove = document.createElement("button");
       remove.className = "batch-selected-remove";

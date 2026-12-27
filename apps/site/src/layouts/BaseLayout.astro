@@ -102,7 +102,7 @@ const mediaOrigin = R2_DOWNLOADS_ENABLED && (/^\/(?:arcaea|phigros)\//.test(cano
     </script>
   </head>
   <body class={bodyClass}>
-    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <a class="skip-link" href="#main-content" data-ui-key="nav.skip">跳到主要内容</a>
     <SiteHeader />
     <a href={urls.sitePath("/achievements/")} data-stamp-toast hidden transition:persist="stamp-toast" aria-live="polite" aria-atomic="true">
       <span class="award-medal" aria-hidden="true">

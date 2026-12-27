@@ -148,10 +148,11 @@ async function initializeRanking(root: HTMLElement): Promise<void> {
     link.style.setProperty("--share", String(top > 0 ? Math.max(.04, row.views / top) : 0));
     link.querySelector<HTMLElement>(".ranking-position")!.textContent = String(rank);
     link.querySelector<HTMLElement>("[data-ranking-views]")!.textContent = formatCompactStatsCount(row.views);
+    link.querySelector<HTMLElement>(".ranking-stats small")!.dataset.uiKey = row.views === 1 ? "ranking.view" : "ranking.views";
     const downloads = link.querySelector<HTMLElement>("[data-ranking-downloads]")!;
     downloads.textContent = row.downloads > 0 ? "下载 " + formatCompactStatsCount(row.downloads) : "";
     downloads.hidden = row.downloads <= 0;
-    const context = link.querySelector<HTMLElement>(".ranking-context")!.textContent;
+    const context = GAME_CONFIG[row.game].displayName + " · " + row.categoryLabel;
     const downloadLabel = row.downloads > 0 ? `，下载 ${formatStatsCount(row.downloads)} 次` : "";
     link.setAttribute("aria-label", `第 ${rank} 名 ${row.displayTitle}，${context}，${formatStatsCount(row.views)} 次浏览${downloadLabel}`);
     return link;

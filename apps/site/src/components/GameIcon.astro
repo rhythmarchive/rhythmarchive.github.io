@@ -25,7 +25,7 @@ const remoteIcon = REMOTE_GAME_ICONS[game];
     <img class="game-icon-image" src={urls.sitePath(`/game-icons/${name}.png`)} alt="" width="192" height="192" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'" />
   </picture>}
   <span class="game-icon-fallback" aria-hidden="true">
-    <span class="game-icon-mark">{label}</span>
+    <span class="game-icon-mark" data-english-initial={GAME_CONFIG[game].englishName?.[0]}>{label}</span>
     <span class="game-icon-name">{name}</span>
     <span class="game-icon-wave"></span>
   </span>

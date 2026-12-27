@@ -102,14 +102,14 @@ const difficultyHistogram = difficultyRange ? browseDifficultyHistogram(data, di
   {arcaeaOptions || data.game === "phigros" ? (
     <div class="gallery-filter-row" data-gallery-filter-row>
       {(arcaeaOptions || songCharts.length > 0) && <GalleryDifficultyField browse scope={difficultyScope} label={chartLabel} options={songDifficulties} />}
-      {(arcaeaOptions || songPacks.length > 0) && <label class="filter-control"><span>曲包</span><select data-browse-filter-select="pack" aria-label="曲包"><option value="">全部</option>{songPacks.map(({ value, label }) => <option value={value} data-pack-label={arcaeaOptions ? label : undefined}>{label}</option>)}</select></label>}
-      {arcaeaOptions && <label class="filter-control"><span>加入版本</span><select data-browse-filter-select="version" aria-label="加入版本"><option value="">全部</option>{arcaeaOptions.versions.map((value) => <option value={value}>{value}</option>)}</select></label>}
+      {(arcaeaOptions || songPacks.length > 0) && <label class="filter-control"><span>曲包</span><select data-browse-filter-select="pack" data-filter-label="曲包" aria-label="曲包"><option value="">全部</option>{songPacks.map(({ value, label }) => <option value={value} data-pack-label={arcaeaOptions ? label : undefined}>{label}</option>)}</select></label>}
+      {arcaeaOptions && <label class="filter-control"><span>加入版本</span><select data-browse-filter-select="version" data-filter-label="加入版本" aria-label="加入版本"><option value="">全部</option>{arcaeaOptions.versions.map((value) => <option value={value}>{value}</option>)}</select></label>}
     </div>
   ) : data.game === "rizline" && rizlineOptions ? (
     <div class="gallery-filter-row" data-gallery-filter-row>
       {rizlineOptions.charts.length > 0 && <GalleryDifficultyField browse scope={difficultyScope} label={chartLabel} options={songDifficulties} />}
       <label class="filter-control"><span>Disc</span><select data-browse-filter-select="disc" aria-label="Disc"><option value="">全部</option>{rizlineOptions.discs.map((value) => <option value={value}>{value}</option>)}</select></label>
-      <label class="filter-control"><span>精选集</span><select data-browse-filter-select="series" aria-label="精选集"><option value="">全部</option>{rizlineOptions.trackSeries.map((value) => <option value={value}>{value}</option>)}</select></label>
+      <label class="filter-control"><span>精选集</span><select data-browse-filter-select="series" data-filter-label="精选集" aria-label="精选集"><option value="">全部</option>{rizlineOptions.trackSeries.map((value) => <option value={value}>{value}</option>)}</select></label>
     </div>
   ) : data.game === "infalsus" && infalsusOptions ? (
     <div class="gallery-filter-row" data-gallery-filter-row>
