@@ -51,19 +51,21 @@ export function toggleBatchSelection(selected: readonly string[], resourceId: st
   return { selected: next, changed: true, limited: false };
 }
 
-export function uniqueZipFilename(used: Set<string>, filename: string): string {
-  const normalized = filename.replace(/[<>:"/\\|?*\u0000-\u001f]+/gu, "_").trim();
-  const safe = (normalized && !/^\.+$/u.test(normalized) ? normalized : "resource.bin").slice(0, 240) || "resource.bin";
-  if (!used.has(safe)) {
-    used.add(safe);
-    return safe;
-  }
+export function uniqueZipFilename(usedKeys: Set<string>, filename: string): string {
+  const safe = filename.replace(/[<>:"/\\|?*\u0000-\u001f]+/gu, "_").trim().replace(/[. ]+$/u, "") || "resource.bin";
   const dot = safe.lastIndexOf(".");
-  const base = dot > 0 ? safe.slice(0, dot) : safe;
-  const extension = dot > 0 ? safe.slice(dot) : "";
-  let index = 2;
-  while (used.has(`${base} (${index})${extension}`)) index += 1;
-  const result = `${base} (${index})${extension}`;
-  used.add(result);
-  return result;
+  for (let index = 1; ; index++) {
+    const suffix = index === 1 ? "" : " (" + index + ")";
+    const limit = 240 - suffix.length;
+    // Reserve space for at least one complete character, including a surrogate pair.
+    const extension = dot > 0 && safe.length - dot <= limit - 2 ? safe.slice(dot) : "";
+    const base = extension ? safe.slice(0, dot) : safe;
+    const stem = base.slice(0, limit - extension.length).replace(/[\uD800-\uDBFF]$/u, "");
+    const result = (stem + suffix + extension).replace(/[. ]+$/u, "") || "resource.bin";
+    // Keep the published spelling, but compare as a case-insensitive extractor would.
+    const key = result.normalize("NFC").toUpperCase();
+    if (usedKeys.has(key)) continue;
+    usedKeys.add(key);
+    return result;
+  }
 }
