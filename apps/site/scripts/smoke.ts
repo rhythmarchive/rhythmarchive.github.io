@@ -7,7 +7,6 @@ import path from "node:path";
 import { findWorkspaceRoot, getSiteData, loadFormalCatalog } from "../src/lib/site-data.js";
 import { projectCatalog } from "../src/lib/catalog-projection.js";
 import { isBrowseGame } from "../src/lib/browse-gallery.js";
-import { REMOTE_GAME_ICONS } from "../src/lib/game-icon-source.js";
 import { ROS_BASE_URL } from "../src/lib/site-config.js";
 
 const root = findWorkspaceRoot();
@@ -40,7 +39,7 @@ const required = [
   // Every published game: its entry, icon, and each category page with its gallery and batch data.
   ...projection.games.flatMap((game) => [
     `${game.slug}/index.html`,
-    ...(REMOTE_GAME_ICONS[game.slug] ? [] : ["webp", "png"].map((type) => `game-icons/${game.slug}.${type}`)),
+    ...["webp", "png"].map((type) => `game-icons/${game.slug}.${type}`),
     ...game.categories.flatMap(({ slug }) => [`${game.slug}/${slug}/index.html`, `data/galleries/${game.slug}/${slug}.json`, `data/batch/${game.slug}/${slug}.json`]),
   ]),
 ];
@@ -65,7 +64,6 @@ for (const resource of projection.resources) {
 }
 
 const previewUrls = new Set<string>();
-const gameIconUrls = new Set(Object.values(REMOTE_GAME_ICONS));
 const publicPreviewResources = [...projection.resources, ...Object.values(projection.storyUi.arcaea)];
 for (const resource of publicPreviewResources) {
   for (const variant of resource.variants) {
@@ -108,12 +106,10 @@ for (const file of htmlFiles) {
     }
   }
   for (const tag of html.match(/<img\b[^>]*>/giu) ?? []) {
-    const isGameIcon = /\bclass="[^"]*\bgame-icon-image\b/u.test(tag);
     for (const source of [...tag.matchAll(/(?:\s)(?:src|srcset)="([^"]+)"/giu)].map((match) => match[1] ?? "")) {
       const candidates = source.split(",").map((part) => part.trim().split(/\s+/u)[0]).filter((candidate): candidate is string => Boolean(candidate));
       for (const candidate of candidates) {
-        if (/^https?:\/\//iu.test(candidate) && !previewUrls.has(candidate) && !gallerySourceUrls.has(candidate)
-            && !(isGameIcon && gameIconUrls.has(candidate))) ordinaryImageErrors.push(file + ": " + candidate);
+        if (/^https?:\/\//iu.test(candidate) && !previewUrls.has(candidate) && !gallerySourceUrls.has(candidate)) ordinaryImageErrors.push(file + ": " + candidate);
       }
     }
   }

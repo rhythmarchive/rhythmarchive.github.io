@@ -3,7 +3,6 @@ import path from "node:path";
 import { Game } from "../../../packages/domain/src/schema.js";
 import { UNMONITORED_GAMES, VERSION_SOURCES } from "../../../workers/stats/src/version-sources.js";
 import { GAME_CONFIG } from "../src/lib/game-config.js";
-import { REMOTE_GAME_ICONS } from "../src/lib/game-icon-source.js";
 import { gameCapabilityTable, gameOnboardingIssues, type OnboardingSources } from "../src/lib/game-onboarding.js";
 import { findWorkspaceRoot, getSiteData, loadFormalCatalog } from "../src/lib/site-data.js";
 import { loadRawUpdateHistory } from "../src/lib/update-history.js";
@@ -24,8 +23,7 @@ export async function loadOnboardingSources(): Promise<OnboardingSources> {
     registry: PUBLIC_GAME_DISPLAY_NAMES,
     monitoredGames: new Set(VERSION_SOURCES.map((source) => source.game)),
     unmonitoredGames: UNMONITORED_GAMES,
-    hasIcon: (game) => Boolean((REMOTE_GAME_ICONS as Record<string, string | undefined>)[game])
-      || ["png", "webp"].every((type) => fs.existsSync(path.join(root, "apps/site/public/game-icons", `${game}.${type}`))),
+    hasIcon: (game) => ["png", "webp"].every((type) => fs.existsSync(path.join(root, "apps/site/public/game-icons", `${game}.${type}`))),
     isInR2: (download) => new URL(download.url).pathname.slice(1) in r2,
   };
 }

@@ -44,7 +44,7 @@ export function gameOnboardingIssues(games: readonly string[], sources: Onboardi
     const resources = sources.site.resources.filter((resource) => resource.game === game);
     const categories = sources.site.games.find((entry) => entry.slug === game)?.categories ?? [];
     if (!resources.length || !categories.length) report("no public resource");
-    if (!sources.hasIcon(game)) report("no icon in public/game-icons (png and webp) or REMOTE_GAME_ICONS");
+    if (!sources.hasIcon(game)) report("no icon in public/game-icons (png and webp)");
     for (const { slug } of categories) if (!config.categoryOrder.includes(slug as ResourceTypeId)) report(`category ${slug} is missing from categoryOrder`);
     for (const slug of config.featuredCategories) if (!config.categoryOrder.includes(slug)) report(`featured category ${slug} is missing from categoryOrder`);
 

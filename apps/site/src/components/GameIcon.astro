@@ -1,6 +1,5 @@
 ---
 import { GAME_CONFIG, type GameId } from "../lib/game-config";
-import { REMOTE_GAME_ICONS } from "../lib/game-icon-source";
 
 import { urls } from "../lib/site-urls";
 
@@ -12,18 +11,15 @@ interface Props {
 const { game, eager = false } = Astro.props;
 const label = GAME_CONFIG[game].iconLetter;
 const name = game;
-const remoteIcon = REMOTE_GAME_ICONS[game];
 // The site CSP allows exactly this error handler. home.css shows the letter once the image is hidden.
 
 ---
 
 <span class={`game-icon game-icon-${game}`} aria-hidden="true">
-  {remoteIcon ? (
-    <img class="game-icon-image" src={remoteIcon} alt="" width="256" height="256" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'" />
-  ) : <picture>
+  <picture>
     <source type="image/webp" srcset={urls.sitePath(`/game-icons/${name}.webp`)} />
     <img class="game-icon-image" src={urls.sitePath(`/game-icons/${name}.png`)} alt="" width="192" height="192" loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.style.display = 'none'" />
-  </picture>}
+  </picture>
   <span class="game-icon-fallback" aria-hidden="true">
     <span class="game-icon-mark" data-english-initial={GAME_CONFIG[game].englishName?.[0]}>{label}</span>
     <span class="game-icon-name">{name}</span>

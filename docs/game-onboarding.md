@@ -10,7 +10,7 @@
 | --- | --- |
 | [`schema.ts`](../packages/domain/src/schema.ts) 的 `Game` | 游戏标识，用于 URL、数据和统计，发布后不再更改。资源来自新的提取方式时，同时在 `SourceType` 登记 |
 | [`game-config.ts`](../apps/site/src/lib/game-config.ts) 的 `GAME_CONFIG` | 显示名、备用图标字母、分类顺序、难度顺序和元数据标签 |
-| `apps/site/public/game-icons/` | `<标识>.png` 与 `<标识>.webp`。图标已在对象存储时，改在 [`game-icon-source.ts`](../apps/site/src/lib/game-icon-source.ts) 登记 |
+| `apps/site/public/game-icons/` | `<标识>.png` 与 `<标识>.webp`，优先加载 WebP，PNG 作为备用 |
 | [`version-sources.ts`](../workers/stats/src/version-sources.ts) | 已核实的版本来源。没有可靠来源时，在 `UNMONITORED_GAMES` 写明原因 |
 | `catalog/` | 游戏分片与对象，以及更新时间线中的 baseline。写法见 [Catalog](catalog.md) 和[更新记录](update-timeline.md)。`browse/manifest.json` 中的 Catalog 摘要由导入工具同步更新 |
 
