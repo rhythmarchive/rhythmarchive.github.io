@@ -160,6 +160,51 @@ const pairedZip = {
   }),
 };
 
+test("empty 200 and 204 bodies retry the mirror and stay out of ZIP entries and counts", async t => {
+  const realFetch = globalThis.fetch;
+  const ui = browser(t), tracked: unknown[] = [];
+  let retry: readonly string[] = [];
+  window.__rhythmArchiveStatsClient!.trackResourceDownload = async (id, delivery) => {
+    tracked.push([id, delivery]);
+    return undefined;
+  };
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    if (url.endsWith("/b")) return new Response(null, { status: 204 });
+    return new Response(url.startsWith("https://assets.test/") ? new Uint8Array([42]) : new Uint8Array());
+  });
+  await downloadSelectedBatch({ ...pairedZip, selectedIds: ["a", "b"], line: "r2", keepFailed: ids => { retry = ids; } });
+  const files = unzipSync(new Uint8Array(await (await realFetch(ui.archiveUrl())).arrayBuffer()));
+  assert.deepEqual(Object.keys(files), ["a.png"]);
+  assert.deepEqual([...files["a.png"]!], [42]);
+  assert.deepEqual(retry, ["b"]);
+  assert.deepEqual(tracked, [["a", { source: "ros", bytes: 1, automatic: true }]]);
+});
+
+test("an empty XHR response cannot save a file or force a direct link on a single or explicit backup line", async t => {
+  const ui = browser(t), requests: string[] = [];
+  t.mock.method(console, "error", () => undefined);
+  class EmptyRequest {
+    response = new Blob();
+    onload?: () => void;
+    open(_method: string, url: string) { requests.push(url); }
+    send() { this.onload?.(); }
+    abort() {}
+  }
+  for (const [key, value] of Object.entries({ XMLHttpRequest: EmptyRequest, location: new URL("https://site.test/") })) {
+    const old = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, { configurable: true, value });
+    t.after(() => { if (old) Object.defineProperty(globalThis, key, old); else Reflect.deleteProperty(globalThis, key); });
+  }
+  const data = { downloadUrl: "https://dl.rhythmarchive.top/a", downloadFilename: "a.png", resourceId: "a" };
+  const backupUrl = "https://assets.test/a";
+  for (const dataset of [data, { ...data, backupUrl, downloadKind: "backup", downloadLine: "ros" }]) {
+    await downloadRendition({ dataset, classList: { contains: () => true }, closest: () => null } as unknown as HTMLButtonElement);
+  }
+  assert.deepEqual(requests, [data.downloadUrl, backupUrl]);
+  assert.deepEqual(ui.tracked, []);
+  assert.equal(ui.anchors.length, 0);
+});
+
 test("a ZIP avoids a failing mirror for queued transfers only, never for a manual choice or an isolated 404", async t => {
   const ui = browser(t, "https://api.test");
   t.after(() => reportProbeResult("reachable"));
