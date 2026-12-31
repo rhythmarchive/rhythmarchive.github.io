@@ -12,6 +12,13 @@ export type Announcement = {
 // Keep the id for wording corrections; version history lives in CHANGELOG.md.
 export const announcements: Announcement[] = [
   {
+    id: "website-v5-1-0",
+    title: "🎉 新年快乐！Rhythm Archive v5.1.0 更新",
+    notify: true,
+    paragraphs: ["感谢大家一直以来对 Rhythm Archive 的支持！这次更新新增了英文和日文界面，还可以按色调找图、给收藏分组、对比不同版本的图片。"],
+    changelogAnchor: "v510",
+  },
+  {
     id: "website-v5-0-0",
     date: "2026-12-04",
     title: "Rhythm Archive v5.0.0 更新",

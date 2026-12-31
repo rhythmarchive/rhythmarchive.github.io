@@ -1,3 +1,4 @@
+import { confettiLayer, burst } from "./confetti";
 import { duration, track } from "./motion";
 import { unlock } from "./achievements";
 import { onPageCleanup, onPageLoad, pageSignal } from "./page-lifecycle";
@@ -39,35 +40,14 @@ function roll(field: HTMLElement, column: number) {
 }
 
 function celebrate(panel: HTMLElement) {
-  const layer = document.createElement("div");
-  layer.className = "home-stats-party";
-  layer.setAttribute("aria-hidden", "true");
-  document.body.append(layer);
-  const palette = ["var(--accent)", "var(--cyan)", "var(--accent-warm)", "var(--accent-strong)"];
+  const layer = confettiLayer();
   const unit = duration(panel, "--motion-ui", 200);
   panel.querySelectorAll("strong").forEach((field, column) => {
     const delay = column * unit * .45;
     track(field.animate({ transform: ["none", "translateY(-10px)", "none", "translateY(-2px)", "none"] },
       { delay, duration: unit * 2.5 }));
     const box = field.getBoundingClientRect();
-    for (let j = 0; j < 15; j++) {
-      const bit = document.createElement("i");
-      bit.style.left = `${box.left + box.width / 2}px`;
-      bit.style.top = `${box.top}px`;
-      bit.style.background = palette[j % palette.length] ?? "var(--accent)";
-      layer.append(bit);
-      const dx = (Math.random() - .5) * Math.min(400, innerWidth * .55);
-      const speed = 340 + Math.random() * 330;
-      const spin = (Math.random() - .5) * 1600;
-      const frames = Array.from({ length: 21 }, (_, k) => {
-        const t = k / 20;
-        return {
-          opacity: Math.min(1, t * 20, (1 - t) * 4),
-          transform: `translate(${dx * t}px, ${780 * t * t - speed * t}px) rotate(${spin * t}deg) rotateX(${t * 760}deg)`,
-        };
-      });
-      track(bit.animate(frames, { delay, duration: unit * 6.75, fill: "both" })).onfinish = () => bit.remove();
-    }
+    burst(layer, box.left + box.width / 2, box.top, delay, unit);
   });
   return layer;
 }

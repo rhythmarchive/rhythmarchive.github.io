@@ -2,6 +2,7 @@ import { beginButtonTask } from "./button-task";
 import type { Announcement } from "../data/announcements";
 import { ANNOUNCEMENT_READ_KEY, createAnnouncementReadState } from "../lib/announcement-read-state";
 import { setSurfaceVisible, revealContent } from "./motion";
+import { motionLevel } from "./motion-preference";
 import { loadStaticData } from "./static-data";
 
 // Owned by the persistent header, just like settings and the game menu.
@@ -138,5 +139,20 @@ export function setupAnnouncements(beforeOpen: () => void) {
   };
   history.addEventListener("toggle", () => { if (history.open) void loadHistory(); });
   syncUnread();
+  if (latest === "website-v5-1-0" && reminder && !reminder.hidden) {
+    const inHoliday = () => Date.now() >= Date.parse("2027-01-01T00:00:00+08:00")
+      && Date.now() < Date.parse("2027-01-04T00:00:00+08:00");
+    const welcome = async () => {
+      if (!inHoliday() || reminder.hidden || motionLevel() === "reduced") return;
+      const key = `rhythm-archive-salute-${latest}`;
+      try {
+        if (localStorage.getItem(key)) return;
+      } catch { return; }
+      const { newYearSalute } = await import("./confetti");
+      if (inHoliday() && !reminder.hidden) newYearSalute(key);
+    };
+    // Wait for the header to finish applying motion preferences on first load.
+    document.addEventListener("astro:page-load", () => requestAnimationFrame(welcome), { once: true });
+  }
   return { close, isOpen: () => opened };
 }

@@ -1,0 +1,36 @@
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.confetti i { position: absolute; width: 5px; height: 10px; border-radius: 2px; }
+.confetti .paper { width: 7px; height: 14px; }
+.confetti .star {
+  width: 18px;
+  height: 18px;
+  clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+}
+.confetti span {
+  position: absolute;
+  width: clamp(40px, 7vmin, 84px);
+  height: 2px;
+  transform-origin: right center;
+  margin-left: clamp(-84px, -7vmin, -40px);
+  background: linear-gradient(90deg, transparent, #ffa61b 65%, #fff5ac);
+  border-radius: 100%;
+}
+.confetti span::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffca34;
+  box-shadow: 0 0 7px #ff9d00;
+}
+.site-announcement-notice:has(.new-year-glow) { position: relative; isolation: isolate; }
+.new-year-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, #ffbf473d, #ffcf591a 55%, #ffbf4740);
+}

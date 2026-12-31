@@ -273,8 +273,6 @@
 .home-stats-roll { position: absolute; inset: 0; -webkit-text-fill-color: currentColor; white-space: nowrap; }
 .home-stats-reel { display: inline-grid; vertical-align: top; height: 1.2em; overflow: hidden; mask-image: linear-gradient(transparent, black 14%, black 86%, transparent); }
 .home-stats-reel span { white-space: pre; text-align: center; }
-.home-stats-party { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
-.home-stats-party i { position: absolute; width: 5px; height: 10px; border-radius: 2px; }
 @container home-stats (max-width: 660px) {
   .home-stats-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; padding-block: 26px; }
   .home-stats-panel p { gap: 7px; }
