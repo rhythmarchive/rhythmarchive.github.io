@@ -47,19 +47,19 @@
       }
     },
     "berrymelody": {
-      "sourceVersion": "3.4.2",
-      "sourceSha256": "ab8c8a260183ab759034b61a7dd7eef89efb4b8e57ad559a1acc8fb60f73be5c",
-      "fileSha256": "a1d5744115e68a8ded2f734272989fae7e774d30fd1d33d15541060ec1f8700b",
+      "sourceVersion": "3.4.3",
+      "sourceSha256": "a0c4a3b94b2351dd054d86aa65bc1646a22ac65df33e6987587290a98f3f237d",
+      "fileSha256": "d0bd4e78a98c20a84986b5444a0e240654c3384e23d7e2dfdd47465f6e09ebb6",
       "recordCounts": {
-        "songs": 251,
-        "artworks": 251
+        "songs": 258,
+        "artworks": 258
       }
     }
   },
   "catalog": {
     "catalogId": "019fefd6-9c49-7ca0-a760-adc76811a511",
-    "catalogSha256": "d909a321a74bd60b624bcc324c2e82cd4f5b9be57205aa6701eaf62b49d1cd19",
-    "catalogGeneratedAt": "2026-12-27T07:04:27.138Z"
+    "catalogSha256": "e4a0f98d6d25b7fc5806d1cfcf77afa78dcb0aff285b70e30d7b56dd06037cb1",
+    "catalogGeneratedAt": "2027-01-02T04:08:56.660Z"
   },
   "files": {
     "arcaea": "arcaea.json",

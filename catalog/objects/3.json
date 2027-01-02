@@ -70525,6 +70525,122 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:38ca70005084bfe11aa095baf6a670447ab29b91071bb421519123044e1462f4",
+      "sha256": "38ca70005084bfe11aa095baf6a670447ab29b91071bb421519123044e1462f4",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 67124,
+      "width": 1280,
+      "height": 960,
+      "alpha": "translucent",
+      "objectKey": "objects/38ca70005084bfe11aa095baf6a670447ab29b91071bb421519123044e1462f4/webp",
+      "createdAt": "2027-01-02T04:08:56.660Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20270102-berry343/published/thumbnails/82c1660a2806fb504adf6bb2ee2fcecda214cc9d13041ab48c71b4661acfdafa_1280.webp",
+          "sourceFilename": "82c1660a2806fb504adf6bb2ee2fcecda214cc9d13041ab48c71b4661acfdafa_1280.webp",
+          "sourceSha256": "38ca70005084bfe11aa095baf6a670447ab29b91071bb421519123044e1462f4",
+          "gameVersion": "3.4.3",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Shared preview generator; original remains an explicit download.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:3cd4a58b2dea4a9989fd793cc66d3aa453bfdb5f46e5976cac318961b5a38717",
+      "sha256": "3cd4a58b2dea4a9989fd793cc66d3aa453bfdb5f46e5976cac318961b5a38717",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 25340,
+      "width": 640,
+      "height": 480,
+      "alpha": "translucent",
+      "objectKey": "objects/3cd4a58b2dea4a9989fd793cc66d3aa453bfdb5f46e5976cac318961b5a38717/webp",
+      "createdAt": "2027-01-02T04:08:56.660Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20270102-berry343/published/thumbnails/cf08797c5c76ee0c8ac7de00ba5210629d3ec766e6d86158fb54c2626cfc267b_640.webp",
+          "sourceFilename": "cf08797c5c76ee0c8ac7de00ba5210629d3ec766e6d86158fb54c2626cfc267b_640.webp",
+          "sourceSha256": "3cd4a58b2dea4a9989fd793cc66d3aa453bfdb5f46e5976cac318961b5a38717",
+          "gameVersion": "3.4.3",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Shared preview generator; original remains an explicit download.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:3d650f1f16ea154863b098d41e7c62a0f145aa33d4da99d33dd5df6f9dc05270",
+      "sha256": "3d650f1f16ea154863b098d41e7c62a0f145aa33d4da99d33dd5df6f9dc05270",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 154536,
+      "width": 1280,
+      "height": 960,
+      "alpha": "translucent",
+      "objectKey": "objects/3d650f1f16ea154863b098d41e7c62a0f145aa33d4da99d33dd5df6f9dc05270/webp",
+      "createdAt": "2027-01-02T04:08:56.660Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20270102-berry343/published/thumbnails/0d6f14e5497d440c3a95c384af970ac4fd348723a46b70fe4d08c525203d2e16_1280.webp",
+          "sourceFilename": "0d6f14e5497d440c3a95c384af970ac4fd348723a46b70fe4d08c525203d2e16_1280.webp",
+          "sourceSha256": "3d650f1f16ea154863b098d41e7c62a0f145aa33d4da99d33dd5df6f9dc05270",
+          "gameVersion": "3.4.3",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Shared preview generator; original remains an explicit download.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:3c3c36b7a61a0a45fcff326f0b255663de12ec8c8a790f45b5b62c7372bf0bca",
+      "sha256": "3c3c36b7a61a0a45fcff326f0b255663de12ec8c8a790f45b5b62c7372bf0bca",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 3985230,
+      "width": 2048,
+      "height": 1536,
+      "alpha": "translucent",
+      "objectKey": "objects/3c3c36b7a61a0a45fcff326f0b255663de12ec8c8a790f45b5b62c7372bf0bca/png",
+      "createdAt": "2027-01-02T04:08:56.660Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20270102-berry343/images/cb3821e538f61dd401f992f04ba3904bb1b8c80e373d1efeccc0de04816499e0.png",
+          "sourceFilename": "cb3821e538f61dd401f992f04ba3904bb1b8c80e373d1efeccc0de04816499e0.png",
+          "sourceSha256": "3c3c36b7a61a0a45fcff326f0b255663de12ec8c8a790f45b5b62c7372bf0bca",
+          "gameVersion": "3.4.3",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Native Header Texture2D decoded at its declared dimensions through exact Resources/Addressables references; no upscale.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,9 +1,10 @@
 /* GENERATED FILE. Run npm run stats:registry after a public Catalog change. */
-export const PUBLIC_RESOURCE_CATALOG_GENERATED_AT = "2026-12-27T07:04:27.138Z" as const;
-export const PUBLIC_RESOURCE_REGISTRY_SHA256 = "03523eb21fb330b767da3f16d04efd01e71935621b347f5a9d3dfbe7d9998192" as const;
+export const PUBLIC_RESOURCE_CATALOG_GENERATED_AT = "2027-01-02T04:08:56.660Z" as const;
+export const PUBLIC_RESOURCE_REGISTRY_SHA256 = "118f75b9c5b98e7a6115e8437e8d27534609caf6e4320df6b022578369bf58ae" as const;
 export const PUBLIC_RESOURCE_ID_LIST = [
   "0008cc8e-0f13-798c-9e3a-93168d5f8d6e",
   "001c9e03-2116-734a-ae35-5411ad2bc790",
+  "001e7a50-a398-7310-ba84-ba44a779b3bc",
   "00495e71-9b2e-7a25-9147-bdf661b5b7c4",
   "005cc62f-f936-70b6-88d8-d1e501854183",
   "006be467-619f-7808-a477-c29a1e003a60",
@@ -2598,6 +2599,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "1779a0b5-6b63-7545-ab77-16cd79b6fc22",
   "1790d430-6451-7f17-a03a-fe04e7823535",
   "179dae53-edfa-7ab2-8ae2-b6875fbc5803",
+  "17a59e9e-f9a0-781d-a0cb-b3571bbaf57a",
   "17a7d0de-42ae-7538-b069-1800210ee95d",
   "17b52636-4a67-7d38-bd72-be73befaa3d2",
   "17cf764b-6ea5-78f1-aceb-ba9ee60694c1",
@@ -3275,6 +3277,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "4ace83cd-608e-794f-abd1-ae3800c49d5d",
   "4adb72e0-647e-76a8-91db-36f49e6b63bb",
   "4add1783-c5d5-70b5-9fec-6da92f8225df",
+  "4ae2179d-5553-70fe-b606-2dc8a089461d",
   "4afa641e-c9b6-7167-9570-86faf3076b80",
   "4b0752e7-c0b7-78d1-9185-6800b5ff24b9",
   "4b27512f-10ff-7547-a0e6-7d159eeda56a",
@@ -3608,6 +3611,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "646b4169-7ee9-7cbd-917d-b26b3de38483",
   "648d15e7-ca37-79a6-b2df-bf00c8fd0e2d",
   "64935f31-d844-7983-a5a4-836181f875f5",
+  "64a0dda0-1990-7ad4-8c0f-501746c44891",
   "64ab068f-fbc2-780a-924c-43525d0777ac",
   "64b0fa57-04e1-75e6-b05a-b15b62777d6b",
   "64cbc8df-b6fe-7374-b705-12ef5411eeaa",
@@ -5027,6 +5031,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "cfe0504c-23bb-7a22-8fa2-586230e3661a",
   "cfe8abcf-22c0-7044-ba8d-276c62150dda",
   "cffa009c-e0fc-7b1c-bf86-d6bf8134787a",
+  "cffb11c6-972d-7fad-a8a2-45f871f5cc63",
   "cffbc20a-6bed-76fe-a38d-c69ec5d32102",
   "d00a62b3-b65c-74d6-b7f2-a8c1357cefb4",
   "d0239d55-7cbf-7ce2-8932-ddccca479fab",
@@ -5185,6 +5190,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "db21ce99-7d09-7996-9227-b479780e254f",
   "db249b1c-9182-77cc-8f14-33bb0f21f4e7",
   "db274975-5f79-7cf1-a845-26f083f0a620",
+  "db54b88d-b247-7723-807d-2d6848205689",
   "db6882cd-abd9-76d7-890f-bf136aef643c",
   "dbb84308-afcd-7b62-b9c5-19ca581609bc",
   "dbd57b3b-916a-74c5-b494-d9f52e424128",
@@ -5605,6 +5611,7 @@ export const PUBLIC_RESOURCE_ID_LIST = [
   "fa87b099-498f-7a9d-bad2-f9c0b0271165",
   "fab89619-7fd8-753c-a647-1dee7d466ba7",
   "fac425b8-2927-72dc-95a0-a94893ba2904",
+  "faee60f4-5abc-7a32-9f32-596f6fdaf527",
   "fb055152-00de-7ced-acf4-a7cf9f53970f",
   "fb1e8e90-f099-7cbb-a6b0-d7cfbf2b46cd",
   "fb23e3d4-076a-706a-871e-a9e3c5520523",

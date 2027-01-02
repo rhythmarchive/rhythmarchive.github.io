@@ -70668,6 +70668,35 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:4e5dc44dc9ba4fe12b6cb8aa9853f39c3322302ddfc21684c847c7aeec6c0b46",
+      "sha256": "4e5dc44dc9ba4fe12b6cb8aa9853f39c3322302ddfc21684c847c7aeec6c0b46",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 3181599,
+      "width": 2048,
+      "height": 1536,
+      "alpha": "translucent",
+      "objectKey": "objects/4e5dc44dc9ba4fe12b6cb8aa9853f39c3322302ddfc21684c847c7aeec6c0b46/png",
+      "createdAt": "2027-01-02T04:08:56.660Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20270102-berry343/images/29c27e8f2c9fdeb7e3d1055edfac767418bc911c28321d0e2763eb8ad0ddf753.png",
+          "sourceFilename": "29c27e8f2c9fdeb7e3d1055edfac767418bc911c28321d0e2763eb8ad0ddf753.png",
+          "sourceSha256": "4e5dc44dc9ba4fe12b6cb8aa9853f39c3322302ddfc21684c847c7aeec6c0b46",
+          "gameVersion": "3.4.3",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Native Header Texture2D decoded at its declared dimensions through exact Resources/Addressables references; no upscale.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

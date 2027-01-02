@@ -103,6 +103,46 @@
   ],
   "records": [
     {
+      "id": "berrymelody-3.4.3-20270102",
+      "game": "berrymelody",
+      "releaseIds": [
+        "dee36c22-8e41-78fa-9333-cfa9acd6ac78"
+      ],
+      "kind": "update",
+      "publishedAt": "2027-01-02T04:08:56.660Z",
+      "contentVersion": "3.4.3",
+      "items": [
+        {
+          "resourceId": "4ae2179d-5553-70fe-b606-2dc8a089461d",
+          "change": "added"
+        },
+        {
+          "resourceId": "64a0dda0-1990-7ad4-8c0f-501746c44891",
+          "change": "added"
+        },
+        {
+          "resourceId": "17a59e9e-f9a0-781d-a0cb-b3571bbaf57a",
+          "change": "added"
+        },
+        {
+          "resourceId": "cffb11c6-972d-7fad-a8a2-45f871f5cc63",
+          "change": "added"
+        },
+        {
+          "resourceId": "001e7a50-a398-7310-ba84-ba44a779b3bc",
+          "change": "added"
+        },
+        {
+          "resourceId": "faee60f4-5abc-7a32-9f32-596f6fdaf527",
+          "change": "added"
+        },
+        {
+          "resourceId": "db54b88d-b247-7723-807d-2d6848205689",
+          "change": "added"
+        }
+      ]
+    },
+    {
       "id": "9337283b-dcda-7655-9bd5-3ce26fbe749d",
       "game": "phigros",
       "releaseIds": [

@@ -73359,6 +73359,64 @@
           ]
         }
       ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:0d6f14e5497d440c3a95c384af970ac4fd348723a46b70fe4d08c525203d2e16",
+      "sha256": "0d6f14e5497d440c3a95c384af970ac4fd348723a46b70fe4d08c525203d2e16",
+      "mime": "image/png",
+      "extension": "png",
+      "sizeBytes": 4101064,
+      "width": 2048,
+      "height": 1536,
+      "alpha": "translucent",
+      "objectKey": "objects/0d6f14e5497d440c3a95c384af970ac4fd348723a46b70fe4d08c525203d2e16/png",
+      "createdAt": "2027-01-02T04:08:56.660Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20270102-berry343/images/2c061f2521bf6b5b0cd65334162b3186310cc36d8d0c80544ca4f7ed0f03ffc2.png",
+          "sourceFilename": "2c061f2521bf6b5b0cd65334162b3186310cc36d8d0c80544ca4f7ed0f03ffc2.png",
+          "sourceSha256": "0d6f14e5497d440c3a95c384af970ac4fd348723a46b70fe4d08c525203d2e16",
+          "gameVersion": "3.4.3",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Native Header Texture2D decoded at its declared dimensions through exact Resources/Addressables references; no upscale.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "catalogSchemaVersion": "1.0",
+      "id": "sha256:056c3e67135db837b0eb84b7f7e1143cffee85016b7f118d9476a80f2e2d41ab",
+      "sha256": "056c3e67135db837b0eb84b7f7e1143cffee85016b7f118d9476a80f2e2d41ab",
+      "mime": "image/webp",
+      "extension": "webp",
+      "sizeBytes": 18968,
+      "width": 320,
+      "height": 240,
+      "alpha": "translucent",
+      "objectKey": "objects/056c3e67135db837b0eb84b7f7e1143cffee85016b7f118d9476a80f2e2d41ab/webp",
+      "createdAt": "2027-01-02T04:08:56.660Z",
+      "provenance": [
+        {
+          "sourceType": "berrymelody_apks",
+          "sourceRelativePath": "input/source/20270102-berry343/published/thumbnails/0d6f14e5497d440c3a95c384af970ac4fd348723a46b70fe4d08c525203d2e16_320.webp",
+          "sourceFilename": "0d6f14e5497d440c3a95c384af970ac4fd348723a46b70fe4d08c525203d2e16_320.webp",
+          "sourceSha256": "056c3e67135db837b0eb84b7f7e1143cffee85016b7f118d9476a80f2e2d41ab",
+          "gameVersion": "3.4.3",
+          "evidence": [
+            {
+              "kind": "metadata",
+              "detail": "Shared preview generator; original remains an explicit download.",
+              "confidence": "high"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
